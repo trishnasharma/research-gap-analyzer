@@ -13,7 +13,7 @@ import streamlit as st
 
 from app import fixtures
 from app.analyze import coverage
-from app.schemas import ArchitectureGraph
+from ui.views import architecture
 
 st.set_page_config(page_title="Research Gap Analyzer", layout="wide")
 st.title("Research Gap Analyzer")
@@ -34,26 +34,8 @@ with tab_cov:
     st.dataframe(pd.DataFrame([c.model_dump() for c in cells if not c.paper_ids]), use_container_width=True)
 
 
-def to_dot(g: ArchitectureGraph) -> str:
-    lines = ["digraph G { rankdir=TB; node [shape=box, style=rounded];"]
-    for n in g.nodes:
-        label = n.type + "\n" + "\n".join(f"{p.key}={p.value}" for p in n.params)
-        lines.append(f'"{n.id}" [label="{label}"];')
-    for e in g.edges:
-        lines.append(f'"{e.src}" -> "{e.dst}";')
-    lines.append("}")
-    return "\n".join(lines)
-
-
 with tab_arch:
-    graphs = fixtures.arch_graphs()
-    cols = st.columns(len(graphs))
-    for col, g in zip(cols, graphs):
-        with col:
-            st.subheader(g.paper_id)
-            st.caption(f"{g.num_layers} x {g.repeated_block} · pos: {g.pos_encoding}")
-            st.graphviz_chart(to_dot(g))
-    # TODO(C): architecture diff view (nodes/params that differ between two papers)
+    architecture.render()
 
 with tab_gaps:
     for card in fixtures.gap_cards():

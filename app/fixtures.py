@@ -25,3 +25,13 @@ def arch_graphs() -> list[ArchitectureGraph]:
 
 def gap_cards() -> list[GapCard]:
     return [GapCard(**g) for g in _load("gap_cards.json")]
+
+
+def arch_graphs_kv() -> list[ArchitectureGraph]:
+    """KV-cache architecture samples for 6 real papers (hand-drawn approximations, see _note)."""
+    return [ArchitectureGraph(**g) for g in _load("arch_graphs_kv.json")]
+
+
+def hf_configs() -> dict:
+    path = FIXTURES.parent / "evals" / "hf_configs.json"
+    return json.loads(path.read_text(encoding="utf-8"))
