@@ -1,0 +1,16 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: gap
+      POSTGRES_PASSWORD: gap
+      POSTGRES_DB: gap
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./app/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+  grobid:
+    image: grobid/grobid:0.8.1
+    ports: ["8070:8070"]
+volumes:
+  pgdata:

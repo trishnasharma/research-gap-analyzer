@@ -1,0 +1,26 @@
+[project]
+name = "gap-analyzer"
+version = "0.1.0"
+description = "Map a research literature, find candidate research gaps, and back every gap with evidence."
+requires-python = ">=3.10"
+dependencies = [
+  "anthropic",
+  "pydantic>=2",
+  "httpx",
+  "python-dotenv",
+  "psycopg[binary]",
+  "pgvector",
+  "pymupdf",
+  "pandas",
+  "plotly",
+  "streamlit",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "evals"]

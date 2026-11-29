@@ -1,0 +1,27 @@
+"""Load sample data so UI and evals work before the real pipeline does."""
+import json
+from pathlib import Path
+
+from app.schemas import ArchitectureGraph, GapCard, PaperMeta, PaperRecord
+
+FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
+
+
+def _load(name):
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+def papers() -> list[PaperMeta]:
+    return [PaperMeta(**p) for p in _load("papers.json")]
+
+
+def records() -> list[PaperRecord]:
+    return [PaperRecord(**r) for r in _load("records.json")]
+
+
+def arch_graphs() -> list[ArchitectureGraph]:
+    return [ArchitectureGraph(**g) for g in _load("arch_graphs.json")]
+
+
+def gap_cards() -> list[GapCard]:
+    return [GapCard(**g) for g in _load("gap_cards.json")]

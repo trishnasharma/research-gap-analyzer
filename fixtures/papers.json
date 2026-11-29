@@ -1,0 +1,34 @@
+[
+  {
+    "paper_id": "sample:1",
+    "title": "Synthetic sample paper 1",
+    "year": 2023,
+    "venue": "SAMPLE",
+    "abstract": "Synthetic placeholder data for UI and test development. Not a real paper.",
+    "abstract_only": false
+  },
+  {
+    "paper_id": "sample:2",
+    "title": "Synthetic sample paper 2",
+    "year": 2023,
+    "venue": "SAMPLE",
+    "abstract": "Synthetic placeholder data for UI and test development. Not a real paper.",
+    "abstract_only": false
+  },
+  {
+    "paper_id": "sample:3",
+    "title": "Synthetic sample paper 3",
+    "year": 2024,
+    "venue": "SAMPLE",
+    "abstract": "Synthetic placeholder data for UI and test development. Not a real paper.",
+    "abstract_only": false
+  },
+  {
+    "paper_id": "sample:4",
+    "title": "Synthetic sample paper 4",
+    "year": 2024,
+    "venue": "SAMPLE",
+    "abstract": "Synthetic placeholder data for UI and test development. Not a real paper.",
+    "abstract_only": false
+  }
+]

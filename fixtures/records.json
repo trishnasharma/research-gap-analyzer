@@ -1,0 +1,255 @@
+[
+  {
+    "paper_id": "sample:1",
+    "abstract_only": false,
+    "research_question": {
+      "value": "Can the KV cache be compressed without hurting long-context quality?",
+      "evidence": {
+        "quote": "We study whether the KV cache can be compressed without hurting long-context quality.",
+        "section": "introduction"
+      }
+    },
+    "methods": [
+      {
+        "value": "H2O",
+        "evidence": {
+          "quote": "We evaluate H2O as our main method.",
+          "section": "method"
+        }
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We report results on LongBench.",
+          "section": "experiments"
+        }
+      },
+      {
+        "value": "PG-19",
+        "evidence": {
+          "quote": "We report results on PG-19.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "value": "long-context QA",
+        "evidence": {
+          "quote": "We focus on long-context question answering.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "value": "accuracy",
+        "evidence": {
+          "quote": "We report accuracy for every setting.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "results": [],
+    "limitations": [
+      {
+        "value": "only tested up to 32K tokens",
+        "evidence": {
+          "quote": "Our experiments only go up to 32K tokens.",
+          "section": "limitations"
+        }
+      }
+    ],
+    "future_work": []
+  },
+  {
+    "paper_id": "sample:2",
+    "abstract_only": false,
+    "research_question": {
+      "value": "Can the KV cache be compressed without hurting long-context quality?",
+      "evidence": {
+        "quote": "We study whether the KV cache can be compressed without hurting long-context quality.",
+        "section": "introduction"
+      }
+    },
+    "methods": [
+      {
+        "value": "StreamingLLM",
+        "evidence": {
+          "quote": "We evaluate StreamingLLM as our main method.",
+          "section": "method"
+        }
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We report results on LongBench.",
+          "section": "experiments"
+        }
+      },
+      {
+        "value": "PG-19",
+        "evidence": {
+          "quote": "We report results on PG-19.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "value": "long-context QA",
+        "evidence": {
+          "quote": "We focus on long-context question answering.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "value": "accuracy",
+        "evidence": {
+          "quote": "We report accuracy for every setting.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "results": [],
+    "limitations": [
+      {
+        "value": "only tested up to 32K tokens",
+        "evidence": {
+          "quote": "Our experiments only go up to 32K tokens.",
+          "section": "limitations"
+        }
+      }
+    ],
+    "future_work": []
+  },
+  {
+    "paper_id": "sample:3",
+    "abstract_only": false,
+    "research_question": {
+      "value": "Can the KV cache be compressed without hurting long-context quality?",
+      "evidence": {
+        "quote": "We study whether the KV cache can be compressed without hurting long-context quality.",
+        "section": "introduction"
+      }
+    },
+    "methods": [
+      {
+        "value": "KV quantization",
+        "evidence": {
+          "quote": "We evaluate KV quantization as our main method.",
+          "section": "method"
+        }
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "We report results on Needle-in-a-Haystack.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "value": "long-context QA",
+        "evidence": {
+          "quote": "We focus on long-context question answering.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "value": "accuracy",
+        "evidence": {
+          "quote": "We report accuracy for every setting.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "results": [],
+    "limitations": [
+      {
+        "value": "only tested up to 32K tokens",
+        "evidence": {
+          "quote": "Our experiments only go up to 32K tokens.",
+          "section": "limitations"
+        }
+      }
+    ],
+    "future_work": []
+  },
+  {
+    "paper_id": "sample:4",
+    "abstract_only": false,
+    "research_question": {
+      "value": "Can the KV cache be compressed without hurting long-context quality?",
+      "evidence": {
+        "quote": "We study whether the KV cache can be compressed without hurting long-context quality.",
+        "section": "introduction"
+      }
+    },
+    "methods": [
+      {
+        "value": "H2O",
+        "evidence": {
+          "quote": "We evaluate H2O as our main method.",
+          "section": "method"
+        }
+      },
+      {
+        "value": "KV quantization",
+        "evidence": {
+          "quote": "We evaluate KV quantization as our main method.",
+          "section": "method"
+        }
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We report results on LongBench.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "value": "long-context QA",
+        "evidence": {
+          "quote": "We focus on long-context question answering.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "value": "accuracy",
+        "evidence": {
+          "quote": "We report accuracy for every setting.",
+          "section": "experiments"
+        }
+      }
+    ],
+    "results": [],
+    "limitations": [
+      {
+        "value": "only tested up to 32K tokens",
+        "evidence": {
+          "quote": "Our experiments only go up to 32K tokens.",
+          "section": "limitations"
+        }
+      }
+    ],
+    "future_work": []
+  }
+]
