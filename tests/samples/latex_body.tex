@@ -1,0 +1,49 @@
+\begin{abstract}
+We study a synthetic key-value cache compression method called SampleEvict. This abstract is placeholder text for parser tests and describes no real result.
+\end{abstract}
+\section{Introduction}
+Long contexts make the key-value cache of a language model large. Serving them is therefore expensive, and many compression methods have been proposed in recent years to reduce the memory footprint without retraining.
+Our contributions are:
+\begin{enumerate}
+\item We propose SampleEvict, a training-free eviction rule.
+\item We evaluate it on SampleBench with a seven billion parameter model.
+\end{enumerate}
+\paragraph{Contributions.} We summarize them again in a run-in paragraph heading, which should stay in the introduction.
+\section{Related Work}
+Prior work evicts tokens~\cite{a}, quantizes the cache~\cite{b}, or merges states. A Survey of these methods is given elsewhere.
+\section{SampleEvict: Evicting Sample Tokens}
+\label{sec:method}
+Our method keeps the top tokens by accumulated attention.
+\begin{equation} s_i = \sum_{t} a_{t,i} \end{equation}
+\subsection{Scoring Rule}
+Scores come from attention and are accumulated during decoding. The representation of each token is kept or dropped as a whole.
+\begin{figure}[t]\centering
+\begin{tikzpicture}\draw[thick] (0,0) rectangle (4,1.5); \node at (2,0.75) {KV cache}; \draw[->,thick] (4,0.75) -- (6,0.75); \node[draw] at (7,0.75) {evict};\end{tikzpicture}
+\caption{Overview of SampleEvict. The cache is pruned after every decoding step.}
+\end{figure}
+\subsection{Budget Allocation}
+Each layer receives the same budget.
+\section{Experiments}
+\subsection{Experimental Setup}
+We evaluate on SampleBench with Sample-7B and compare against a full cache baseline.
+\begin{table}[t]\centering\caption{Accuracy on SampleBench at a 20\% budget.}
+\begin{tabular}{lcc}\hline Method & Budget & Accuracy \\ \hline Full cache & 100\% & 72.0 \\ SampleEvict & 20\% & 71.2 \\ \hline\end{tabular}\end{table}
+\subsection{Main Results}
+SampleEvict keeps accuracy within one point of the full cache at a 20\% budget.
+\section{Why Does It Work?}
+Attention mass is concentrated on few tokens, which explains the small loss.
+\section{Limitations}
+We did not test contexts beyond 32K tokens, and only one model family was used.
+\section{Conclusion}
+We presented SampleEvict. Future work includes longer contexts.
+\section*{Acknowledgments}
+We thank nobody in particular.
+\begin{thebibliography}{9}
+\bibitem{a} A. Author. Some eviction paper. In Proceedings of Something, 2023.
+\bibitem{b} B. Author. Some quantization paper. arXiv preprint, 2024.
+\end{thebibliography}
+\appendix
+\section{Proof Details}
+The proof is a placeholder.
+\subsection{Extra Ablations}
+More numbers appear here.
