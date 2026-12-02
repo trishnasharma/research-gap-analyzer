@@ -25,7 +25,7 @@ dataset:
   LongBench: []
   LongBench v2: [LongBench2]
   Needle-in-a-Haystack: [NIAH, needle in a haystack test, needle test]
-  ZeroSCROLLS: [Zero SCROLLS]
+  ZeroSCROLLS: [Zero SCROLLS, ZeroScroll]
   InfiniteBench: [∞Bench, Infinite Bench, InfBench]
   L-Eval: [LEval]
   RULER: []

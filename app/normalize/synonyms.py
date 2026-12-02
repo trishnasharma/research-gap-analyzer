@@ -60,7 +60,15 @@ def canonicalize(name: str, entity_type: str) -> str:
     pair goes into the table. A name the table does not know comes back with tidy whitespace.
     """
     clean = re.sub(r"\s+", " ", name).strip()
-    return _lookup(entity_type).get(key(clean), clean)
+    table = _lookup(entity_type)
+    # "H2O (Heavy-Hitter Oracle)" and "Heavy-Hitter Oracle (H2O)": try the whole name, then the
+    # name without its bracket, then what is inside the bracket.
+    outside = re.sub(r"\s*[\(\[][^\)\]]*[\)\]]", "", clean).strip()
+    inside = re.findall(r"[\(\[]([^\)\]]+)[\)\]]", clean)
+    for candidate in (clean, outside, *inside):
+        if candidate and key(candidate) in table:
+            return table[key(candidate)]
+    return clean
 
 
 def aliases(name: str, entity_type: str) -> list[str]:
