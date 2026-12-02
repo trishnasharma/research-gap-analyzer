@@ -1,0 +1,40 @@
+# Alias table for name normalization (owner: Person A).
+#   <entity type>:
+#     <canonical name>: [alias, alias, ...]
+# Matching ignores case, spaces and punctuation, so "Llama 2 7B", "llama-2-7b" and "LLaMA2-7B"
+# are already the same key: only list aliases that differ in letters or digits.
+# Different versions are different entities (LongBench vs. LongBench v2). Never merge them.
+# This is a starter list. Extend it from `python -m app.normalize.synonyms <records.json>`.
+
+method:
+  H2O: [Heavy-Hitter Oracle, Heavy Hitter Oracle]
+  SnapKV: []
+  KIVI: []
+  StreamingLLM: [Streaming LLM]
+  Scissorhands: []
+  FastGen: []
+  PyramidKV: [Pyramid KV]
+  PyramidInfer: [Pyramid Infer]
+  TOVA: [Token Omission Via Attention]
+  CaM: [Cache Merging]
+  GEAR: []
+  Keyformer: []
+  Full cache: [full KV cache, uncompressed cache, no compression, FullKV, Full KV]
+
+dataset:
+  LongBench: []
+  LongBench v2: [LongBench2]
+  Needle-in-a-Haystack: [NIAH, needle in a haystack test, needle test]
+  ZeroSCROLLS: [Zero SCROLLS]
+  InfiniteBench: [∞Bench, Infinite Bench, InfBench]
+  L-Eval: [LEval]
+  RULER: []
+  XSum: [extreme summarization]
+  CNN/DailyMail: [CNN DailyMail, CNN-DM, CNNDM]
+
+model:
+  Llama-2-7B: [Llama-2-7B-chat, Llama2-7B-chat, LLaMA-2 7B]
+  Llama-2-13B: [Llama-2-13B-chat]
+  Llama-3-8B: [Llama-3-8B-Instruct, Llama3-8B-Instruct]
+  Mistral-7B: [Mistral-7B-Instruct, Mistral-7B-Instruct-v0.2]
+  LongChat-7B: [LongChat-7B-v1.5-32k, longchat-7b-v1.5]
