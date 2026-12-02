@@ -2,6 +2,7 @@ from pathlib import Path
 
 import httpx
 import pymupdf
+import pytest
 
 from app.parse import figures, grobid_client
 from app.schemas import PaperMeta
@@ -122,3 +123,114 @@ def test_extract_figures_renders_page_when_no_raster_image(tmp_path):
     doc.close()
     paths = figures.extract_figures(pdf, tmp_path / "figs")
     assert [p.name for p in paths] == ["vector_p2_page.png"]
+
+
+def test_assign_sections_keeps_unnumbered_headings_with_their_parent():
+    a = grobid_client.assign_sections
+    assert a([("1", "Introduction"), ("", "Contributions"), ("2", "Related Work"), ("3", "SnapKV"),
+              ("", "Datasets"), ("4", "Experiments"), ("", "Limitations"), ("", "Acknowledgements"),
+              ("A", "Proofs"), ("", "More proofs")]) == [
+        "introduction", "introduction", "related_work", "method", "method",
+        "experiments", "limitations", "skip", "appendix", "appendix",
+    ]
+
+
+def test_assign_sections_without_any_numbers_treats_headings_as_top_level():
+    a = grobid_client.assign_sections
+    assert a([("", "Introduction"), ("", "Token Eviction"), ("", "Experiments"), ("", "Conclusion")]) == [
+        "introduction", "method", "experiments", "conclusion",
+    ]
+
+
+def test_assign_sections_handles_ieee_roman_numbering():
+    a = grobid_client.assign_sections
+    heads = [("I", "INTRODUCTION"), ("II", "BACKGROUND"), ("III", "CACHE DESIGN"), ("A", "Eviction Policy"),
+             ("B", "Quantization"), ("IV", "EVALUATION"), ("A", "Setup"), ("V", "CONCLUSION")]
+    assert a(heads) == ["introduction", "related_work", "method", "method", "method",
+                        "experiments", "experiments", "conclusion"]
+
+
+def test_split_number_reads_a_number_left_in_the_heading_text():
+    s = grobid_client.split_number
+    assert s("3. H2O: Heavy-Hitter Oracle") == ("3", "H2O: Heavy-Hitter Oracle")
+    assert s("Experiments", "4.") == ("4", "Experiments")
+    assert s("4.2 Main Results") == ("4.2", "Main Results")
+    assert s("Problem Setup") == ("", "Problem Setup")
+    assert grobid_client.canonical_section("Problem Setup") == "method"
+    assert grobid_client.canonical_section("Ethics Statement") == "skip"
+
+
+def _text_pdf(path: Path, rows: list[tuple[str, bool]]) -> None:
+    doc = pymupdf.open()
+    page, y = doc.new_page(), 60
+    for text, heading in rows:
+        if y > 760:
+            page, y = doc.new_page(), 60
+        page.insert_text((72, y), text, fontname="hebo" if heading else "helv", fontsize=12 if heading else 10)
+        y += 16
+    doc.save(path)
+    doc.close()
+
+
+def test_pdf_text_parser_splits_sections_without_grobid(tmp_path):
+    from app.parse import pdf_text
+
+    pdf = tmp_path / "paper.pdf"
+    _text_pdf(pdf, [
+        ("A Synthetic Paper About Caches", True),
+        ("Abstract", True), ("We compress the cache. Placeholder abstract.", False),
+        ("1 Introduction", True), ("Long contexts are expen-", False), ("sive to serve.", False),
+        ("2 SampleEvict", True), ("We keep the top tokens.", False), ("1 We also list this numbered item in body font.", False),
+        ("2.1 Scoring", True), ("Scores come from attention.", False),
+        ("3 Experiments", True), ("We evaluate on SampleBench.", False),
+        ("Limitations", True), ("Only one model was tested.", False),
+        ("References", True), ("[1] Someone. Some paper. 2024.", False),
+        ("A Extra Results", True), ("More numbers.", False),
+    ])
+    s = pdf_text.parse_pdf("sample:pdf", pdf).sections
+    assert list(s) == ["abstract", "introduction", "method", "experiments", "limitations", "appendix"]
+    assert s["abstract"] == "We compress the cache. Placeholder abstract."
+    assert s["introduction"] == "Introduction\nLong contexts are expensive to serve."
+    assert "numbered item in body font" in s["method"] and "Scoring\nScores come from attention." in s["method"]
+    assert "Some paper" not in "\n".join(s.values())
+    assert s["appendix"] == "Extra Results\nMore numbers."
+
+
+def test_pdf_text_parser_falls_back_to_full_text(tmp_path):
+    from app.parse import pdf_text
+
+    pdf = tmp_path / "flat.pdf"
+    _text_pdf(pdf, [("Just some text without any headings.", False), ("A second line.", False)])
+    assert pdf_text.parse_pdf("sample:flat", pdf).sections == {
+        "full_text": "Just some text without any headings. A second line."
+    }
+
+
+SAMPLES = Path(__file__).parent / "samples"
+
+
+@pytest.mark.parametrize("name", ["latex_single_column.pdf", "latex_two_column.pdf"])
+def test_pdf_text_parser_on_latex_typeset_papers(name, tmp_path):
+    """Real pdflatex output (source: samples/latex_body.tex): split numbers, wrapped headings,
+    a vector figure, a table, references and an appendix, in Computer Modern and in Times."""
+    from app.parse import pdf_text
+
+    s = pdf_text.parse_pdf("sample:latex", SAMPLES / name).sections
+    assert list(s) == ["abstract", "introduction", "related_work", "method", "experiments",
+                       "limitations", "conclusion", "appendix"]
+    assert s["abstract"].startswith("We study a synthetic key-value cache compression method")
+    assert s["method"].startswith("SampleEvict: Evicting Sample Tokens\nOur method keeps the top tokens")
+    assert "Scoring Rule" in s["method"] and "Budget Allocation" in s["method"]
+    assert "run-in paragraph heading, which should stay in the introduction." in s["introduction"]
+    assert "A Survey of these methods is given elsewhere." in s["related_work"]  # not read as appendix A
+    assert "Why Does It Work?" in s["experiments"] and "Main Results" in s["experiments"]
+    assert s["limitations"] == "Limitations\nWe did not test contexts beyond 32K tokens, and only one model family was used."
+    assert s["appendix"] == "Proof Details\nThe proof is a placeholder.\n\nExtra Ablations\nMore numbers appear here."
+    everything = "\n".join(s.values())
+    assert "Some eviction paper" not in everything and "thank nobody" not in everything
+    assert "expensive, and many compression methods" in everything  # sentences survive line breaks
+
+    pdf = SAMPLES / name
+    pages = figures.find_pages(pdf, [s["method"].split("\n", 1)[0]])
+    figs = figures.extract_figures(pdf, tmp_path, pages=pages)
+    assert pages and len(figs) == 1 and figs[0].name.endswith("_page.png")  # the figure is vector: page render

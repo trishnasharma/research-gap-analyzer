@@ -23,7 +23,8 @@ def _client(handler):
 
 def test_id_conversion():
     assert s2.to_s2_id("arxiv:2306.14048") == "ARXIV:2306.14048"
-    assert s2.to_s2_id("2306.14048v2") == "ARXIV:2306.14048v2"
+    assert s2.to_s2_id("2306.14048v2") == "ARXIV:2306.14048"  # S2 wants no version
+    assert s2.to_s2_id("arxiv:2306.14048v3") == "ARXIV:2306.14048"
     assert s2.to_s2_id("s2:abc") == "abc"
     assert s2.to_s2_id("DOI:10.1/x") == "DOI:10.1/x"
 
@@ -121,3 +122,64 @@ def test_download_all_marks_abstract_only(tmp_path, monkeypatch):
     out = arxiv.download_all(metas, tmp_path, client=_client(handler), sleep=lambda _: None)
     assert [m.abstract_only for m in out] == [False, True, True]
     assert out[0].pdf_path.endswith(".pdf") and out[1].pdf_path is None
+
+
+# Shape copied from a real export.arxiv.org response (2026-12-02); abstracts shortened.
+ATOM = """<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/x</id>
+  <title>arXiv Query: search_query=&amp;id_list=2306.14048,2407.08454</title>
+  <entry>
+    <id>http://arxiv.org/abs/2407.08454v2</id>
+    <title>Model Tells You Where to Merge: Adaptive KV Cache Merging
+  for LLMs on Long-Context Tasks</title>
+    <summary>How to efficiently serve Large Language Models (LLMs) has become a pressing issue.</summary>
+    <published>2024-07-11T12:50:42Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.14048v3</id>
+    <title>H$_2$O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models</title>
+    <summary>Placeholder summary.</summary>
+    <published>2023-06-24T20:11:14Z</published>
+    <arxiv:journal_ref>NeurIPS 2023</arxiv:journal_ref>
+  </entry>
+</feed>"""
+
+
+def test_fetch_meta_from_arxiv_keeps_seed_order_and_caches(tmp_path, monkeypatch):
+    monkeypatch.setattr(arxiv, "_last_call", 0.0)
+    calls = []
+
+    def handler(request):
+        calls.append(request.url.params["id_list"])
+        return httpx.Response(200, text=ATOM)
+
+    kw = dict(client=_client(handler), raw_dir=tmp_path, sleep=lambda _: None)
+    metas = arxiv.fetch_meta(["arxiv:2306.14048v3", "2407.08454", "2401.99999"], **kw)
+    assert [m.paper_id for m in metas] == ["arxiv:2306.14048", "arxiv:2407.08454"]  # asked order, unknown id dropped
+    assert (metas[0].year, metas[0].venue, metas[0].title[:8]) == (2023, "NeurIPS 2023", "H$_2$O: ")
+    assert metas[1].title == "Model Tells You Where to Merge: Adaptive KV Cache Merging for LLMs on Long-Context Tasks"
+    assert arxiv.fetch_meta(["arxiv:2306.14048v3", "2407.08454", "2401.99999"], **kw) == metas
+    assert calls == ["2306.14048,2407.08454,2401.99999"]
+
+
+def test_download_retries_then_reports_the_failure_without_stopping(tmp_path, monkeypatch):
+    monkeypatch.setattr(arxiv, "_last_call", 0.0)
+    attempts = {"2401.00001": 0, "2401.00002": 0}
+
+    def handler(request):
+        aid = request.url.path.rsplit("/", 1)[-1]
+        attempts[aid] += 1
+        if aid == "2401.00001" and attempts[aid] < 3:
+            return httpx.Response(503)  # recovers on the third try
+        if aid == "2401.00002":
+            return httpx.Response(429)  # never recovers
+        return httpx.Response(200, content=b"%PDF-1.5 ok")
+
+    metas = [PaperMeta(paper_id=f"arxiv:{a}", title="t", arxiv_id=a) for a in attempts]
+    failures = {}
+    out = arxiv.download_all(metas, tmp_path, client=_client(handler), sleep=lambda _: None, failures=failures)
+    assert [m.abstract_only for m in out] == [False, True]
+    assert attempts == {"2401.00001": 3, "2401.00002": 3}
+    assert list(failures) == ["arxiv:2401.00002"] and "429" in failures["arxiv:2401.00002"]
