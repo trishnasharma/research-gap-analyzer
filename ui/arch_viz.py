@@ -6,11 +6,14 @@ Pure functions, no Streamlit, so they are easy to test:
 - kv_cache_bytes():      KV-cache memory from the base model's numbers
 - compressed_kv_bytes(): estimated memory after the method's budget / bit-width
 - check_against_config():extracted numbers vs. the model's Hugging Face config
+- tensor_boxes() / to_3d_svg(): "Tensor sizes" view, an oblique-projection SVG of the main tensors
 """
 from __future__ import annotations
 
+import math
 import re
 from typing import Optional
+from xml.sax.saxutils import escape as _xml_esc
 
 from app.schemas import ArchitectureGraph, ArchNode
 
@@ -216,3 +219,194 @@ def human_bytes(n: Optional[float]) -> str:
             return f"{n:.2f} {unit}"
         n /= 1024
     return f"{n:.2f} PB"
+
+
+# ---------- 3D "Tensor sizes" view ----------
+
+def _int(value) -> Optional[int]:
+    try:
+        return int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def _node_params(graph: ArchitectureGraph, node_type: str) -> dict[str, str]:
+    node = node_by_type(graph, node_type)
+    return params(node) if node else {}
+
+
+def tensor_dims(graph: ArchitectureGraph, config: Optional[dict] = None) -> dict[str, Optional[int]]:
+    """Model dimensions for the 3D view. The Hugging Face config wins; the graph fills the gaps."""
+    config = config or {}
+    pa = _node_params(graph, "attention")
+    pe = _node_params(graph, "embedding")
+    pf = _node_params(graph, "ffn")
+    dims = {
+        "hidden": _int(config.get("hidden_size")) or _int(pe.get("hidden_size")),
+        "vocab": _int(config.get("vocab_size")) or _int(pe.get("vocab_size")),
+        "intermediate": _int(config.get("intermediate_size")) or _int(pf.get("intermediate_size")),
+        "layers": _int(config.get("num_hidden_layers")) or graph.num_layers,
+        "heads": _int(config.get("num_attention_heads")) or _int(pa.get("num_heads")),
+        "kv_heads": _int(config.get("num_key_value_heads")) or _int(pa.get("num_kv_heads")),
+        "head_dim": _int(config.get("head_dim")) or _int(pa.get("head_dim")),
+    }
+    if not dims["head_dim"] and dims["hidden"] and dims["heads"]:
+        dims["head_dim"] = dims["hidden"] // dims["heads"]
+    if not dims["kv_heads"] and dims["heads"]:
+        dims["kv_heads"] = dims["heads"]          # no GQA info -> assume MHA
+    return dims
+
+
+def _fmt(n: int) -> str:
+    return f"{n:,}"
+
+
+def tensor_boxes(graph: ArchitectureGraph, config: Optional[dict] = None,
+                 seq_len: int = 4096, bytes_per_value: float = 2.0) -> tuple[list[dict], list[str]]:
+    """The boxes the 3D view draws, as plain data (easy to test).
+
+    Each box: name, kind (node type, for color), dims (x, y, z) in elements, shape label (one line),
+    shape_lines (the same label wrapped for drawing), bytes, note.
+    Returns (boxes, names of boxes skipped because a dimension is unknown).
+    """
+    d = tensor_dims(graph, config)
+    ffn_mats = 3 if "glu" in _node_params(graph, "ffn").get("variant", "").lower() else 2
+    kv_dim = d["kv_heads"] * d["head_dim"] if d["kv_heads"] and d["head_dim"] else None
+    # name, kind, required dims, (x, y, z), shape label, element count, note
+    specs = [
+        ("Embedding", "embedding", ["vocab", "hidden"],
+         lambda: (d["hidden"], d["vocab"], 1),
+         lambda: f"vocab {_fmt(d['vocab'])} x hidden {_fmt(d['hidden'])}",
+         lambda: d["vocab"] * d["hidden"], ""),
+        ("W_Q", "attention", ["hidden", "heads", "head_dim"],
+         lambda: (d["head_dim"], d["hidden"], d["heads"]),
+         lambda: f"hidden {_fmt(d['hidden'])} -> {d['heads']} heads x {d['head_dim']}",
+         lambda: d["hidden"] * d["heads"] * d["head_dim"], "per layer"),
+        ("W_K", "attention", ["hidden", "kv_heads", "head_dim"],
+         lambda: (d["head_dim"], d["hidden"], d["kv_heads"]),
+         lambda: f"hidden {_fmt(d['hidden'])} -> {d['kv_heads']} KV heads x {d['head_dim']}",
+         lambda: d["hidden"] * d["kv_heads"] * d["head_dim"], "per layer"),
+        ("W_V", "attention", ["hidden", "kv_heads", "head_dim"],
+         lambda: (d["head_dim"], d["hidden"], d["kv_heads"]),
+         lambda: f"hidden {_fmt(d['hidden'])} -> {d['kv_heads']} KV heads x {d['head_dim']}",
+         lambda: d["hidden"] * d["kv_heads"] * d["head_dim"], "per layer"),
+        ("KV cache", "kv_cache", ["layers", "kv_heads", "head_dim"],
+         lambda: (seq_len, d["layers"], kv_dim),
+         lambda: f"2 x {d['layers']} layers x {d['kv_heads']} KV heads | x {d['head_dim']} dims x {_fmt(seq_len)} tokens",
+         lambda: 2 * d["layers"] * kv_dim * seq_len, "K and V, all layers"),
+        ("FFN", "ffn", ["hidden", "intermediate"],
+         lambda: (d["intermediate"], d["hidden"], ffn_mats),
+         lambda: f"hidden {_fmt(d['hidden'])} -> intermediate {_fmt(d['intermediate'])} | ({ffn_mats} matrices)",
+         lambda: ffn_mats * d["hidden"] * d["intermediate"], "per layer"),
+        ("LM head", "lm_head", ["hidden", "vocab"],
+         lambda: (d["vocab"], d["hidden"], 1),
+         lambda: f"hidden {_fmt(d['hidden'])} x vocab {_fmt(d['vocab'])}",
+         lambda: d["hidden"] * d["vocab"], ""),
+    ]
+    boxes, skipped = [], []
+    for name, kind, required, xyz, shape, count, note in specs:
+        if any(not d.get(k) for k in required):
+            skipped.append(name)
+            continue
+        lines = shape().split(" | ")
+        boxes.append({"name": name, "kind": kind, "dims": xyz(), "shape": " ".join(lines), "shape_lines": lines,
+                      "bytes": count() * bytes_per_value, "note": note})
+    return boxes, skipped
+
+
+def _shade(hex_color: str, factor: float) -> str:
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#{:02X}{:02X}{:02X}".format(*(max(0, min(255, int(c * factor))) for c in (r, g, b)))
+
+
+def _scaler(values: list[int], mode: str, max_px: float, min_px: float):
+    """Map element counts to pixels: log2 or sqrt, normalized so the largest dim gets max_px."""
+    f = (lambda n: math.log2(n + 1)) if mode == "log" else math.sqrt
+    top = max(f(v) for v in values) or 1.0
+    return lambda n: max(min_px, f(n) / top * max_px)
+
+
+_FONT = 'font-family="Helvetica, Arial, sans-serif"'
+
+
+def to_3d_svg(graph: ArchitectureGraph, config: Optional[dict] = None, seq_len: int = 4096,
+              scale: str = "log", max_px: float = 170.0) -> str:
+    """Oblique-projection SVG with one box per tensor; width / height / depth scale with its dims.
+
+    `scale` is "log" (default; every box stays visible) or "sqrt" (closer to true proportions).
+    The KV cache box is outlined in red. If the method has a % or bit-width budget,
+    the kept part is drawn as a filled slice of the front face and labeled with compressed_kv_bytes().
+    Pure string output, no extra dependencies.
+    """
+    if scale not in ("log", "sqrt"):
+        raise ValueError("scale must be 'log' or 'sqrt'")
+    boxes, skipped = tensor_boxes(graph, config, seq_len)
+    text_color, accent = "#8A8F98", "#E0565B"
+    if not boxes:
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="420" height="40">'
+                f'<text x="8" y="24" {_FONT} font-size="12" fill="{text_color}">'
+                f'Not enough dimensions to draw tensor sizes.</text></svg>')
+
+    size = _scaler([v for b in boxes for v in b["dims"]], scale, max_px, 3.0)
+    depth = 0.5 * math.cos(math.radians(45))      # cabinet projection: depth at half length, 45 degrees
+    full = base_kv_bytes(graph, seq_len)
+    comp = compressed_kv_bytes(graph, seq_len)
+    ratio = comp / full if (comp is not None and full) else None
+
+    geo = []
+    for b in boxes:
+        x, y, z = b["dims"]
+        geo.append((size(x), size(y), size(z) * depth if z > 1 else 4.0))
+    gap = 26
+    label_h = 50 + 14 * max(len(b["shape_lines"]) for b in boxes)
+    base_y = 28 + max(dz for _, _, dz in geo) + max(h for _, h, _ in geo)
+    char_px = 5.6                                  # rough width of one 10px Helvetica character
+    col_w = [max(w + dz, 120, char_px * max(len(t) for t in b["shape_lines"]) + 10)
+             for b, (w, _, dz) in zip(boxes, geo)]
+    width = int(sum(col_w) + gap * (len(boxes) + 1))
+    height = int(base_y + label_h + (18 if skipped else 0) + 8)
+
+    def poly(points, fill, stroke, sw=1.0, extra=""):
+        pts = " ".join(f"{px:.1f},{py:.1f}" for px, py in points)
+        return f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{extra}/>'
+
+    def text(tx, ty, s, size_=11, weight="normal", fill=text_color, anchor="middle"):
+        return (f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" {_FONT} '
+                f'font-size="{size_}" font-weight="{weight}" fill="{fill}">{_xml_esc(s)}</text>')
+
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+           f'viewBox="0 0 {width} {height}" style="width:100%;max-width:{width}px;height:auto" role="img" '
+           f'aria-label="Tensor sizes for {_xml_esc(graph.paper_id)}">']
+    cursor = gap
+    for b, (w, h, dz), cw in zip(boxes, geo, col_w):
+        x0, y0 = cursor + (cw - (w + dz)) / 2, base_y
+        color = TYPE_COLORS.get(b["kind"], "#FFFFFF")
+        is_kv = b["kind"] == "kv_cache"
+        stroke, sw = (accent, 2.5) if is_kv else ("#6B7079", 1.0)
+        front = [(x0, y0), (x0 + w, y0), (x0 + w, y0 - h), (x0, y0 - h)]
+        top = [(x0, y0 - h), (x0 + w, y0 - h), (x0 + w + dz, y0 - h - dz), (x0 + dz, y0 - h - dz)]
+        side = [(x0 + w, y0), (x0 + w + dz, y0 - dz), (x0 + w + dz, y0 - h - dz), (x0 + w, y0 - h)]
+        out.append(f'<g class="box" data-name="{_xml_esc(b["name"])}">')
+        out.append(poly(side, _shade(color, 0.78), stroke, sw))
+        out.append(poly(top, _shade(color, 0.9), stroke, sw))
+        out.append(poly(front, color, stroke, sw))
+        if is_kv and ratio is not None:
+            kw = max(2.0, w * ratio)               # kept slice: linear fraction of the drawn width
+            kept = [(x0, y0), (x0 + kw, y0), (x0 + kw, y0 - h), (x0, y0 - h)]
+            out.append(poly(kept, accent, accent, 1.0, ' fill-opacity="0.45" class="kv-kept"'))
+        out.append("</g>")
+        cx, ly = x0 + (w + dz) / 2, base_y + 16
+        out.append(text(cx, ly, b["name"], 12, "bold", accent if is_kv else text_color))
+        for i, line in enumerate(b["shape_lines"]):
+            out.append(text(cx, ly + 14 * (i + 1), line, 10))
+        ly += 14 * (len(b["shape_lines"]) - 1)
+        out.append(text(cx, ly + 28, human_bytes(b["bytes"]) + (f" ({b['note']})" if b["note"] else ""), 10))
+        if is_kv and comp is not None:
+            out.append(text(cx, ly + 42, f"compressed (est.): {human_bytes(comp)}", 10, "bold", accent))
+        cursor += cw + gap
+    out.append(text(gap, 16, f"{scale} scale · fp16 bytes · batch 1", 10, anchor="start"))
+    if skipped:
+        out.append(text(width / 2, height - 8, f"Not drawn (missing dims): {', '.join(skipped)}", 10))
+    out.append("</svg>")
+    return "\n".join(out)

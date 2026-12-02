@@ -31,19 +31,23 @@ def render(graphs: list[ArchitectureGraph] | None = None) -> None:
     if mode == "Single paper":
         choice = st.selectbox("Paper", list(labels))
         g = labels[choice]
-        col_diagram, col_info = st.columns([3, 2])
-        with col_diagram:
-            st.graphviz_chart(arch_viz.to_dot(g), use_container_width=True)
-        with col_info:
-            st.markdown(f"**Paper:** `{g.paper_id}`")
-            method = arch_viz.node_by_type(g, "kv_method")
-            if method:
-                st.dataframe(
-                    pd.DataFrame(arch_viz.params(method).items(), columns=["setting", "value"]),
-                    hide_index=True, use_container_width=True,
-                )
-            _memory_panel([g])
-            _config_check(g)
+        tab_dot, tab_3d = st.tabs(["Diagram", "Tensor sizes (3D)"])
+        with tab_dot:
+            col_diagram, col_info = st.columns([3, 2])
+            with col_diagram:
+                st.graphviz_chart(arch_viz.to_dot(g), use_container_width=True)
+            with col_info:
+                st.markdown(f"**Paper:** `{g.paper_id}`")
+                method = arch_viz.node_by_type(g, "kv_method")
+                if method:
+                    st.dataframe(
+                        pd.DataFrame(arch_viz.params(method).items(), columns=["setting", "value"]),
+                        hide_index=True, use_container_width=True,
+                    )
+                _memory_panel([g])
+                _config_check(g)
+        with tab_3d:
+            _tensor_sizes(g)
     else:
         c1, c2 = st.columns(2)
         names = list(labels)
@@ -61,6 +65,24 @@ def render(graphs: list[ArchitectureGraph] | None = None) -> None:
         else:
             st.info("No differences found.")
         _memory_panel([a, b])
+
+
+def _tensor_sizes(g: ArchitectureGraph) -> None:
+    config = fixtures.hf_configs().get(_model_name(g))
+    c1, c2, _ = st.columns([2, 1, 2])
+    seq_len = c1.select_slider(
+        "Context length (tokens)", options=[4096, 8192, 16384, 32768, 65536, 131072],
+        value=32768, key=f"seq3d_{g.paper_id}",
+    )
+    scale = c2.radio("Box scale", ["log", "sqrt"], horizontal=True, key=f"scale3d_{g.paper_id}",
+                     help="log keeps small tensors visible; sqrt is closer to true proportions.")
+    svg = arch_viz.to_3d_svg(g, config, seq_len=seq_len, scale=scale)
+    st.image(svg, use_container_width=True)
+    source = f"Hugging Face config for {_model_name(g)}" if config else "the extracted graph only"
+    st.caption(
+        f"Dimensions from {source}. Weight boxes are one decoder layer; the KV cache (red) covers all layers. "
+        "The red slice is the share the method keeps, when its budget is a % of tokens or a bit-width."
+    )
 
 
 def _memory_panel(graphs: list[ArchitectureGraph]) -> None:
