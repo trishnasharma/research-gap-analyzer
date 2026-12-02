@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 from pathlib import Path
 from typing import Any, Optional
@@ -30,6 +31,7 @@ PAGE_SIZE = 100
 RAW_DIR = Path("data/raw")
 MAX_RETRIES = 6
 RETRY_STATUS = {429, 500, 502, 503, 504}
+_VERSION = re.compile(r"v\d+$")
 
 
 class SemanticScholarError(RuntimeError):
@@ -41,13 +43,13 @@ def to_s2_id(paper_id: str) -> str:
     pid = paper_id.strip()
     prefix, _, rest = pid.partition(":")
     if rest and prefix.lower() == "arxiv":
-        return f"ARXIV:{rest}"
+        return f"ARXIV:{_VERSION.sub('', rest)}"
     if rest and prefix.lower() == "s2":
         return rest
     if rest:  # DOI:, CorpusId:, ... passed through unchanged
         return pid
-    if pid[:4].isdigit() and "." in pid:  # bare arXiv id such as 2306.14048 or 2306.14048v2
-        return f"ARXIV:{pid}"
+    if pid[:4].isdigit() and "." in pid:  # bare arXiv id; S2 wants it without the version
+        return f"ARXIV:{_VERSION.sub('', pid)}"
     return pid
 
 

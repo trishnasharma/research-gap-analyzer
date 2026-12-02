@@ -1,12 +1,18 @@
-"""Search OpenAlex (free, no key). Used as a second source when verifying empty coverage cells.
+"""Search OpenAlex. Used as a second source when verifying empty coverage cells.
 
-Owner: Person A. Set OPENALEX_MAILTO in .env to join OpenAlex's faster "polite pool".
+Owner: Person A. Its search covers titles, abstracts and full text.
+
+Without a key, all requests from one IP address share a small daily budget (about 100
+searches at the time of writing), which a full verification run exceeds. Get a free key at
+https://openalex.org/settings/api and set OPENALEX_API_KEY in .env. Responses are cached under
+``data/raw``, so a run cut short by the budget picks up where it stopped.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import os
+import re
 import time
 from pathlib import Path
 from typing import Any, Optional
@@ -26,6 +32,20 @@ def abstract_text(inverted_index: Optional[dict[str, list[int]]]) -> str:
     return " ".join(word for _pos, word in words)
 
 
+def arxiv_id(work: dict[str, Any]) -> Optional[str]:
+    """arXiv id of an OpenAlex work, from its ids, landing page or arXiv DOI; None if not on arXiv."""
+    candidates = [
+        (work.get("ids") or {}).get("arxiv"),
+        (work.get("primary_location") or {}).get("landing_page_url"),
+        (work.get("ids") or {}).get("doi"),
+    ]
+    for value in candidates:
+        match = re.search(r"arxiv(?:\.org/abs/|\.)(\d{4}\.\d{4,5})", value or "", re.IGNORECASE)
+        if match:
+            return match.group(1)
+    return None
+
+
 def search_raw(
     query: str,
     limit: int = 25,
@@ -42,14 +62,14 @@ def search_raw(
         cache = Path(raw_dir) / f"openalex_search_{digest}.json"
         if cache.exists():
             return json.loads(cache.read_text(encoding="utf-8"))["results"][:limit]
-    mailto = os.getenv("OPENALEX_MAILTO")
+    auth = {k: v for k, v in (("api_key", os.getenv("OPENALEX_API_KEY")), ("mailto", os.getenv("OPENALEX_MAILTO"))) if v}
     own_client = client is None
     client = client or httpx.Client(timeout=60)
     try:
         delay = 1.0
         for attempt in range(5):
-            resp = client.get(f"{BASE_URL}/works", params={**params, **({"mailto": mailto} if mailto else {})})
-            if resp.status_code not in (429, 500, 502, 503, 504) or attempt == 4:
+            resp = client.get(f"{BASE_URL}/works", params={**params, **auth})
+            if resp.status_code not in (500, 502, 503, 504) or attempt == 4:
                 break
             sleep(delay)
             delay *= 2
