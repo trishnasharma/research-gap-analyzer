@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:space="preserve">
+  <teiHeader>
+    <fileDesc><titleStmt><title level="a" type="main">Synthetic sample paper for parser tests</title></titleStmt></fileDesc>
+    <profileDesc>
+      <abstract><div><p>We study a synthetic cache compression method. This is placeholder text, not a real paper.</p></div></abstract>
+    </profileDesc>
+  </teiHeader>
+  <text xml:lang="en">
+    <body>
+      <div><head n="1">Introduction</head><p>Long contexts make the cache large <ref type="bibr">[1]</ref>.</p><p>We propose SampleEvict.</p></div>
+      <div><head n="2">Background and Related Work</head><p>Prior work evicts tokens.</p></div>
+      <div><head n="3">SampleEvict: Evicting Sample Tokens</head><p>Our method keeps the top tokens.</p><formula xml:id="formula_0">s = a + b</formula></div>
+      <div><head n="3.1">Experimental intuition</head><p>A subsection that stays inside the method section.</p></div>
+      <div><head n="4">Experiments</head><p>We evaluate on SampleBench with Sample-7B.</p></div>
+      <div><head n="4.1">Main Results</head><p>SampleEvict keeps accuracy at a 20% budget.</p></div>
+      <div><head n="4.2">Limitations</head><p>We did not test contexts beyond 32K tokens.</p></div>
+      <div><head n="5">Why does it work?</head><p>Attention mass is concentrated.</p></div>
+      <div><head n="6">Conclusion and Future Work</head><p>We presented SampleEvict.</p></div>
+      <div><head n="A">Proof details</head><p>Lettered section inside the body.</p></div>
+      <figure xml:id="fig_0"><head>Figure 1.</head><figDesc>Overview of SampleEvict.</figDesc></figure>
+      <figure type="table" xml:id="tab_0"><head>Table 1</head><figDesc>Accuracy on SampleBench.</figDesc>
+        <table><row><cell>Method</cell><cell>Acc</cell></row><row><cell>SampleEvict</cell><cell>71.2</cell></row></table>
+      </figure>
+    </body>
+    <back>
+      <div type="acknowledgement"><div><head>Acknowledgements</head><p>We thank nobody.</p></div></div>
+      <div type="annex"><div><head>B Extra ablations</head><p>More numbers in the annex.</p></div></div>
+      <div type="references"><listBibl><biblStruct xml:id="b0"><monogr><title>Some reference</title></monogr></biblStruct></listBibl></div>
+    </back>
+  </text>
+</TEI>
