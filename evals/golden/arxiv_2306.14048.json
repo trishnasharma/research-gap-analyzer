@@ -1,0 +1,92 @@
+{
+  "_meta": {
+    "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+    "arxiv": "2306.14048",
+    "annotator": "draft (Claude Code), to be checked by Person C",
+    "date": "2026-12-02",
+    "paper_version": "not checked",
+    "status": "draft: every item needs_review",
+    "notes": [
+      "This draft was written without the paper text open, so every value is marked needs_review and every quote is empty. Before using it as ground truth: open the paper, confirm or fix each value, paste a verbatim quote and its section, then remove needs_review.",
+      "Datasets listed are the HELM / lm-eval-harness tasks the paper is known to report; check the results tables and add any that are missing (e.g. other HELM tasks).",
+      "limitations and future_work are empty because no stated limitation was confirmed; check the conclusion and appendix.",
+      "Base models in the paper: OPT (several sizes), LLaMA and GPT-NeoX. architecture uses LLaMA-7B to match fixtures/arch_graphs_kv.json; check which model the main accuracy table uses. Numbers are from the Hugging Face config, not the paper."
+    ]
+  },
+  "paper_id": "arxiv:2306.14048",
+  "abstract_only": false,
+  "research_question": {
+    "value": "Can the KV cache of LLM generative inference be shrunk by keeping only a small set of important (heavy-hitter) tokens plus recent tokens, without losing accuracy?",
+    "evidence": {"quote": "", "section": "abstract"},
+    "needs_review": true
+  },
+  "methods": [
+    {"value": "H2O", "evidence": {"quote": "", "section": "abstract"}, "needs_review": true},
+    {"value": "Local window", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "Sparse Transformer", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "Full cache", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "FlexGen", "evidence": {"quote": "", "section": "abstract"}, "needs_review": true},
+    {"value": "DeepSpeed Zero-Inference", "evidence": {"quote": "", "section": "abstract"}, "needs_review": true},
+    {"value": "Hugging Face Accelerate", "evidence": {"quote": "", "section": "abstract"}, "needs_review": true}
+  ],
+  "datasets": [
+    {"value": "COPA", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "MathQA", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "OpenBookQA", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "PiQA", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "RTE", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "Winogrande", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "XSUM", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "CNN/Daily Mail", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true}
+  ],
+  "tasks": [
+    {"value": "commonsense reasoning / question answering", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "summarization", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true}
+  ],
+  "metrics": [
+    {"value": "accuracy", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "ROUGE", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "throughput (tokens/s)", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
+    {"value": "latency", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true}
+  ],
+  "results": [
+    {"value": "with a 20% heavy-hitter budget, accuracy comparable to the full KV cache", "evidence": {"quote": "", "section": "abstract"}, "needs_review": true},
+    {"value": "up to 29x throughput vs. DeepSpeed Zero-Inference and Hugging Face Accelerate, and up to 3x vs. FlexGen (OPT-6.7B and OPT-30B)", "evidence": {"quote": "", "section": "abstract"}, "needs_review": true},
+    {"value": "up to 1.9x lower latency at the same batch size", "evidence": {"quote": "", "section": "abstract"}, "needs_review": true}
+  ],
+  "limitations": [],
+  "future_work": [],
+  "architecture": {
+    "paper_id": "arxiv:2306.14048",
+    "needs_review": true,
+    "nodes": [
+      {"id": "emb", "type": "embedding", "params": [{"key": "model", "value": "LLaMA-7B"}, {"key": "hidden_size", "value": "4096"}]},
+      {"id": "attn", "type": "attention", "params": [{"key": "variant", "value": "MHA"}, {"key": "num_heads", "value": "32"}, {"key": "num_kv_heads", "value": "32"}, {"key": "head_dim", "value": "128"}]},
+      {"id": "kv", "type": "kv_cache", "params": [{"key": "dtype", "value": "fp16"}]},
+      {"id": "norm", "type": "norm", "params": [{"key": "variant", "value": "RMSNorm"}]},
+      {"id": "ffn", "type": "ffn", "params": [{"key": "variant", "value": "SwiGLU"}]},
+      {"id": "head", "type": "lm_head", "params": []},
+      {"id": "method", "type": "kv_method", "params": [
+        {"key": "name", "value": "H2O"},
+        {"key": "family", "value": "eviction"},
+        {"key": "granularity", "value": "token"},
+        {"key": "rule", "value": "keep heavy-hitter tokens (accumulated attention) + recent tokens"},
+        {"key": "budget", "value": "20%"},
+        {"key": "phase", "value": "decode"},
+        {"key": "training_free", "value": "yes"}
+      ]}
+    ],
+    "edges": [
+      {"src": "emb", "dst": "attn"},
+      {"src": "attn", "dst": "kv"},
+      {"src": "kv", "dst": "attn"},
+      {"src": "attn", "dst": "norm"},
+      {"src": "norm", "dst": "ffn"},
+      {"src": "ffn", "dst": "head"},
+      {"src": "method", "dst": "kv"}
+    ],
+    "repeated_block": ["attn", "kv", "norm", "ffn"],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
+}
