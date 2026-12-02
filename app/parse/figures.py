@@ -63,11 +63,14 @@ def extract_figures(
                 if xref in seen:
                     continue
                 seen.add(xref)
-                pix = pymupdf.Pixmap(doc, xref)
-                if min(pix.width, pix.height) < MIN_SIDE_PX:
-                    continue
-                if pix.colorspace is None or pix.n - pix.alpha > 3:  # masks, CMYK -> RGB
-                    pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+                try:
+                    pix = pymupdf.Pixmap(doc, xref)
+                    if min(pix.width, pix.height) < MIN_SIDE_PX or pix.colorspace is None:
+                        continue  # too small to be a figure, or a stencil mask
+                    if pix.n - pix.alpha > 3:  # CMYK -> RGB, PNG cannot store CMYK
+                        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+                except (RuntimeError, ValueError):
+                    continue  # an image PyMuPDF cannot decode
                 found.append((pix.width * pix.height, pno, pix))
 
         paths: list[Path] = []
