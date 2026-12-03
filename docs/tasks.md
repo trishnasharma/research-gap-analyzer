@@ -3,19 +3,22 @@
 Detailed steps, dates and hand-offs per person: [ROLES.md](ROLES.md).
 
 ## Kickoff (all)
-- [ ] Pick demo topic + 30–50 seed papers (arXiv ids) → `data/seed_ids.txt`
+- [x] Pick demo topic + 30–50 seed papers (arXiv ids) → `data/seed_ids.txt` (KV-cache compression, 50 ids)
 - [ ] Review and freeze `app/schemas.py` + `app/db/init.sql`
 
 ## Person A: Data & Verification
-- [ ] M1 Semantic Scholar search + batch fetch → `PaperMeta`
-- [ ] M1 arXiv PDF download with rate limiting
-- [ ] M1 GROBID client: PDF → `ParsedPaper` sections
-- [ ] M2 Figure extraction (PyMuPDF) for the architecture pass
-- [ ] M2 Name normalization: synonym table + embedding merge
-- [ ] M3 Empty-cell verification: targeted re-search → labels
-- [ ] M3 `closed_later` check (papers newer than the seed set)
-- [ ] M3 Cost/latency logging + extract-once cache
-- [ ] Report: background, related work, retrieval and verification
+Status as of 12/2. Details: [notes/a.md](notes/a.md).
+- [x] Seed set: 50 arXiv ids, cutoff 2024-12-27 (survey arXiv:2412.19442) -> `data/seed_ids.txt`
+- [x] M1 Semantic Scholar search + batch fetch -> `PaperMeta` (code and tests; not yet run with a key, arXiv API used instead)
+- [x] M1 arXiv PDF download with rate limiting (50 of 50 seed PDFs downloaded)
+- [x] M1 PDF -> `ParsedPaper` sections (50 seed papers parsed with the built-in parser; GROBID client written, not yet run on real papers)
+- [x] M2 Figure extraction (PyMuPDF) for the architecture pass (77 figure files for the seed set)
+- [x] M2 Name normalization: synonym table + merge suggestions (table is a starter list; needs a review pass on real extraction output)
+- [ ] M3 Empty-cell verification: targeted re-search -> labels (code and tests done; needs extraction output and an OpenAlex key to run)
+- [ ] M3 `closed_later` check (part of verification; same blockers)
+- [x] M3 Cost/latency logging + extract-once cache (`app/db/store.py`, `app/db/file_cache.py`)
+- [ ] M3 Hand check of 20 labels with C -> precision per label
+- [ ] Report: background, related work, retrieval and verification (draft in progress)
 
 ## Person B: Extraction & Gap Engine
 - [ ] M1 Text pass prompt + structured output on 5 papers
