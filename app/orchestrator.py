@@ -1,0 +1,408 @@
+"""Autonomous pipeline orchestrator (owner: Person C). Design: docs/agent-design.md.
+
+Runs the nine stages in order with no human step:
+
+    1 parse       per paper  load ParsedPaper (A's `python -m app.ingest.run` writes data/parsed/)
+    2 schema      once       topic schema agent                      [placeholder until C17]
+    3 extract     per paper  text pass + architecture pass (B)
+    4 verify      per paper  drop items whose quote is not in the paper [LLM check: C18]
+    5 normalize   once       canonical names (A's synonym table)
+    6 compare     once       coverage matrix (B)
+    7 gap_check   once       re-search empty cells (A)                needs --search (network)
+    8 synthesize  once       gap cards (B)
+    9 judge       once       faithfulness check, different model     [placeholder until C19]
+
+Per-paper stages run in parallel threads. Every stage's output is saved under
+data/runs/<run_id>/, so re-running with the same --run-id skips finished work (no paying twice).
+A stage whose module is not implemented yet is marked "skipped" and its input passes through,
+so the run always reaches the end. One paper failing never stops the others.
+
+    python -m app.orchestrator --fixtures                      # offline, no API key
+    python -m app.orchestrator --parsed-dir data/parsed --topic "KV cache compression"
+    python -m app.orchestrator --parsed-dir data/parsed --run-id kv-1 --redo extract
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import re
+import threading
+import time
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable, Optional
+
+from pydantic import BaseModel
+
+from app.analyze import coverage
+from app.extract import arch_pass, text_pass
+from app.extract.quote_check import is_grounded
+from app.providers.base import LLMProvider, LLMResult, T
+from app.schemas import ArchitectureGraph, CoverageCell, GapCard, Item, ParsedPaper, PaperRecord
+
+ROOT = Path(__file__).resolve().parent.parent
+RUNS_DIR = ROOT / "data" / "runs"
+STAGES = ["parse", "schema", "extract", "verify", "normalize", "compare", "gap_check", "synthesize", "judge"]
+ITEM_FIELDS = ["methods", "datasets", "tasks", "metrics", "results", "limitations", "future_work"]
+
+# USD per 1M tokens (input, output), from docs/architecture.md (checked 2026-11-20). Re-check before reporting.
+PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+
+
+class StageSkipped(Exception):
+    """Raised by a stage whose module is not implemented (or not enabled) yet."""
+
+
+# ---------- run state saved between stages (internal to the orchestrator, not a team contract) ----------
+
+class ExtractedPaper(BaseModel):
+    record: PaperRecord
+    arch: Optional[ArchitectureGraph] = None
+    notes: list[str] = []
+
+
+class VerifiedPaper(ExtractedPaper):
+    kept: int = 0
+    dropped: list[dict] = []          # {"field", "value", "quote", "reason"}
+
+
+# ---------- usage metering ----------
+
+@dataclass
+class UsageLog:
+    path: Path
+    rows: list[dict] = field(default_factory=list)
+    lock: threading.Lock = field(default_factory=threading.Lock)
+
+    def add(self, stage: str, paper_id: Optional[str], result: LLMResult) -> None:
+        price_in, price_out = PRICES.get(result.model, (0.0, 0.0))
+        row = {"stage": stage, "paper_id": paper_id, "model": result.model,
+               "input_tokens": result.input_tokens, "output_tokens": result.output_tokens,
+               "latency_ms": result.latency_ms,
+               "cost_usd": round((result.input_tokens * price_in + result.output_tokens * price_out) / 1e6, 6)}
+        with self.lock:
+            self.rows.append(row)
+            with self.path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(row) + "\n")
+
+    def totals(self) -> dict:
+        return {"calls": len(self.rows),
+                "input_tokens": sum(r["input_tokens"] for r in self.rows),
+                "output_tokens": sum(r["output_tokens"] for r in self.rows),
+                "cost_usd": round(sum(r["cost_usd"] for r in self.rows), 4)}
+
+
+class MeteredProvider:
+    """Wraps a provider so every call is logged with its stage and paper."""
+
+    def __init__(self, inner: LLMProvider, log: UsageLog, stage: str, paper_id: Optional[str] = None):
+        self.inner, self.log, self.stage, self.paper_id = inner, log, stage, paper_id
+
+    def extract(self, system: str, user: str, schema: type[T]) -> tuple[T, LLMResult]:
+        out, result = self.inner.extract(system, user, schema)
+        self.log.add(self.stage, self.paper_id, result)
+        return out, result
+
+
+# ---------- context and caching ----------
+
+@dataclass
+class RunContext:
+    run_dir: Path
+    provider: LLMProvider
+    usage: UsageLog
+    topic: str = ""
+    judge_provider: Optional[LLMProvider] = None
+    search: bool = False                       # allow network search in gap_check
+    concurrency: int = 4
+    redo: set[str] = field(default_factory=set)
+    status: dict[str, dict] = field(default_factory=dict)
+
+    def metered(self, stage: str, paper_id: Optional[str] = None) -> MeteredProvider:
+        return MeteredProvider(self.provider, self.usage, stage, paper_id)
+
+
+def safe_name(paper_id: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", paper_id)
+
+
+def _dump(obj: Any) -> Any:
+    if isinstance(obj, BaseModel):
+        return obj.model_dump(mode="json")
+    if isinstance(obj, list):
+        return [_dump(o) for o in obj]
+    if isinstance(obj, dict):
+        return {k: _dump(v) for k, v in obj.items()}
+    return obj
+
+
+def _write(path: Path, obj: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(_dump(obj), indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)                          # atomic: a crash never leaves half a file
+
+
+def _read(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+async def per_paper(ctx: RunContext, stage: str, fn: Callable[[Any, str], BaseModel],
+                    inputs: dict[str, Any], model: type[BaseModel]) -> dict[str, BaseModel]:
+    """Run fn(input, paper_id) for every paper in parallel threads, with per-paper caching and errors."""
+    out_dir = ctx.run_dir / stage
+    sem = asyncio.Semaphore(ctx.concurrency)
+    counts = {"done": 0, "cached": 0, "failed": 0}
+    errors: dict[str, str] = {}
+    start = time.perf_counter()
+
+    async def one(pid: str, value: Any):
+        path = out_dir / f"{safe_name(pid)}.json"
+        if path.exists() and stage not in ctx.redo:
+            counts["cached"] += 1
+            return pid, model(**_read(path))
+        async with sem:
+            try:
+                result = await asyncio.to_thread(fn, value, pid)
+            except Exception as e:             # one paper failing must not stop the run
+                counts["failed"] += 1
+                errors[pid] = f"{type(e).__name__}: {e}"
+                return pid, None
+        _write(path, result)
+        counts["done"] += 1
+        return pid, result
+
+    pairs = await asyncio.gather(*(one(pid, v) for pid, v in inputs.items()))
+    if errors:
+        _write(ctx.run_dir / f"{stage}_errors.json", errors)
+    ctx.status[stage] = {"status": "failed" if counts["failed"] == len(inputs) and inputs else "ok",
+                         **counts, "seconds": round(time.perf_counter() - start, 2),
+                         **({"errors": errors} if errors else {})}
+    return {pid: r for pid, r in pairs if r is not None}
+
+
+def once(ctx: RunContext, stage: str, fn: Callable[[], Any], load: Callable[[Any], Any],
+         fallback: Any) -> Any:
+    """Run a whole-corpus stage once, cached in <stage>.json. StageSkipped -> pass `fallback` through."""
+    path = ctx.run_dir / f"{stage}.json"
+    if path.exists() and stage not in ctx.redo:
+        data = _read(path)
+        if not data.get("skipped"):            # skipped stages are retried: the module may exist now
+            ctx.status[stage] = {"status": "cached"}
+            return load(data["output"])
+    start = time.perf_counter()
+    try:
+        result = fn()
+    except (StageSkipped, NotImplementedError) as e:
+        reason = str(e) or "not implemented yet"
+        ctx.status[stage] = {"status": "skipped", "reason": reason}
+        _write(path, {"skipped": True, "reason": reason})
+        return fallback
+    _write(path, {"output": result})
+    ctx.status[stage] = {"status": "ok", "seconds": round(time.perf_counter() - start, 2)}
+    return result
+
+
+# ---------- stages ----------
+
+def full_text(paper: ParsedPaper) -> str:
+    return "\n\n".join(paper.sections.values())
+
+
+def stage_schema() -> dict:
+    raise StageSkipped("schema agent not built yet (C17)")
+
+
+def stage_extract(ctx: RunContext, paper: ParsedPaper, pid: str) -> ExtractedPaper:
+    record = text_pass.run(paper, ctx.metered("extract", pid))
+    notes = []
+    try:
+        arch = arch_pass.run(paper, ctx.metered("extract_arch", pid))
+    except NotImplementedError:
+        arch, notes = None, ["architecture pass not implemented yet"]
+    return ExtractedPaper(record=record, arch=arch, notes=notes)
+
+
+def verify_quotes(paper: ParsedPaper, extracted: ExtractedPaper) -> VerifiedPaper:
+    """Deterministic part of the verifier: every kept item's quote must be in the paper text."""
+    text = full_text(paper)
+    record = extracted.record.model_copy(deep=True)
+    dropped, kept = [], 0
+
+    def check(field_name: str, item: Item) -> bool:
+        if item.evidence.quote and is_grounded(item.evidence.quote, text):
+            return True
+        dropped.append({"field": field_name, "value": item.value, "quote": item.evidence.quote,
+                        "reason": "quote not found in paper" if item.evidence.quote else "no quote"})
+        return False
+
+    for f in ITEM_FIELDS:
+        items = [it for it in getattr(record, f) if check(f, it)]
+        kept += len(items)
+        setattr(record, f, items)
+    if record.research_question and not check("research_question", record.research_question):
+        record.research_question = None
+    elif record.research_question:
+        kept += 1
+    # TODO(C18): LLM check "run in experiments, or only cited?" + section check -> Item.confidence
+    return VerifiedPaper(record=record, arch=extracted.arch, notes=extracted.notes, kept=kept, dropped=dropped)
+
+
+def stage_normalize(records: list[PaperRecord]) -> list[PaperRecord]:
+    from app.normalize import synonyms
+    if hasattr(synonyms, "normalize_record"):          # A's full version
+        return [synonyms.normalize_record(r) for r in records]
+    out = []
+    for r in records:
+        r = r.model_copy(deep=True)
+        for f, etype in (("methods", "method"), ("datasets", "dataset")):
+            for it in getattr(r, f):
+                it.value = synonyms.canonicalize(it.value, etype)
+        out.append(r)
+    return out
+
+
+def stage_gap_check(ctx: RunContext, cells: list[CoverageCell]) -> list[CoverageCell]:
+    if not ctx.search:
+        raise StageSkipped("network search off (pass --search)")
+    from app.analyze import verify_cells
+    if not hasattr(verify_cells, "verify_all"):
+        raise StageSkipped("verify_cells not implemented on this branch")
+    labeled, _evidence = verify_cells.verify_all(cells, out_path=ctx.run_dir / "verifications.json")
+    return labeled
+
+
+def stage_synthesize(ctx: RunContext, records: list[PaperRecord], cells: list[CoverageCell]) -> list[GapCard]:
+    from app.synthesize import gap_cards
+    return gap_cards.generate(records, cells, ctx.metered("synthesize"))
+
+
+def stage_judge(ctx: RunContext, cards: list[GapCard]) -> list[GapCard]:
+    if not cards:
+        raise StageSkipped("no gap cards to judge")
+    raise StageSkipped("judge not built yet (C19)")
+
+
+# ---------- the run ----------
+
+def expand_redo(stages: set[str]) -> set[str]:
+    """Redoing a stage makes every later stage stale too."""
+    if not stages:
+        return set()
+    first = min(STAGES.index(s) for s in stages)
+    return set(STAGES[first:])
+
+
+async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
+    ctx.run_dir.mkdir(parents=True, exist_ok=True)
+    ctx.redo = expand_redo(ctx.redo)
+    started = datetime.now().isoformat(timespec="seconds")
+
+    # 1 parse: inputs are already ParsedPapers; save them so the run folder is self-contained.
+    papers = await per_paper(ctx, "parse", lambda p, _pid: p, parsed, ParsedPaper)
+
+    # 2 schema agent (placeholder): the fixed schema in app/schemas.py is used for now.
+    once(ctx, "schema", stage_schema, lambda d: d, None)
+
+    # 3 extract, 4 verify (per paper, parallel)
+    extracted = await per_paper(ctx, "extract", lambda p, pid: stage_extract(ctx, p, pid), papers, ExtractedPaper)
+    verified = await per_paper(ctx, "verify", lambda e, pid: verify_quotes(papers[pid], e),
+                               extracted, VerifiedPaper)
+    records = [verified[pid].record for pid in sorted(verified)]
+
+    # 5-9 across papers
+    to_records = lambda d: [PaperRecord(**r) for r in d]
+    to_cells = lambda d: [CoverageCell(**c) for c in d]
+    to_cards = lambda d: [GapCard(**c) for c in d]
+    records = once(ctx, "normalize", lambda: stage_normalize(records), to_records, records)
+    cells = once(ctx, "compare", lambda: coverage.build(records), to_cells, [])
+    cells = once(ctx, "gap_check", lambda: stage_gap_check(ctx, cells), to_cells, cells)
+    cards = once(ctx, "synthesize", lambda: stage_synthesize(ctx, records, cells), to_cards, [])
+    cards = once(ctx, "judge", lambda: stage_judge(ctx, cards), to_cards, cards)
+
+    drops = sum(len(v.dropped) for v in verified.values())
+    kept = sum(v.kept for v in verified.values())
+    summary = {
+        "run_dir": str(ctx.run_dir), "topic": ctx.topic, "started": started,
+        "finished": datetime.now().isoformat(timespec="seconds"),
+        "papers_in": len(parsed), "records_out": len(records), "cells": len(cells),
+        "empty_cells": sum(1 for c in cells if not c.paper_ids), "gap_cards": len(cards),
+        "grounded_pct": round(100 * kept / (kept + drops), 1) if kept + drops else None,
+        "items_dropped": drops, "stages": {s: ctx.status.get(s, {}) for s in STAGES},
+        "usage": ctx.usage.totals(),
+    }
+    _write(ctx.run_dir / "summary.json", summary)
+    return summary
+
+
+def fixture_papers() -> dict[str, ParsedPaper]:
+    """ParsedPapers rebuilt from fixtures/: each section holds the sentences quoted from it."""
+    from app import fixtures
+    abstracts = {p.paper_id: p.abstract or "" for p in fixtures.papers()}
+    out = {}
+    for r in fixtures.records():
+        sections: dict[str, list[str]] = {"abstract": [f"Paper id: {r.paper_id}.", abstracts.get(r.paper_id, "")]}
+        items = ([r.research_question] if r.research_question else []) + [
+            it for f in ITEM_FIELDS for it in getattr(r, f)]
+        for it in items:
+            sections.setdefault(it.evidence.section, []).append(it.evidence.quote)
+        out[r.paper_id] = ParsedPaper(paper_id=r.paper_id,
+                                      sections={k: " ".join(v) for k, v in sections.items()})
+    return out
+
+
+def load_parsed_dir(path: Path, limit: Optional[int] = None) -> dict[str, ParsedPaper]:
+    papers = [ParsedPaper(**_read(f)) for f in sorted(path.glob("*.json"))]
+    return {p.paper_id: p for p in papers[:limit]}
+
+
+def print_summary(s: dict) -> None:
+    print(f"\nRun folder: {s['run_dir']}")
+    for name in STAGES:
+        st = s["stages"].get(name, {})
+        detail = ", ".join(f"{k} {v}" for k, v in st.items() if k in ("done", "cached", "failed"))
+        reason = st.get("reason", "")
+        print(f"  {STAGES.index(name) + 1} {name:<11} {st.get('status', '-'):<8} {detail or reason}")
+    print(f"Papers {s['papers_in']} -> records {s['records_out']}; cells {s['cells']} "
+          f"({s['empty_cells']} empty); gap cards {s['gap_cards']}")
+    print(f"Grounded quotes: {s['grounded_pct']}% ({s['items_dropped']} items dropped)")
+    u = s["usage"]
+    print(f"LLM calls {u['calls']}, tokens in/out {u['input_tokens']}/{u['output_tokens']}, est. cost ${u['cost_usd']}")
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--fixtures", action="store_true", help="offline run on fixtures/ with a replay provider")
+    src.add_argument("--parsed-dir", type=Path, help="folder of ParsedPaper JSON (A's data/parsed)")
+    ap.add_argument("--topic", default="KV cache compression")
+    ap.add_argument("--run-id", help="reuse a run folder to resume (default: timestamp)")
+    ap.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--redo", nargs="*", default=[], choices=STAGES, help="ignore the cache for these stages")
+    ap.add_argument("--search", action="store_true", help="let gap_check search Semantic Scholar / OpenAlex")
+    ap.add_argument("--model", help="LLM model for the Anthropic provider (default: LLM_MODEL)")
+    args = ap.parse_args(argv)
+
+    if args.fixtures:
+        from app import fixtures
+        from app.providers.replay_provider import ReplayProvider
+        parsed, provider = fixture_papers(), ReplayProvider(fixtures.records())
+    else:
+        from app.providers.anthropic_provider import AnthropicProvider
+        parsed = load_parsed_dir(args.parsed_dir, args.limit)
+        provider = AnthropicProvider(args.model) if args.model else AnthropicProvider()
+
+    run_dir = args.runs_dir / (args.run_id or datetime.now().strftime("%Y%m%d-%H%M%S"))
+    run_dir.mkdir(parents=True, exist_ok=True)
+    ctx = RunContext(run_dir=run_dir, provider=provider, usage=UsageLog(run_dir / "usage.jsonl"),
+                     topic=args.topic, search=args.search, concurrency=args.concurrency, redo=set(args.redo))
+    print_summary(asyncio.run(run(ctx, parsed)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
