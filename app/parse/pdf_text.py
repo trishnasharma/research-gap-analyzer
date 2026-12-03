@@ -75,7 +75,8 @@ def _heading(text: str, size: float, bold: bool, body_size: float, after_referen
     if len(text) > MAX_HEADING_CHARS or not (bold or size >= body_size + 0.8):
         return None
     match = _NUMBERED.match(text)
-    if match and not text.endswith((".", ",", ";", ":")) and re.search(r"[A-Za-z]{3}", match.group(2)):
+    # a title needs two letters ("4 D2O" is a heading; "4 0.71" in a table is not)
+    if match and not text.endswith((".", ",", ";", ":")) and len(re.findall(r"[A-Za-z]", match.group(2))) >= 2:
         number = match.group(1)
         dotted = text[len(number):len(number) + 1] == "."
         if number[0].isdigit() or dotted or after_references:

@@ -156,7 +156,11 @@ def assign_sections(headings: list[tuple[str, str]]) -> list[str]:
             if matched in _SUB_OVERRIDES and not number:
                 current = name  # an unnumbered "Limitations" / "Acknowledgements" ends the previous section
         else:
-            if matched:
+            if matched == "results" and current in _BEFORE_METHOD:
+                # "3 Analysis of the Attention Distributions" straight after the background:
+                # results cannot come before a method, so this is the paper's method section
+                name = "method"
+            elif matched:
                 name = matched
             elif not head:
                 name = current or "other"
