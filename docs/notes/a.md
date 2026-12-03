@@ -56,18 +56,30 @@ force a re-fetch. `data/ingest_report.json` says how each paper was parsed.
   without Docker; same calls. Changing a paper's `pdf_hash` drops its cached extractions.
 
 ## What has and has not been tested
-- Unit tests: 71 pass with no network (`pytest -q`). Postgres tests run when
+- Unit tests: 73 pass with no network (`pytest -q`). Postgres tests run when
   `TEST_DATABASE_URL` is set and passed against Postgres 16.
-- The PyMuPDF parser and figure extraction are tested on real `pdflatex` output
-  (`tests/samples/latex_*.pdf`, single column Computer Modern and two column Times). Those
-  tests found and fixed three bugs that the hand-made PDFs had hidden.
-- arXiv API and OpenAlex response layouts were checked against live responses on 2026-12-02;
-  the tests use copies of those layouts.
-- **Not yet run end to end against the live services**, and never on a real GROBID response
-  (the TEI test file is hand-written to GROBID's format). Run `--limit 3` first and read
-  `data/ingest_report.json`.
+- **Real run on the seed set (2026-12-02).** All 50 seed PDFs were downloaded from arXiv and
+  parsed with the PyMuPDF parser (GROBID was not available). 49 papers came out with section
+  structure and a method section; 1 (arxiv:2412.03213, IEEE layout) fell back to `full_text`.
+  48 have an experiments section and the other structured paper has results. 77 figure files.
+  Of 30 sentences taken from the raw text of 10 PDFs, the project's quote check found 29 in
+  the parsed text. That run found two parser bugs (a heading named "4 D2O" was rejected; an
+  "Analysis" section placed before any experiments was filed under results), both fixed.
+- The PyMuPDF parser is also tested on `pdflatex` output in `tests/samples/latex_*.pdf`.
+- arXiv API and OpenAlex response layouts were checked against live responses on 2026-12-02.
+- **Not yet run:** Semantic Scholar with a key, the OpenAlex search inside verification, and
+  GROBID on real papers (the TEI test file is hand-written to GROBID's format).
 - Writing `papers.embedding` is untested (the test database had no pgvector).
-- IEEE-style PDFs are untested in the PyMuPDF parser (no IEEE class to typeset one here).
+- IEEE-style PDFs are not split into sections by the PyMuPDF parser (their headings are not
+  bold or larger than the body text); they take the `full_text` fallback.
+
+## Seed set
+`data/seed_ids.txt` has 50 arXiv ids: 40 cited by the survey arXiv:2412.19442 and published on
+or before 2024-12-27 (the survey's first version, used as the seed cutoff), plus 10 newer
+papers from 2025-2026 picked to cover each technique family. Scope: inference-time compression
+of the KV cache for text LLMs (eviction, merging, quantization, low-rank) and two benchmark
+papers. Left out: architectures that need training from scratch, multimodal-only methods and
+serving systems. Every id and title was read from the arXiv API.
 
 ## Known limits (for the report's "what went wrong")
 - **Verification reads titles and abstracts only.** A paper that runs method X on benchmark Y
