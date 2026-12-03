@@ -1,0 +1,141 @@
+# Autonomous pipeline: agent design
+
+*Draft 2026-12-03 (owner: Person C). Goal: given a set of papers on one topic (demo: KV-cache compression),
+produce comparisons and evidence-backed gap cards **with no human in the loop while it runs**.*
+
+## 1. Principles
+
+1. **Code where possible, LLM only where judgment is needed.** Parsing, matrices, quote checks and
+   config checks are deterministic: exact, free, testable.
+2. **Agents talk through data, not chat.** Each stage reads and writes schema-shaped JSON
+   (`app/schemas.py`) in a run folder / the database. Any stage can be re-run alone.
+3. **Every human check has an automatic replacement** (table in section 4). When the system is unsure,
+   it **flags** (`low_confidence`, `unverified`) instead of stopping to ask.
+4. **One paper per extraction call**, many calls in parallel. Cross-paper work happens on the compact
+   records, never on 50 PDFs in one prompt.
+5. **Humans validate once, not per run.** A small golden set (section 6) measures whether the automatic
+   checks work. It is not part of the pipeline.
+
+## 2. Diagram
+
+```mermaid
+flowchart TD
+    PDF[/"Papers (PDFs)"/] --> P1
+
+    subgraph PER["Per paper (parallel)"]
+        P1["① Parse<br/>GROBID → sections, tables, figures"]
+        P3["③ Extractor agent<br/>text pass + architecture pass<br/>every item has a quote"]
+        P4["④ Verifier<br/>quote check · section check<br/>second-model 'used or only cited?'"]
+        P1 --> P3 --> P4
+    end
+
+    ABS[/"Abstracts of all papers"/] --> P2["② Schema agent (once per topic)<br/>proposes comparison axes<br/>KV: family, granularity, base model,<br/>context length, phase, benchmarks"]
+    P2 -. topic schema .-> P3
+
+    subgraph CROSS["Across papers"]
+        P5["⑤ Normalizer<br/>embeddings + LLM for unclear merges<br/>logged aliases"]
+        P6["⑥ Comparator<br/>technique × benchmark / context / base model<br/>shared limitations, empty cells"]
+        P7["⑦ Gap checker<br/>re-read papers + Semantic Scholar<br/>real gap / extraction miss / closed later"]
+        P8["⑧ Synthesizer<br/>gap cards from quotes only<br/>refuses when evidence is thin"]
+        P9["⑨ Judge (different model)<br/>is every claim backed by its quotes?"]
+        P5 --> P6 --> P7 --> P8 --> P9
+    end
+
+    P4 --> P5
+    P7 -. "extraction miss: re-extract" .-> P3
+    P9 --> OUT[/"Dashboard: matrices, architecture view,<br/>gap cards with evidence + confidence"/]
+
+    ORCH{{"Orchestrator (plain Python + asyncio)<br/>runs stages, caches outputs, retries, logs cost"}}
+    ORCH -.-> PER
+    ORCH -.-> CROSS
+
+    classDef code fill:#E3F4E1,stroke:#5B8C51,color:#1F3A1A;
+    classDef llm fill:#D6E4FF,stroke:#4A6FB5,color:#152A52;
+    classDef mixed fill:#FFE7BA,stroke:#B5852A,color:#4A3305;
+    class P1,P6 code;
+    class P2,P3,P8,P9 llm;
+    class P4,P5,P7 mixed;
+```
+
+Green = code only · blue = LLM · orange = code + LLM.
+
+## 3. Stages
+
+| # | Stage | Kind | Input → output | Owner | Status |
+|---|-------|------|----------------|-------|--------|
+| ① | Parse | code | PDF → `ParsedPaper` | A | planned (`app/parse/`) |
+| ② | Schema agent | LLM, once per topic | abstracts → topic schema (axes + allowed values) | **C** | **new** |
+| ③ | Extractor | LLM, per paper | `ParsedPaper` + schema → `PaperRecord` + facets + `ArchitectureGraph` | B | planned (`app/extract/`) |
+| ④ | Verifier | code + LLM | record → record with weak items dropped or flagged | **C** (code part: B's `quote_check.py`) | **LLM part new** |
+| ⑤ | Normalizer | embeddings + LLM | all records → canonical names + alias log | A | planned (`app/normalize/`) |
+| ⑥ | Comparator | code | records → `CoverageCell`s, extra matrices | B | exists (`coverage.py`), add facets |
+| ⑦ | Gap checker | LLM with tools | empty cells → status + evidence | A | planned (`verify_cells.py`) |
+| ⑧ | Synthesizer | LLM | verified gaps + quotes → `GapCard`s | B | planned (`gap_cards.py`) |
+| ⑨ | Judge | LLM (different model) | gap cards → faithful / not, per claim | **C** | **new** |
+| — | Orchestrator | code | runs ①–⑨, caching, retries, cost log | **C** | **new** |
+
+## 4. Human checks and their automatic replacements
+
+| Human step before | Replacement |
+|---|---|
+| Writing the topic schema by hand | ② Schema agent (a fixed core + topic facets) |
+| Reviewing each extraction | ④ quote must exist in the text; dataset quotes must come from experiments / results / tables; a second, cheaper model answers "did the paper *run* this or only cite it?"; disagreement → `low_confidence` |
+| Approving synonym merges | ⑤ merge only when the LLM says "clearly the same", with the reason logged; versions never merge (`LongBench` ≠ `LongBench v2`) |
+| Checking that a gap is real | ⑦ targeted re-read of the relevant papers + external search |
+| Checking cards for made-up claims | ⑨ judge model; cards that fail are dropped or downgraded |
+
+## 5. Do we need a multi-agent framework?
+
+**No.** Each "agent" is a Python function: a prompt, a Pydantic output schema and a call through
+`app/providers/`. The orchestrator is a plain script that runs the stages in order, using
+`asyncio.gather` for the per-paper stages. Reasons:
+
+- Our stages run in a fixed order. Frameworks (LangGraph, CrewAI, …) are for agents that decide among
+  themselves what happens next, which we don't need, and they make debugging harder.
+- Plain functions keep the repo rules: runnable on `fixtures/` with a fake provider, tests offline.
+- Only ⑦ needs a small **tool loop** (search a paper's text, query Semantic Scholar). That is a
+  few lines with the Anthropic SDK's tool use, inside `app/providers/`.
+
+Orchestrator sketch (`app/orchestrator.py`):
+
+```python
+async def run(topic, paper_ids, provider, run_dir):
+    parsed  = await per_paper(parse, paper_ids, run_dir / "1_parsed")
+    schema  = await once(schema_agent, abstracts(parsed), run_dir / "2_schema.json")
+    records = await per_paper(lambda p: extract(p, schema, provider), parsed, run_dir / "3_records")
+    records = await per_paper(lambda r: verify(r, provider), records, run_dir / "4_verified")
+    records = normalize(records, provider)                      # 5
+    cells   = compare(records, schema)                          # 6
+    cells   = await check_gaps(cells, records, provider)        # 7
+    cards   = await synthesize(cells, records, provider)        # 8
+    cards   = await judge(cards, records, judge_provider)       # 9
+```
+
+`per_paper` skips papers whose output file already exists (resume after a crash, no paying twice)
+and records tokens / cost / time per call.
+
+## 6. Validation (humans, once)
+
+Golden set: 8 papers hand-labeled per `evals/LABELING_GUIDE.md`, 2 of them held out from all prompt
+tuning. Reported numbers:
+
+- extraction F1 per field, **with vs. without the verifier** (shows what ④ buys)
+- architecture accuracy vs. Hugging Face configs
+- judge vs. human agreement on 30 gap-card claims
+- peer ratings: our gap cards vs. the single-prompt baseline
+
+## 7. Schema impact
+
+The topic facets (②) need a new type. **Not applied to `app/schemas.py` yet**: write it up in
+`docs/schema-change-proposal.md` for B to approve. The proposal is to keep `PaperRecord` unchanged and
+add separate types:
+
+```python
+class TopicSchema(BaseModel):          # output of ②
+    topic: str
+    facets: list[FacetSpec]            # name, description, allowed_values (optional), multi: bool
+
+class PaperFacets(BaseModel):          # per paper, filled by ③
+    paper_id: str
+    facets: dict[str, list[Item]]      # facet name -> values with evidence
+```
