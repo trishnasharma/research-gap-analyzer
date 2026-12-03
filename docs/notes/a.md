@@ -100,5 +100,4 @@ serving systems. Every id and title was read from the arXiv API.
 - Only arXiv PDFs are downloaded. A paper without an arXiv id is kept as `abstract_only`.
 - `synonyms.yaml` has a `model` type for base models; the `entities` table's type check has
   no `model` value yet, so base models cannot go into that table without a contract change.
-- `.env.example` does not list `OPENALEX_API_KEY` yet (it is read from the environment).
 - `contradictions.py` (stretch goal) is not implemented.
