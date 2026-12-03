@@ -135,6 +135,20 @@ def test_assign_sections_keeps_unnumbered_headings_with_their_parent():
     ]
 
 
+def test_an_analysis_section_before_any_experiments_is_the_method():
+    a = grobid_client.assign_sections
+    assert a([("1", "Introduction"), ("2", "Background"), ("3", "Analysis of the Attention Distributions"),
+              ("4", "Experiments"), ("5", "Analysis"), ("6", "Related Work")]) == [
+        "introduction", "related_work", "method", "experiments", "results", "related_work"]
+
+
+def test_pdf_heading_with_a_short_method_name(tmp_path):
+    from app.parse import pdf_text
+
+    assert pdf_text._heading("4 D2O", 12.0, True, 10.0, False) == ("4", "D2O")
+    assert pdf_text._heading("4 0.71", 12.0, True, 10.0, False) is None
+
+
 def test_assign_sections_without_any_numbers_treats_headings_as_top_level():
     a = grobid_client.assign_sections
     assert a([("", "Introduction"), ("", "Token Eviction"), ("", "Experiments"), ("", "Conclusion")]) == [
