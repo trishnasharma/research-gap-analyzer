@@ -41,6 +41,7 @@ from app.analyze import coverage
 from app.extract import arch_pass, text_pass
 from app.extract.quote_check import is_grounded
 from app.providers.base import LLMProvider, LLMResult, T
+from app.schema_agent import TopicSchema, propose_schema
 from app.schemas import ArchitectureGraph, CoverageCell, GapCard, Item, ParsedPaper, PaperRecord
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -120,6 +121,7 @@ class RunContext:
     models: dict[str, str] = field(default_factory=dict)              # role -> model id, for the manifest
     search: bool = False                       # allow network search in gap_check
     concurrency: int = 4
+    schema_samples: int = 1                    # >1: ask the schema agent N times, keep the consensus
     redo: set[str] = field(default_factory=set)
     status: dict[str, dict] = field(default_factory=dict)
 
@@ -239,8 +241,15 @@ def full_text(paper: ParsedPaper) -> str:
     return "\n\n".join(paper.sections.values())
 
 
-def stage_schema() -> dict:
-    raise StageSkipped("schema agent not built yet (C17)")
+def abstract_of(paper: ParsedPaper) -> str:
+    return paper.sections.get("abstract") or full_text(paper)[:1500]
+
+
+def stage_schema(ctx: RunContext, papers: dict[str, ParsedPaper]) -> TopicSchema:
+    if not papers:
+        raise StageSkipped("no papers")
+    abstracts = {pid: abstract_of(p) for pid, p in papers.items()}
+    return propose_schema(ctx.topic, abstracts, ctx.metered("schema"), samples=ctx.schema_samples)
 
 
 def stage_extract(ctx: RunContext, paper: ParsedPaper, pid: str) -> ExtractedPaper:
@@ -332,8 +341,8 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
     # 1 parse: inputs are already ParsedPapers; save them so the run folder is self-contained.
     papers = await per_paper(ctx, "parse", lambda p, _pid: p, parsed, ParsedPaper)
 
-    # 2 schema agent (placeholder): the fixed schema in app/schemas.py is used for now.
-    once(ctx, "schema", stage_schema, lambda d: d, None)
+    # 2 schema agent: comparison axes for this topic (used by facet extraction, next step).
+    schema = once(ctx, "schema", lambda: stage_schema(ctx, papers), lambda d: TopicSchema(**d), None)
 
     # 3 extract, 4 verify (per paper, parallel)
     extracted = await per_paper(ctx, "extract", lambda p, pid: stage_extract(ctx, p, pid), papers, ExtractedPaper)
@@ -358,6 +367,7 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
         "finished": datetime.now().isoformat(timespec="seconds"),
         "papers_in": len(parsed), "records_out": len(records), "cells": len(cells),
         "empty_cells": sum(1 for c in cells if not c.paper_ids), "gap_cards": len(cards),
+        "facets": [f.name for f in schema.facets] if schema else [],
         "grounded_pct": round(100 * kept / (kept + drops), 1) if kept + drops else None,
         "items_dropped": drops, "stages": {s: ctx.status.get(s, {}) for s in STAGES},
         "tier": ctx.tier, "models": ctx.models, "usage": ctx.usage.totals(),
@@ -397,6 +407,7 @@ def print_summary(s: dict) -> None:
         print(f"  {STAGES.index(name) + 1} {name:<11} {st.get('status', '-'):<8} {detail or reason}")
     print(f"Papers {s['papers_in']} -> records {s['records_out']}; cells {s['cells']} "
           f"({s['empty_cells']} empty); gap cards {s['gap_cards']}")
+    print(f"Schema facets: {', '.join(s['facets']) or '-'}")
     print(f"Grounded quotes: {s['grounded_pct']}% ({s['items_dropped']} items dropped)")
     u = s["usage"]
     print(f"LLM calls {u['calls']}, tokens in/out {u['input_tokens']}/{u['output_tokens']}, est. cost ${u['cost_usd']}")
@@ -414,6 +425,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--redo", nargs="*", default=[], choices=STAGES, help="ignore the cache for these stages")
     ap.add_argument("--search", action="store_true", help="let gap_check search Semantic Scholar / OpenAlex")
+    ap.add_argument("--schema-samples", type=int, default=1,
+                    help="ask the schema agent N times and keep facets most samples agree on")
     ap.add_argument("--tier", choices=["dev", "final"], default="dev",
                     help="dev: Haiku for all base runs (default); final: Sonnet for the report run")
     ap.add_argument("--model", help="use this one model for every role (overrides --tier)")
@@ -424,7 +437,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.fixtures:
         from app import fixtures
         from app.providers.replay_provider import ReplayProvider
-        parsed, provider = fixture_papers(), ReplayProvider(fixtures.records())
+        parsed = fixture_papers()
+        provider = ReplayProvider(fixtures.records(), canned={"ProposedSchema": fixtures.topic_schema_kv()})
         models = {role: "replay" for role in models}
         providers = {role: provider for role in models}
     else:
@@ -439,7 +453,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     ctx = RunContext(run_dir=run_dir, provider=provider, usage=UsageLog(run_dir / "usage.jsonl"),
                      topic=args.topic, providers=providers, tier=args.tier, models=models,
-                     search=args.search, concurrency=args.concurrency, redo=set(args.redo))
+                     search=args.search, concurrency=args.concurrency, redo=set(args.redo),
+                     schema_samples=args.schema_samples)
     try:
         summary = asyncio.run(run(ctx, parsed))
     except RunConfigMismatch as e:

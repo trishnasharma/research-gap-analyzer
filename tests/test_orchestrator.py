@@ -6,10 +6,14 @@ from app.analyze import coverage
 from app.providers.replay_provider import ReplayProvider
 
 
+def _replay(**kw):
+    return ReplayProvider(fixtures.records(), canned={"ProposedSchema": fixtures.topic_schema_kv()}, **kw)
+
+
 def _ctx(tmp_path, provider=None, run_id="r1", **kw):
     run_dir = tmp_path / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    return orchestrator.RunContext(run_dir=run_dir, provider=provider or ReplayProvider(fixtures.records()),
+    return orchestrator.RunContext(run_dir=run_dir, provider=provider or _replay(),
                                    usage=orchestrator.UsageLog(run_dir / "usage.jsonl"), **kw)
 
 
@@ -22,13 +26,14 @@ def test_fixture_run_reaches_the_end_offline(tmp_path):
     st = s["stages"]
     assert st["parse"]["done"] == st["extract"]["done"] == st["verify"]["done"] == 4
     assert st["compare"]["status"] == "ok"
-    assert st["schema"]["status"] == "skipped" and st["judge"]["status"] == "skipped"
+    assert st["schema"]["status"] == "ok" and st["judge"]["status"] == "skipped"
+    assert "technique_family" in s["facets"]
     assert st["gap_check"]["reason"].startswith("network search off")
     assert s["grounded_pct"] == 100.0 and s["items_dropped"] == 0
     assert s["cells"] == len(coverage.build(fixtures.records()))
-    assert s["usage"]["calls"] == 4
+    assert s["usage"]["calls"] == 5                     # 1 schema + 4 extractions
     assert (tmp_path / "r1" / "summary.json").exists()
-    assert len((tmp_path / "r1" / "usage.jsonl").read_text().splitlines()) == 4
+    assert len((tmp_path / "r1" / "usage.jsonl").read_text().splitlines()) == 5
 
 
 def test_replayed_records_match_fixtures(tmp_path):
@@ -40,7 +45,7 @@ def test_replayed_records_match_fixtures(tmp_path):
 
 def test_resume_skips_finished_work(tmp_path):
     _run(_ctx(tmp_path))
-    provider = ReplayProvider(fixtures.records())
+    provider = _replay()
     s = _run(_ctx(tmp_path, provider))
     assert provider.calls == 0
     assert s["stages"]["extract"]["cached"] == 4 and s["stages"]["compare"]["status"] == "cached"
@@ -48,7 +53,7 @@ def test_resume_skips_finished_work(tmp_path):
 
 def test_redo_also_redoes_later_stages(tmp_path):
     _run(_ctx(tmp_path))
-    provider = ReplayProvider(fixtures.records())
+    provider = _replay()
     s = _run(_ctx(tmp_path, provider, redo={"extract"}))
     assert provider.calls == 4
     assert s["stages"]["parse"]["cached"] == 4
@@ -56,7 +61,7 @@ def test_redo_also_redoes_later_stages(tmp_path):
 
 
 def test_one_failing_paper_does_not_stop_the_run(tmp_path):
-    provider = ReplayProvider(fixtures.records(), fail_on={"sample:2"})
+    provider = _replay(fail_on={"sample:2"})
     s = _run(_ctx(tmp_path, provider))
     assert s["stages"]["extract"]["failed"] == 1 and s["stages"]["extract"]["done"] == 3
     assert "sample:2" in s["stages"]["extract"]["errors"]

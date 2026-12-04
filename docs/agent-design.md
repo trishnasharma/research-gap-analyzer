@@ -64,7 +64,7 @@ Green = code only · blue = LLM · orange = code + LLM.
 | # | Stage | Kind | Input → output | Owner | Status |
 |---|-------|------|----------------|-------|--------|
 | ① | Parse | code | PDF → `ParsedPaper` | A | planned (`app/parse/`) |
-| ② | Schema agent | LLM, once per topic | abstracts → topic schema (axes + allowed values) | **C** | **new** |
+| ② | Schema agent | LLM, once per topic | abstracts → topic schema (axes + allowed values) | **C** | **built** (`app/schema_agent.py`); facet extraction per paper still to do |
 | ③ | Extractor | LLM, per paper | `ParsedPaper` + schema → `PaperRecord` + facets + `ArchitectureGraph` | B | planned (`app/extract/`) |
 | ④ | Verifier | code + LLM | record → record with weak items dropped or flagged | **C** (code part: B's `quote_check.py`) | **LLM part new** |
 | ⑤ | Normalizer | embeddings + LLM | all records → canonical names + alias log | A | planned (`app/normalize/`) |
@@ -72,7 +72,7 @@ Green = code only · blue = LLM · orange = code + LLM.
 | ⑦ | Gap checker | LLM with tools | empty cells → status + evidence | A | planned (`verify_cells.py`) |
 | ⑧ | Synthesizer | LLM | verified gaps + quotes → `GapCard`s | B | planned (`gap_cards.py`) |
 | ⑨ | Judge | LLM (different model) | gap cards → faithful / not, per claim | **C** | **new** |
-| — | Orchestrator | code | runs ①–⑨, caching, retries, cost log | **C** | **new** |
+| — | Orchestrator | code | runs ①–⑨, caching, retries, cost log | **C** | **built** (`app/orchestrator.py`) |
 
 ## 4. Human checks and their automatic replacements
 
@@ -83,6 +83,28 @@ Green = code only · blue = LLM · orange = code + LLM.
 | Approving synonym merges | ⑤ merge only when the LLM says "clearly the same", with the reason logged; versions never merge (`LongBench` ≠ `LongBench v2`) |
 | Checking that a gap is real | ⑦ targeted re-read of the relevant papers + external search |
 | Checking cards for made-up claims | ⑨ judge model; cards that fail are dropped or downgraded |
+
+### Model tiers
+
+`--tier dev` (default) runs every role on Haiku 5.5 for development and base runs. `--tier final`
+is the run whose numbers go in the report. Models per role live in `app.config.MODEL_TIERS`:
+
+| Role | dev | final |
+|------|-----|-------|
+| schema, extract, synthesize | Haiku 5.5 | Sonnet 5.5 |
+| verify (second opinion) | Haiku 5.5 | Haiku 5.5 (different from the extractor) |
+| judge | Sonnet 5.5 | Opus 5.5 (never the synthesizer's model) |
+
+Each run folder records its tier and models in `run.json`. Reusing a folder with other models is
+refused, so Haiku and Sonnet outputs never mix in one run.
+
+### Schema agent checks
+
+The LLM proposes facets; code keeps only what the input supports (`validate`): no facet that
+repeats a fixed `PaperRecord` field, only real paper ids, no value without a supporting paper,
+and at least 2 values / 2 papers per facet. `--schema-samples N` asks N times and keeps facets
+most samples agree on. `python -m evals.schema_eval <run>/schema.json` scores how many of the
+team's hand-written KV fields it rediscovered.
 
 ## 5. Do we need a multi-agent framework?
 

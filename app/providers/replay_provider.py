@@ -23,13 +23,22 @@ def _quotes(record: PaperRecord) -> list[str]:
 class ReplayProvider:
     model = "replay"
 
-    def __init__(self, records: list[PaperRecord], fail_on: Optional[set[str]] = None):
+    def __init__(self, records: list[PaperRecord], fail_on: Optional[set[str]] = None,
+                 canned: Optional[dict[str, dict]] = None):
         self.records = records
         self.fail_on = fail_on or set()   # paper ids whose request should raise (for tests)
+        self.canned = canned or {}        # output schema class name -> fixed answer (e.g. ProposedSchema)
         self.calls = 0
+
+    def _usage(self, user: str, out) -> LLMResult:
+        return LLMResult(output=out.model_dump(), input_tokens=len(user) // 4,
+                         output_tokens=len(out.model_dump_json()) // 4, latency_ms=0, model=self.model)
 
     def extract(self, system: str, user: str, schema: type[T]) -> tuple[T, LLMResult]:
         self.calls += 1
+        if schema.__name__ in self.canned:
+            out = schema(**self.canned[schema.__name__])
+            return out, self._usage(user, out)
         if schema is not PaperExtraction:
             raise NotImplementedError(f"ReplayProvider has no fixture for {schema.__name__}")
         # Fixture papers carry their id in the text (synthetic fixtures share sentences);
@@ -42,5 +51,4 @@ class ReplayProvider:
         if record.paper_id in self.fail_on:
             raise RuntimeError(f"simulated provider failure for {record.paper_id}")
         out = PaperExtraction(**record.model_dump(exclude={"paper_id", "abstract_only"}))
-        return out, LLMResult(output=out.model_dump(), input_tokens=len(user) // 4,
-                              output_tokens=len(out.model_dump_json()) // 4, latency_ms=0, model=self.model)
+        return out, self._usage(user, out)

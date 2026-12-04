@@ -35,3 +35,8 @@ def arch_graphs_kv() -> list[ArchitectureGraph]:
 def hf_configs() -> dict:
     path = FIXTURES.parent / "evals" / "hf_configs.json"
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def topic_schema_kv() -> dict:
+    """Sample schema-agent answer for the 4 fixture papers (replayed offline; see _note)."""
+    return _load("topic_schema_kv.json")
