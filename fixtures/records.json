@@ -62,7 +62,30 @@
         }
       }
     ],
-    "future_work": []
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "20% budget",
+      "base_models": [
+        {
+          "value": "Llama-2-7B",
+          "evidence": {
+            "quote": "All experiments use Llama-2-7B.",
+            "section": "experiments"
+          }
+        }
+      ],
+      "max_context_tested": 32768,
+      "phase": [
+        "decode"
+      ]
+    }
   },
   {
     "paper_id": "sample:2",
@@ -127,7 +150,30 @@
         }
       }
     ],
-    "future_work": []
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "sliding_window_sink"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "4 sink tokens + 1024 window",
+      "base_models": [
+        {
+          "value": "Llama-2-7B",
+          "evidence": {
+            "quote": "All experiments use Llama-2-7B.",
+            "section": "experiments"
+          }
+        }
+      ],
+      "max_context_tested": 65536,
+      "phase": [
+        "decode"
+      ]
+    }
   },
   {
     "paper_id": "sample:3",
@@ -185,7 +231,31 @@
         }
       }
     ],
-    "future_work": []
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "channel"
+      ],
+      "training_free": true,
+      "compression_ratio": "2-bit",
+      "base_models": [
+        {
+          "value": "Mistral-7B",
+          "evidence": {
+            "quote": "All experiments use Mistral-7B.",
+            "section": "experiments"
+          }
+        }
+      ],
+      "max_context_tested": 32768,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    }
   },
   {
     "paper_id": "sample:4",
@@ -250,6 +320,31 @@
         }
       }
     ],
-    "future_work": []
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "quantization"
+      ],
+      "granularity": [
+        "token",
+        "channel"
+      ],
+      "training_free": true,
+      "compression_ratio": "20% budget, 4-bit",
+      "base_models": [
+        {
+          "value": "Llama-2-7B",
+          "evidence": {
+            "quote": "All experiments use Llama-2-7B.",
+            "section": "experiments"
+          }
+        }
+      ],
+      "max_context_tested": 16384,
+      "phase": [
+        "decode"
+      ]
+    }
   }
 ]
