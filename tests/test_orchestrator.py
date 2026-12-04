@@ -87,3 +87,45 @@ def test_cost_estimate_uses_price_table(tmp_path):
     log.add("extract", "p", LLMResult(output={}, input_tokens=1_000_000, output_tokens=100_000,
                                       latency_ms=1, model="claude-sonnet-5-5"))
     assert log.totals()["cost_usd"] == 3.0          # $2 in + $1 out
+
+
+# ---------- model tiers ----------
+from app.config import MODEL_TIERS
+
+
+def test_tiers_use_haiku_for_dev_and_sonnet_for_final():
+    assert set(MODEL_TIERS["dev"].values()) <= {"claude-haiku-5-5", "claude-sonnet-5-5"}
+    assert MODEL_TIERS["dev"]["extract"] == "claude-haiku-5-5"
+    assert MODEL_TIERS["final"]["extract"] == MODEL_TIERS["final"]["synthesize"] == "claude-sonnet-5-5"
+    for tier in MODEL_TIERS.values():
+        assert tier["judge"] != tier["synthesize"]          # the judge never grades its own model
+    assert MODEL_TIERS["final"]["verify"] != MODEL_TIERS["final"]["extract"]
+
+
+class _Tagged(ReplayProvider):
+    def __init__(self, tag):
+        super().__init__(fixtures.records())
+        self.model = tag
+
+
+def test_metered_routes_each_stage_to_its_role(tmp_path):
+    providers = {r: _Tagged(r) for r in ("extract", "verify", "schema", "synthesize", "judge")}
+    ctx = _ctx(tmp_path, providers=providers)
+    assert ctx.metered("extract_arch", "p").inner.model == "extract"
+    assert ctx.metered("judge").inner.model == "judge"
+    assert ctx.metered("schema").inner.model == "schema"
+
+
+def test_reusing_a_run_folder_with_another_tier_is_refused(tmp_path, capsys):
+    assert orchestrator.main(["--fixtures", "--runs-dir", str(tmp_path), "--run-id", "x"]) == 0
+    assert orchestrator.main(["--fixtures", "--runs-dir", str(tmp_path), "--run-id", "x", "--tier", "final"]) == 2
+    assert "Use a new --run-id" in capsys.readouterr().out
+    assert orchestrator.main(["--fixtures", "--runs-dir", str(tmp_path), "--run-id", "x", "--tier", "final",
+                              "--redo", "schema"]) == 0
+    assert json.loads((tmp_path / "x" / "run.json").read_text())["tier"] == "final"
+
+
+def test_default_run_id_names_the_tier(tmp_path, capsys):
+    assert orchestrator.main(["--fixtures", "--runs-dir", str(tmp_path), "--tier", "final"]) == 0
+    assert [p.name.split("-")[0] for p in tmp_path.iterdir()] == ["final"]
+    assert "Tier: final" in capsys.readouterr().out

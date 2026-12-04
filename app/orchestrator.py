@@ -18,7 +18,8 @@ A stage whose module is not implemented yet is marked "skipped" and its input pa
 so the run always reaches the end. One paper failing never stops the others.
 
     python -m app.orchestrator --fixtures                      # offline, no API key
-    python -m app.orchestrator --parsed-dir data/parsed --topic "KV cache compression"
+    python -m app.orchestrator --parsed-dir data/parsed                 # dev tier: Haiku for every role
+    python -m app.orchestrator --parsed-dir data/parsed --tier final    # final tier: Sonnet (judge: Opus)
     python -m app.orchestrator --parsed-dir data/parsed --run-id kv-1 --redo extract
 """
 from __future__ import annotations
@@ -114,14 +115,41 @@ class RunContext:
     provider: LLMProvider
     usage: UsageLog
     topic: str = ""
-    judge_provider: Optional[LLMProvider] = None
+    providers: dict[str, LLMProvider] = field(default_factory=dict)   # role -> provider (see ROLE_OF)
+    tier: str = "dev"
+    models: dict[str, str] = field(default_factory=dict)              # role -> model id, for the manifest
     search: bool = False                       # allow network search in gap_check
     concurrency: int = 4
     redo: set[str] = field(default_factory=set)
     status: dict[str, dict] = field(default_factory=dict)
 
     def metered(self, stage: str, paper_id: Optional[str] = None) -> MeteredProvider:
-        return MeteredProvider(self.provider, self.usage, stage, paper_id)
+        role = ROLE_OF.get(stage, "extract")
+        return MeteredProvider(self.providers.get(role, self.provider), self.usage, stage, paper_id)
+
+
+# Which model role each LLM-calling stage uses (models per role: app.config.MODEL_TIERS).
+ROLE_OF = {"schema": "schema", "extract": "extract", "extract_arch": "extract", "verify": "verify",
+           "synthesize": "synthesize", "judge": "judge"}
+
+
+class RunConfigMismatch(RuntimeError):
+    """The run folder was made with other models; mixing them would silently blend results."""
+
+
+def check_manifest(ctx: "RunContext") -> None:
+    """Write run.json (tier + models). Refuse to reuse a folder made with other models,
+    unless every LLM stage is being redone (--redo schema or earlier)."""
+    path = ctx.run_dir / "run.json"
+    manifest = {"tier": ctx.tier, "models": ctx.models, "topic": ctx.topic}
+    if path.exists():
+        old = _read(path)
+        changed = old.get("models") != ctx.models or old.get("tier") != ctx.tier
+        if changed and "schema" not in ctx.redo:
+            raise RunConfigMismatch(
+                f"{ctx.run_dir} was run with tier {old.get('tier')!r} {old.get('models')}; this run uses "
+                f"tier {ctx.tier!r} {ctx.models}. Use a new --run-id, or --redo schema to redo every LLM stage.")
+    _write(path, manifest)
 
 
 def safe_name(paper_id: str) -> str:
@@ -298,6 +326,7 @@ def expand_redo(stages: set[str]) -> set[str]:
 async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
     ctx.run_dir.mkdir(parents=True, exist_ok=True)
     ctx.redo = expand_redo(ctx.redo)
+    check_manifest(ctx)
     started = datetime.now().isoformat(timespec="seconds")
 
     # 1 parse: inputs are already ParsedPapers; save them so the run folder is self-contained.
@@ -331,7 +360,7 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
         "empty_cells": sum(1 for c in cells if not c.paper_ids), "gap_cards": len(cards),
         "grounded_pct": round(100 * kept / (kept + drops), 1) if kept + drops else None,
         "items_dropped": drops, "stages": {s: ctx.status.get(s, {}) for s in STAGES},
-        "usage": ctx.usage.totals(),
+        "tier": ctx.tier, "models": ctx.models, "usage": ctx.usage.totals(),
     }
     _write(ctx.run_dir / "summary.json", summary)
     return summary
@@ -360,6 +389,7 @@ def load_parsed_dir(path: Path, limit: Optional[int] = None) -> dict[str, Parsed
 
 def print_summary(s: dict) -> None:
     print(f"\nRun folder: {s['run_dir']}")
+    print(f"Tier: {s['tier']}  models: " + ", ".join(f"{r}={m}" for r, m in s["models"].items()))
     for name in STAGES:
         st = s["stages"].get(name, {})
         detail = ", ".join(f"{k} {v}" for k, v in st.items() if k in ("done", "cached", "failed"))
@@ -384,23 +414,38 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--redo", nargs="*", default=[], choices=STAGES, help="ignore the cache for these stages")
     ap.add_argument("--search", action="store_true", help="let gap_check search Semantic Scholar / OpenAlex")
-    ap.add_argument("--model", help="LLM model for the Anthropic provider (default: LLM_MODEL)")
+    ap.add_argument("--tier", choices=["dev", "final"], default="dev",
+                    help="dev: Haiku for all base runs (default); final: Sonnet for the report run")
+    ap.add_argument("--model", help="use this one model for every role (overrides --tier)")
     args = ap.parse_args(argv)
 
+    from app.config import MODEL_TIERS
+    models = {role: args.model for role in MODEL_TIERS[args.tier]} if args.model else dict(MODEL_TIERS[args.tier])
     if args.fixtures:
         from app import fixtures
         from app.providers.replay_provider import ReplayProvider
         parsed, provider = fixture_papers(), ReplayProvider(fixtures.records())
+        models = {role: "replay" for role in models}
+        providers = {role: provider for role in models}
     else:
         from app.providers.anthropic_provider import AnthropicProvider
         parsed = load_parsed_dir(args.parsed_dir, args.limit)
-        provider = AnthropicProvider(args.model) if args.model else AnthropicProvider()
+        clients = {m: AnthropicProvider(m) for m in set(models.values())}   # one client per model
+        providers = {role: clients[m] for role, m in models.items()}
+        provider = providers["extract"]
 
-    run_dir = args.runs_dir / (args.run_id or datetime.now().strftime("%Y%m%d-%H%M%S"))
+    run_id = args.run_id or f"{args.tier}-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
+    run_dir = args.runs_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     ctx = RunContext(run_dir=run_dir, provider=provider, usage=UsageLog(run_dir / "usage.jsonl"),
-                     topic=args.topic, search=args.search, concurrency=args.concurrency, redo=set(args.redo))
-    print_summary(asyncio.run(run(ctx, parsed)))
+                     topic=args.topic, providers=providers, tier=args.tier, models=models,
+                     search=args.search, concurrency=args.concurrency, redo=set(args.redo))
+    try:
+        summary = asyncio.run(run(ctx, parsed))
+    except RunConfigMismatch as e:
+        print(f"error: {e}")
+        return 2
+    print_summary(summary)
     return 0
 
 
