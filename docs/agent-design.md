@@ -67,13 +67,14 @@ Green = code only · blue = LLM · orange = code + LLM.
 | ② | Schema agent | LLM, once per topic | abstracts → topic schema (axes + allowed values) | **C** | **built** (`app/schema_agent.py`) |
 | ③ | Extractor | LLM, per paper | `ParsedPaper` + schema → `PaperRecord` + facets + `ArchitectureGraph` | B | planned (`app/extract/`) |
 | ③b | Facet extraction | LLM, per paper | `ParsedPaper` + schema → `PaperFacets` (checked: allowed values, numbers, quotes) | **C** | **built** (`app/facet_extract.py`) |
-| ④ | Verifier | code + LLM | record → record with weak items dropped or flagged | **C** (code part: B's `quote_check.py`) | **LLM part new** |
+| ④ | Verifier | code + LLM | record → record with weak items dropped or flagged | **C** (code part: B's `quote_check.py`) | **built** (`app/verify_llm.py`): second model on datasets; `cited_only` dropped, `unclear` flagged |
 | ⑤ | Normalizer | embeddings + LLM | all records → canonical names + alias log | A | planned (`app/normalize/`) |
 | ⑥ | Comparator | code | records → `CoverageCell`s, extra matrices | B | exists (`coverage.py`), add facets |
 | ⑦ | Gap checker | LLM with tools | empty cells → status + evidence | A | planned (`verify_cells.py`) |
 | ⑧ | Synthesizer | LLM | verified gaps + quotes → `GapCard`s | B | planned (`gap_cards.py`) |
-| ⑨ | Judge | LLM (different model) | gap cards → faithful / not, per claim | **C** | **new** |
-| — | Orchestrator | code | runs ①–⑨, caching, retries, cost log | **C** | **built** (`app/orchestrator.py`) |
+| ⑨ | Judge | LLM (different model) | gap cards → supported / partly / unsupported | **C** | **built** (`app/judge.py`): unsupported dropped, partly halves confidence; `judge_report.json` |
+| — | Baseline | LLM, once | abstracts → single-prompt gap list (same model as the synthesizer) | B (module), C (stage) | **built** (stage `baseline`) |
+| — | Orchestrator | code | runs ①–⑨ + baseline, caching, retries, cost log; redo follows stage dependencies | **C** | **built** (`app/orchestrator.py`) |
 
 ## 4. Human checks and their automatic replacements
 

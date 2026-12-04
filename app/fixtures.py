@@ -51,3 +51,17 @@ def gap_draft() -> dict:
     """Fixed gap-card draft replayed offline for every candidate (cites evidence item 0)."""
     return {"claim": "Synthetic gap claim for offline runs (not real model output).",
             "feasibility": "Synthetic.", "evidence_idx": [0]}
+
+
+def replay_canned() -> dict:
+    """Every fixed answer the offline ReplayProvider needs for a full --fixtures run
+    (output schema class name -> answer). All synthetic, not real model output."""
+    return {
+        "ProposedSchema": topic_schema_kv(),
+        "FacetExtraction": paper_facets_kv(),
+        "GapDraft": gap_draft(),
+        "DatasetVerdicts": {"verdicts": [{"index": 0, "verdict": "used", "reason": "synthetic"}]},
+        "JudgeVerdict": {"verdict": "supported", "reason": "synthetic"},
+        "BaselineGaps": {"gaps": [{"claim": "Synthetic baseline gap A.", "why": "synthetic"},
+                                  {"claim": "Synthetic baseline gap B.", "why": "synthetic"}]},
+    }

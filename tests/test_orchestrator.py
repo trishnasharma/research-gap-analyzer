@@ -7,9 +7,7 @@ from app.providers.replay_provider import ReplayProvider
 
 
 def _replay(**kw):
-    return ReplayProvider(fixtures.records(), canned={"ProposedSchema": fixtures.topic_schema_kv(),
-                                                     "FacetExtraction": fixtures.paper_facets_kv(),
-                                                     "GapDraft": fixtures.gap_draft()}, **kw)
+    return ReplayProvider(fixtures.records(), canned=fixtures.replay_canned(), **kw)
 
 
 def _ctx(tmp_path, provider=None, run_id="r1", **kw):
@@ -28,7 +26,11 @@ def test_fixture_run_reaches_the_end_offline(tmp_path):
     st = s["stages"]
     assert st["parse"]["done"] == st["extract"]["done"] == st["verify"]["done"] == 4
     assert st["compare"]["status"] == "ok"
-    assert st["schema"]["status"] == "ok" and st["judge"]["status"] == "skipped"
+    assert st["schema"]["status"] == "ok" and st["judge"]["status"] == "ok"
+    assert st["baseline"]["status"] == "ok" and s["baseline_gaps"] == 2
+    assert set(s["matrices"]) >= {"technique_x_dataset", "technique_x_context", "technique_x_base_model",
+                                  "technique_x_technique_family", "technique_x_inference_phase"}
+    assert (tmp_path / "r1" / "judge_report.json").exists()
     assert "technique_family" in s["facets"]
     assert st["gap_check"]["reason"].startswith("network search off")
     assert s["grounded_pct"] == 100.0 and s["items_dropped"] == 0
@@ -36,9 +38,10 @@ def test_fixture_run_reaches_the_end_offline(tmp_path):
     assert st["facets"]["done"] == 4 and s["facet_items_dropped"] == 0
     assert s["facet_coverage"]["technique_family"] == 1.0 and s["facet_coverage"]["training_free"] == 0.0
     assert s["gap_cards"] == 4 and st["synthesize"]["status"] == "ok"
-    assert s["usage"]["calls"] == 13                    # 1 schema + 4 extractions + 4 facets + 4 gap cards
+    # 1 schema + 4 extractions + 4 verifier + 4 facets + 4 gap cards + 4 judge + 1 baseline
+    assert s["usage"]["calls"] == 22
     assert (tmp_path / "r1" / "summary.json").exists()
-    assert len((tmp_path / "r1" / "usage.jsonl").read_text().splitlines()) == 13
+    assert len((tmp_path / "r1" / "usage.jsonl").read_text().splitlines()) == 22
 
 
 def test_replayed_records_match_fixtures(tmp_path):
@@ -62,8 +65,9 @@ def test_redo_also_redoes_later_stages(tmp_path):
     _run(_ctx(tmp_path))
     provider = _replay()
     s = _run(_ctx(tmp_path, provider, redo={"extract"}))
-    # 4 text passes + 4 architecture attempts (no replay answer) + 4 gap cards; facets stay cached
-    assert provider.calls == 12
+    # 4 text + 4 architecture attempts (no replay answer) + 4 verifier + 4 cards + 4 judge;
+    # facets and baseline stay cached
+    assert provider.calls == 20 and s["stages"]["baseline"]["status"] == "cached"
     assert s["stages"]["parse"]["cached"] == 4 and s["stages"]["facets"]["cached"] == 4
     assert s["stages"]["verify"]["done"] == 4 and s["stages"]["compare"]["status"] == "ok"
 
@@ -148,7 +152,7 @@ def test_redo_facets_only_reruns_facets_and_later(tmp_path):
     _run(_ctx(tmp_path))
     provider = _replay()
     s = _run(_ctx(tmp_path, provider, redo={"facets"}))
-    assert provider.calls == 8                          # 4 facets + 4 gap cards (later stages redone)
+    assert provider.calls == 12                         # 4 facets + 4 gap cards + 4 judge
     assert s["stages"]["extract"]["cached"] == 4 and s["stages"]["facets"]["done"] == 4
     assert orchestrator.expand_redo({"schema"}) >= {"facets", "extract"}
 

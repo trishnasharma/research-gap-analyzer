@@ -42,13 +42,15 @@ from app.analyze import coverage
 from app.extract import arch_pass, text_pass
 from app.extract.quote_check import is_grounded
 from app.providers.base import LLMProvider, LLMResult, T
+from app.judge import judge_all
+from app.verify_llm import check_datasets
 from app.facet_extract import PaperFacets, coverage_by_facet, extract_facets
 from app.schema_agent import TopicSchema, propose_schema
 from app.schemas import ArchitectureGraph, CoverageCell, GapCard, Item, ParsedPaper, PaperRecord
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS_DIR = ROOT / "data" / "runs"
-STAGES = ["parse", "schema", "extract", "verify", "facets", "normalize", "compare", "gap_check", "synthesize", "judge"]
+STAGES = ["parse", "schema", "extract", "verify", "facets", "normalize", "compare", "gap_check", "synthesize", "judge", "baseline"]
 ITEM_FIELDS = ["methods", "datasets", "tasks", "metrics", "results", "limitations", "future_work"]
 
 # USD per 1M tokens (input, output), from docs/architecture.md (checked 2026-11-20). Re-check before reporting.
@@ -70,6 +72,7 @@ class ExtractedPaper(BaseModel):
 class VerifiedPaper(ExtractedPaper):
     kept: int = 0
     dropped: list[dict] = []          # {"field", "value", "quote", "reason"}
+    flags: list[dict] = []            # kept but low confidence (second model said "unclear")
 
 
 # ---------- usage metering ----------
@@ -139,7 +142,7 @@ class RunContext:
 # Which model role each LLM-calling stage uses (models per role: app.config.MODEL_TIERS).
 ROLE_OF = {"schema": "schema", "extract": "extract", "extract_arch": "extract", "facets": "extract",
            "verify": "verify",
-           "synthesize": "synthesize", "judge": "judge"}
+           "synthesize": "synthesize", "judge": "judge", "baseline": "synthesize"}
 
 
 class RunConfigMismatch(RuntimeError):
@@ -290,8 +293,20 @@ def verify_quotes(paper: ParsedPaper, extracted: ExtractedPaper) -> VerifiedPape
         record.research_question = None
     elif record.research_question:
         kept += 1
-    # TODO(C18): LLM check "run in experiments, or only cited?" + section check -> Item.confidence
     return VerifiedPaper(record=record, arch=extracted.arch, notes=extracted.notes, kept=kept, dropped=dropped)
+
+
+def stage_verify(ctx: RunContext, paper: ParsedPaper, extracted: ExtractedPaper, pid: str) -> VerifiedPaper:
+    """Quote check, then a second model's "used in experiments or only cited?" on each dataset (C18)."""
+    v = verify_quotes(paper, extracted)
+    try:
+        record, dropped, flags = check_datasets(paper, v.record, ctx.metered("verify", pid))
+    except NotImplementedError:          # offline provider without a canned answer
+        return v.model_copy(update={"notes": v.notes + ["second-opinion check not run"]})
+    except Exception as e:               # the check is extra safety: never lose a quote-checked paper
+        return v.model_copy(update={"notes": v.notes + [f"second-opinion check failed: {type(e).__name__}: {e}"]})
+    return v.model_copy(update={"record": record, "kept": v.kept - len(dropped),
+                                "dropped": v.dropped + dropped, "flags": flags})
 
 
 def stage_normalize(records: list[PaperRecord]) -> list[PaperRecord]:
@@ -306,6 +321,21 @@ def stage_normalize(records: list[PaperRecord]) -> list[PaperRecord]:
                 it.value = synonyms.canonicalize(it.value, etype)
         out.append(r)
     return out
+
+
+def stage_compare(records: list[PaperRecord], facets: dict[str, PaperFacets],
+                  schema: Optional[TopicSchema]) -> dict[str, list[CoverageCell]]:
+    """B's matrices (technique x dataset / context / base model) plus technique x each category facet."""
+    matrices = coverage.build_all(records) if hasattr(coverage, "build_all") else {
+        "technique_x_dataset": coverage.build(records)}
+    if hasattr(coverage, "build_matrix") and schema:
+        for f in schema.facets:
+            if f.value_type != "category":
+                continue
+            col = lambda r, _canon, name=f.name: {i.value for i in facets[r.paper_id].facets.get(name, [])} \
+                if r.paper_id in facets else set()
+            matrices[f"technique_x_{f.name}"] = coverage.build_matrix(records, col)
+    return matrices
 
 
 def stage_gap_check(ctx: RunContext, cells: list[CoverageCell]) -> list[CoverageCell]:
@@ -323,27 +353,40 @@ def stage_synthesize(ctx: RunContext, records: list[PaperRecord], cells: list[Co
     return gap_cards.generate(records, cells, ctx.metered("synthesize"))
 
 
-def stage_judge(ctx: RunContext, cards: list[GapCard]) -> list[GapCard]:
+def stage_judge(ctx: RunContext, cards: list[GapCard], papers: dict[str, ParsedPaper]) -> list[GapCard]:
     if not cards:
         raise StageSkipped("no gap cards to judge")
-    raise StageSkipped("judge not built yet (C19)")
+    kept, report = judge_all(cards, ctx.metered("judge"), papers)
+    _write(ctx.run_dir / "judge_report.json", report)
+    return kept
+
+
+def stage_baseline(ctx: RunContext, papers: dict[str, ParsedPaper]) -> list[str]:
+    """Single-prompt baseline on the same papers (B's module), for the comparison in the report."""
+    from app.synthesize import baseline_single_prompt as bl
+    if not hasattr(bl, "build_prompt"):
+        raise StageSkipped("baseline not implemented on this branch")
+    abstracts = [f"{pid}\n{abstract_of(p)}" for pid, p in sorted(papers.items())]
+    return bl.run(abstracts, ctx.metered("baseline"), out_path=None)
 
 
 # ---------- the run ----------
 
-NOT_FEEDING_FACETS = {"extract", "verify"}
+# What each stage reads. Redoing a stage redoes everything downstream of it, and nothing else
+# (e.g. redoing extract leaves facets and the baseline cached: no paying twice).
+# extract lists schema because --redo schema is documented as "redo every LLM stage".
+DEPENDS = {"parse": [], "schema": ["parse"], "extract": ["parse", "schema"], "verify": ["extract"],
+           "facets": ["parse", "schema"], "normalize": ["verify"], "compare": ["normalize", "facets"],
+           "gap_check": ["compare"], "synthesize": ["gap_check", "normalize"], "judge": ["synthesize"],
+           "baseline": ["parse", "schema"]}
 
 
 def expand_redo(stages: set[str]) -> set[str]:
-    """Redoing a stage makes every later stage stale too."""
-    if not stages:
-        return set()
-    first = min(STAGES.index(s) for s in stages)
-    out = set(STAGES[first:])
-    # facets read the parsed paper and the schema, not the extraction: redoing extract/verify
-    # alone does not make them stale (and redoing them would cost money for nothing).
-    if STAGES[first] in NOT_FEEDING_FACETS and "facets" not in stages:
-        out.discard("facets")
+    out, changed = set(stages), True
+    while changed:
+        new = {s for s, deps in DEPENDS.items() if s not in out and out & set(deps)}
+        out |= new
+        changed = bool(new)
     return out
 
 
@@ -361,7 +404,7 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
 
     # 3 extract, 4 verify (per paper, parallel)
     extracted = await per_paper(ctx, "extract", lambda p, pid: stage_extract(ctx, p, pid), papers, ExtractedPaper)
-    verified = await per_paper(ctx, "verify", lambda e, pid: verify_quotes(papers[pid], e),
+    verified = await per_paper(ctx, "verify", lambda e, pid: stage_verify(ctx, papers[pid], e, pid),
                                extracted, VerifiedPaper)
     records = [verified[pid].record for pid in sorted(verified)]
 
@@ -378,10 +421,13 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
     to_cells = lambda d: [CoverageCell(**c) for c in d]
     to_cards = lambda d: [GapCard(**c) for c in d]
     records = once(ctx, "normalize", lambda: stage_normalize(records), to_records, records)
-    cells = once(ctx, "compare", lambda: coverage.build(records), to_cells, [])
+    to_matrices = lambda d: {k: to_cells(v) for k, v in d.items()}
+    matrices = once(ctx, "compare", lambda: stage_compare(records, facets, schema), to_matrices, {})
+    cells = matrices.get("technique_x_dataset", [])
     cells = once(ctx, "gap_check", lambda: stage_gap_check(ctx, cells), to_cells, cells)
     cards = once(ctx, "synthesize", lambda: stage_synthesize(ctx, records, cells), to_cards, [])
-    cards = once(ctx, "judge", lambda: stage_judge(ctx, cards), to_cards, cards)
+    cards = once(ctx, "judge", lambda: stage_judge(ctx, cards, papers), to_cards, cards)
+    baseline = once(ctx, "baseline", lambda: stage_baseline(ctx, papers), list, [])
 
     drops = sum(len(v.dropped) for v in verified.values())
     kept = sum(v.kept for v in verified.values())
@@ -390,6 +436,9 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
         "finished": datetime.now().isoformat(timespec="seconds"),
         "papers_in": len(parsed), "records_out": len(records), "cells": len(cells),
         "empty_cells": sum(1 for c in cells if not c.paper_ids), "gap_cards": len(cards),
+        "matrices": {k: len(v) for k, v in matrices.items()},
+        "verifier_flags": sum(len(v.flags) for v in verified.values()),
+        "baseline_gaps": len(baseline),
         "facets": [f.name for f in schema.facets] if schema else [],
         "facet_coverage": coverage_by_facet(list(facets.values())),
         "facet_items_dropped": sum(len(f.dropped) for f in facets.values()),
@@ -429,9 +478,11 @@ def print_summary(s: dict) -> None:
         st = s["stages"].get(name, {})
         detail = ", ".join(f"{k} {v}" for k, v in st.items() if k in ("done", "cached", "failed"))
         reason = st.get("reason", "")
-        print(f"  {STAGES.index(name) + 1} {name:<11} {st.get('status', '-'):<8} {detail or reason}")
+        print(f"  {STAGES.index(name) + 1:>2} {name:<11} {st.get('status', '-'):<8} {detail or reason}")
     print(f"Papers {s['papers_in']} -> records {s['records_out']}; cells {s['cells']} "
-          f"({s['empty_cells']} empty); gap cards {s['gap_cards']}")
+          f"({s['empty_cells']} empty); gap cards {s['gap_cards']} (after judge); baseline gaps {s['baseline_gaps']}")
+    print("Matrices: " + ", ".join(f"{k} ({n} cells)" for k, n in s["matrices"].items()))
+    print(f"Verifier: {s['verifier_flags']} datasets flagged unclear by the second model")
     print(f"Schema facets: {', '.join(s['facets']) or '-'}")
     if s.get("facet_coverage"):
         print("Facet coverage: " + ", ".join(f"{k} {v:.0%}" for k, v in s["facet_coverage"].items())
@@ -466,9 +517,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         from app import fixtures
         from app.providers.replay_provider import ReplayProvider
         parsed = fixture_papers()
-        provider = ReplayProvider(fixtures.records(), canned={"ProposedSchema": fixtures.topic_schema_kv(),
-                                                              "FacetExtraction": fixtures.paper_facets_kv(),
-                                                              "GapDraft": fixtures.gap_draft()})
+        provider = ReplayProvider(fixtures.records(), canned=fixtures.replay_canned())
         models = {role: "replay" for role in models}
         providers = {role: provider for role in models}
     else:
