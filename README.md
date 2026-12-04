@@ -45,6 +45,17 @@ python -m app.orchestrator --parsed-dir data/parsed                # dev run (Ha
 python -m app.orchestrator --parsed-dir data/parsed --tier final   # final run for the report (Sonnet)
 ```
 
+### Dashboard
+
+```bash
+streamlit run ui/streamlit_app.py      # opens http://localhost:8501
+```
+
+The sidebar picks the data: **Dummy data (preview)** shows the full interface with made-up numbers
+(clearly marked), and every finished run folder in `data/runs/` appears by name. A free run to look at:
+`python -m app.orchestrator --fixtures --run-id fixtures-demo`. Tabs: Coverage (any matrix, click a
+cell for its papers and quotes, gap card alongside), Architectures, Gap cards, Results, Run log.
+
 ## Models
 
 All LLM calls go to the **Claude API** (Anthropic) through `app/providers/`, using `ANTHROPIC_API_KEY` from `.env`. No GPU is needed; only the API calls cost money. The model for each pipeline role is set per run tier in [`app/config.py`](app/config.py) (`MODEL_TIERS`) and can be changed in `.env` without touching code.

@@ -1,0 +1,34 @@
+import asyncio
+
+from app import orchestrator
+from tests.test_orchestrator import _ctx
+from ui.run_data import evidence_for, list_runs, load_demo, load_run, matrix_title
+from ui.views.overview import order_columns
+
+
+def test_dummy_data_loads_and_says_so():
+    d = load_demo()
+    assert d.is_dummy and "Dummy" in d.label
+    assert {"technique_x_context", "technique_x_dataset"} <= set(d.matrices)
+    assert d.cards and all(r["gap_id"] for r in d.judge_report)
+    assert all("dummy" in r["ours"] for r in d.results)          # no dummy number passes as a result
+
+
+def test_run_folder_loads(tmp_path):
+    ctx = _ctx(tmp_path, run_id="r1")
+    asyncio.run(orchestrator.run(ctx, orchestrator.fixture_papers()))
+    assert list_runs(tmp_path) == [tmp_path / "r1"]
+    d = load_run(tmp_path / "r1")
+    assert not d.is_dummy and d.kpis["papers"] == 4 and d.kpis["gap_cards"] == len(d.cards) == 4
+    assert len(d.records) == 4 and "technique_x_dataset" in d.matrices
+    assert d.judge_report and d.baseline
+    log = {r["stage"]: r for r in d.run_log}
+    assert log["gap_check"]["status"] == "skipped" and log["extract"]["detail"] == "done 4"
+    quotes = evidence_for(d.records, "sample:1", "H2O", "LongBench")
+    assert [q[0] for q in quotes] == ["H2O", "LongBench"]
+
+
+def test_labels_and_column_order():
+    assert matrix_title("technique_x_base_model") == "Technique × base model"
+    assert order_columns(["16k-64k", "4k-16k", "<=4k"]) == ["<=4k", "4k-16k", "16k-64k"]
+    assert order_columns(["PG-19", "LongBench"]) == ["PG-19", "LongBench"]
