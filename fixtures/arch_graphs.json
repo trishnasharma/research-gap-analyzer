@@ -77,7 +77,23 @@
     ],
     "num_layers": 32,
     "pos_encoding": "RoPE",
-    "reported_param_count": 7000000000
+    "reported_param_count": 7000000000,
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 32768
+    },
+    "kv_plugin": {
+      "family": "eviction",
+      "granularity": "token",
+      "budget": "20%",
+      "phase": "decode"
+    },
+    "reported_kv_memory_gb": 3.4
   },
   {
     "paper_id": "sample:2",
@@ -157,6 +173,22 @@
     ],
     "num_layers": 32,
     "pos_encoding": "RoPE",
-    "reported_param_count": 7000000000
+    "reported_param_count": 7000000000,
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 32768
+    },
+    "kv_plugin": {
+      "family": "sliding_window_sink",
+      "granularity": "token",
+      "budget": "1028 tokens",
+      "phase": "decode"
+    },
+    "reported_kv_memory_gb": 0.55
   }
 ]

@@ -9,7 +9,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
-SCHEMA_VERSION = "0.1"
+SCHEMA_VERSION = "1.0"
 
 
 # ---------- Ingest (Person A) ----------
@@ -44,6 +44,20 @@ class Item(BaseModel):
     evidence: Evidence
 
 
+class KVMethodProfile(BaseModel):
+    """KV-cache-specific facts, one per paper (text pass). Enables technique x context / base-model matrices."""
+    technique_family: list[
+        Literal["eviction", "quantization", "merging", "low_rank",
+                "sliding_window_sink", "offloading", "architectural", "other"]
+    ] = []
+    granularity: list[Literal["token", "head", "layer", "channel", "block"]] = []
+    training_free: Optional[bool] = None
+    compression_ratio: Optional[str] = Field(default=None, description='e.g. "20% budget", "2-bit"')
+    base_models: list[Item] = Field(default=[], description="e.g. Llama-2-7B, Mistral-7B")
+    max_context_tested: Optional[int] = Field(default=None, description="tokens")
+    phase: list[Literal["prefill", "decode"]] = []
+
+
 class PaperExtraction(BaseModel):
     """What the LLM returns for one paper (text pass)."""
     research_question: Optional[Item] = None
@@ -54,11 +68,18 @@ class PaperExtraction(BaseModel):
     results: list[Item] = []
     limitations: list[Item] = []
     future_work: list[Item] = []
+    kv: Optional[KVMethodProfile] = None
 
 
 class PaperRecord(PaperExtraction):
     paper_id: str
     abstract_only: bool = False
+    # provenance, filled by the text pass (extract-once cache key = pdf_hash + model + prompt_version + schema_version)
+    model: str = ""
+    prompt_version: str = ""
+    schema_version: str = SCHEMA_VERSION
+    grounded_pct: Optional[float] = Field(default=None, description="% of items whose quote was found in the text")
+    dropped_ungrounded: int = 0
 
 
 class ArchParam(BaseModel):
@@ -77,10 +98,31 @@ class ArchEdge(BaseModel):
     dst: str
 
 
+class BaseModelConfig(BaseModel):
+    name: str
+    n_layers: int
+    n_heads: int
+    n_kv_heads: int
+    head_dim: int
+    hidden_size: Optional[int] = None
+    max_context: Optional[int] = None
+
+
+class KVPlugin(BaseModel):
+    """Where and how a method plugs into the base model's KV cache."""
+    family: Optional[str] = None
+    granularity: Optional[str] = None
+    budget: Optional[str] = Field(default=None, description='e.g. "20%", "4-bit", "512 tokens"')
+    phase: Optional[str] = None
+
+
 class ArchitectureExtraction(BaseModel):
     """What the LLM returns for one paper (architecture pass)."""
-    nodes: list[ArchNode]
-    edges: list[ArchEdge]
+    nodes: list[ArchNode] = []
+    edges: list[ArchEdge] = []
+    base_model: Optional[BaseModelConfig] = None
+    kv_plugin: Optional[KVPlugin] = None
+    reported_kv_memory_gb: Optional[float] = None
     repeated_block: list[str] = Field(default=[], description="node ids repeated N times")
     num_layers: Optional[int] = None
     pos_encoding: Optional[str] = None
@@ -89,6 +131,7 @@ class ArchitectureExtraction(BaseModel):
 
 class ArchitectureGraph(ArchitectureExtraction):
     paper_id: str
+    kv_memory_check: Optional[dict] = Field(default=None, description="output of extract.arch_pass.kv_memory_check")
 
 
 # ---------- Coverage + verification (Persons A + B) ----------
@@ -121,3 +164,7 @@ class GapCard(BaseModel):
     contradicting_paper_ids: list[str] = []
     confidence: float = Field(ge=0, le=1)
     feasibility: Optional[str] = None
+    cells: list[tuple[str, str]] = Field(default=[], description="(method, dataset/column) the gap came from")
+    verification: str = Field(default="unverified", description="mirrors CellStatus of the source cell, if any")
+    model: str = ""
+    prompt_version: str = ""
