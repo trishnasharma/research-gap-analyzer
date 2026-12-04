@@ -45,3 +45,9 @@ def topic_schema_kv() -> dict:
 def paper_facets_kv() -> dict:
     """Synthetic facet answers per fixture paper ({"by_paper": {id: FacetExtraction}})."""
     return _load("paper_facets_kv.json")
+
+
+def gap_draft() -> dict:
+    """Fixed gap-card draft replayed offline for every candidate (cites evidence item 0)."""
+    return {"claim": "Synthetic gap claim for offline runs (not real model output).",
+            "feasibility": "Synthetic.", "evidence_idx": [0]}

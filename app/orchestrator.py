@@ -104,8 +104,12 @@ class MeteredProvider:
     def __init__(self, inner: LLMProvider, log: UsageLog, stage: str, paper_id: Optional[str] = None):
         self.inner, self.log, self.stage, self.paper_id = inner, log, stage, paper_id
 
-    def extract(self, system: str, user: str, schema: type[T]) -> tuple[T, LLMResult]:
-        out, result = self.inner.extract(system, user, schema)
+    @property
+    def model(self) -> str:
+        return getattr(self.inner, "model", "")
+
+    def extract(self, system: str, user: str, schema: type[T], **kw) -> tuple[T, LLMResult]:
+        out, result = self.inner.extract(system, user, schema, **kw)   # effort=, images= (B's provider)
         self.log.add(self.stage, self.paper_id, result)
         return out, result
 
@@ -256,10 +260,10 @@ def stage_schema(ctx: RunContext, papers: dict[str, ParsedPaper]) -> TopicSchema
 
 
 def stage_extract(ctx: RunContext, paper: ParsedPaper, pid: str) -> ExtractedPaper:
-    record = text_pass.run(paper, ctx.metered("extract", pid))
+    record = text_pass.run(paper, ctx.metered("extract", pid), out_dir=None)
     notes = []
     try:
-        arch = arch_pass.run(paper, ctx.metered("extract_arch", pid))
+        arch = arch_pass.run(paper, ctx.metered("extract_arch", pid), out_dir=None)
     except NotImplementedError:
         arch, notes = None, ["architecture pass not implemented yet"]
     return ExtractedPaper(record=record, arch=arch, notes=notes)
@@ -405,7 +409,7 @@ def fixture_papers() -> dict[str, ParsedPaper]:
     for r in fixtures.records():
         sections: dict[str, list[str]] = {"abstract": [f"Paper id: {r.paper_id}.", abstracts.get(r.paper_id, "")]}
         items = ([r.research_question] if r.research_question else []) + [
-            it for f in ITEM_FIELDS for it in getattr(r, f)]
+            it for f in ITEM_FIELDS for it in getattr(r, f)] + (r.kv.base_models if r.kv else [])
         for it in items:
             sections.setdefault(it.evidence.section, []).append(it.evidence.quote)
         out[r.paper_id] = ParsedPaper(paper_id=r.paper_id,
@@ -463,7 +467,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         from app.providers.replay_provider import ReplayProvider
         parsed = fixture_papers()
         provider = ReplayProvider(fixtures.records(), canned={"ProposedSchema": fixtures.topic_schema_kv(),
-                                                              "FacetExtraction": fixtures.paper_facets_kv()})
+                                                              "FacetExtraction": fixtures.paper_facets_kv(),
+                                                              "GapDraft": fixtures.gap_draft()})
         models = {role: "replay" for role in models}
         providers = {role: provider for role in models}
     else:

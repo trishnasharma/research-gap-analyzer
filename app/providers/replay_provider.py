@@ -34,7 +34,7 @@ class ReplayProvider:
         return LLMResult(output=out.model_dump(), input_tokens=len(user) // 4,
                          output_tokens=len(out.model_dump_json()) // 4, latency_ms=0, model=self.model)
 
-    def extract(self, system: str, user: str, schema: type[T]) -> tuple[T, LLMResult]:
+    def extract(self, system: str, user: str, schema: type[T], **_kw) -> tuple[T, LLMResult]:
         self.calls += 1
         if schema.__name__ in self.canned:
             answer = self.canned[schema.__name__]

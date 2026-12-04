@@ -8,7 +8,8 @@ from app.providers.replay_provider import ReplayProvider
 
 def _replay(**kw):
     return ReplayProvider(fixtures.records(), canned={"ProposedSchema": fixtures.topic_schema_kv(),
-                                                     "FacetExtraction": fixtures.paper_facets_kv()}, **kw)
+                                                     "FacetExtraction": fixtures.paper_facets_kv(),
+                                                     "GapDraft": fixtures.gap_draft()}, **kw)
 
 
 def _ctx(tmp_path, provider=None, run_id="r1", **kw):
@@ -34,16 +35,19 @@ def test_fixture_run_reaches_the_end_offline(tmp_path):
     assert s["cells"] == len(coverage.build(fixtures.records()))
     assert st["facets"]["done"] == 4 and s["facet_items_dropped"] == 0
     assert s["facet_coverage"]["technique_family"] == 1.0 and s["facet_coverage"]["training_free"] == 0.0
-    assert s["usage"]["calls"] == 9                     # 1 schema + 4 extractions + 4 facet calls
+    assert s["gap_cards"] == 4 and st["synthesize"]["status"] == "ok"
+    assert s["usage"]["calls"] == 13                    # 1 schema + 4 extractions + 4 facets + 4 gap cards
     assert (tmp_path / "r1" / "summary.json").exists()
-    assert len((tmp_path / "r1" / "usage.jsonl").read_text().splitlines()) == 9
+    assert len((tmp_path / "r1" / "usage.jsonl").read_text().splitlines()) == 13
 
 
 def test_replayed_records_match_fixtures(tmp_path):
     _run(_ctx(tmp_path))
     out = orchestrator.VerifiedPaper(**json.loads((tmp_path / "r1" / "verify" / "sample_1.json").read_text()))
     expected = next(r for r in fixtures.records() if r.paper_id == "sample:1")
-    assert out.record == expected
+    provenance = {"model", "prompt_version", "schema_version", "grounded_pct", "dropped_ungrounded"}
+    assert out.record.model_dump(exclude=provenance) == expected.model_dump(exclude=provenance)
+    assert out.record.grounded_pct == 100.0
 
 
 def test_resume_skips_finished_work(tmp_path):
@@ -58,7 +62,8 @@ def test_redo_also_redoes_later_stages(tmp_path):
     _run(_ctx(tmp_path))
     provider = _replay()
     s = _run(_ctx(tmp_path, provider, redo={"extract"}))
-    assert provider.calls == 4                          # facets don't depend on extract: still cached
+    # 4 text passes + 4 architecture attempts (no replay answer) + 4 gap cards; facets stay cached
+    assert provider.calls == 12
     assert s["stages"]["parse"]["cached"] == 4 and s["stages"]["facets"]["cached"] == 4
     assert s["stages"]["verify"]["done"] == 4 and s["stages"]["compare"]["status"] == "ok"
 
@@ -143,7 +148,7 @@ def test_redo_facets_only_reruns_facets_and_later(tmp_path):
     _run(_ctx(tmp_path))
     provider = _replay()
     s = _run(_ctx(tmp_path, provider, redo={"facets"}))
-    assert provider.calls == 4
+    assert provider.calls == 8                          # 4 facets + 4 gap cards (later stages redone)
     assert s["stages"]["extract"]["cached"] == 4 and s["stages"]["facets"]["done"] == 4
     assert orchestrator.expand_redo({"schema"}) >= {"facets", "extract"}
 
