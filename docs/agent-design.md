@@ -64,8 +64,9 @@ Green = code only · blue = LLM · orange = code + LLM.
 | # | Stage | Kind | Input → output | Owner | Status |
 |---|-------|------|----------------|-------|--------|
 | ① | Parse | code | PDF → `ParsedPaper` | A | planned (`app/parse/`) |
-| ② | Schema agent | LLM, once per topic | abstracts → topic schema (axes + allowed values) | **C** | **built** (`app/schema_agent.py`); facet extraction per paper still to do |
+| ② | Schema agent | LLM, once per topic | abstracts → topic schema (axes + allowed values) | **C** | **built** (`app/schema_agent.py`) |
 | ③ | Extractor | LLM, per paper | `ParsedPaper` + schema → `PaperRecord` + facets + `ArchitectureGraph` | B | planned (`app/extract/`) |
+| ③b | Facet extraction | LLM, per paper | `ParsedPaper` + schema → `PaperFacets` (checked: allowed values, numbers, quotes) | **C** | **built** (`app/facet_extract.py`) |
 | ④ | Verifier | code + LLM | record → record with weak items dropped or flagged | **C** (code part: B's `quote_check.py`) | **LLM part new** |
 | ⑤ | Normalizer | embeddings + LLM | all records → canonical names + alias log | A | planned (`app/normalize/`) |
 | ⑥ | Comparator | code | records → `CoverageCell`s, extra matrices | B | exists (`coverage.py`), add facets |
@@ -97,6 +98,17 @@ is the run whose numbers go in the report. Models per role live in `app.config.M
 
 Each run folder records its tier and models in `run.json`. Reusing a folder with other models is
 refused, so Haiku and Sonnet outputs never mix in one run.
+
+### Facet extraction checks
+
+One call per paper fills the schema's facets from the paper's abstract, introduction, method,
+experiments, results and conclusion (related work and appendices are skipped). Code keeps a value
+only if the facet is in the schema, a category value is one of its allowed values, a number value
+contains a number (`32K` → 32768 tokens), and the quote is in the paper text; a single-valued
+facet keeps its first value. Every drop is logged with its reason in `facets/<paper>.json`.
+`facet_matrix(papers, row, col, schema)` lists every pair of allowed values with the papers that
+studied it, so pairs nobody studied are empty cells. Redoing `extract` does not redo facets
+(they don't read the extraction); redoing `schema` does.
 
 ### Schema agent checks
 

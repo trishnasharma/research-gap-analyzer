@@ -1,0 +1,35 @@
+{
+  "_note": "Synthetic sample of what facet extraction (app/facet_extract.py) returns for the 4 fixture papers, keyed by paper id, using the facets in topic_schema_kv.json. Quotes come from the fixture papers. Replayed by ReplayProvider in --fixtures runs and tests. Not real model output.",
+  "by_paper": {
+    "sample:1": {"facets": [
+      {"name": "technique_family", "items": [{"value": "eviction", "evidence": {"quote": "We evaluate H2O as our main method.", "section": "method"}}]},
+      {"name": "granularity", "items": [{"value": "token", "evidence": {"quote": "We evaluate H2O as our main method.", "section": "method"}}]},
+      {"name": "max_context_tested", "items": [{"value": "32K", "evidence": {"quote": "Our experiments only go up to 32K tokens.", "section": "limitations"}}]},
+      {"name": "inference_phase", "items": [{"value": "decode", "evidence": {"quote": "We evaluate H2O as our main method.", "section": "method"}}]},
+      {"name": "training_free", "items": []}
+    ]},
+    "sample:2": {"facets": [
+      {"name": "technique_family", "items": [{"value": "sliding_window_sink", "evidence": {"quote": "We evaluate StreamingLLM as our main method.", "section": "method"}}]},
+      {"name": "granularity", "items": [{"value": "token", "evidence": {"quote": "We evaluate StreamingLLM as our main method.", "section": "method"}}]},
+      {"name": "max_context_tested", "items": [{"value": "32768", "evidence": {"quote": "Our experiments only go up to 32K tokens.", "section": "limitations"}}]},
+      {"name": "inference_phase", "items": [{"value": "decode", "evidence": {"quote": "We evaluate StreamingLLM as our main method.", "section": "method"}}]},
+      {"name": "training_free", "items": []}
+    ]},
+    "sample:3": {"facets": [
+      {"name": "technique_family", "items": [{"value": "quantization", "evidence": {"quote": "We evaluate KV quantization as our main method.", "section": "method"}}]},
+      {"name": "granularity", "items": [{"value": "channel", "evidence": {"quote": "We evaluate KV quantization as our main method.", "section": "method"}}]},
+      {"name": "max_context_tested", "items": [{"value": "32K", "evidence": {"quote": "Our experiments only go up to 32K tokens.", "section": "limitations"}}]},
+      {"name": "inference_phase", "items": [{"value": "prefill", "evidence": {"quote": "We evaluate KV quantization as our main method.", "section": "method"}}]},
+      {"name": "training_free", "items": []}
+    ]},
+    "sample:4": {"facets": [
+      {"name": "technique_family", "items": [
+        {"value": "eviction", "evidence": {"quote": "We evaluate H2O as our main method.", "section": "method"}},
+        {"value": "quantization", "evidence": {"quote": "We evaluate KV quantization as our main method.", "section": "method"}}]},
+      {"name": "granularity", "items": [{"value": "token", "evidence": {"quote": "We evaluate H2O as our main method.", "section": "method"}}]},
+      {"name": "max_context_tested", "items": [{"value": "32K", "evidence": {"quote": "Our experiments only go up to 32K tokens.", "section": "limitations"}}]},
+      {"name": "inference_phase", "items": [{"value": "decode", "evidence": {"quote": "We evaluate H2O as our main method.", "section": "method"}}]},
+      {"name": "training_free", "items": []}
+    ]}
+  }
+}

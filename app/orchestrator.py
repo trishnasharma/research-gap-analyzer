@@ -1,11 +1,12 @@
 """Autonomous pipeline orchestrator (owner: Person C). Design: docs/agent-design.md.
 
-Runs the nine stages in order with no human step:
+Runs the stages in order with no human step:
 
     1 parse       per paper  load ParsedPaper (A's `python -m app.ingest.run` writes data/parsed/)
-    2 schema      once       topic schema agent                      [placeholder until C17]
+    2 schema      once       topic schema agent (app/schema_agent.py)
     3 extract     per paper  text pass + architecture pass (B)
     4 verify      per paper  drop items whose quote is not in the paper [LLM check: C18]
+    3b facets     per paper  fill the schema's facets, checked (app/facet_extract.py)
     5 normalize   once       canonical names (A's synonym table)
     6 compare     once       coverage matrix (B)
     7 gap_check   once       re-search empty cells (A)                needs --search (network)
@@ -41,12 +42,13 @@ from app.analyze import coverage
 from app.extract import arch_pass, text_pass
 from app.extract.quote_check import is_grounded
 from app.providers.base import LLMProvider, LLMResult, T
+from app.facet_extract import PaperFacets, coverage_by_facet, extract_facets
 from app.schema_agent import TopicSchema, propose_schema
 from app.schemas import ArchitectureGraph, CoverageCell, GapCard, Item, ParsedPaper, PaperRecord
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS_DIR = ROOT / "data" / "runs"
-STAGES = ["parse", "schema", "extract", "verify", "normalize", "compare", "gap_check", "synthesize", "judge"]
+STAGES = ["parse", "schema", "extract", "verify", "facets", "normalize", "compare", "gap_check", "synthesize", "judge"]
 ITEM_FIELDS = ["methods", "datasets", "tasks", "metrics", "results", "limitations", "future_work"]
 
 # USD per 1M tokens (input, output), from docs/architecture.md (checked 2026-11-20). Re-check before reporting.
@@ -131,7 +133,8 @@ class RunContext:
 
 
 # Which model role each LLM-calling stage uses (models per role: app.config.MODEL_TIERS).
-ROLE_OF = {"schema": "schema", "extract": "extract", "extract_arch": "extract", "verify": "verify",
+ROLE_OF = {"schema": "schema", "extract": "extract", "extract_arch": "extract", "facets": "extract",
+           "verify": "verify",
            "synthesize": "synthesize", "judge": "judge"}
 
 
@@ -324,12 +327,20 @@ def stage_judge(ctx: RunContext, cards: list[GapCard]) -> list[GapCard]:
 
 # ---------- the run ----------
 
+NOT_FEEDING_FACETS = {"extract", "verify"}
+
+
 def expand_redo(stages: set[str]) -> set[str]:
     """Redoing a stage makes every later stage stale too."""
     if not stages:
         return set()
     first = min(STAGES.index(s) for s in stages)
-    return set(STAGES[first:])
+    out = set(STAGES[first:])
+    # facets read the parsed paper and the schema, not the extraction: redoing extract/verify
+    # alone does not make them stale (and redoing them would cost money for nothing).
+    if STAGES[first] in NOT_FEEDING_FACETS and "facets" not in stages:
+        out.discard("facets")
+    return out
 
 
 async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
@@ -350,6 +361,14 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
                                extracted, VerifiedPaper)
     records = [verified[pid].record for pid in sorted(verified)]
 
+    # 3b facets: fill the schema agent's axes per paper (checked against schema and text)
+    if schema and schema.facets:
+        facets = await per_paper(ctx, "facets", lambda p, pid: extract_facets(p, schema, ctx.metered("facets", pid)),
+                                 papers, PaperFacets)
+    else:
+        facets = {}
+        ctx.status["facets"] = {"status": "skipped", "reason": "no topic schema"}
+
     # 5-9 across papers
     to_records = lambda d: [PaperRecord(**r) for r in d]
     to_cells = lambda d: [CoverageCell(**c) for c in d]
@@ -368,6 +387,8 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
         "papers_in": len(parsed), "records_out": len(records), "cells": len(cells),
         "empty_cells": sum(1 for c in cells if not c.paper_ids), "gap_cards": len(cards),
         "facets": [f.name for f in schema.facets] if schema else [],
+        "facet_coverage": coverage_by_facet(list(facets.values())),
+        "facet_items_dropped": sum(len(f.dropped) for f in facets.values()),
         "grounded_pct": round(100 * kept / (kept + drops), 1) if kept + drops else None,
         "items_dropped": drops, "stages": {s: ctx.status.get(s, {}) for s in STAGES},
         "tier": ctx.tier, "models": ctx.models, "usage": ctx.usage.totals(),
@@ -408,6 +429,9 @@ def print_summary(s: dict) -> None:
     print(f"Papers {s['papers_in']} -> records {s['records_out']}; cells {s['cells']} "
           f"({s['empty_cells']} empty); gap cards {s['gap_cards']}")
     print(f"Schema facets: {', '.join(s['facets']) or '-'}")
+    if s.get("facet_coverage"):
+        print("Facet coverage: " + ", ".join(f"{k} {v:.0%}" for k, v in s["facet_coverage"].items())
+              + f" ({s['facet_items_dropped']} facet values dropped by checks)")
     print(f"Grounded quotes: {s['grounded_pct']}% ({s['items_dropped']} items dropped)")
     u = s["usage"]
     print(f"LLM calls {u['calls']}, tokens in/out {u['input_tokens']}/{u['output_tokens']}, est. cost ${u['cost_usd']}")
@@ -438,7 +462,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         from app import fixtures
         from app.providers.replay_provider import ReplayProvider
         parsed = fixture_papers()
-        provider = ReplayProvider(fixtures.records(), canned={"ProposedSchema": fixtures.topic_schema_kv()})
+        provider = ReplayProvider(fixtures.records(), canned={"ProposedSchema": fixtures.topic_schema_kv(),
+                                                              "FacetExtraction": fixtures.paper_facets_kv()})
         models = {role: "replay" for role in models}
         providers = {role: provider for role in models}
     else:

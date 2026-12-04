@@ -37,7 +37,15 @@ class ReplayProvider:
     def extract(self, system: str, user: str, schema: type[T]) -> tuple[T, LLMResult]:
         self.calls += 1
         if schema.__name__ in self.canned:
-            out = schema(**self.canned[schema.__name__])
+            answer = self.canned[schema.__name__]
+            if "by_paper" in answer:               # one answer per paper, picked by the id in the prompt
+                pid = next((p for p in answer["by_paper"] if f"Paper id: {p}\n" in user), None)
+                if pid is None:
+                    raise LookupError(f"no canned {schema.__name__} for this paper")
+                if pid in self.fail_on:
+                    raise RuntimeError(f"simulated provider failure for {pid}")
+                answer = answer["by_paper"][pid]
+            out = schema(**{k: v for k, v in answer.items() if not k.startswith("_")})
             return out, self._usage(user, out)
         if schema is not PaperExtraction:
             raise NotImplementedError(f"ReplayProvider has no fixture for {schema.__name__}")

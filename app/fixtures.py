@@ -40,3 +40,8 @@ def hf_configs() -> dict:
 def topic_schema_kv() -> dict:
     """Sample schema-agent answer for the 4 fixture papers (replayed offline; see _note)."""
     return _load("topic_schema_kv.json")
+
+
+def paper_facets_kv() -> dict:
+    """Synthetic facet answers per fixture paper ({"by_paper": {id: FacetExtraction}})."""
+    return _load("paper_facets_kv.json")
