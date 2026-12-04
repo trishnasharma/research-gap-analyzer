@@ -119,3 +119,18 @@ def test_run_eval_end_to_end(tmp_path, capsys):
 def test_run_eval_default_checks_fixture_architectures(capsys):
     assert run_eval.main([]) == 0
     assert "100% of checked numbers match" in capsys.readouterr().out
+
+
+def test_check_quotes_against_parsed_text(tmp_path):
+    import json
+    from evals.run_eval import check_quotes
+    (tmp_path / "arxiv_1.json").write_text(json.dumps(
+        {"paper_id": "arxiv:1", "sections": {"experiments": "We report results on LongBench."}}))
+    gold = {"paper_id": "arxiv:1", "datasets": [
+        {"value": "LongBench", "evidence": {"quote": "We report results on LongBench.", "section": "experiments"}},
+        {"value": "PG-19", "evidence": {"quote": "We report results on PG-19.", "section": "Empirical Evaluation"}},
+        {"value": "COPA", "evidence": {"quote": "", "section": "experiments"}, "needs_review": True}]}
+    problems = check_quotes(gold, tmp_path)
+    assert problems == ["datasets 'PG-19': section 'Empirical Evaluation' is not a canonical name",
+                        "datasets 'PG-19': quote not found in the paper text"]
+    assert "quotes not checked" in check_quotes({"paper_id": "arxiv:2"}, tmp_path)[0]

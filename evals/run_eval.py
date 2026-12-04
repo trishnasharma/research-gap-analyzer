@@ -65,6 +65,30 @@ def needs_review_count(gold: dict) -> tuple[int, int]:
     return flagged, total
 
 
+SECTIONS = {"abstract", "introduction", "related_work", "method", "experiments", "results",
+            "limitations", "conclusion", "appendix", "table", "figure"}
+PARSED_DIR = ROOT / "data" / "parsed"
+
+
+def check_quotes(gold: dict, parsed_dir: Path = PARSED_DIR) -> list[str]:
+    """Problems with a golden file's evidence: quotes not found in the parsed paper text
+    (same check as the pipeline) and section names that aren't the canonical ones."""
+    from app.extract.quote_check import is_grounded
+    path = parsed_dir / f"{gold['paper_id'].replace(':', '_')}.json"
+    text = "\n\n".join(_read(path)["sections"].values()) if path.exists() else None
+    problems = [] if text else [f"no parsed text at {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}: quotes not checked"]
+    for field in metrics.FIELDS:
+        raw = gold.get(field)
+        for it in raw if isinstance(raw, list) else ([raw] if raw else []):
+            ev = it.get("evidence", {})
+            quote, section = ev.get("quote", ""), ev.get("section", "")
+            if section and section not in SECTIONS:
+                problems.append(f"{field} '{it['value']}': section '{section}' is not a canonical name")
+            if quote and text and not is_grounded(quote, text):
+                problems.append(f"{field} '{it['value']}': quote not found in the paper text")
+    return problems
+
+
 def evaluate(preds: dict[str, PaperRecord], golden: dict[str, dict], fuzzy=None,
              threshold: float = metrics.FUZZY_THRESHOLD, skip_needs_review: bool = False):
     """Returns (aggregated counts per field, golden ids with no prediction)."""
@@ -119,6 +143,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  ! {pid}: {flagged}/{total} items still need_review")
     if args.check_golden:
         print("All golden files load as PaperRecord.")
+        bad = 0
+        for pid, gold in golden.items():
+            problems = check_quotes(gold)
+            bad += len(problems)
+            for msg in problems:
+                print(f"  x {pid}: {msg}")
+        print("Quotes and sections: " + ("all OK" if not bad else f"{bad} problem(s)"))
         return 0
 
     if args.pred:
