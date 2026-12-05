@@ -45,7 +45,7 @@
   ],
   "metrics": [
     {"value": "accuracy", "evidence": {"quote": "We demonstrate that H₂O can reduce KV cache memory footprint by 5-10× while achieving comparable accuracy on a majority of tasks.", "section": "experiments"}},
-    {"value": "ROUGE", "evidence": {"quote": "The y-axis of the following subplots is explicitly labeled “ROUGE-2", "section": "experiments"}},
+    {"value": "ROUGE", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
     {"value": "throughput (tokens/s)", "evidence": {"quote": "The evaluation metric is generation throughput, which is the number of generated tokens / (prompt time + decoding time).", "section": "experiments"}},
     {"value": "latency", "evidence": {"quote": "With the same batch size, H₂O can reduce the latency by 1.1 − 1.9× compared to FlexGen.", "section": "experiments"}}
   ],
