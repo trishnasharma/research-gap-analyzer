@@ -65,9 +65,28 @@ def build_prompt(topic: str, abstracts: dict[str, str], max_chars: int = MAX_ABS
     return "\n".join(parts)
 
 
+def resolve_ids(cited: list[str], paper_ids: set[str]) -> list[str]:
+    """Map ids the model wrote to the input's ids: exact match, or the same id with/without the source
+    prefix ("2306.14048" -> "arxiv:2306.14048") when exactly one input id matches. Unknown ids are kept as
+    they are, so the caller can report them."""
+    by_bare: dict[str, list[str]] = {}
+    for pid in paper_ids:
+        by_bare.setdefault(pid.split(":", 1)[-1].strip().lower(), []).append(pid)
+    out = []
+    for c in cited:
+        c = c.strip().strip("[]")
+        matches = [c] if c in paper_ids else by_bare.get(c.split(":", 1)[-1].strip().lower(), [])
+        out.append(matches[0] if len(matches) == 1 else c)
+    return out
+
+
 def validate(proposed: list[FacetSpec], paper_ids: set[str]) -> tuple[list[FacetSpec], list[str]]:
     """Keep only facets the input supports. Returns (facets, notes on what was dropped or fixed)."""
     kept, notes, seen = [], [], set()
+    proposed = [f.model_copy(update={
+        "paper_ids": resolve_ids(f.paper_ids, paper_ids),
+        "allowed_values": [v.model_copy(update={"paper_ids": resolve_ids(v.paper_ids, paper_ids)})
+                           for v in f.allowed_values]}) for f in proposed]
     for f in proposed:
         name = _snake(f.name)
         if name in RESERVED:

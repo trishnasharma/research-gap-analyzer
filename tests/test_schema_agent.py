@@ -90,3 +90,10 @@ def test_schema_recall_against_hand_written_kv_fields(tmp_path, capsys):
     path.write_text(json.dumps({"output": schema.model_dump()}), encoding="utf-8")
     assert schema_eval.main([str(path)]) == 0
     assert "5/7" in capsys.readouterr().out
+
+
+def test_ids_without_source_prefix_are_resolved():
+    from app.schema_agent import resolve_ids
+    ids = {"arxiv:2306.14048", "arxiv:2309.17453", "doi:10.1/x"}
+    assert resolve_ids(["2306.14048", "arxiv:2309.17453", "[2309.17453]", "10.1/x", "9999.0"], ids) == \
+        ["arxiv:2306.14048", "arxiv:2309.17453", "arxiv:2309.17453", "doi:10.1/x", "9999.0"]

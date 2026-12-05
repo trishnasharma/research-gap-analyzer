@@ -88,26 +88,46 @@ def test_anthropic_provider_cost_retry_and_effort_fallback(monkeypatch):
     calls = []
 
     class Msgs:
-        def parse(self, **kw):
+        def create(self, **kw):
             calls.append(kw)
             assert "extra_body" not in kw          # extra_body output_config would drop the schema
-            assert kw["output_format"] is PaperExtraction
-            if "output_config" in kw:
-                assert kw["output_config"] == {"effort": "low"}
+            assert kw["output_config"]["format"]["type"] == "json_schema"
+            if "effort" in kw["output_config"]:
+                assert kw["output_config"]["effort"] == "low"
                 raise anthropic.BadRequestError("no effort", response=types.SimpleNamespace(
                     status_code=400, headers={}, request=None), body=None)
             return types.SimpleNamespace(stop_reason="end_turn", stop_details=None,
-                                         parsed_output=PaperExtraction(),
+                                         content=[types.SimpleNamespace(type="text", text=PaperExtraction().model_dump_json())],
                                          usage=types.SimpleNamespace(input_tokens=1000, output_tokens=500))
     p = AnthropicProvider("test-model")
     p.client = types.SimpleNamespace(messages=Msgs())
     register_price("test-model", 3.0, 15.0)
     out, res = p.extract("s", "u", PaperExtraction, effort="low", images=[b"png"])
     assert isinstance(out, PaperExtraction) and res.cost_usd == pytest.approx(0.0105)
-    assert len(calls) == 2 and "output_config" in calls[0] and "output_config" not in calls[-1]
+    assert len(calls) == 2 and "effort" not in calls[-1]["output_config"]      # retried without effort, schema kept
     assert calls[-1]["messages"][0]["content"][0]["type"] == "image"
     with pytest.raises(ValueError):
         p.extract("s", "u", PaperExtraction, effort="max")
+
+
+def test_json_format_makes_every_field_required():
+    """The API rejects schemas with many optional fields ("Schema is too complex"); the provider sends a copy
+    where every property is required (empty ones are nullable or lists)."""
+    from app.providers.anthropic_provider import json_format
+
+    def objects(node):
+        if isinstance(node, dict):
+            if node.get("type") == "object" and "properties" in node:
+                yield node
+            for v in node.values():
+                yield from objects(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from objects(v)
+    schema = json_format(PaperExtraction)["schema"]
+    objs = list(objects(schema))
+    assert objs and all(set(o["required"]) == set(o["properties"]) for o in objs)
+    assert "kv" in schema["required"]
 
 
 # ---- coverage ----
@@ -232,7 +252,7 @@ def test_limitation_clusters_need_two_papers():
 
 
 def test_sdk_keeps_schema_when_effort_is_set():
-    """The real SDK merges output_format into output_config, so effort and the JSON schema both reach the API."""
+    """Through the real SDK: effort and the JSON schema both reach the API in output_config."""
     import httpx2 as httpx
     sent = {}
 
