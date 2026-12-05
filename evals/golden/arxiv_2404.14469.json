@@ -9,11 +9,11 @@
     "role": "labeled by all three (inter-annotator agreement)",
     "status": "reviewed",
     "notes": [
-      "Drafted by Claude from the parsed paper text (every quote machine-checked with quote_check), then reviewed by Person A against the PDF on 2026-12-05. Items that still carry needs_review are the ones the draft was unsure about; they were left flagged.",
+      "Drafted by Claude from the parsed paper text (every quote machine-checked with quote_check), then reviewed by Person A against the PDF on 2026-12-05.",
       "Base models in the experiments: LWM-Text-Chat-1M, LongChat-7b-v1.5-32k, Mistral-7B-Instruct-v0.2, Mixtral-8x7B-Instruct-v0.1, Command-R (35B). Longest context tested: 380K tokens (Needle-in-a-Haystack on LWM-Text-Chat-1M).",
       "LongBench is labeled as the suite: Table 1 reports the 16 sub-datasets, but their names are not in the parsed text (table header lost).",
-      "needs_review items: QMSum, Openreview, SPACE and Ultrachat are used for the attention-pattern analysis in the method section, not for the evaluation; NarrativeQA is named for Command-R but no result is shown; the Cohere benchmark is internal and unnamed.",
-      "architecture: base model is Mistral-7B-Instruct-v0.2 (one of the four LongBench models and the ablation model; the others are in the note above). Model numbers come from evals/hf_configs.json, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set."
+      "architecture: base model is Mistral-7B-Instruct-v0.2 (one of the four LongBench models and the ablation model; the others are in the note above). Model numbers come from evals/hf_configs.json, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set.",
+      "Adjudication by Person A (2026-12-05): QMSum, Openreview, SPACE and Ultrachat are kept (the analysis figures report results on them); the Cohere internal benchmark is kept (Table 3); NarrativeQA was removed (named only, no result shown)."
     ]
   },
   "paper_id": "arxiv:2404.14469",
@@ -99,52 +99,39 @@
       }
     },
     {
-      "value": "NarrativeQA",
-      "evidence": {
-        "quote": "We extensively test Command-R on NarrativeQA and a modified version of the Needle-in-a-Haystack where it achieves promising results.",
-        "section": "experiments"
-      },
-      "needs_review": true
-    },
-    {
       "value": "Cohere internal RAG citation benchmark",
       "evidence": {
         "quote": "We evaluate on an internal benchmarks from Cohere.",
         "section": "experiments"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "QMSum",
       "evidence": {
         "quote": "we analyze its hit rate on multiple long documents QA datasets including QMSum [12], a query-based multi-domain meeting summarization; Openreview [13], a collection of papers from openreview.net; SPACE [14], an extractive opinion summarization in quantized transformer spaces.",
         "section": "method"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "Openreview",
       "evidence": {
         "quote": "we analyze its hit rate on multiple long documents QA datasets including QMSum [12], a query-based multi-domain meeting summarization; Openreview [13], a collection of papers from openreview.net; SPACE [14], an extractive opinion summarization in quantized transformer spaces.",
         "section": "method"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "SPACE",
       "evidence": {
         "quote": "we analyze its hit rate on multiple long documents QA datasets including QMSum [12], a query-based multi-domain meeting summarization; Openreview [13], a collection of papers from openreview.net; SPACE [14], an extractive opinion summarization in quantized transformer spaces.",
         "section": "method"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "Ultrachat",
       "evidence": {
         "quote": "Our analysis utilizes samples from Ultrachat [11], a multi-turns, high-quality instruction dataset consisting of 1.4 million dialogues.",
         "section": "method"
-      },
-      "needs_review": true
+      }
     }
   ],
   "tasks": [

@@ -9,11 +9,11 @@
     "role": "tuning set",
     "status": "reviewed",
     "notes": [
-      "Drafted by Claude from the parsed paper text (every quote machine-checked with quote_check), then reviewed by Person A against the PDF on 2026-12-05. Items that still carry needs_review are the ones the draft was unsure about; they were left flagged.",
+      "Drafted by Claude from the parsed paper text (every quote machine-checked with quote_check), then reviewed by Person A against the PDF on 2026-12-05.",
       "Base models: Phi-3-Mini, Mixtral-8x7B, LLaMA-3-8B, LLaMA-3-70B, LLaMA-2-7B, LLaMA-2-7B-Chat, LLaMA-2-13B-Chat, Mistral-7B, Mistral-7B-Instruct. The parsed text does not state a maximum context length.",
       "LongBench sub-tasks are labeled one by one from the header of Table 1 (LCC, RepoBench-P, PR-en, TREC, 2wikimqa, GovReport, MQA-zh); the quote is the table caption. The appendix H2O table reports more LongBench sub-tasks; they are not added here.",
-      "needs_review items: the eight lm-eval-harness tasks (COPA ... CNN/Daily Mail) are named in the setup, but the main text only shows results for GSM8K, COQA and TruthfulQA (check Appendix F in the PDF); ShareGPT is used to synthesize the efficiency workload.",
-      "architecture: base model is Llama-2-7B-Chat (first model in the LongBench table; same structure as Llama-2-7B in evals/hf_configs.json). Model numbers come from that file, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set."
+      "architecture: base model is Llama-2-7B-Chat (first model in the LongBench table; same structure as Llama-2-7B in evals/hf_configs.json). Model numbers come from that file, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set.",
+      "Adjudication by Person A (2026-12-05): MathQA, OpenBookQA, PIQA, RTE and WinoGrande are kept (Figure 2c reports them); COPA, XSUM and CNN/Daily Mail were removed (named in the setup, no result found); ShareGPT is kept (results in the abstract and Figure 5)."
     ]
   },
   "paper_id": "arxiv:2405.14366",
@@ -152,72 +152,42 @@
       "evidence": {
         "quote": "We generate synthetic workloads derived from ShareGPT, which include real input and output texts from LLM services.",
         "section": "experiments"
-      },
-      "needs_review": true
-    },
-    {
-      "value": "COPA",
-      "evidence": {
-        "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
-        "section": "experiments"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "MathQA",
       "evidence": {
         "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
         "section": "experiments"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "OpenBookQA",
       "evidence": {
         "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
         "section": "experiments"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "PIQA",
       "evidence": {
         "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
         "section": "experiments"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "RTE",
       "evidence": {
         "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
         "section": "experiments"
-      },
-      "needs_review": true
+      }
     },
     {
       "value": "WinoGrande",
       "evidence": {
         "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
         "section": "experiments"
-      },
-      "needs_review": true
-    },
-    {
-      "value": "XSUM",
-      "evidence": {
-        "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
-        "section": "experiments"
-      },
-      "needs_review": true
-    },
-    {
-      "value": "CNN/Daily Mail",
-      "evidence": {
-        "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
-        "section": "experiments"
-      },
-      "needs_review": true
+      }
     }
   ],
   "tasks": [
@@ -233,8 +203,7 @@
       "evidence": {
         "quote": "question answering and generation datasets [24, 25, 26, 27, 28, 29, 30, 31] using the lm-eval-harness [32]",
         "section": "introduction"
-      },
-      "needs_review": true
+      }
     }
   ],
   "metrics": [
