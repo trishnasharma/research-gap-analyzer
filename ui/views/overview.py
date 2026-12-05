@@ -6,9 +6,10 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from ui.run_data import RunData, evidence_for, matrix_title
+from ui.run_data import RunData, evidence_for, matrix_title, total_cost
 
 
+TOP_ROWS = 12          # coverage rows shown before "Show all rows"
 CONTEXT_BUCKETS = ["<=4k", "4k-16k", "16k-64k", "64k-256k", ">256k"]   # app.analyze.coverage.bucket_context
 
 
@@ -25,12 +26,31 @@ def _fmt(v, pattern="{}", missing="—"):
 
 def kpi_row(data: RunData) -> None:
     k = data.kpis
-    cols = st.columns(5)
+    cols = st.columns(4)
     cols[0].metric("papers", _fmt(k.get("papers")))
     cols[1].metric("quotes grounded", _fmt(k.get("grounded_pct"), "{:.0f}%"))
     cols[2].metric("gap cards", _fmt(k.get("gap_cards")))
-    cols[3].metric("run cost", _fmt(k.get("cost_usd"), "${:.2f}"))
-    cols[4].metric("human steps", _fmt(k.get("human_steps")))
+    cols[3].metric("run cost", _fmt(k.get("cost_usd"), "${:.2f}"), help="Total of the cost column in the Run log tab")
+
+
+def top_rows(cells, limit: int = TOP_ROWS) -> list[str]:
+    """Matrix rows ordered by how many papers they cover (most first), at most `limit`."""
+    papers: dict[str, set] = {}
+    for c in cells:
+        papers.setdefault(c.method, set()).update(c.paper_ids)
+    ranked = sorted(papers, key=lambda r: -len(papers[r]))     # stable: ties keep matrix order
+    return ranked[:limit]
+
+
+def with_total(run_log: list[dict]) -> pd.DataFrame:
+    """The run log with a final 'total' row summing seconds and cost."""
+    df = pd.DataFrame(run_log)
+    total = {"stage": "total", "status": "", "detail": ""}
+    if "seconds" in df:
+        total["seconds"] = round(pd.to_numeric(df["seconds"], errors="coerce").sum(), 1)
+    if "cost_usd" in df:
+        total["cost_usd"] = total_cost(run_log)
+    return pd.concat([df, pd.DataFrame([total])], ignore_index=True)
 
 
 def card_view(card, judge_row=None) -> None:
@@ -60,13 +80,17 @@ def coverage_panel(data: RunData) -> None:
         else:
             df = pd.DataFrame([{"row": c.method, "col": c.dataset, "papers": len(c.paper_ids)} for c in cells])
             cols = order_columns(list(dict.fromkeys(c.dataset for c in cells)))
-            rows = list(dict.fromkeys(c.method for c in cells))
+            all_rows = list(dict.fromkeys(c.method for c in cells))
+            show_all = len(all_rows) <= TOP_ROWS or st.checkbox(
+                f"Show all {len(all_rows)} rows", key=f"ov_all_{data.label}_{name}")
+            rows = all_rows if show_all else top_rows(cells)
             m = df.pivot(index="row", columns="col", values="papers").reindex(index=rows, columns=cols)
             fig = px.imshow(m, text_auto=True, color_continuous_scale="Blues", aspect="auto")
             fig.update_layout(xaxis_title=None, yaxis_title=None, coloraxis_showscale=False,
                               margin=dict(l=0, r=0, t=10, b=0), height=80 + 45 * len(m))
             st.plotly_chart(fig, use_container_width=True)
-            st.caption("0 = empty cell: a candidate gap, not a confirmed one until verified.")
+            note = "" if show_all else f"Showing the {len(rows)} rows used by the most papers. "
+            st.caption(note + "0 = empty cell: a candidate gap, not a confirmed one until verified.")
             c1, c2 = st.columns(2)
             row = c1.selectbox("Row", list(m.index), key=f"ov_row_{data.label}_{name}")
             col = c2.selectbox("Column", cols, key=f"ov_col_{data.label}_{name}")
@@ -115,6 +139,8 @@ def run_log_panel(data: RunData) -> None:
         if i.get("models"):
             st.caption("Models: " + ", ".join(f"{r} = {m}" for r, m in i["models"].items()))
     if data.run_log:
-        st.dataframe(pd.DataFrame(data.run_log), hide_index=True, use_container_width=True)
+        table = with_total(data.run_log)
+        st.dataframe(table, hide_index=True, use_container_width=True,
+                     height=36 * (len(table) + 1) + 3)          # tall enough that the total row shows
     else:
         st.info("No run log.")

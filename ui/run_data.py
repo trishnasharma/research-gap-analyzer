@@ -25,7 +25,7 @@ RUNS_DIR = ROOT / "data" / "runs"
 class RunData:
     label: str
     is_dummy: bool
-    kpis: dict                                   # papers, grounded_pct, gap_cards, cost_usd, human_steps
+    kpis: dict                                   # papers, grounded_pct, gap_cards, cost_usd (= total_cost(run_log))
     matrices: dict[str, list[CoverageCell]]
     cards: list[GapCard]
     records: list[PaperRecord] = field(default_factory=list)
@@ -41,9 +41,16 @@ def _cells(rows: list[dict]) -> list[CoverageCell]:
     return [CoverageCell(**c) for c in rows]
 
 
+def total_cost(run_log: list[dict]) -> Optional[float]:
+    """Sum of the run log's cost_usd column; None if no row has a cost."""
+    costs = [r["cost_usd"] for r in run_log if r.get("cost_usd") is not None]
+    return round(sum(costs), 4) if costs else None
+
+
 def load_demo(path: Path = DEMO) -> RunData:
     d = json.loads(path.read_text(encoding="utf-8"))
-    return RunData(label="Dummy data (not a real run)", is_dummy=True, kpis=d["kpis"],
+    kpis = {**d["kpis"], "cost_usd": total_cost(d["run_log"])}
+    return RunData(label="Dummy data (not a real run)", is_dummy=True, kpis=kpis,
                    matrices={k: _cells(v) for k, v in d["matrices"].items()},
                    cards=[GapCard(**c) for c in d["gap_cards"]], judge_report=d.get("judge_report", []),
                    results=d["results"], run_log=d["run_log"], baseline=d.get("baseline", []),
@@ -97,22 +104,28 @@ def load_run(run_dir: Path) -> RunData:
     cards_out = _output(run_dir, "judge")
     if cards_out is None:
         cards_out = _output(run_dir, "synthesize") or []
-    costs = _stage_costs(run_dir)
-    log = []
+    costs = _stage_costs(run_dir)              # every call in usage.jsonl, across all invocations
+    log, matched = [], set()
     for stage, st in s.get("stages", {}).items():
         detail = ", ".join(f"{k} {v}" for k, v in st.items() if k in ("done", "cached", "failed") and v)
         if st.get("reason"):
             detail = st["reason"]
         roles = [r for r in costs if r == stage or r.startswith(stage + "_")]
+        matched.update(roles)
         log.append({"stage": stage, "status": st.get("status", "-"), "detail": detail,
                     "seconds": st.get("seconds"), "cost_usd": round(sum(costs[r] for r in roles), 4)})
+    other = [r for r in costs if r not in matched]
+    if other:                                  # calls logged under a role that isn't a stage (e.g. evals)
+        log.append({"stage": "other", "status": "-", "detail": ", ".join(other), "seconds": None,
+                    "cost_usd": round(sum(costs[r] for r in other), 4)})
 
     evals = _read(run_dir / "evals.json") or {}          # written by the eval scripts, if they ran
     results = evals.get("results", [])
     return RunData(
         label=run_dir.name, is_dummy=False,
         kpis={"papers": s.get("papers_in", len(records)), "grounded_pct": s.get("grounded_pct"),
-              "gap_cards": len(cards_out), "cost_usd": usage.get("cost_usd"), "human_steps": 0},
+              "gap_cards": len(cards_out),
+              "cost_usd": total_cost(log) if costs else usage.get("cost_usd")},
         matrices=matrices, cards=[GapCard(**c) for c in cards_out], records=records, graphs=graphs,
         judge_report=_read(run_dir / "judge_report.json") or [], results=results, run_log=log,
         baseline=_output(run_dir, "baseline") or [],
