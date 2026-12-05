@@ -167,16 +167,19 @@ Goal: papers in → comparisons + gap cards out, no human in the loop while it r
 
 **Golden set to hand-label** (cross-check the arXiv ids against A's `data/seed_ids.txt`; swap in a seed paper of the same family if one is missing):
 
-| Paper | arXiv | Family | Use |
-|-------|-------|--------|-----|
-| H2O | 2306.14048 | eviction (token, decode) | dev (draft exists, needs checking) |
-| StreamingLLM | 2309.17453 | attention sink + window | dev |
-| SnapKV | 2404.14469 | eviction (prefill) | dev, **labeled by all three** for agreement |
-| PyramidKV | 2406.02069 | eviction, layer-wise budget | dev |
-| KIVI | 2402.02750 | quantization (2-bit) | dev |
-| MiniCache | 2405.14366 | merging across layers | dev |
-| FastGen | 2310.01801 | adaptive / per-head policy | **held out** (never used for prompt tuning) |
-| KVQuant | 2401.18079 | quantization | **held out** |
+| Paper | arXiv | Family | Use | Labeler | Status |
+|-------|-------|--------|-----|---------|--------|
+| H2O | 2306.14048 | eviction (token, decode) | dev | C | ✅ reviewed 12/5 |
+| StreamingLLM | 2309.17453 | attention sink + window | dev | **A** | placeholder |
+| SnapKV | 2404.14469 | eviction (prefill) | dev, **labeled by all three** for agreement | **A** (B, C label it too) | placeholder |
+| PyramidKV | 2406.02069 | eviction, layer-wise budget | dev | **A** | placeholder |
+| KIVI | 2402.02750 | quantization (2-bit) | dev | **A** | placeholder |
+| MiniCache | 2405.14366 | merging across layers | dev | **A** | placeholder |
+| FastGen | 2310.01801 | adaptive / per-head policy | **held out** (never used for prompt tuning) | **A** | placeholder |
+| KVQuant | 2401.18079 | quantization | **held out** | **A** | placeholder |
+
+Placeholder files are in `evals/golden/` (`_meta.status: "placeholder"`, `_meta.assigned_to`). They are not
+scored until the labeler sets `status` to `"reviewed"`; `python -m evals.run_eval --check-golden` lists them.
 
 **Pitfalls:** labeling the golden set after looking at the model's output (label first, it biases you otherwise); too few raters (aim for 5+); results that are too good to be true usually mean the golden set leaked into prompt tuning, so keep the 2 held-out papers out of all prompt work; using the same model as synthesizer and judge (it grades its own work).
 

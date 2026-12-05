@@ -2,57 +2,201 @@
   "_meta": {
     "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
     "arxiv": "2306.14048",
-    "annotator": "draft (Claude Code), to be checked by Person C",
-    "date": "2026-12-02",
+    "annotator": "Person C (drafted by Claude Code, reviewed by hand)",
+    "date": "2026-12-05",
     "paper_version": "not checked",
-    "status": "draft: every item needs_review",
+    "status": "reviewed",
     "notes": [
-      "This draft was written without the paper text open, so every value is marked needs_review and every quote is empty. Before using it as ground truth: open the paper, confirm or fix each value, paste a verbatim quote and its section, then remove needs_review.",
-      "Datasets listed are the HELM / lm-eval-harness tasks the paper is known to report; check the results tables and add any that are missing (e.g. other HELM tasks).",
-      "limitations and future_work are empty because no stated limitation was confirmed; check the conclusion and appendix.",
-      "Base models in the paper: OPT (several sizes), LLaMA and GPT-NeoX. architecture uses LLaMA-7B to match fixtures/arch_graphs_kv.json; check which model the main accuracy table uses. Numbers are from the Hugging Face config, not the paper."
+      "Reviewed by Person C against the arXiv PDF. ROUGE is kept with needs_review: the metric only appears in a figure, so there is no text quote."
     ]
   },
   "paper_id": "arxiv:2306.14048",
   "abstract_only": false,
   "research_question": {
     "value": "Can the KV cache of LLM generative inference be shrunk by keeping only a small set of important (heavy-hitter) tokens plus recent tokens, without losing accuracy?",
-    "evidence": {"quote": "“In this section, our goal is to demonstrate that H₂O, a remarkably simple KV cache eviction policy is capable of enhancing end-to-end throughput and reducing latency in wall-clock while maintaining generation quality across a broad spectrum of domains and tasks.”", "section": "experiments"}
-
+    "evidence": {
+      "quote": "“In this section, our goal is to demonstrate that H₂O, a remarkably simple KV cache eviction policy is capable of enhancing end-to-end throughput and reducing latency in wall-clock while maintaining generation quality across a broad spectrum of domains and tasks.”",
+      "section": "experiments"
+    }
   },
   "methods": [
-    {"value": "H2O", "evidence": {"quote": "Based on these insights, we propose Heavy Hitter Oracle (H2O), a KV cache eviction policy that dynamically retains a balance of recent and H2 tokens. ", "section": "abstract"}},
-    {"value": "Local window", "evidence": {"quote": " we consider the \"Local\" strategy as a baseline method.", "section": "experiments"}},
-    {"value": "Sparse Transformer", "evidence": {"quote": "We can draw similar conclusions comparing H2O with other baselines like Sparse Transformer", "section": "experiments"}},
-    {"value": "Full cache", "evidence": {"quote": "while our H2O can still match the full cache performance with 20% budgets.", "section": "experiments"}},
-    {"value": "FlexGen", "evidence": {"quote": "We implement our KV cache eviction policy in a state-of-the-art inference engine, FlexGen [19], and report the throughput and latency improvements", "section": "experiments"}},
-    {"value": "DeepSpeed Zero-Inference", "evidence": {"quote": "We use DeepSpeed ZeRO-Inference [17], Hugging Face Accelerate [18], and FlexGen [19] as baselines.", "section": "experiments"}},
-    {"value": "Hugging Face Accelerate", "evidence": {"quote": "We use DeepSpeed ZeRO-Inference [17], Hugging Face Accelerate [18], and FlexGen [19] as baselines.", "section": "experiments"}}
+    {
+      "value": "H2O",
+      "evidence": {
+        "quote": "Based on these insights, we propose Heavy Hitter Oracle (H2O), a KV cache eviction policy that dynamically retains a balance of recent and H2 tokens. ",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Local window",
+      "evidence": {
+        "quote": " we consider the \"Local\" strategy as a baseline method.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Sparse Transformer",
+      "evidence": {
+        "quote": "We can draw similar conclusions comparing H2O with other baselines like Sparse Transformer",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Full cache",
+      "evidence": {
+        "quote": "while our H2O can still match the full cache performance with 20% budgets.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "FlexGen",
+      "evidence": {
+        "quote": "We implement our KV cache eviction policy in a state-of-the-art inference engine, FlexGen [19], and report the throughput and latency improvements",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "DeepSpeed Zero-Inference",
+      "evidence": {
+        "quote": "We use DeepSpeed ZeRO-Inference [17], Hugging Face Accelerate [18], and FlexGen [19] as baselines.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Hugging Face Accelerate",
+      "evidence": {
+        "quote": "We use DeepSpeed ZeRO-Inference [17], Hugging Face Accelerate [18], and FlexGen [19] as baselines.",
+        "section": "experiments"
+      }
+    }
   ],
   "datasets": [
-    {"value": "COPA", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]", "section": "experiments"}},
-    {"value": "MathQA", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]", "section": "experiments"}},
-    {"value": "OpenBookQA", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]", "section": "experiments"}},
-    {"value": "PiQA", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]", "section": "experiments"}},
-    {"value": "RTE", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]", "section": "experiments"}},
-    {"value": "Winogrande", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]", "section": "experiments"}},
-    {"value": "XSUM", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]", "section": "experiments"}},
-    {"value": "CNN/Daily Mail", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]", "section": "experiments"}}
+    {
+      "value": "COPA",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "MathQA",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "OpenBookQA",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "PiQA",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "RTE",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Winogrande",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "XSUM",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "CNN/Daily Mail",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49]",
+        "section": "experiments"
+      }
+    }
   ],
   "tasks": [
-    {"value": "commonsense reasoning / question answering", "evidence": {"quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].", "section": "experiments"}},
-    {"value": "summarization", "evidence": {"quote": "Text Summarization Task (XSUM and CNN-DailyMail): Text summarization tasks require models to generate concise summaries of lengthy texts.", "section": "appendix"}}
+    {
+      "value": "commonsense reasoning / question answering",
+      "evidence": {
+        "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "summarization",
+      "evidence": {
+        "quote": "Text Summarization Task (XSUM and CNN-DailyMail): Text summarization tasks require models to generate concise summaries of lengthy texts.",
+        "section": "appendix"
+      }
+    }
   ],
   "metrics": [
-    {"value": "accuracy", "evidence": {"quote": "We demonstrate that H₂O can reduce KV cache memory footprint by 5-10× while achieving comparable accuracy on a majority of tasks.", "section": "experiments"}},
-    {"value": "ROUGE", "evidence": {"quote": "", "section": "experiments"}, "needs_review": true},
-    {"value": "throughput (tokens/s)", "evidence": {"quote": "The evaluation metric is generation throughput, which is the number of generated tokens / (prompt time + decoding time).", "section": "experiments"}},
-    {"value": "latency", "evidence": {"quote": "With the same batch size, H₂O can reduce the latency by 1.1 − 1.9× compared to FlexGen.", "section": "experiments"}}
+    {
+      "value": "accuracy",
+      "evidence": {
+        "quote": "We demonstrate that H₂O can reduce KV cache memory footprint by 5-10× while achieving comparable accuracy on a majority of tasks.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ROUGE",
+      "evidence": {
+        "quote": "",
+        "section": "experiments"
+      },
+      "needs_review": true
+    },
+    {
+      "value": "throughput (tokens/s)",
+      "evidence": {
+        "quote": "The evaluation metric is generation throughput, which is the number of generated tokens / (prompt time + decoding time).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "latency",
+      "evidence": {
+        "quote": "With the same batch size, H₂O can reduce the latency by 1.1 − 1.9× compared to FlexGen.",
+        "section": "experiments"
+      }
+    }
   ],
   "results": [
-    {"value": "with a 20% heavy-hitter budget, accuracy comparable to the full KV cache", "evidence": {"quote": "with less than 20% KV cache budget(i.e., more than 5× memory reduction), H₂O achieves comparable performance as the model with full KV embeddings", "section": "experiments"}},
-    {"value": "up to 29x throughput vs. DeepSpeed Zero-Inference and Hugging Face Accelerate, and up to 3x vs. FlexGen (OPT-6.7B and OPT-30B)", "evidence": {"quote": "Our implementation of H₂O with 20% heavy hitters improves the throughput over three leading inference systems DeepSpeed Zero-Inference, Hugging Face Accelerate, and FlexGen by up to 29×, 29×, and 3× on OPT-6.7B and OPT-30B.", "section": "experiments"}},
-    {"value": "up to 1.9x lower latency at the same batch size", "evidence": {"quote": "With the same batch size, H₂O can reduce the latency by 1.1 − 1.9× compared to FlexGen.", "section": "experiments"}}
+    {
+      "value": "with a 20% heavy-hitter budget, accuracy comparable to the full KV cache",
+      "evidence": {
+        "quote": "with less than 20% KV cache budget(i.e., more than 5× memory reduction), H₂O achieves comparable performance as the model with full KV embeddings",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "up to 29x throughput vs. DeepSpeed Zero-Inference and Hugging Face Accelerate, and up to 3x vs. FlexGen (OPT-6.7B and OPT-30B)",
+      "evidence": {
+        "quote": "Our implementation of H₂O with 20% heavy hitters improves the throughput over three leading inference systems DeepSpeed Zero-Inference, Hugging Face Accelerate, and FlexGen by up to 29×, 29×, and 3× on OPT-6.7B and OPT-30B.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "up to 1.9x lower latency at the same batch size",
+      "evidence": {
+        "quote": "With the same batch size, H₂O can reduce the latency by 1.1 − 1.9× compared to FlexGen.",
+        "section": "experiments"
+      }
+    }
   ],
   "limitations": [],
   "future_work": [],
@@ -60,32 +204,148 @@
     "paper_id": "arxiv:2306.14048",
     "needs_review": true,
     "nodes": [
-      {"id": "emb", "type": "embedding", "params": [{"key": "model", "value": "LLaMA-7B"}, {"key": "hidden_size", "value": "4096"}]},
-      {"id": "attn", "type": "attention", "params": [{"key": "variant", "value": "MHA"}, {"key": "num_heads", "value": "32"}, {"key": "num_kv_heads", "value": "32"}, {"key": "head_dim", "value": "128"}]},
-      {"id": "kv", "type": "kv_cache", "params": [{"key": "dtype", "value": "fp16"}]},
-      {"id": "norm", "type": "norm", "params": [{"key": "variant", "value": "RMSNorm"}]},
-      {"id": "ffn", "type": "ffn", "params": [{"key": "variant", "value": "SwiGLU"}]},
-      {"id": "head", "type": "lm_head", "params": []},
-      {"id": "method", "type": "kv_method", "params": [
-        {"key": "name", "value": "H2O"},
-        {"key": "family", "value": "eviction"},
-        {"key": "granularity", "value": "token"},
-        {"key": "rule", "value": "keep heavy-hitter tokens (accumulated attention) + recent tokens"},
-        {"key": "budget", "value": "20%"},
-        {"key": "phase", "value": "decode"},
-        {"key": "training_free", "value": "yes"}
-      ]}
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-7B"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "MHA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "32"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "fp16"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "H2O"
+          },
+          {
+            "key": "family",
+            "value": "eviction"
+          },
+          {
+            "key": "granularity",
+            "value": "token"
+          },
+          {
+            "key": "rule",
+            "value": "keep heavy-hitter tokens (accumulated attention) + recent tokens"
+          },
+          {
+            "key": "budget",
+            "value": "20%"
+          },
+          {
+            "key": "phase",
+            "value": "decode"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
     ],
     "edges": [
-      {"src": "emb", "dst": "attn"},
-      {"src": "attn", "dst": "kv"},
-      {"src": "kv", "dst": "attn"},
-      {"src": "attn", "dst": "norm"},
-      {"src": "norm", "dst": "ffn"},
-      {"src": "ffn", "dst": "head"},
-      {"src": "method", "dst": "kv"}
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
     ],
-    "repeated_block": ["attn", "kv", "norm", "ffn"],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
     "num_layers": 32,
     "pos_encoding": "RoPE"
   }

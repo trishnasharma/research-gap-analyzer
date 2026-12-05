@@ -32,13 +32,20 @@ def _read(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def load_golden(golden_dir: Path = GOLDEN_DIR) -> dict[str, dict]:
-    """paper_id -> raw golden dict (raw, so needs_review flags survive). Validates each as PaperRecord."""
+def is_placeholder(gold: dict) -> bool:
+    return str(gold.get("_meta", {}).get("status", "")).startswith("placeholder")
+
+
+def load_golden(golden_dir: Path = GOLDEN_DIR, include_placeholders: bool = False) -> dict[str, dict]:
+    """paper_id -> raw golden dict (raw, so needs_review flags survive). Validates each as PaperRecord.
+    Placeholder files (_meta.status = "placeholder", not labeled yet) are left out unless asked for,
+    so they never count as ground truth."""
     out = {}
     for path in sorted(golden_dir.glob("*.json")):
         data = _read(path)
         PaperRecord(**data)                      # raises if the file does not fit the schema
-        out[data["paper_id"]] = data
+        if include_placeholders or not is_placeholder(data):
+            out[data["paper_id"]] = data
     return out
 
 
@@ -133,10 +140,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--skip-needs-review", action="store_true",
                     help="ignore golden items marked needs_review")
     ap.add_argument("--check-golden", action="store_true", help="only validate the golden files")
+    ap.add_argument("--parsed", type=Path, default=PARSED_DIR, help="parsed papers, for the quote check")
     args = ap.parse_args(argv)
 
     golden = load_golden(args.golden)
-    print(f"Golden set: {len(golden)} paper(s) in {args.golden}")
+    todo = [g for g in load_golden(args.golden, include_placeholders=True).values() if is_placeholder(g)]
+    print(f"Golden set: {len(golden)} labeled paper(s) in {args.golden}"
+          + (f"; {len(todo)} placeholder(s) not scored yet" if todo else ""))
+    for g in todo:
+        m = g.get("_meta", {})
+        print(f"  - {g['paper_id']} ({m.get('title', '')[:50]}): assigned to {m.get('assigned_to', '?')}")
     for pid, gold in golden.items():
         flagged, total = needs_review_count(gold)
         if flagged:
@@ -145,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
         print("All golden files load as PaperRecord.")
         bad = 0
         for pid, gold in golden.items():
-            problems = check_quotes(gold)
+            problems = check_quotes(gold, args.parsed)
             bad += len(problems)
             for msg in problems:
                 print(f"  x {pid}: {msg}")

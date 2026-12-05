@@ -137,3 +137,11 @@ def test_check_quotes_against_parsed_text(tmp_path):
     assert problems == ["datasets 'PG-19': section 'Empirical Evaluation' is not a canonical name",
                         "datasets 'PG-19': quote not found in the paper text"]
     assert "quotes not checked" in check_quotes({"paper_id": "arxiv:2"}, tmp_path)[0]
+
+
+def test_placeholders_are_not_scored():
+    labeled = run_eval.load_golden()
+    everything = run_eval.load_golden(include_placeholders=True)
+    assert H2O in labeled and len(everything) == 8
+    assert all(not run_eval.is_placeholder(g) for g in labeled.values())
+    assert all(g["_meta"]["assigned_to"] == "Person A" for g in everything.values() if run_eval.is_placeholder(g))

@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "title": "SnapKV: LLM Knows What You are Looking for Before Generation",
+    "arxiv": "2404.14469",
+    "assigned_to": "Person A",
+    "annotator": "",
+    "date": "",
+    "paper_version": "",
+    "role": "labeled by all three (inter-annotator agreement)",
+    "status": "placeholder",
+    "notes": [
+      "Placeholder: not used for scoring until status is 'reviewed'. Follow evals/LABELING_GUIDE.md and use evals/golden/arxiv_2306.14048.json as the worked example.",
+      "Pre-filled: only the proposed method (SnapKV), marked needs_review. Fill every field from the paper, paste verbatim quotes with canonical section names, remove needs_review on confirmed items, then set status to 'reviewed' and fill annotator/date/paper_version.",
+      "Check with: python -m evals.run_eval --check-golden"
+    ]
+  },
+  "paper_id": "arxiv:2404.14469",
+  "abstract_only": false,
+  "research_question": null,
+  "methods": [
+    {
+      "value": "SnapKV",
+      "evidence": {
+        "quote": "",
+        "section": "method"
+      },
+      "needs_review": true
+    }
+  ],
+  "datasets": [],
+  "tasks": [],
+  "metrics": [],
+  "results": [],
+  "limitations": [],
+  "future_work": [],
+  "architecture": null
+}
