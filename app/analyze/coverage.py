@@ -91,5 +91,7 @@ def meaningful_empty_cells(cells: list[CoverageCell], min_row_papers: int = 2, m
     for c in cells:
         row_p[c.method].update(c.paper_ids)
         col_p[c.dataset].update(c.paper_ids)
-    return [c for c in cells if not c.paper_ids and c.status == CellStatus.unverified_empty
+    # confirmed_empty = the gap check verified it (the strongest gaps); retrieval_miss / closed_later are not gaps
+    return [c for c in cells if not c.paper_ids
+            and c.status in (CellStatus.unverified_empty, CellStatus.confirmed_empty)
             and len(row_p[c.method]) >= min_row_papers and len(col_p[c.dataset]) >= min_col_papers]

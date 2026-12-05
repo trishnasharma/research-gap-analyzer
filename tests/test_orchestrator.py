@@ -163,3 +163,17 @@ def test_facets_saved_per_paper(tmp_path):
     pf = PaperFacets(**json.loads((tmp_path / "r1" / "facets" / "sample_4.json").read_text()))
     assert [i.value for i in pf.facets["technique_family"]] == ["eviction", "quantization"]
     assert pf.facets["max_context_tested"][0].value == "32768"
+
+
+def test_gap_check_labels_cells_and_gap_cards_use_them(tmp_path):
+    queries = []
+    def no_hits(query):                       # a search that answers but finds nothing
+        queries.append(query)
+        return []
+    s = _run(_ctx(tmp_path, search=True, searches=[no_hits], topic="KV cache"))
+    assert s["stages"]["gap_check"]["status"] == "ok" and queries and all("KV cache" in q for q in queries)
+    data = json.loads((tmp_path / "r1" / "gap_check.json").read_text())["output"]
+    assert {c["status"] for c in data if not c["paper_ids"]} == {"confirmed_empty"}
+    cards = json.loads((tmp_path / "r1" / "synthesize.json").read_text())["output"]
+    structural = [c for c in cards if c["gap_type"] == "structural"]
+    assert structural and all(c["verification"] == "confirmed_empty" for c in structural)

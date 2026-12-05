@@ -129,6 +129,7 @@ class RunContext:
     tier: str = "dev"
     models: dict[str, str] = field(default_factory=dict)              # role -> model id, for the manifest
     search: bool = False                       # allow network search in gap_check
+    searches: Optional[list] = None            # gap_check search functions (default: A's S2 + OpenAlex); tests pass stubs
     concurrency: int = 4
     schema_samples: int = 1                    # >1: ask the schema agent N times, keep the consensus
     redo: set[str] = field(default_factory=set)
@@ -338,13 +339,17 @@ def stage_compare(records: list[PaperRecord], facets: dict[str, PaperFacets],
     return matrices
 
 
-def stage_gap_check(ctx: RunContext, cells: list[CoverageCell]) -> list[CoverageCell]:
+def stage_gap_check(ctx: RunContext, cells: list[CoverageCell], corpus_ids: list[str] = ()) -> list[CoverageCell]:
     if not ctx.search:
         raise StageSkipped("network search off (pass --search)")
     from app.analyze import verify_cells
     if not hasattr(verify_cells, "verify_all"):
         raise StageSkipped("verify_cells not implemented on this branch")
-    labeled, _evidence = verify_cells.verify_all(cells, out_path=ctx.run_dir / "verifications.json")
+    # context keeps ambiguous names ("H2O") on topic; a hit on a paper we already have = extraction miss
+    kw = {"context": ctx.topic, "corpus_ids": list(corpus_ids)}
+    if ctx.searches is not None:
+        kw["searches"] = ctx.searches
+    labeled, _evidence = verify_cells.verify_all(cells, out_path=ctx.run_dir / "verifications.json", **kw)
     return labeled
 
 
@@ -424,7 +429,7 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
     to_matrices = lambda d: {k: to_cells(v) for k, v in d.items()}
     matrices = once(ctx, "compare", lambda: stage_compare(records, facets, schema), to_matrices, {})
     cells = matrices.get("technique_x_dataset", [])
-    cells = once(ctx, "gap_check", lambda: stage_gap_check(ctx, cells), to_cells, cells)
+    cells = once(ctx, "gap_check", lambda: stage_gap_check(ctx, cells, list(papers)), to_cells, cells)
     cards = once(ctx, "synthesize", lambda: stage_synthesize(ctx, records, cells), to_cards, [])
     cards = once(ctx, "judge", lambda: stage_judge(ctx, cards, papers), to_cards, cards)
     baseline = once(ctx, "baseline", lambda: stage_baseline(ctx, papers), list, [])

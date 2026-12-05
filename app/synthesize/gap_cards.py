@@ -61,7 +61,7 @@ def candidates_from_cells(cells: list[CoverageCell], records: list[PaperRecord],
                 ev.append(EvidenceRef(paper_id=pid, quote=q))
         if ev:
             cands.append({"type": "structural", "cells": [(c.method, c.dataset)], "evidence": ev,
-                          "status": "unverified",
+                          "status": "confirmed_empty" if c.status == CellStatus.confirmed_empty else "unverified",
                           "hint": f"No paper in the corpus reports '{c.method}' together with '{c.dataset}'."})
     cands.sort(key=lambda d: -len(d["evidence"]))
     return cands[:limit]
