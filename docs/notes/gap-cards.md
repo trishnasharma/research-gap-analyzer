@@ -65,3 +65,11 @@ The rerun on `dev-50` (normalize and later stages only, $0.06) gave **15 cards**
 rated 6 supported, 9 partly supported and 0 unsupported. All 15 were of the "no paper evaluates X on Y"
 kind, because card generation stopped at 15 before the shared-limitation and architecture candidates
 got a turn. The three kinds are now interleaved (best of each first), so the cards are a mix.
+
+Final rerun (card and judge stages only, $0.065): **15 cards: 7 from shared limitations (each backed by
+3–6 papers), 8 from untested method × benchmark pairs.** Judge: 6 supported, 9 partly, 0 unsupported.
+No architecture candidates made the cut. Examples:
+- (6 papers, supported) combining KV eviction with quantization or other compression is named as open work.
+- (3 papers, supported) KV compression during the prefill stage is an open problem.
+- (4 papers) methods are only evaluated on models of about 8B parameters or less.
+- (H2O in 9 papers, RULER in 5) no paper evaluates H2O on RULER.
