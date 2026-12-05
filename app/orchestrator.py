@@ -313,10 +313,32 @@ def stage_verify(ctx: RunContext, paper: ParsedPaper, extracted: ExtractedPaper,
                                 "dropped": v.dropped + dropped, "flags": flags})
 
 
+def unify_spellings(records: list[PaperRecord], fields=("methods", "datasets", "tasks", "metrics")) -> list[PaperRecord]:
+    """Names the synonym table doesn't know stay as each paper wrote them, so "GSM8K" and "GSM8k" were two
+    matrix rows. Across the corpus, spellings with the same letters and digits become the most common one
+    (ties: the first in alphabetical order). Duplicates inside a record are merged."""
+    import re
+    from collections import Counter
+    key = lambda v: re.sub(r"[^a-z0-9]+", "", v.lower())
+    out = [r.model_copy(deep=True) for r in records]
+    for f in fields:
+        counts = Counter(it.value for r in out for it in getattr(r, f))
+        best: dict[str, str] = {}
+        for value, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])):
+            best.setdefault(key(value) or value, value)
+        for r in out:
+            seen = {}
+            for it in getattr(r, f):
+                it.value = best.get(key(it.value) or it.value, it.value)
+                seen.setdefault(it.value, it)
+            setattr(r, f, list(seen.values()))
+    return out
+
+
 def stage_normalize(records: list[PaperRecord]) -> list[PaperRecord]:
     from app.normalize import synonyms
     if hasattr(synonyms, "normalize_record"):          # A's full version
-        return [synonyms.normalize_record(r) for r in records]
+        return unify_spellings([synonyms.normalize_record(r) for r in records])
     out = []
     for r in records:
         r = r.model_copy(deep=True)
@@ -324,7 +346,7 @@ def stage_normalize(records: list[PaperRecord]) -> list[PaperRecord]:
             for it in getattr(r, f):
                 it.value = synonyms.canonicalize(it.value, etype)
         out.append(r)
-    return out
+    return unify_spellings(out)
 
 
 def stage_compare(records: list[PaperRecord], facets: dict[str, PaperFacets],

@@ -230,8 +230,13 @@ def test_baseline_returns_claims_and_saves(tmp_path):
 
 
 # ---- gap cards ----
+def _by_schema(draft):
+    """Mock answer per requested schema: no limitation groups, the given draft for gap cards."""
+    return lambda s, u, sch: gap_cards.LimitationGroups(groups=[]) if sch is gap_cards.LimitationGroups else draft
+
+
 def _draft(idx=(0,), claim="Untested combination."):
-    return lambda s, u, sch: gap_cards.GapDraft(claim=claim, feasibility="easy", evidence_idx=list(idx))
+    return _by_schema(gap_cards.GapDraft(claim=claim, feasibility="easy", evidence_idx=list(idx)))
 
 
 def test_cards_cite_only_real_quotes_and_use_rule_confidence():
@@ -247,7 +252,7 @@ def test_cards_cite_only_real_quotes_and_use_rule_confidence():
 
 def test_cards_refused_without_claim_or_citation():
     recs, cells = fixtures.records(), coverage.build(fixtures.records())
-    assert gap_cards.generate(recs, cells, MockProvider(lambda s, u, sch: gap_cards.GapDraft(claim=None))) == []
+    assert gap_cards.generate(recs, cells, MockProvider(_by_schema(gap_cards.GapDraft(claim=None)))) == []
     assert gap_cards.generate(recs, cells, MockProvider(_draft(()))) == []
 
 
@@ -284,3 +289,27 @@ def test_sdk_keeps_schema_when_effort_is_set():
     assert isinstance(out, PaperExtraction)
     assert sent["output_config"]["effort"] == "low"
     assert sent["output_config"]["format"]["type"] == "json_schema"
+
+
+def test_cell_candidates_rank_popular_pairs_first_and_spread_rows():
+    recs = _recs() + [text_pass.PaperRecord(paper_id=p, methods=[item("H2O", "H2O quote")],
+                                           datasets=[item("RULER", "RULER quote")]) for p in ("e", "f")]
+    cells = coverage.build(recs)
+    papers = lambda key, val: len({p for c in cells if getattr(c, key) == val for p in c.paper_ids})
+    cands = gap_cards.candidates_from_cells(cells, recs, per_row=1)
+    scores = [papers("method", m) * papers("dataset", d) for m, d in (c["cells"][0] for c in cands)]
+    assert cands and scores == sorted(scores, reverse=True)                     # most-used pairs first
+    assert len({c["cells"][0][0] for c in cands}) == len(cands)                # at most one per method
+    assert "papers use it" in cands[0]["hint"]
+
+
+def test_limitations_grouped_by_meaning_need_two_papers():
+    recs = fixtures.records()[:2]
+    items = [(r.paper_id, i) for r in recs for i in r.limitations + r.future_work]
+    assert len({p for p, _ in items}) == 2
+    first_other = next(n for n, (p, _) in enumerate(items) if p != items[0][0])
+    groups = gap_cards.LimitationGroups(groups=[
+        gap_cards.LimitationGroup(label="short contexts only", item_ids=[0, first_other, 999]),
+        gap_cards.LimitationGroup(label="one paper only", item_ids=[0])])
+    cands = gap_cards.candidates_from_limitations_llm(recs, MockProvider(lambda s, u, sch: groups))
+    assert len(cands) == 1 and cands[0]["type"] == "stated" and len(cands[0]["evidence"]) == 2
