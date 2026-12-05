@@ -197,14 +197,29 @@ def test_fixture_graphs_pass_memory_check():
 
 
 def test_arch_pass_run_fills_check_and_passes_figure(tmp_path):
-    ext = ArchitectureExtraction(base_model=BaseModelConfig(name="Llama-2-7B", n_layers=32, n_heads=32, n_kv_heads=32,
-                                                            head_dim=128, max_context=32768),
-                                 kv_plugin=KVPlugin(family="eviction", budget="20%"), reported_kv_memory_gb=3.4)
+    ext = arch_pass.ArchitectureAnswer(
+        base_model=arch_pass.BaseModelMention(name="Llama-2-7B", n_layers=32, max_context=32768),
+        kv_plugin=KVPlugin(family="eviction", budget="20%"), reported_kv_memory_gb=3.4)
     prov = MockProvider(lambda s, u, sch: ext)
     g = arch_pass.run(ParsedPaper(paper_id="p:1", sections={"method": "m", "experiments": "e"}), prov,
-                      figure_png=b"png", out_dir=tmp_path)
+                      figure_png=b"png", out_dir=tmp_path)        # default lookup: evals/hf_configs.json
+    assert g.base_model.n_heads == 32 and g.base_model.head_dim == 128
     assert g.kv_memory_check["status"] == "ok" and prov.calls[0]["images"] == [b"png"]
     assert list(tmp_path.glob("*.json"))
+    p = {x.key: x.value for x in g.nodes[-1].params}
+    assert p["model"] == "Llama-2-7B" and p["stated_in_paper"] == "max_context,n_layers"
+    assert p["config_source"] == "reference:Llama-2-7B" and "n_heads" in p["from_config"]
+
+
+def test_base_model_numbers_from_paper_win_and_missing_config_gives_none():
+    mention = arch_pass.BaseModelMention(name="Some-LLM", n_layers=40)
+    ref = ("huggingface:org/some-llm", {"n_layers": 32, "n_heads": 32, "n_kv_heads": 8, "hidden_size": 4096,
+                                        "head_dim": None, "max_context": 8192})
+    base, prov = arch_pass.complete_base_model(mention, lambda n, r: ref)
+    assert base.n_layers == 40 and base.n_kv_heads == 8 and base.head_dim == 128
+    assert prov["stated_in_paper"] == ["n_layers"] and prov["config_source"] == "huggingface:org/some-llm"
+    base, prov = arch_pass.complete_base_model(mention, lambda n, r: None)
+    assert base is None and "n_heads" in prov["missing"]
 
 
 # ---- baseline ----

@@ -4,8 +4,12 @@
 
 What it measures (only what the run folder and the golden set allow; missing pieces are reported as "—"):
 - extraction F1 on the labeled golden papers in this run: **without** the verifier (extract/ records)
-  and **with** it (verify/ records). The difference is what the verifier buys.
-- architecture accuracy: base-model numbers the architecture pass extracted vs Hugging Face configs
+  and **with** it (verify/ records). The difference is what the verifier buys. Reported two ways:
+  strict wording (exact / fuzzy string match) and paraphrase-aware (a model pairs items that state the
+  same thing, evals/semantic_match.py; cached in <run>/eval_cache, so re-scoring is free).
+- architecture: was the right base model identified (vs the golden label), was a config found (paper or
+  Hugging Face), and do the numbers the paper itself states match the HF config (numbers filled from HF
+  are not counted, that would be circular)
 - quotes grounded, items the verifier dropped / flagged, judge verdicts, cost and time per paper
 - judge vs human, and peer ratings, once those files exist in <run>/human/ (see evals/human/README.md)
 """
@@ -16,6 +20,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -45,25 +50,77 @@ def find_config(name: str, configs: dict) -> tuple[str, dict] | tuple[None, None
     return None, None
 
 
+def provenance(g: ArchitectureGraph) -> dict:
+    """Where the base model's numbers came from (the arch pass's 'base_model' node), or {} for older graphs."""
+    node = next((n for n in g.nodes if n.id == "base_model"), None)
+    return {p.key: p.value for p in node.params} if node else {}
+
+
+def _stated(g: ArchitectureGraph) -> Optional[set[str]]:
+    prov = provenance(g)
+    if not prov:
+        return None                                  # older graph: every number came from the model
+    return {f for f in prov.get("stated_in_paper", "").split(",") if f and f != "-"}
+
+
 def base_model_accuracy(graphs: list[ArchitectureGraph], configs: dict) -> dict:
-    """Share of extracted base-model numbers (layers, heads, kv heads, hidden size) that match HF."""
+    """Share of base-model numbers (layers, heads, kv heads, hidden size) the paper states that match HF.
+    Numbers the arch pass filled from the HF config itself are skipped."""
+    from app.extract import hf_config
     hits = total = 0
     per_paper, no_config = [], []
     for g in graphs:
         bm = g.base_model
         if bm is None:
             continue
+        stated = _stated(g)
+        fields = {f: h for f, h in ARCH_FIELDS.items() if stated is None or f in stated}
         ref, cfg = find_config(bm.name, configs)
+        if cfg is None:
+            found = hf_config.lookup(bm.name)          # repo reference + configs cached by earlier runs
+            if found:
+                ref, cfg = found[0], {h: found[1][f] for f, h in ARCH_FIELDS.items() if found[1].get(f) is not None}
         if cfg is None:
             no_config.append({"paper_id": g.paper_id, "model": bm.name})
             continue
-        rows = [(f, getattr(bm, f), cfg[h]) for f, h in ARCH_FIELDS.items() if getattr(bm, f) is not None and h in cfg]
+        rows = [(f, getattr(bm, f), cfg[h]) for f, h in fields.items() if getattr(bm, f) is not None and h in cfg]
         ok = sum(a == b for _, a, b in rows)
         hits, total = hits + ok, total + len(rows)
         per_paper.append({"paper_id": g.paper_id, "model": ref, "checked": len(rows),
                           "mismatches": [f"{f}: {a} vs {b}" for f, a, b in rows if a != b]})
     return {"accuracy": hits / total if total else None, "checked": total, "per_paper": per_paper,
             "no_config": no_config}
+
+
+def golden_model(gold: dict) -> Optional[str]:
+    for n in (gold.get("architecture") or {}).get("nodes", []):
+        if n.get("type") == "embedding":
+            for p in n.get("params", []):
+                if p.get("key") == "model":
+                    return p.get("value")
+    return None
+
+
+def same_model(a: str, b: str) -> bool:
+    """'Mistral-7B-Instruct-v0.2' names the same base model as 'Mistral-7B-Instruct'; '-hf', case, dashes ignored."""
+    from app.extract.hf_config import key
+    ka, kb = key(a), key(b)
+    return ka == kb or (min(len(ka), len(kb)) >= 6 and (ka.startswith(kb) or kb.startswith(ka)))
+
+
+def base_model_identification(graphs: list[ArchitectureGraph], golden: dict[str, dict]) -> dict:
+    """Did the arch pass pick the golden base model, and did it end up with a full config?"""
+    rows = []
+    for g in graphs:
+        pred = (g.base_model.name if g.base_model else provenance(g).get("model"))
+        gold = golden_model(golden[g.paper_id]) if g.paper_id in golden else None
+        rows.append({"paper_id": g.paper_id, "predicted": pred, "golden": gold,
+                     "correct": (bool(pred) and same_model(pred, gold)) if gold else None,
+                     "config": provenance(g).get("config_source") or ("model" if g.base_model else "none"),
+                     "complete": g.base_model is not None})
+    judged = [r for r in rows if r["correct"] is not None]
+    return {"identified": sum(r["correct"] for r in judged), "judged": len(judged),
+            "complete": sum(r["complete"] for r in rows), "graphs": len(rows), "per_paper": rows}
 
 
 def _records(run_dir: Path, stage: str) -> dict[str, PaperRecord]:
@@ -74,22 +131,30 @@ def _records(run_dir: Path, stage: str) -> dict[str, PaperRecord]:
     return out
 
 
-def _f1(preds: dict[str, PaperRecord], golden: dict[str, dict]) -> dict | None:
+def _f1(preds: dict[str, PaperRecord], golden: dict[str, dict], matcher=None) -> dict | None:
     gold = {pid: g for pid, g in golden.items() if pid in preds}
     if not gold:
         return None
-    counts, _ = evaluate(preds, gold, skip_needs_review=True)
+    counts, _ = evaluate(preds, gold, skip_needs_review=True, matcher=matcher)
     return {"papers": len(gold), "ALL": round(counts["ALL"].f1, 3),
             **{f: round(c.f1, 3) for f, c in counts.items() if f != "ALL"}}
 
 
-def evaluate_run(run_dir: Path, golden_dir: Path = GOLDEN_DIR) -> dict:
+def evaluate_run(run_dir: Path, golden_dir: Path = GOLDEN_DIR, provider=None) -> dict:
+    """provider: an LLMProvider for paraphrase matching (None: only answers already cached are used)."""
+    from evals.semantic_match import SemanticMatcher
     s = _read(run_dir / "summary.json") or {}
     golden = load_golden(golden_dir)
-    without, with_v = _f1(_records(run_dir, "extract"), golden), _f1(_records(run_dir, "verify"), golden)
+    ext, ver = _records(run_dir, "extract"), _records(run_dir, "verify")
+    without, with_v = _f1(ext, golden), _f1(ver, golden)                       # strict wording
+    matcher = SemanticMatcher(provider, run_dir / "eval_cache" / "semantic")
+    para_without, para_with = _f1(ext, golden, matcher), _f1(ver, golden, matcher)
+    if not matcher.calls and not any((run_dir / "eval_cache" / "semantic").glob("*.json")):
+        para_without = para_with = None                                    # nothing to add without a model
     graphs = [ArchitectureGraph(**d["arch"]) for p in sorted((run_dir / "extract").glob("*.json"))
               if (d := _read(p)) and d.get("arch")]
     arch = base_model_accuracy(graphs, _read(HF_CONFIGS) or {})
+    ident = base_model_identification(graphs, golden)
     verified = [_read(p) for p in sorted((run_dir / "verify").glob("*.json"))]
     dropped_second = sum(1 for v in verified for d in v.get("dropped", []) if d["reason"].startswith("second model"))
     flags = sum(len(v.get("flags", [])) for v in verified)
@@ -115,13 +180,21 @@ def evaluate_run(run_dir: Path, golden_dir: Path = GOLDEN_DIR) -> dict:
     def pct(x):
         return f"{x:.0%}" if x is not None else "—"
 
+    n_lab = (with_v or without or {}).get("papers", 0)
     rows = [
-        {"metric": f"Extraction F1, golden set ({(with_v or without or {}).get('papers', 0)} labeled paper(s) in this run)",
+        {"metric": f"Extraction F1, paraphrase-aware ({n_lab} labeled paper(s))",
+         "ours": f"{para_with['ALL']:.2f}" if para_with else "—", "baseline": "—"},
+        {"metric": f"Extraction F1, strict wording ({n_lab} labeled paper(s))",
          "ours": f"{with_v['ALL']:.2f}" if with_v else "—", "baseline": "—"},
-        {"metric": "F1 without → with verifier",
-         "ours": f"{without['ALL']:.2f} → {with_v['ALL']:.2f}" if without and with_v else "—", "baseline": "—"},
-        {"metric": f"Base-model numbers vs HF configs ({arch['checked']} checked)", "ours": pct(arch["accuracy"]),
-         "baseline": "—"},
+        {"metric": "F1 without → with verifier" + (" (paraphrase-aware)" if para_with else ""),
+         "ours": (f"{para_without['ALL']:.2f} → {para_with['ALL']:.2f}" if para_without and para_with else
+                  f"{without['ALL']:.2f} → {with_v['ALL']:.2f}" if without and with_v else "—"), "baseline": "—"},
+        {"metric": f"Base model identified (vs golden, {ident['judged']} labeled)",
+         "ours": f"{ident['identified']} / {ident['judged']}" if ident["judged"] else "—", "baseline": "—"},
+        {"metric": "Base-model config complete (paper + Hugging Face)",
+         "ours": f"{ident['complete']} / {ident['graphs']}" if ident["graphs"] else "—", "baseline": "—"},
+        {"metric": f"Numbers stated in the paper vs HF configs ({arch['checked']} checked)",
+         "ours": pct(arch["accuracy"]), "baseline": "—"},
         {"metric": "Quotes found in the paper", "ours": f"{s['grounded_pct']}%" if s.get("grounded_pct") is not None else "—",
          "baseline": "no quotes"},
         {"metric": "Datasets dropped / flagged by the second model", "ours": f"{dropped_second} / {flags}", "baseline": "—"},
@@ -143,7 +216,10 @@ def evaluate_run(run_dir: Path, golden_dir: Path = GOLDEN_DIR) -> dict:
                          "ours": str(m["ours"][c]), "baseline": str(m["baseline"][c])})
 
     result = {"run": run_dir.name, "tier": s.get("tier"), "results": rows,
-              "detail": {"f1_without_verifier": without, "f1_with_verifier": with_v, "architecture": arch,
+              "detail": {"f1_without_verifier": without, "f1_with_verifier": with_v,
+                         "f1_paraphrase_without_verifier": para_without, "f1_paraphrase_with_verifier": para_with,
+                         "semantic_matching": {"calls": matcher.calls, "cost_usd": round(matcher.cost_usd, 4)},
+                         "base_model_identification": ident, "architecture": arch,
                          "judge_verdicts": verdicts, "human": human}}
     (run_dir / "evals.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     return result
@@ -153,8 +229,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run", type=Path)
     ap.add_argument("--golden", type=Path, default=GOLDEN_DIR)
+    ap.add_argument("--semantic-model", help="model for paraphrase matching (needs ANTHROPIC_API_KEY); "
+                    "without it only cached matches are used")
     args = ap.parse_args(argv)
-    r = evaluate_run(args.run, args.golden)
+    provider = None
+    if args.semantic_model:
+        from app.providers.anthropic_provider import AnthropicProvider
+        provider = AnthropicProvider(args.semantic_model)
+    r = evaluate_run(args.run, args.golden, provider)
     width = max(len(x["metric"]) for x in r["results"])
     print(f"{'metric':<{width}}  ours  |  baseline")
     for x in r["results"]:

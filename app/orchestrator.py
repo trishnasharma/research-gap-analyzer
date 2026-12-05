@@ -129,6 +129,7 @@ class RunContext:
     tier: str = "dev"
     models: dict[str, str] = field(default_factory=dict)              # role -> model id, for the manifest
     search: bool = False                       # allow network search in gap_check
+    hf_lookup: bool = False                    # architecture pass may fetch base-model configs from Hugging Face
     searches: Optional[list] = None            # gap_check search functions (default: A's S2 + OpenAlex); tests pass stubs
     concurrency: int = 4
     schema_samples: int = 1                    # >1: ask the schema agent N times, keep the consensus
@@ -267,7 +268,9 @@ def stage_extract(ctx: RunContext, paper: ParsedPaper, pid: str) -> ExtractedPap
     record = text_pass.run(paper, ctx.metered("extract", pid), out_dir=None)
     notes = []
     try:
-        arch = arch_pass.run(paper, ctx.metered("extract_arch", pid), out_dir=None)
+        from app.extract import hf_config
+        lookup = lambda name, repo: hf_config.lookup(name, repo, allow_network=ctx.hf_lookup)
+        arch = arch_pass.run(paper, ctx.metered("extract_arch", pid), out_dir=None, lookup=lookup)
     except NotImplementedError:
         arch, notes = None, ["architecture pass not implemented yet"]
     return ExtractedPaper(record=record, arch=arch, notes=notes)
@@ -509,6 +512,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--redo", nargs="*", default=[], choices=STAGES, help="ignore the cache for these stages")
     ap.add_argument("--search", action="store_true", help="let gap_check search Semantic Scholar / OpenAlex")
+    ap.add_argument("--no-hf", action="store_true",
+                    help="don't fetch base-model configs from Hugging Face (repo reference + cache only)")
     ap.add_argument("--schema-samples", type=int, default=1,
                     help="ask the schema agent N times and keep facets most samples agree on")
     ap.add_argument("--tier", choices=["dev", "final"], default="dev",
@@ -537,7 +542,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     ctx = RunContext(run_dir=run_dir, provider=provider, usage=UsageLog(run_dir / "usage.jsonl"),
                      topic=args.topic, providers=providers, tier=args.tier, models=models,
-                     search=args.search, concurrency=args.concurrency, redo=set(args.redo),
+                     search=args.search, hf_lookup=not args.fixtures and not args.no_hf,
+                     concurrency=args.concurrency, redo=set(args.redo),
                      schema_samples=args.schema_samples)
     try:
         summary = asyncio.run(run(ctx, parsed))
@@ -547,7 +553,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     print_summary(summary)
     try:                                       # free: scores the run against the golden set for the dashboard
         from evals.run_folder_eval import evaluate_run
-        evaluate_run(run_dir)
+        # Paraphrase matching for the free-text F1 uses the judge's model (not the extractor's).
+        evaluate_run(run_dir, provider=None if args.fixtures else providers["judge"])
         print(f"Eval: {run_dir / 'evals.json'} (python -m evals.run_folder_eval {run_dir} to print it)")
     except Exception as e:                     # an eval problem must never fail a finished run
         print(f"Eval skipped: {type(e).__name__}: {e}")

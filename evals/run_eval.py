@@ -100,8 +100,9 @@ def check_quotes(gold: dict, parsed_dir: Path = PARSED_DIR) -> list[str]:
 
 
 def evaluate(preds: dict[str, PaperRecord], golden: dict[str, dict], fuzzy=None,
-             threshold: float = metrics.FUZZY_THRESHOLD, skip_needs_review: bool = False):
-    """Returns (aggregated counts per field, golden ids with no prediction)."""
+             threshold: float = metrics.FUZZY_THRESHOLD, skip_needs_review: bool = False, matcher=None):
+    """Returns (aggregated counts per field, golden ids with no prediction).
+    matcher: an evals.semantic_match.SemanticMatcher; adds paraphrase matches on the free-text fields."""
     per_paper, missing = [], []
     empty = PaperRecord(paper_id="")
     for pid, gold in golden.items():
@@ -109,7 +110,11 @@ def evaluate(preds: dict[str, PaperRecord], golden: dict[str, dict], fuzzy=None,
         if pred is None:
             missing.append(pid)
             pred = empty                          # every gold value becomes a false negative
-        per_paper.append(metrics.field_prf(pred, gold, fuzzy, threshold, skip_needs_review))
+        semantic = None
+        if matcher is not None and pred is not empty:
+            from evals.semantic_match import values_for
+            semantic = matcher.match(values_for(pred), values_for(gold, skip_needs_review))
+        per_paper.append(metrics.field_prf(pred, gold, fuzzy, threshold, skip_needs_review, semantic))
     return metrics.aggregate(per_paper), missing
 
 
