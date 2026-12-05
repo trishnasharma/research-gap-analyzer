@@ -73,10 +73,13 @@ def test_aggregate_micro_average():
 
 
 def test_needs_review_items_can_be_skipped():
-    gold = run_eval.load_golden()[H2O]
+    # Own example, not the live golden file (whose flags change as people review it).
+    ev = {"quote": "", "section": "experiments"}
+    gold = {"paper_id": H2O, "datasets": [{"value": "XSUM", "evidence": ev},
+                                          {"value": "ROUGE-only", "evidence": ev, "needs_review": True}]}
     pred = PaperRecord(paper_id=H2O)
-    assert metrics.field_prf(pred, gold)["datasets"].fn > 0
-    assert metrics.field_prf(pred, gold, skip_needs_review=True)["datasets"].fn == 0
+    assert metrics.field_prf(pred, gold)["datasets"].fn == 2
+    assert metrics.field_prf(pred, gold, skip_needs_review=True)["datasets"].fn == 1
 
 
 def test_golden_files_load_and_have_architecture():
