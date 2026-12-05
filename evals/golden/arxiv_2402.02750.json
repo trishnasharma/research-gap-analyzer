@@ -13,7 +13,7 @@
       "Base models: Llama-2-7B, Llama-2-13B (and the -Chat versions), Falcon-7B, Mistral-7B; the appendix and the needle test add Llama-3-8B-Instruct, Mistral-7B-Instruct-v0.2 and LongChat-7B-v1.5. Longest context tested: LongBench inputs capped at 8192 tokens for Mistral and 4096 for the others; the needle test goes to about 30K tokens.",
       "LongBench sub-tasks are labeled one by one because Table 4 reports them per sub-task.",
       "needs_review items: ShareGPT is only used to synthesize the throughput workload; the paper has no limitations section, the one limitation listed (Falcon-7B needs 4bit) is taken from the results text; the 'SAM- Sum' quote keeps the PDF line break.",
-      "architecture is not filled in."
+      "architecture: base model is Llama-2-7B (the efficiency results use it; the other models are in the note above). Model numbers come from evals/hf_configs.json, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set."
     ]
   },
   "paper_id": "arxiv:2402.02750",
@@ -314,5 +314,153 @@
       }
     }
   ],
-  "architecture": null
+  "architecture": {
+    "paper_id": "arxiv:2402.02750",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "MHA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "32"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "2bit quantized (recent tokens kept in fp16)"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "KIVI"
+          },
+          {
+            "key": "family",
+            "value": "quantization"
+          },
+          {
+            "key": "granularity",
+            "value": "channel for keys, token for values"
+          },
+          {
+            "key": "rule",
+            "value": "quantize the key cache per channel and the value cache per token, in groups; keep the most recent tokens (residual) in full precision"
+          },
+          {
+            "key": "budget",
+            "value": "2bit (KIVI-2) or 4bit (KIVI-4); group size 32, residual length 128"
+          },
+          {
+            "key": "phase",
+            "value": "prefill and decode"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
+    ],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
 }

@@ -13,7 +13,7 @@
       "Base models in the experiments: LWM-Text-Chat-1M, LongChat-7b-v1.5-32k, Mistral-7B-Instruct-v0.2, Mixtral-8x7B-Instruct-v0.1, Command-R (35B). Longest context tested: 380K tokens (Needle-in-a-Haystack on LWM-Text-Chat-1M).",
       "LongBench is labeled as the suite: Table 1 reports the 16 sub-datasets, but their names are not in the parsed text (table header lost).",
       "needs_review items: QMSum, Openreview, SPACE and Ultrachat are used for the attention-pattern analysis in the method section, not for the evaluation; NarrativeQA is named for Command-R but no result is shown; the Cohere benchmark is internal and unnamed.",
-      "architecture is not filled in."
+      "architecture: base model is Mistral-7B-Instruct-v0.2 (one of the four LongBench models and the ablation model; the others are in the note above). Model numbers come from evals/hf_configs.json, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set."
     ]
   },
   "paper_id": "arxiv:2404.14469",
@@ -296,5 +296,153 @@
     }
   ],
   "future_work": [],
-  "architecture": null
+  "architecture": {
+    "paper_id": "arxiv:2404.14469",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Mistral-7B-Instruct-v0.2"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "GQA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "8"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "fp16"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "SnapKV"
+          },
+          {
+            "key": "family",
+            "value": "eviction"
+          },
+          {
+            "key": "granularity",
+            "value": "token (selected per attention head)"
+          },
+          {
+            "key": "rule",
+            "value": "keep the prompt KV positions that the observation window at the end of the prompt attends to most, pooled so neighbouring positions are kept as clusters, plus the observation window itself"
+          },
+          {
+            "key": "budget",
+            "value": "1024 / 2048 / 4096 prompt KV positions"
+          },
+          {
+            "key": "phase",
+            "value": "prefill"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
+    ],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
 }

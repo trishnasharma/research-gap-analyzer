@@ -13,7 +13,7 @@
       "Base models: Llama-2-[7,13,70]B (and the -Chat versions), MPT-[7,30]B, Falcon-[7,40]B, Pythia-[2.8,6.9,12]B; a 160M Pythia-style model is pre-trained for the sink-token study. Longest context tested: 4 million tokens (PG19 language modeling); StreamEval goes up to about 120K tokens.",
       "The six LongBench sub-datasets are labeled one by one because the appendix table reports them per sub-task; LongBench itself is not added as a separate item.",
       "needs_review items: the deduplicated Pile is a pre-training corpus (the guide says not to label training data, but here the paper itself trains on it as an experiment); the LongBench appendix quote runs over 40 words and contains a broken character from the PDF (Kočiský).",
-      "architecture is not filled in."
+      "architecture: base model is Llama-2-7B (the paper also uses 13B/70B, MPT, Falcon, Pythia). Model numbers come from evals/hf_configs.json, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set."
     ]
   },
   "paper_id": "arxiv:2309.17453",
@@ -350,5 +350,153 @@
       }
     }
   ],
-  "architecture": null
+  "architecture": {
+    "paper_id": "arxiv:2309.17453",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "MHA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "32"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "fp16"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "StreamingLLM"
+          },
+          {
+            "key": "family",
+            "value": "sliding_window_sink"
+          },
+          {
+            "key": "granularity",
+            "value": "token"
+          },
+          {
+            "key": "rule",
+            "value": "keep the KV of the first 4 tokens (attention sinks) plus a sliding window of the most recent tokens"
+          },
+          {
+            "key": "budget",
+            "value": "cache of 2048 tokens for Llama-2 (4 sink + 2044 recent); 1024 for the other models"
+          },
+          {
+            "key": "phase",
+            "value": "decode"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
+    ],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
 }

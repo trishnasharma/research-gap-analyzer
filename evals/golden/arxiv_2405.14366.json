@@ -13,7 +13,7 @@
       "Base models: Phi-3-Mini, Mixtral-8x7B, LLaMA-3-8B, LLaMA-3-70B, LLaMA-2-7B, LLaMA-2-7B-Chat, LLaMA-2-13B-Chat, Mistral-7B, Mistral-7B-Instruct. The parsed text does not state a maximum context length.",
       "LongBench sub-tasks are labeled one by one from the header of Table 1 (LCC, RepoBench-P, PR-en, TREC, 2wikimqa, GovReport, MQA-zh); the quote is the table caption. The appendix H2O table reports more LongBench sub-tasks; they are not added here.",
       "needs_review items: the eight lm-eval-harness tasks (COPA ... CNN/Daily Mail) are named in the setup, but the main text only shows results for GSM8K, COQA and TruthfulQA (check Appendix F in the PDF); ShareGPT is used to synthesize the efficiency workload.",
-      "architecture is not filled in."
+      "architecture: base model is Llama-2-7B-Chat (first model in the LongBench table; same structure as Llama-2-7B in evals/hf_configs.json). Model numbers come from that file, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set."
     ]
   },
   "paper_id": "arxiv:2405.14366",
@@ -336,5 +336,153 @@
       }
     }
   ],
-  "architecture": null
+  "architecture": {
+    "paper_id": "arxiv:2405.14366",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B-Chat"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "MHA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "32"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "4bit quantized (MiniCache is run on top of 4-bit KIVI)"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "MiniCache"
+          },
+          {
+            "key": "family",
+            "value": "merging"
+          },
+          {
+            "key": "granularity",
+            "value": "layer (pairs of adjacent layers)"
+          },
+          {
+            "key": "rule",
+            "value": "from the middle layer on, merge the KV states of adjacent layers by interpolating their directions (SLERP) and keeping their magnitudes; tokens that differ too much are kept unmerged"
+          },
+          {
+            "key": "budget",
+            "value": "5.02x compression together with 4-bit KIVI; interpolation t = 0.6, retention threshold 0.05"
+          },
+          {
+            "key": "phase",
+            "value": "prefill (merge) and decode (restore)"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
+    ],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
 }
