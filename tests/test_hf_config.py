@@ -45,3 +45,18 @@ def test_hub_search_skips_gated_and_quantized_repos_and_caches(tmp_path):
 def test_no_network_unless_allowed(tmp_path):
     assert hf_config.lookup("Unknown-Model-1B", fetch=lambda p: LLAMA2, cache_dir=tmp_path,
                             reference=tmp_path / "none.json") is None
+
+
+def test_name_without_size_is_not_looked_up(tmp_path):
+    assert hf_config.lookup("OPT", allow_network=True, fetch=lambda p: (_ for _ in ()).throw(AssertionError("network")),
+                            cache_dir=tmp_path, reference=tmp_path / "none.json") is None
+
+
+def test_search_needs_the_full_name_not_a_bigger_sibling(tmp_path):
+    def fake(path):
+        if path.startswith("api/models"):
+            return [{"id": "facebook/opt-125m"}, {"id": "facebook/opt-6.7b"}]
+        return LLAMA2
+    src, _ = hf_config.lookup("OPT-6.7B", allow_network=True, fetch=fake, cache_dir=tmp_path,
+                              reference=tmp_path / "none.json")
+    assert src == "huggingface:facebook/opt-6.7b"

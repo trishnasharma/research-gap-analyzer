@@ -40,6 +40,7 @@ KEYS = {
 }
 
 Fetch = Callable[[str], Optional[dict]]
+SIZE = re.compile(r"\d+(\.\d+)?\s*[bm](?![a-z])|\d+x\d+b", re.I)      # "7B", "6.7b", "125M", "8x7B"
 
 
 def key(name: str) -> str:
@@ -85,7 +86,7 @@ def candidates(name: str, repo_hint: Optional[str], fetch: Fetch) -> list[str]:
     for m in found if isinstance(found, list) else []:
         repo = m.get("id", "")
         base = key(repo.split("/")[-1])
-        if SKIP_REPO.search(repo) or not (want in base or base in want):
+        if SKIP_REPO.search(repo) or not base.startswith(want):
             continue
         out.append(repo)
     exact = [r for r in out if key(r.split("/")[-1]) == want]
@@ -108,8 +109,8 @@ def lookup(name: str, repo_hint: Optional[str] = None, *, allow_network: bool = 
     if cached and cached.exists():
         data = json.loads(cached.read_text(encoding="utf-8"))
         return f"huggingface:{data['repo']}", to_fields(data["config"])
-    if not allow_network:
-        return None
+    if not allow_network or not SIZE.search(name):
+        return None                 # a bare family name ("OPT") would match some arbitrary size
     for repo in candidates(name, repo_hint, fetch)[:6]:
         cfg = fetch(f"{repo}/resolve/main/config.json")
         if not isinstance(cfg, dict):

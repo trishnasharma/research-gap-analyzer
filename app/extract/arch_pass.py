@@ -17,8 +17,9 @@ from app.schemas import (ArchEdge, ArchitectureGraph, ArchNode, ArchParam, BaseM
 SYSTEM = (
     "From the paper's method section, experiment setup and (if given) architecture figure, extract:\n"
     "- base_model: the main base LLM the method is applied to (the one in the main results; if several, the "
-    "first one the experiments report). Give its name exactly as the paper writes it, and hf_repo if the paper "
-    "gives a Hugging Face id or link. Fill a number (n_layers, n_heads, n_kv_heads, head_dim, hidden_size, "
+    "first one the experiments report). Give its full name with the size as the paper writes it (e.g. "
+    "\"LLaMA-7B\", \"OPT-6.7B\", \"Mistral-7B-Instruct-v0.2\"; never just a family like \"OPT\"), and hf_repo if the "
+    "paper gives a Hugging Face id or link. Fill a number (n_layers, n_heads, n_kv_heads, head_dim, hidden_size, "
     "max_context) ONLY if the paper itself states it; leave the others null. They are filled in afterwards "
     "from the model's Hugging Face config, and we record which numbers came from the paper.\n"
     "- kv_plugin: where/how the method compresses the KV cache (family, granularity, budget, phase).\n"
