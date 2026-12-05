@@ -5,7 +5,7 @@ import streamlit as st
 
 from app import fixtures
 from app.schemas import ArchitectureGraph
-from ui import arch_viz
+from ui import arch_3d, arch_viz
 
 
 def _method_name(g: ArchitectureGraph) -> str:
@@ -14,8 +14,30 @@ def _method_name(g: ArchitectureGraph) -> str:
 
 
 def _model_name(g: ArchitectureGraph) -> str:
+    if g.base_model:
+        return g.base_model.name
     e = arch_viz.node_by_type(g, "embedding")
     return arch_viz.params(e).get("model", "?") if e else "?"
+
+
+def _view_3d(graphs: list[ArchitectureGraph], key: str) -> None:
+    """Rotatable 3D model(s), to one scale, with each method's effect on the KV cache."""
+    configs = fixtures.hf_configs()
+    specs = [arch_3d.spec_from_graph(g, configs.get(_model_name(g))) for g in graphs]
+    if not all(specs):
+        st.info("Not enough numbers (layers, heads, KV heads, head dim) to draw this model in 3D.")
+        return
+    c1, c2, _ = st.columns([2, 2, 1])
+    seq_len = c1.select_slider("Context length (tokens)", options=[4096, 8192, 16384, 32768, 65536, 131072],
+                               value=32768, key=f"seq_{key}")
+    budget = c2.select_slider("Assumed budget when the paper gives none (tokens)",
+                              options=[256, 512, 1024, 2048, 4096], value=2048, key=f"budget_{key}")
+    fig, summary = arch_3d.figure(specs, seq_len, budget)
+    st.plotly_chart(fig, use_container_width=True, key=f"fig_{key}")
+    st.caption("Drag to rotate, scroll to zoom, hover any block for its numbers. Blue = attention, green = MLP "
+               "(half scale), red = KV cache kept, orange = quantized, grey ghost = dropped or merged away. "
+               "Widths and depths share one scale across the models shown, so a GQA model's cache really is thinner.")
+    st.dataframe(pd.DataFrame(summary), hide_index=True, use_container_width=True)
 
 
 def render(graphs: list[ArchitectureGraph] | None = None) -> None:
@@ -31,7 +53,9 @@ def render(graphs: list[ArchitectureGraph] | None = None) -> None:
     if mode == "Single paper":
         choice = st.selectbox("Paper", list(labels))
         g = labels[choice]
-        tab_dot, tab_3d = st.tabs(["Diagram", "Tensor sizes (3D)"])
+        tab_3d, tab_dot = st.tabs(["3D model", "Diagram and details"])
+        with tab_3d:
+            _view_3d([g], f"one_{g.paper_id}")
         with tab_dot:
             col_diagram, col_info = st.columns([3, 2])
             with col_diagram:
@@ -46,43 +70,28 @@ def render(graphs: list[ArchitectureGraph] | None = None) -> None:
                     )
                 _memory_panel([g])
                 _config_check(g)
-        with tab_3d:
-            _tensor_sizes(g)
     else:
         c1, c2 = st.columns(2)
         names = list(labels)
         a_name = c1.selectbox("Paper A", names, index=0)
         b_name = c2.selectbox("Paper B", names, index=min(1, len(names) - 1))
         a, b = labels[a_name], labels[b_name]
-        rows, hl_a, hl_b = arch_viz.diff_graphs(a, b)
-        with c1:
-            st.graphviz_chart(arch_viz.to_dot(a, hl_a), use_container_width=True)
-        with c2:
-            st.graphviz_chart(arch_viz.to_dot(b, hl_b), use_container_width=True)
-        st.markdown("🟧 changed setting (marked `*`) · 🟩 component only in that paper")
-        if rows:
-            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
-        else:
-            st.info("No differences found.")
-        _memory_panel([a, b])
-
-
-def _tensor_sizes(g: ArchitectureGraph) -> None:
-    config = fixtures.hf_configs().get(_model_name(g))
-    c1, c2, _ = st.columns([2, 1, 2])
-    seq_len = c1.select_slider(
-        "Context length (tokens)", options=[4096, 8192, 16384, 32768, 65536, 131072],
-        value=32768, key=f"seq3d_{g.paper_id}",
-    )
-    scale = c2.radio("Box scale", ["log", "sqrt"], horizontal=True, key=f"scale3d_{g.paper_id}",
-                     help="log keeps small tensors visible; sqrt is closer to true proportions.")
-    svg = arch_viz.to_3d_svg(g, config, seq_len=seq_len, scale=scale)
-    st.image(svg, use_container_width=True)
-    source = f"Hugging Face config for {_model_name(g)}" if config else "the extracted graph only"
-    st.caption(
-        f"Dimensions from {source}. Weight boxes are one decoder layer; the KV cache (red) covers all layers. "
-        "The red slice is the share the method keeps, when its budget is a % of tokens or a bit-width."
-    )
+        tab_3d, tab_dot = st.tabs(["3D side by side", "Diagrams and differences"])
+        with tab_3d:
+            _view_3d([a, b], f"cmp_{a.paper_id}_{b.paper_id}")
+        with tab_dot:
+            rows, hl_a, hl_b = arch_viz.diff_graphs(a, b)
+            d1, d2 = st.columns(2)
+            with d1:
+                st.graphviz_chart(arch_viz.to_dot(a, hl_a), use_container_width=True)
+            with d2:
+                st.graphviz_chart(arch_viz.to_dot(b, hl_b), use_container_width=True)
+            st.markdown("🟧 changed setting (marked `*`) · 🟩 component only in that paper")
+            if rows:
+                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+            else:
+                st.info("No differences found.")
+            _memory_panel([a, b])
 
 
 def _memory_panel(graphs: list[ArchitectureGraph]) -> None:
