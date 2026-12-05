@@ -3,35 +3,316 @@
     "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
     "arxiv": "2402.02750",
     "assigned_to": "Person A",
-    "annotator": "",
-    "date": "",
-    "paper_version": "",
+    "annotator": "Person A (drafted by Claude, not yet reviewed by hand)",
+    "date": "2026-12-05",
+    "paper_version": "not checked",
     "role": "tuning set",
-    "status": "placeholder",
+    "status": "placeholder: Claude draft, waiting for Person A's review",
     "notes": [
-      "Placeholder: not used for scoring until status is 'reviewed'. Follow evals/LABELING_GUIDE.md and use evals/golden/arxiv_2306.14048.json as the worked example.",
-      "Pre-filled: only the proposed method (KIVI), marked needs_review. Fill every field from the paper, paste verbatim quotes with canonical section names, remove needs_review on confirmed items, then set status to 'reviewed' and fill annotator/date/paper_version.",
-      "Check with: python -m evals.run_eval --check-golden"
+      "Draft written by Claude from the parsed paper text; every quote was checked against that text with quote_check. Person A still has to review each item against the PDF before the status is set to 'reviewed'.",
+      "Base models: Llama-2-7B, Llama-2-13B (and the -Chat versions), Falcon-7B, Mistral-7B; the appendix and the needle test add Llama-3-8B-Instruct, Mistral-7B-Instruct-v0.2 and LongChat-7B-v1.5. Longest context tested: LongBench inputs capped at 8192 tokens for Mistral and 4096 for the others; the needle test goes to about 30K tokens.",
+      "LongBench sub-tasks are labeled one by one because Table 4 reports them per sub-task.",
+      "needs_review items: ShareGPT is only used to synthesize the throughput workload; the paper has no limitations section, the one limitation listed (Falcon-7B needs 4bit) is taken from the results text; the 'SAM- Sum' quote keeps the PDF line break.",
+      "architecture is not filled in."
     ]
   },
   "paper_id": "arxiv:2402.02750",
   "abstract_only": false,
-  "research_question": null,
+  "research_question": {
+    "value": "How should the KV cache be quantized so that memory drops sharply with almost no loss in generation quality and no tuning?",
+    "evidence": {
+      "quote": "From this analysis, we developed a tuning-free 2bit KV cache quantization algorithm named KIVI.",
+      "section": "abstract"
+    }
+  },
   "methods": [
     {
       "value": "KIVI",
       "evidence": {
-        "quote": "",
-        "section": "method"
+        "quote": "Based on these observations, we propose KIVI, a plug-and-play 2bit KV cache quantization algorithm without the need for any tuning.",
+        "section": "conclusion"
+      }
+    },
+    {
+      "value": "16bit full precision (FP16) baseline",
+      "evidence": {
+        "quote": "report the peak memory usage and throughput between KIVI (with residual length 32 and 128) and FP16 baseline for the Llama-2-7B model",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "4bit per-token quantization",
+      "evidence": {
+        "quote": "Performance comparison between 16bit, 4-bit pertoken quantization, four fake 2bit KV cache quantization similar to those in Table 1, KIVI-2 (2bit) / KIVI-4 (4bit) across various models.",
+        "section": "table"
+      }
+    },
+    {
+      "value": "fake 2bit quantization (per-channel / per-token variants)",
+      "evidence": {
+        "quote": "Performance comparison between 16bit, 4-bit pertoken quantization, four fake 2bit KV cache quantization similar to those in Table 1, KIVI-2 (2bit) / KIVI-4 (4bit) across various models.",
+        "section": "table"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "value": "CoQA",
+      "evidence": {
+        "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "TruthfulQA",
+      "evidence": {
+        "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "GSM8K",
+      "evidence": {
+        "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Qasper",
+      "evidence": {
+        "quote": "Specifically, Qasper (F1 score) is a Single-Document QA task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "QMSum",
+      "evidence": {
+        "quote": "QMSum (ROUGE score) and MultiNews (ROUGE score) are Summarization tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "MultiNews",
+      "evidence": {
+        "quote": "QMSum (ROUGE score) and MultiNews (ROUGE score) are Summarization tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "TREC",
+      "evidence": {
+        "quote": "TREC (classification score), TriviaQA (F1 score), and SAM- Sum (ROUGE score) are Few-shot Learning tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "TriviaQA",
+      "evidence": {
+        "quote": "TREC (classification score), TriviaQA (F1 score), and SAM- Sum (ROUGE score) are Few-shot Learning tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "SAMSum",
+      "evidence": {
+        "quote": "TREC (classification score), TriviaQA (F1 score), and SAM- Sum (ROUGE score) are Few-shot Learning tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "LCC",
+      "evidence": {
+        "quote": "LCC (similarity score) and RepoBench-P (similarity score) is Code Completion task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "RepoBench-P",
+      "evidence": {
+        "quote": "LCC (similarity score) and RepoBench-P (similarity score) is Code Completion task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Needle-in-a-Haystack",
+      "evidence": {
+        "quote": "From Figure 4, we observe that KIVI can still maintain the retrieval ability of LLMs even with 2bit KV Cache.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ShareGPT",
+      "evidence": {
+        "quote": "we synthesize workloads based on ShareGPT (sha, 2023), which contain input and output texts of real LLM services",
+        "section": "experiments"
       },
       "needs_review": true
     }
   ],
-  "datasets": [],
-  "tasks": [],
-  "metrics": [],
-  "results": [],
-  "limitations": [],
-  "future_work": [],
+  "tasks": [
+    {
+      "value": "single-document QA",
+      "evidence": {
+        "quote": "Specifically, Qasper (F1 score) is a Single-Document QA task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "summarization",
+      "evidence": {
+        "quote": "QMSum (ROUGE score) and MultiNews (ROUGE score) are Summarization tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "few-shot learning",
+      "evidence": {
+        "quote": "TREC (classification score), TriviaQA (F1 score), and SAM- Sum (ROUGE score) are Few-shot Learning tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "code completion",
+      "evidence": {
+        "quote": "LCC (similarity score) and RepoBench-P (similarity score) is Code Completion task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "needle retrieval",
+      "evidence": {
+        "quote": "task (NIAH) to evaluate the model’s long context retrieval ability after quantizing KV cache",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "mathematical reasoning",
+      "evidence": {
+        "quote": "This sliding window is crucial to maintaining accuracy for hard generation tasks such as mathematical reasoning.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "exact match accuracy",
+      "evidence": {
+        "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "BLEU",
+      "evidence": {
+        "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "F1",
+      "evidence": {
+        "quote": "Specifically, Qasper (F1 score) is a Single-Document QA task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ROUGE",
+      "evidence": {
+        "quote": "QMSum (ROUGE score) and MultiNews (ROUGE score) are Summarization tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "classification score",
+      "evidence": {
+        "quote": "TREC (classification score), TriviaQA (F1 score), and SAM- Sum (ROUGE score) are Few-shot Learning tasks",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "similarity score",
+      "evidence": {
+        "quote": "LCC (similarity score) and RepoBench-P (similarity score) is Code Completion task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "peak memory",
+      "evidence": {
+        "quote": "report the peak memory usage and throughput between KIVI (with residual length 32 and 128) and FP16 baseline for the Llama-2-7B model",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "throughput",
+      "evidence": {
+        "quote": "report the peak memory usage and throughput between KIVI (with residual length 32 and 128) and FP16 baseline for the Llama-2-7B model",
+        "section": "experiments"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "2.6x less peak memory (model weights included) with almost the same quality on Llama, Falcon and Mistral",
+      "evidence": {
+        "quote": "With hardware-friendly implementation, KIVI can enable Llama, Falcon, and Mistral models to maintain almost the same quality while using 2.6× less peak memory (including model weight).",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "up to 4x larger batch size and 2.35x-3.47x throughput (Llama-2-7B, one A100 80GB)",
+      "evidence": {
+        "quote": "As shown in Figure 5, with similar maximum memory usage, KIVI enables up to 4× larger batch size and gives 2.35× ∼3.47× larger throughput.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "at most 2% accuracy drop for Llama and Mistral models with a 2bit KV cache (CoQA, TruthfulQA, GSM8K)",
+      "evidence": {
+        "quote": "As shown in Table 3, we observe that for the Llama and Mistral model, KIVI only has up to 2% accuracy drop despite the KV cache being stored in 2bit.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "about 2% accuracy drop on GSM8K across models, where plain 2bit quantization is much worse",
+      "evidence": {
+        "quote": "However, for KIVI in Table 3, we observe that the accuracy drop is only around 2% for GSM8K across different models.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "retrieval ability on Needle-in-a-Haystack is kept with a 2bit KV cache",
+      "evidence": {
+        "quote": "From Figure 4, we observe that KIVI can still maintain the retrieval ability of LLMs even with 2bit KV Cache.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "on Falcon-7B (multi-query attention) 2bit KIVI can lose a lot of accuracy; 4bit is needed",
+      "evidence": {
+        "quote": "Thus, in Table 3, 4bit KIVI is needed to maintain the accuracy, while 2bit KIVI may have a large accuracy drop in this case.",
+        "section": "experiments"
+      },
+      "needs_review": true
+    }
+  ],
+  "future_work": [
+    {
+      "value": "reduce the overhead of quantization in the prefill and decoding phases",
+      "evidence": {
+        "quote": "In the future, we will further optimize the implementation to reduce the overhead of quantization process during the prefill and decoding phase.",
+        "section": "conclusion"
+      }
+    },
+    {
+      "value": "fuse KV cache quantization with the preceding operations for more speed-up",
+      "evidence": {
+        "quote": "We also note that this speed-up can be greatly increased if we further fuse the KV cache quantization process with previous operations.",
+        "section": "experiments"
+      }
+    }
+  ],
   "architecture": null
 }
