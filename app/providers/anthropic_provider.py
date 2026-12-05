@@ -35,18 +35,22 @@ class AnthropicProvider:
         kwargs = dict(model=self.model, max_tokens=16000, system=system,
                       messages=[{"role": "user", "content": content}], output_format=schema)
         # `effort` goes in output_config on models that support it; if the API rejects it we retry without.
-        extra: Optional[dict] = {"output_config": {"effort": effort}}
+        # Pass it as the real `output_config` argument: the SDK merges the JSON schema (output_format) into
+        # it. Sending it through extra_body instead would overwrite output_config and drop the schema, so
+        # the model answers free-form (e.g. JSON wrapped in ```json fences) and parsing fails.
+        effort_cfg: Optional[dict] = {"effort": effort}
 
         last: Optional[Exception] = None
         for attempt in range(1, self.max_retries + 1):
             start = time.perf_counter()
             try:
                 try:
-                    response = self.client.messages.parse(**kwargs, **({"extra_body": extra} if extra else {}))
+                    response = self.client.messages.parse(
+                        **kwargs, **({"output_config": effort_cfg} if effort_cfg else {}))
                 except anthropic.BadRequestError:
-                    if not extra:
+                    if not effort_cfg:
                         raise
-                    extra = None
+                    effort_cfg = None
                     response = self.client.messages.parse(**kwargs)
             except _RETRYABLE as e:
                 last = e

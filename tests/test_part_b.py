@@ -90,7 +90,10 @@ def test_anthropic_provider_cost_retry_and_effort_fallback(monkeypatch):
     class Msgs:
         def parse(self, **kw):
             calls.append(kw)
-            if "extra_body" in kw:
+            assert "extra_body" not in kw          # extra_body output_config would drop the schema
+            assert kw["output_format"] is PaperExtraction
+            if "output_config" in kw:
+                assert kw["output_config"] == {"effort": "low"}
                 raise anthropic.BadRequestError("no effort", response=types.SimpleNamespace(
                     status_code=400, headers={}, request=None), body=None)
             return types.SimpleNamespace(stop_reason="end_turn", stop_details=None,
@@ -101,7 +104,7 @@ def test_anthropic_provider_cost_retry_and_effort_fallback(monkeypatch):
     register_price("test-model", 3.0, 15.0)
     out, res = p.extract("s", "u", PaperExtraction, effort="low", images=[b"png"])
     assert isinstance(out, PaperExtraction) and res.cost_usd == pytest.approx(0.0105)
-    assert len(calls) == 2 and "extra_body" not in calls[-1]
+    assert len(calls) == 2 and "output_config" in calls[0] and "output_config" not in calls[-1]
     assert calls[-1]["messages"][0]["content"][0]["type"] == "image"
     with pytest.raises(ValueError):
         p.extract("s", "u", PaperExtraction, effort="max")
@@ -226,3 +229,23 @@ def test_verified_gaps_score_higher_and_non_gaps_are_skipped():
 def test_limitation_clusters_need_two_papers():
     recs = fixtures.records()
     assert len(gap_cards.candidates_from_limitations(recs[:1])) == 0
+
+
+def test_sdk_keeps_schema_when_effort_is_set():
+    """The real SDK merges output_format into output_config, so effort and the JSON schema both reach the API."""
+    import httpx2 as httpx
+    sent = {}
+
+    def handler(request):
+        import json as _json
+        sent.update(_json.loads(request.content))
+        return httpx.Response(200, json={
+            "id": "m", "type": "message", "role": "assistant", "model": "test-model", "stop_reason": "end_turn",
+            "stop_sequence": None, "usage": {"input_tokens": 1, "output_tokens": 1},
+            "content": [{"type": "text", "text": PaperExtraction().model_dump_json()}]})
+    p = AnthropicProvider("test-model")
+    p.client = anthropic.Anthropic(api_key="x", http_client=httpx.Client(transport=httpx.MockTransport(handler)))
+    out, _ = p.extract("s", "u", PaperExtraction, effort="low")
+    assert isinstance(out, PaperExtraction)
+    assert sent["output_config"]["effort"] == "low"
+    assert sent["output_config"]["format"]["type"] == "json_schema"
