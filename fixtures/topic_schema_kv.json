@@ -1,0 +1,60 @@
+{
+  "_note": "Synthetic sample of what the schema agent (app/schema_agent.py) returns for the 4 fixture papers. Replayed by ReplayProvider in --fixtures runs and tests. Not real model output.",
+  "facets": [
+    {
+      "name": "technique_family",
+      "description": "Kind of KV-cache compression the paper proposes or evaluates.",
+      "value_type": "category",
+      "multi": true,
+      "allowed_values": [
+        {"value": "eviction", "paper_ids": ["sample:1", "sample:4"]},
+        {"value": "sliding_window_sink", "paper_ids": ["sample:2"]},
+        {"value": "quantization", "paper_ids": ["sample:3", "sample:4"]}
+      ],
+      "paper_ids": ["sample:1", "sample:2", "sample:3", "sample:4"]
+    },
+    {
+      "name": "granularity",
+      "description": "Unit the method compresses at.",
+      "value_type": "category",
+      "multi": true,
+      "allowed_values": [
+        {"value": "token", "paper_ids": ["sample:1", "sample:2", "sample:4"]},
+        {"value": "channel", "paper_ids": ["sample:3"]}
+      ],
+      "paper_ids": ["sample:1", "sample:2", "sample:3", "sample:4"]
+    },
+    {
+      "name": "max_context_tested",
+      "description": "Longest input length used in the paper's experiments.",
+      "value_type": "number",
+      "unit": "tokens",
+      "multi": false,
+      "allowed_values": [],
+      "paper_ids": ["sample:1", "sample:2", "sample:3", "sample:4"]
+    },
+    {
+      "name": "inference_phase",
+      "description": "Whether compression applies during prefill, decode, or both.",
+      "value_type": "category",
+      "multi": true,
+      "allowed_values": [
+        {"value": "prefill", "paper_ids": ["sample:3"]},
+        {"value": "decode", "paper_ids": ["sample:1", "sample:2", "sample:4"]}
+      ],
+      "paper_ids": ["sample:1", "sample:2", "sample:3", "sample:4"]
+    },
+    {
+      "name": "training_free",
+      "description": "Whether the method works without fine-tuning the model.",
+      "value_type": "category",
+      "multi": false,
+      "allowed_values": [
+        {"value": "yes", "paper_ids": ["sample:1", "sample:2", "sample:3"]},
+        {"value": "no", "paper_ids": ["sample:4"]}
+      ],
+      "paper_ids": ["sample:1", "sample:2", "sample:3", "sample:4"]
+    }
+  ],
+  "notes": "Context length is reported in tokens."
+}

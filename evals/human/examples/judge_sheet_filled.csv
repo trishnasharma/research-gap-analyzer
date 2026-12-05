@@ -1,0 +1,7 @@
+gap_id,claim,quotes,your_verdict,notes
+gap-03,No quantization method in the set is evaluated beyond 64K tokens.,"[0] (dummy:11) ""We quantize the KV cache to 2 bits and evaluate on LongBench.""
+[1] (dummy:17) ""Our experiments use inputs of up to 32K tokens.""",supported,"Quote 0 shows a quantization method, quote 1 shows the context limit. The claim adds nothing beyond that."
+gap-07,Merging methods fail on reasoning tasks because they lose rare tokens.,"[0] (dummy:23) ""We merge KV states of adjacent layers.""
+[1] (dummy:31) ""We evaluate on GSM8K.""",unsupported,"No quote says merging fails or why. The 'because' is invented."
+gap-09,"No eviction method is tested on Mistral-7B, although Mistral-7B is used for quantization.","[0] (dummy:04) ""We apply our eviction policy to Llama-2-7B.""
+[1] (dummy:12) ""We quantize Mistral-7B's KV cache.""",partly,"Backed for these two papers, but 'no eviction method' needs the coverage cell, which the quotes alone don't show."

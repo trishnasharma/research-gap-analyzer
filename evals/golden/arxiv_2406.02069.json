@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "title": "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling",
+    "arxiv": "2406.02069",
+    "assigned_to": "Person A",
+    "annotator": "",
+    "date": "",
+    "paper_version": "",
+    "role": "tuning set",
+    "status": "placeholder",
+    "notes": [
+      "Placeholder: not used for scoring until status is 'reviewed'. Follow evals/LABELING_GUIDE.md and use evals/golden/arxiv_2306.14048.json as the worked example.",
+      "Pre-filled: only the proposed method (PyramidKV), marked needs_review. Fill every field from the paper, paste verbatim quotes with canonical section names, remove needs_review on confirmed items, then set status to 'reviewed' and fill annotator/date/paper_version.",
+      "Check with: python -m evals.run_eval --check-golden"
+    ]
+  },
+  "paper_id": "arxiv:2406.02069",
+  "abstract_only": false,
+  "research_question": null,
+  "methods": [
+    {
+      "value": "PyramidKV",
+      "evidence": {
+        "quote": "",
+        "section": "method"
+      },
+      "needs_review": true
+    }
+  ],
+  "datasets": [],
+  "tasks": [],
+  "metrics": [],
+  "results": [],
+  "limitations": [],
+  "future_work": [],
+  "architecture": null
+}

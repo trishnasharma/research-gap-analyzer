@@ -8,6 +8,7 @@ dependencies = [
   "pydantic>=2",
   "httpx",
   "python-dotenv",
+  "pyyaml",
   "psycopg[binary]",
   "pgvector",
   "pymupdf",
@@ -22,5 +23,9 @@ dev = ["pytest"]
 [tool.setuptools.packages.find]
 include = ["app*"]
 
+[tool.setuptools.package-data]
+app = ["normalize/*.yaml"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests", "evals"]
+pythonpath = ["."]

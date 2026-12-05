@@ -1,7 +1,7 @@
 # Roles Playbook: who does what, step by step
 
 **Topic:** KV-cache compression for LLM inference (papers 2023–2026, about 40–50).
-**Window:** Fri 11/21 → Thu 12/4. **Mode:** async (see [WORKFLOW.md](WORKFLOW.md)), with 3 short syncs.
+**Window:** Fri 11/21 → Sat 12/5 (deadline moved from Thu 12/4). **Mode:** async (see [WORKFLOW.md](WORKFLOW.md)), with 3 short syncs.
 
 ---
 
@@ -149,14 +149,45 @@ Until a hand-off arrives, **use `fixtures/`** and keep going.
 | C10 | Sun 11/30 | Build the **peer rating form**: gap cards from ours and the baseline, blinded and shuffled. Rate 1–5 on plausibility, usefulness, specificity, evidence. Line up 5–8 classmates. | Form ready |
 | C11 | Mon–Tue 12/1–2 | Send the form when B's cards arrive. Run the LLM-judge faithfulness check and compare it with a 30-item human spot check (agreement %). Verification precision with A. | Responses in |
 | C12 | Tue 12/2 | Analysis: ours vs. baseline per criterion (paired comparison, e.g. Wilcoxon signed-rank). Charts. Add a CI threshold on extraction F1. | Results tables + plots |
-| C13 | Wed 12/3 | Write the report sections. Write the **demo script** and run the rehearsal. | Demo ready |
+| C13 | Fri 12/5 | Write the report sections. Write the **demo script** and run the rehearsal. | Demo ready |
 
-**Pitfalls:** labeling the golden set after looking at the model's output (label first, it biases you otherwise); too few raters (aim for 5+); results that are too good to be true usually mean the golden set leaked into prompt tuning, so keep 5 papers held out.
+### Autonomous pipeline (added 12/3, design in [agent-design.md](agent-design.md))
+Goal: papers in → comparisons + gap cards out, no human in the loop while it runs. C builds the new pieces (②, ④ LLM part, ⑨, orchestrator) and measures them; A and B keep their stages.
+
+| # | When | Step | Done when |
+|---|------|------|-----------|
+| C14 | Thu 12/3 | **Golden set (8 papers, list below).** Label from the paper, before seeing model output, using `evals/LABELING_GUIDE.md`, priority fields first: datasets run in experiments, base model, max context tested, limitations. All three label **SnapKV** for agreement (kappa). | 8 files in `evals/golden/`, `python -m evals.run_eval --check-golden` passes, no `needs_review` left |
+| C15 | Thu 12/3 | **Orchestrator** `app/orchestrator.py`: runs stages ①–⑨ in order, per-paper stages in parallel (`asyncio`), saves each stage's output under `data/runs/<run_id>/`, skips work already done, logs tokens / cost / time. A `FakeProvider` replays fixtures so it runs and tests offline. | `python -m app.orchestrator --fixtures` runs end to end with no API key; test passes |
+| C16 | Thu 12/3 | **Schema change proposal** ([schema-change-proposal.md](schema-change-proposal.md)): `TopicSchema`, `PaperFacets`, `Item.confidence`. Get B's OK, then B applies it. | B approves |
+| C17 | Fri 12/4 | **Schema agent ②** `app/schema_agent.py`: abstracts of all papers → `TopicSchema`. Check it on KV cache: does it propose technique family, granularity, base model, context length, phase? | Proposed schema covers the hand-written KV fields |
+| C18 | Fri 12/4 | ✅ built as `app/verify_llm.py`. **Verifier ④ (LLM part)** next to B's `quote_check.py`: section check (datasets must come from experiments / results / tables), a second cheaper model answers "run or only cited?", disagreement → `confidence: low`. | Runs on B's records; flagged items listed per paper |
+| C19 | Fri 12/4 | ✅ built as `app/judge.py` (`agreement()` for the human check). **Judge ⑨** a model *different from the synthesizer* checks each gap-card claim against its quotes. Compare with a 30-claim human spot check (agreement %). | Judge vs. human agreement number |
+| C20 | Fri 12/4 | **Evaluate the autonomous run** on the golden set: extraction F1 **with vs. without the verifier**, architecture accuracy, cost and time per paper. | Results table in `evals/results/` |
+| C21 | Sat 12/5 AM | Dashboard: show `low_confidence` / verified flags and the run's stage status. Full run on all papers, then demo rehearsal. | Demo runs on real data |
+
+**Golden set to hand-label** (cross-check the arXiv ids against A's `data/seed_ids.txt`; swap in a seed paper of the same family if one is missing):
+
+| Paper | arXiv | Family | Use | Labeler | Status |
+|-------|-------|--------|-----|---------|--------|
+| H2O | 2306.14048 | eviction (token, decode) | dev | C | ✅ reviewed 12/5 |
+| StreamingLLM | 2309.17453 | attention sink + window | dev | **A** | placeholder |
+| SnapKV | 2404.14469 | eviction (prefill) | dev, **labeled by all three** for agreement | **A** (B, C label it too) | placeholder |
+| PyramidKV | 2406.02069 | eviction, layer-wise budget | dev | **A** | placeholder |
+| KIVI | 2402.02750 | quantization (2-bit) | dev | **A** | placeholder |
+| MiniCache | 2405.14366 | merging across layers | dev | **A** | placeholder |
+| FastGen | 2310.01801 | adaptive / per-head policy | **held out** (never used for prompt tuning) | **A** | placeholder |
+| KVQuant | 2401.18079 | quantization | **held out** | **A** | placeholder |
+
+Placeholder files are in `evals/golden/` (`_meta.status: "placeholder"`, `_meta.assigned_to`). They are not
+scored until the labeler sets `status` to `"reviewed"`; `python -m evals.run_eval --check-golden` lists them.
+
+**Pitfalls:** labeling the golden set after looking at the model's output (label first, it biases you otherwise); too few raters (aim for 5+); results that are too good to be true usually mean the golden set leaked into prompt tuning, so keep the 2 held-out papers out of all prompt work; using the same model as synthesizer and judge (it grades its own work).
 
 ---
 
-## 4. What "done" looks like on Thu 12/4
+## 4. What "done" looks like on Sat 12/5
 - [ ] `python -m app.pipeline --topic "KV cache compression"` runs end to end
+- [ ] Autonomous run: `python -m app.orchestrator` runs stages ①–⑨ with no human step (design: [agent-design.md](agent-design.md))
 - [ ] Dashboard: coverage heatmaps, architecture diagrams + diff, gap cards with evidence and verification labels
 - [ ] Results: extraction F1, grounded %, architecture accuracy, verification precision, ours vs. baseline ratings, cost/latency
 - [ ] Report + README with the results table, "what went wrong" section, and a demo GIF

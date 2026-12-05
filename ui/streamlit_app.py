@@ -1,64 +1,57 @@
-"""Dashboard (owner: Person C). Runs on fixtures/ until the real pipeline writes to Postgres.
+"""Dashboard (owner: Person C).
 
 Run: streamlit run ui/streamlit_app.py
+
+Data source (sidebar): DUMMY data to preview the interface, or any finished run folder under
+data/runs/ (made by `python -m app.orchestrator ...`, including the free `--fixtures` run).
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import pandas as pd
-import plotly.express as px
 import streamlit as st
 
-from app import fixtures
-from app.analyze import coverage
-from app.schemas import ArchitectureGraph
+from ui.run_data import RUNS_DIR, list_runs, load_demo, load_run
+from ui.views import architecture, gap_cards, overview
 
 st.set_page_config(page_title="Research Gap Analyzer", layout="wide")
+
+DUMMY = "Dummy data (preview)"
+runs = list_runs()
+with st.sidebar:
+    st.header("Data")
+    choice = st.selectbox("Source", [DUMMY] + [r.name for r in runs])
+    if not runs:
+        st.caption(f"No runs in {RUNS_DIR.relative_to(RUNS_DIR.parent.parent)} yet. A free offline run: "
+                   "`python -m app.orchestrator --fixtures`")
+    if st.button("Reload runs"):
+        st.rerun()
+
+data = load_demo() if choice == DUMMY else load_run(RUNS_DIR / choice)
+
 st.title("Research Gap Analyzer")
-st.caption("Showing synthetic sample data from fixtures/")
+if data.is_dummy:
+    st.warning("**Dummy data.** Every number, paper id and quote on this screen is made up, to preview "
+               "the interface. Pick a run folder in the sidebar for real output.")
+else:
+    st.caption(f"Run `{data.label}` · {data.info.get('topic') or ''}")
 
-records = fixtures.records()
-cells = coverage.build(records)
-
-tab_cov, tab_arch, tab_gaps = st.tabs(["Coverage matrix", "Architectures", "Gap cards"])
+overview.kpi_row(data)
+tab_cov, tab_arch, tab_gaps, tab_res, tab_log = st.tabs(
+    ["Coverage", "Architectures", "Gap cards", "Results", "Run log"])
 
 with tab_cov:
-    df = pd.DataFrame([{"method": c.method, "dataset": c.dataset, "papers": len(c.paper_ids)} for c in cells])
-    matrix = df.pivot(index="method", columns="dataset", values="papers")
-    fig = px.imshow(matrix, text_auto=True, color_continuous_scale="Blues", aspect="auto")
-    fig.update_layout(xaxis_title="Dataset", yaxis_title="Method")
-    st.plotly_chart(fig, use_container_width=True)
-    st.markdown("**0 = empty cell.** Not a gap until verified (retrieval miss? naming mismatch? closed later?).")
-    st.dataframe(pd.DataFrame([c.model_dump() for c in cells if not c.paper_ids]), use_container_width=True)
-
-
-def to_dot(g: ArchitectureGraph) -> str:
-    lines = ["digraph G { rankdir=TB; node [shape=box, style=rounded];"]
-    for n in g.nodes:
-        label = n.type + "\n" + "\n".join(f"{p.key}={p.value}" for p in n.params)
-        lines.append(f'"{n.id}" [label="{label}"];')
-    for e in g.edges:
-        lines.append(f'"{e.src}" -> "{e.dst}";')
-    lines.append("}")
-    return "\n".join(lines)
-
-
+    overview.coverage_panel(data)
 with tab_arch:
-    graphs = fixtures.arch_graphs()
-    cols = st.columns(len(graphs))
-    for col, g in zip(cols, graphs):
-        with col:
-            st.subheader(g.paper_id)
-            st.caption(f"{g.num_layers} x {g.repeated_block} · pos: {g.pos_encoding}")
-            st.graphviz_chart(to_dot(g))
-    # TODO(C): architecture diff view (nodes/params that differ between two papers)
-
+    if data.graphs:
+        architecture.render(data.graphs)
+    else:
+        st.caption("This source has no architecture graphs yet; showing the sample KV-cache models from fixtures/.")
+        architecture.render()
 with tab_gaps:
-    for card in fixtures.gap_cards():
-        with st.container(border=True):
-            st.markdown(f"**{card.claim}**")
-            st.caption(f"{card.gap_type} · confidence {card.confidence:.0%} · {card.feasibility or ''}")
-            for ev in card.evidence:
-                st.markdown(f"> {ev.quote}  \n— `{ev.paper_id}`")
+    gap_cards.render(data.cards)
+with tab_res:
+    overview.results_panel(data)
+with tab_log:
+    overview.run_log_panel(data)

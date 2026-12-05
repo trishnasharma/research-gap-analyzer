@@ -1,0 +1,770 @@
+{
+ "_note": "DUMMY data for previewing the dashboard. Every number, id and quote is made up. Not results.",
+ "info": {
+  "topic": "KV cache compression (dummy)",
+  "tier": "dummy",
+  "finished": "—",
+  "models": {
+   "extract": "—",
+   "judge": "—"
+  }
+ },
+ "kpis": {
+  "papers": 50,
+  "grounded_pct": 94.0,
+  "gap_cards": 11,
+  "cost_usd": 0.48,
+  "human_steps": 0
+ },
+ "matrices": {
+  "technique_x_context": [
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "<=4k",
+    "paper_ids": [
+     "dummy:01",
+     "dummy:02",
+     "dummy:03",
+     "dummy:04",
+     "dummy:05",
+     "dummy:06",
+     "dummy:07",
+     "dummy:08",
+     "dummy:09"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "4k-16k",
+    "paper_ids": [
+     "dummy:10",
+     "dummy:11",
+     "dummy:12",
+     "dummy:13",
+     "dummy:14",
+     "dummy:15",
+     "dummy:16",
+     "dummy:17",
+     "dummy:18"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "16k-64k",
+    "paper_ids": [
+     "dummy:19",
+     "dummy:20",
+     "dummy:21",
+     "dummy:22",
+     "dummy:23",
+     "dummy:24",
+     "dummy:25"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "64k-256k",
+    "paper_ids": [
+     "dummy:26",
+     "dummy:27",
+     "dummy:28",
+     "dummy:29",
+     "dummy:30"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": ">256k",
+    "paper_ids": [
+     "dummy:31"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "<=4k",
+    "paper_ids": [
+     "dummy:32",
+     "dummy:33",
+     "dummy:34",
+     "dummy:35",
+     "dummy:36",
+     "dummy:37"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "4k-16k",
+    "paper_ids": [
+     "dummy:38",
+     "dummy:39",
+     "dummy:40",
+     "dummy:41",
+     "dummy:42",
+     "dummy:43"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "16k-64k",
+    "paper_ids": [
+     "dummy:44",
+     "dummy:45",
+     "dummy:46",
+     "dummy:47"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "64k-256k",
+    "paper_ids": [],
+    "status": "confirmed_empty"
+   },
+   {
+    "method": "Quantization",
+    "dataset": ">256k",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Merging",
+    "dataset": "<=4k",
+    "paper_ids": [
+     "dummy:48",
+     "dummy:49",
+     "dummy:50"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "4k-16k",
+    "paper_ids": [
+     "dummy:51",
+     "dummy:52",
+     "dummy:53"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "16k-64k",
+    "paper_ids": [
+     "dummy:54",
+     "dummy:55"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "64k-256k",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Merging",
+    "dataset": ">256k",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "<=4k",
+    "paper_ids": [
+     "dummy:56",
+     "dummy:57"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "4k-16k",
+    "paper_ids": [
+     "dummy:58",
+     "dummy:59"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "16k-64k",
+    "paper_ids": [
+     "dummy:60",
+     "dummy:61"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "64k-256k",
+    "paper_ids": [
+     "dummy:62"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": ">256k",
+    "paper_ids": [
+     "dummy:63"
+    ],
+    "status": "covered"
+   }
+  ],
+  "technique_x_dataset": [
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "LongBench",
+    "paper_ids": [
+     "dummy:64",
+     "dummy:65",
+     "dummy:66",
+     "dummy:67",
+     "dummy:68",
+     "dummy:69",
+     "dummy:70",
+     "dummy:71"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "Needle-in-a-Haystack",
+    "paper_ids": [
+     "dummy:72",
+     "dummy:73",
+     "dummy:74",
+     "dummy:75",
+     "dummy:76",
+     "dummy:77"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "PG-19",
+    "paper_ids": [
+     "dummy:78",
+     "dummy:79",
+     "dummy:80",
+     "dummy:81"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "RULER",
+    "paper_ids": [
+     "dummy:82",
+     "dummy:83"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "GSM8K",
+    "paper_ids": [
+     "dummy:84"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "LongBench",
+    "paper_ids": [
+     "dummy:85",
+     "dummy:86",
+     "dummy:87",
+     "dummy:88",
+     "dummy:89"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "Needle-in-a-Haystack",
+    "paper_ids": [
+     "dummy:90",
+     "dummy:91",
+     "dummy:92"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "PG-19",
+    "paper_ids": [
+     "dummy:93",
+     "dummy:94",
+     "dummy:95"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "RULER",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "GSM8K",
+    "paper_ids": [
+     "dummy:96",
+     "dummy:97"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "LongBench",
+    "paper_ids": [
+     "dummy:98",
+     "dummy:99"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "Needle-in-a-Haystack",
+    "paper_ids": [
+     "dummy:100"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "PG-19",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Merging",
+    "dataset": "RULER",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Merging",
+    "dataset": "GSM8K",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "LongBench",
+    "paper_ids": [
+     "dummy:101",
+     "dummy:102",
+     "dummy:103"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "Needle-in-a-Haystack",
+    "paper_ids": [
+     "dummy:104",
+     "dummy:105"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "PG-19",
+    "paper_ids": [
+     "dummy:106",
+     "dummy:107",
+     "dummy:108"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "RULER",
+    "paper_ids": [
+     "dummy:109"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "GSM8K",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   }
+  ],
+  "technique_x_base_model": [
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "Llama-2-7B",
+    "paper_ids": [
+     "dummy:110",
+     "dummy:111",
+     "dummy:112",
+     "dummy:113",
+     "dummy:114",
+     "dummy:115",
+     "dummy:116"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "Llama-3-8B",
+    "paper_ids": [
+     "dummy:117",
+     "dummy:118",
+     "dummy:119",
+     "dummy:120",
+     "dummy:121"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "Mistral-7B",
+    "paper_ids": [
+     "dummy:122",
+     "dummy:123",
+     "dummy:124",
+     "dummy:125"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Eviction (H2O-style)",
+    "dataset": "OPT-6.7B",
+    "paper_ids": [
+     "dummy:126",
+     "dummy:127",
+     "dummy:128"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "Llama-2-7B",
+    "paper_ids": [
+     "dummy:129",
+     "dummy:130",
+     "dummy:131",
+     "dummy:132",
+     "dummy:133"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "Llama-3-8B",
+    "paper_ids": [
+     "dummy:134",
+     "dummy:135",
+     "dummy:136"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "Mistral-7B",
+    "paper_ids": [
+     "dummy:137"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Quantization",
+    "dataset": "OPT-6.7B",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Merging",
+    "dataset": "Llama-2-7B",
+    "paper_ids": [
+     "dummy:138",
+     "dummy:139"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "Llama-3-8B",
+    "paper_ids": [
+     "dummy:140"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "Mistral-7B",
+    "paper_ids": [
+     "dummy:141"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Merging",
+    "dataset": "OPT-6.7B",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "Llama-2-7B",
+    "paper_ids": [
+     "dummy:142",
+     "dummy:143"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "Llama-3-8B",
+    "paper_ids": [
+     "dummy:144"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "Mistral-7B",
+    "paper_ids": [
+     "dummy:145"
+    ],
+    "status": "covered"
+   },
+   {
+    "method": "Sink + window",
+    "dataset": "OPT-6.7B",
+    "paper_ids": [],
+    "status": "unverified_empty"
+   }
+  ]
+ },
+ "gap_cards": [
+  {
+   "gap_id": "gap-01",
+   "claim": "No quantization method in the set is evaluated beyond 64K tokens.",
+   "gap_type": "structural",
+   "confidence": 0.7,
+   "verification": "confirmed_empty",
+   "cells": [
+    [
+     "Quantization",
+     "64k-256k"
+    ]
+   ],
+   "feasibility": "Dummy: LongBench / RULER and open Llama-3 weights are public; one A100 day.",
+   "evidence": [
+    {
+     "paper_id": "dummy:11",
+     "quote": "[verbatim quote from paper A's experiments section]"
+    },
+    {
+     "paper_id": "dummy:17",
+     "quote": "[verbatim quote from paper B's limitations section]"
+    }
+   ]
+  },
+  {
+   "gap_id": "gap-02",
+   "claim": "Merging methods are never tested on RULER or PG-19.",
+   "gap_type": "structural",
+   "confidence": 0.55,
+   "verification": "unverified",
+   "cells": [
+    [
+     "Merging",
+     "RULER"
+    ]
+   ],
+   "evidence": [
+    {
+     "paper_id": "dummy:23",
+     "quote": "[verbatim quote naming the merging method]"
+    },
+    {
+     "paper_id": "dummy:31",
+     "quote": "[verbatim quote naming RULER in another paper]"
+    }
+   ]
+  },
+  {
+   "gap_id": "gap-03",
+   "claim": "Several papers state their eviction policy is untested on reasoning tasks.",
+   "gap_type": "stated",
+   "confidence": 0.65,
+   "verification": "stated",
+   "cells": [],
+   "evidence": [
+    {
+     "paper_id": "dummy:04",
+     "quote": "[verbatim limitation quote, paper C]"
+    },
+    {
+     "paper_id": "dummy:09",
+     "quote": "[verbatim limitation quote, paper D]"
+    }
+   ]
+  },
+  {
+   "gap_id": "gap-04",
+   "claim": "No quantization method is evaluated on OPT-6.7B.",
+   "gap_type": "architecture",
+   "confidence": 0.35,
+   "verification": "unverified+judge:partly",
+   "cells": [
+    [
+     "Quantization",
+     "OPT-6.7B"
+    ]
+   ],
+   "evidence": [
+    {
+     "paper_id": "dummy:12",
+     "quote": "[verbatim quote naming the base model]"
+    }
+   ]
+  }
+ ],
+ "judge_report": [
+  {
+   "gap_id": "gap-01",
+   "verdict": "supported",
+   "reason": "Dummy: both parts backed by quotes."
+  },
+  {
+   "gap_id": "gap-02",
+   "verdict": "supported",
+   "reason": "Dummy."
+  },
+  {
+   "gap_id": "gap-03",
+   "verdict": "supported",
+   "reason": "Dummy."
+  },
+  {
+   "gap_id": "gap-04",
+   "verdict": "partly",
+   "reason": "Dummy: claim names a model no quote mentions."
+  }
+ ],
+ "results": [
+  {
+   "metric": "Extraction F1 (golden set, 8 papers)",
+   "ours": "0.78 (dummy)",
+   "baseline": "—"
+  },
+  {
+   "metric": "F1 without → with verifier",
+   "ours": "0.71 → 0.78 (dummy)",
+   "baseline": "—"
+  },
+  {
+   "metric": "Architecture accuracy vs HF configs",
+   "ours": "92% (dummy)",
+   "baseline": "—"
+  },
+  {
+   "metric": "Judge vs human agreement (30 claims)",
+   "ours": "87% (dummy)",
+   "baseline": "—"
+  },
+  {
+   "metric": "Peer rating: usefulness (1–5)",
+   "ours": "3.9 (dummy)",
+   "baseline": "2.8 (dummy)"
+  }
+ ],
+ "baseline": [
+  "Dummy baseline gap: longer contexts need study.",
+  "Dummy baseline gap: more benchmarks needed."
+ ],
+ "run_log": [
+  {
+   "stage": "parse",
+   "status": "ok",
+   "detail": "done 50",
+   "seconds": 0.4,
+   "cost_usd": 0.0
+  },
+  {
+   "stage": "schema",
+   "status": "ok",
+   "detail": "",
+   "seconds": 6.1,
+   "cost_usd": 0.001
+  },
+  {
+   "stage": "extract",
+   "status": "ok",
+   "detail": "done 49, failed 1",
+   "seconds": 212.0,
+   "cost_usd": 0.21
+  },
+  {
+   "stage": "verify",
+   "status": "ok",
+   "detail": "done 49",
+   "seconds": 61.0,
+   "cost_usd": 0.02
+  },
+  {
+   "stage": "facets",
+   "status": "ok",
+   "detail": "done 50",
+   "seconds": 95.0,
+   "cost_usd": 0.03
+  },
+  {
+   "stage": "normalize",
+   "status": "ok",
+   "detail": "",
+   "seconds": 0.2,
+   "cost_usd": 0.0
+  },
+  {
+   "stage": "compare",
+   "status": "ok",
+   "detail": "",
+   "seconds": 0.1,
+   "cost_usd": 0.0
+  },
+  {
+   "stage": "gap_check",
+   "status": "ok",
+   "detail": "",
+   "seconds": 140.0,
+   "cost_usd": 0.0
+  },
+  {
+   "stage": "synthesize",
+   "status": "ok",
+   "detail": "",
+   "seconds": 48.0,
+   "cost_usd": 0.05
+  },
+  {
+   "stage": "judge",
+   "status": "ok",
+   "detail": "",
+   "seconds": 30.0,
+   "cost_usd": 0.15
+  },
+  {
+   "stage": "baseline",
+   "status": "ok",
+   "detail": "",
+   "seconds": 9.0,
+   "cost_usd": 0.01
+  }
+ ]
+}

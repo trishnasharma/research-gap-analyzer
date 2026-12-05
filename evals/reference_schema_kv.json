@@ -1,0 +1,13 @@
+{
+  "_source": "The KV-cache fields the team wrote by hand at kickoff (docs/ROLES.md, KVMethodProfile). The schema agent should rediscover most of them from the abstracts alone. Keywords are matched in a proposed facet's name and description.",
+  "topic": "KV cache compression",
+  "facets": [
+    {"name": "technique_family", "keywords": ["technique", "family", "approach", "category", "strategy", "eviction", "quantization"]},
+    {"name": "granularity", "keywords": ["granularity", "level", "unit"]},
+    {"name": "training_free", "keywords": ["training", "fine-tun", "finetun", "retrain"]},
+    {"name": "compression_ratio", "keywords": ["compression ratio", "compression_ratio", "budget", "bit", "ratio", "memory reduction"]},
+    {"name": "base_models", "keywords": ["base model", "base_model", "backbone", "model family", "evaluated model", "llm"]},
+    {"name": "max_context_tested", "keywords": ["context", "sequence length", "length"]},
+    {"name": "phase", "keywords": ["phase", "prefill", "decode", "stage"]}
+  ]
+}

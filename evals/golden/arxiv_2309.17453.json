@@ -1,0 +1,485 @@
+{
+  "_meta": {
+    "title": "Efficient Streaming Language Models with Attention Sinks",
+    "arxiv": "2309.17453",
+    "assigned_to": "Person A",
+    "annotator": "Person A (drafted by Claude, reviewed by hand)",
+    "date": "2026-12-05",
+    "paper_version": "not checked",
+    "role": "labeled by all three (inter-annotator agreement)",
+    "status": "reviewed",
+    "notes": [
+      "Drafted by Claude from the parsed paper text (every quote machine-checked with quote_check), then reviewed by Person A against the PDF on 2026-12-05.",
+      "Base models: Llama-2-[7,13,70]B (and the -Chat versions), MPT-[7,30]B, Falcon-[7,40]B, Pythia-[2.8,6.9,12]B; a 160M Pythia-style model is pre-trained for the sink-token study. Longest context tested: 4 million tokens (PG19 language modeling); StreamEval goes up to about 120K tokens.",
+      "The six LongBench sub-datasets are labeled one by one because the appendix table reports them per sub-task; LongBench itself is not added as a separate item.",
+      "architecture: base model is Llama-2-7B (the paper also uses 13B/70B, MPT, Falcon, Pythia). Model numbers come from evals/hf_configs.json, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set.",
+      "Adjudication by Person A (2026-12-05): the six LongBench sub-datasets and their tasks are kept (results in the appendix table); the Pile was removed (pre-training corpus)."
+    ]
+  },
+  "paper_id": "arxiv:2309.17453",
+  "abstract_only": false,
+  "research_question": {
+    "value": "How can LLMs be deployed on streaming inputs far longer than their training length, without the KV cache growing without bound and without fine-tuning?",
+    "evidence": {
+      "quote": "Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence length without any fine-tuning.",
+      "section": "abstract"
+    }
+  },
+  "methods": [
+    {
+      "value": "StreamingLLM",
+      "evidence": {
+        "quote": "Based on the above insights, we propose StreamingLLM, a simple and efficient framework that enables LLMs trained with a finite attention window to work on text of infinite length without finetuning.",
+        "section": "introduction"
+      }
+    },
+    {
+      "value": "Dense attention",
+      "evidence": {
+        "quote": "We benchmark StreamingLLM against established baselines such as dense attention, window attention, and the sliding window approach with re-computation.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Window attention",
+      "evidence": {
+        "quote": "We benchmark StreamingLLM against established baselines such as dense attention, window attention, and the sliding window approach with re-computation.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Sliding window with re-computation",
+      "evidence": {
+        "quote": "We benchmark StreamingLLM against established baselines such as dense attention, window attention, and the sliding window approach with re-computation.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Sink token pre-training",
+      "evidence": {
+        "quote": "In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Truncation (LongBench default)",
+      "evidence": {
+        "quote": "Table 8 shows that StreamingLLM with a 4+3496 cache configuration underperforms compared to the truncation baseline",
+        "section": "appendix"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "value": "PG19",
+      "evidence": {
+        "quote": "We firstly evaluate StreamingLLM’s language modeling perplexity using the concatenated PG19 (Rae et al., 2020) test set, which contains 100 long books.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ARC-Easy",
+      "evidence": {
+        "quote": "We first concatenate all question-answer pairs from the ARC-[Challenge, Easy] datasets, feed the continuous stream to Llama-2-[7,13,70]B-Chat models, and assess model completions at each answer position using an exact match criterion.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ARC-Challenge",
+      "evidence": {
+        "quote": "We first concatenate all question-answer pairs from the ARC-[Challenge, Easy] datasets, feed the continuous stream to Llama-2-[7,13,70]B-Chat models, and assess model completions at each answer position using an exact match criterion.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "StreamEval",
+      "evidence": {
+        "quote": "Highlighting a more fitting scenario for StreamingLLM, we introduce a dataset, StreamEval, inspired by the LongEval (Li et al., 2023) benchmark.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "HellaSwag",
+      "evidence": {
+        "quote": "We evaluate the two models on seven diverse NLP benchmarks, including ARC-[Challenge, Easy] (Clark et al., 2018), HellaSwag (Zellers et al., 2019), LAMBADA (Paperno et al., 2016), OpenbookQA (Mihaylov et al., 2018), PIQA (Bisk et al., 2020), and Winogrande (Sakaguchi et al., 2019).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "LAMBADA",
+      "evidence": {
+        "quote": "We evaluate the two models on seven diverse NLP benchmarks, including ARC-[Challenge, Easy] (Clark et al., 2018), HellaSwag (Zellers et al., 2019), LAMBADA (Paperno et al., 2016), OpenbookQA (Mihaylov et al., 2018), PIQA (Bisk et al., 2020), and Winogrande (Sakaguchi et al., 2019).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "OpenbookQA",
+      "evidence": {
+        "quote": "We evaluate the two models on seven diverse NLP benchmarks, including ARC-[Challenge, Easy] (Clark et al., 2018), HellaSwag (Zellers et al., 2019), LAMBADA (Paperno et al., 2016), OpenbookQA (Mihaylov et al., 2018), PIQA (Bisk et al., 2020), and Winogrande (Sakaguchi et al., 2019).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "PIQA",
+      "evidence": {
+        "quote": "We evaluate the two models on seven diverse NLP benchmarks, including ARC-[Challenge, Easy] (Clark et al., 2018), HellaSwag (Zellers et al., 2019), LAMBADA (Paperno et al., 2016), OpenbookQA (Mihaylov et al., 2018), PIQA (Bisk et al., 2020), and Winogrande (Sakaguchi et al., 2019).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Winogrande",
+      "evidence": {
+        "quote": "We evaluate the two models on seven diverse NLP benchmarks, including ARC-[Challenge, Easy] (Clark et al., 2018), HellaSwag (Zellers et al., 2019), LAMBADA (Paperno et al., 2016), OpenbookQA (Mihaylov et al., 2018), PIQA (Bisk et al., 2020), and Winogrande (Sakaguchi et al., 2019).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "NarrativeQA",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "Qasper",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "HotpotQA",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "2WikiMQA",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "GovReport",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "MultiNews",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "language modeling",
+      "evidence": {
+        "quote": "We firstly evaluate StreamingLLM’s language modeling perplexity using the concatenated PG19 (Rae et al., 2020) test set, which contains 100 long books.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "streaming question answering",
+      "evidence": {
+        "quote": "To show StreamingLLM’s real-world applicability, we emulate multi-round question-answering using instruction-tuned LLMs, commonly used in real-world scenarios.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "line retrieval (StreamEval)",
+      "evidence": {
+        "quote": "As depicted in Figure 8, diverging from LongEval’s single query over a long-span setup, we query the model every 10 lines of new information.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "single-document QA",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "multi-document QA",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "summarization",
+      "evidence": {
+        "quote": "which encompasses three key NLP tasks: single-document QA (NarrativeQA (Koˇciský et al., 2017) and Qasper (Dasigi et al., 2021)), multi-document QA (HotpotQA (Yang et al., 2018) and 2WikiMQA Ho et al. (2020)), and summarization (GovReport (Huang et al., 2021), MultiNews (Fabbri et al., 2019))",
+        "section": "appendix"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "perplexity",
+      "evidence": {
+        "quote": "Figure 3 illustrates that StreamingLLM can match the oracle baseline (sliding window with recomputation) in terms of perplexity on texts spanning 20K tokens.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "accuracy (exact match)",
+      "evidence": {
+        "quote": "We first concatenate all question-answer pairs from the ARC-[Challenge, Easy] datasets, feed the continuous stream to Llama-2-[7,13,70]B-Chat models, and assess model completions at each answer position using an exact match criterion.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "zero-shot accuracy",
+      "evidence": {
+        "quote": "Zero-shot accuracy (in %) across 7 NLP benchmarks, including ARC-[Challenge, Easy], HellaSwag, LAMBADA, OpenbookQA, PIQA, and Winogrande.",
+        "section": "table"
+      }
+    },
+    {
+      "value": "decoding latency (per token)",
+      "evidence": {
+        "quote": "We benchmark StreamingLLM’s decoding latency and memory usage against the sliding window with re-computation, which is the only baseline with acceptable quality.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "memory usage",
+      "evidence": {
+        "quote": "We benchmark StreamingLLM’s decoding latency and memory usage against the sliding window with re-computation, which is the only baseline with acceptable quality.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "stable language modeling on more than 4 million tokens across Llama-2, MPT, Falcon and Pythia",
+      "evidence": {
+        "quote": "We show that StreamingLLM can enable Llama-2, MPT, Falcon, and Pythia to perform stable and efficient language modeling with up to 4 million tokens and more.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "up to 22.2x per-token speedup over sliding window with re-computation",
+      "evidence": {
+        "quote": "In streaming settings, StreamingLLM outperforms the sliding window recomputation baseline by up to 22.2× speedup.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "matches the sliding-window-with-recomputation perplexity on 20K-token texts (PG19)",
+      "evidence": {
+        "quote": "Figure 3 illustrates that StreamingLLM can match the oracle baseline (sliding window with recomputation) in terms of perplexity on texts spanning 20K tokens.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "four initial tokens are enough as attention sinks",
+      "evidence": {
+        "quote": "The results show the insufficiency of introducing merely one or two initial tokens, whereas a threshold of four initial tokens appears enough, with subsequent additions contributing marginal effects.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "on StreamEval, keeps reasonable accuracy up to about 120K input tokens while dense and window attention fail",
+      "evidence": {
+        "quote": "As illustrated in Figure 9, LLMs employing StreamingLLM maintain reasonable accuracy even as input lengths approach 120K tokens.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "a model pre-trained with one sink token needs only that token for stable streaming",
+      "evidence": {
+        "quote": "In contrast, the model trained with a sink token achieves satisfactory streaming performance using just the sink token.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "does not extend the context window or long-term memory",
+      "evidence": {
+        "quote": "While StreamingLLM improves the efficiency of LLMs in streaming contexts, it does not extend the models’ context window or enhance their long-term memory capabilities.",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "not suitable for long-document QA and summarization",
+      "evidence": {
+        "quote": "Consequently, StreamingLLM is not suitable for tasks that demand long-term memory and extensive data dependency, such as long document question-answering (QA) and summarization.",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "a larger cache does not consistently lower perplexity: the models may not use all the context they receive",
+      "evidence": {
+        "quote": "This inconsistency shows a potential limitation where these models might not maximize the utility of the entire context they receive.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "future_work": [
+    {
+      "value": "make models better at using long contexts",
+      "evidence": {
+        "quote": "Future research efforts should target enhancing these models’ capabilities to utilize extensive contexts better.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "architecture": {
+    "paper_id": "arxiv:2309.17453",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "MHA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "32"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "fp16"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "StreamingLLM"
+          },
+          {
+            "key": "family",
+            "value": "sliding_window_sink"
+          },
+          {
+            "key": "granularity",
+            "value": "token"
+          },
+          {
+            "key": "rule",
+            "value": "keep the KV of the first 4 tokens (attention sinks) plus a sliding window of the most recent tokens"
+          },
+          {
+            "key": "budget",
+            "value": "cache of 2048 tokens for Llama-2 (4 sink + 2044 recent); 1024 for the other models"
+          },
+          {
+            "key": "phase",
+            "value": "decode"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
+    ],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
+}
