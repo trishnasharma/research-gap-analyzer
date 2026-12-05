@@ -372,7 +372,7 @@ def stage_baseline(ctx: RunContext, papers: dict[str, ParsedPaper]) -> list[str]
     if not hasattr(bl, "build_prompt"):
         raise StageSkipped("baseline not implemented on this branch")
     abstracts = [f"{pid}\n{abstract_of(p)}" for pid, p in sorted(papers.items())]
-    return bl.run(abstracts, ctx.metered("baseline"), out_path=None)
+    return bl.run(abstracts, ctx.metered("baseline"), out_path=ctx.run_dir / "baseline_full.json")  # keeps each gap's reason
 
 
 # ---------- the run ----------

@@ -1,0 +1,5 @@
+id,gap,support given,usefulness,specificity,evidence,comment
+G01,No quantization method in the set is evaluated beyond 64K tokens.,"(dummy:11) ""We quantize the KV cache to 2 bits and evaluate on LongBench."" | (dummy:17) ""Our experiments use inputs of up to 32K tokens.""",4,5,4,Clear experiment to run next.
+G02,More work is needed on long-context efficiency.,Many papers focus on short inputs.,2,1,1,Too vague to act on.
+G03,Several papers state their eviction policy is untested on reasoning tasks.,"(dummy:04) ""We leave reasoning benchmarks to future work."" | (dummy:09) ""We do not evaluate on math or code.""",4,3,5,
+G04,Combining eviction with quantization is underexplored.,Few abstracts mention both.,3,3,2,Plausible but the support is thin.
