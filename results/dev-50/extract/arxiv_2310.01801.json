@@ -1,0 +1,340 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can the KV cache of LLMs be compressed adaptively per attention head without fine-tuning or re-training to reduce GPU memory while preserving generation quality?",
+      "evidence": {
+        "quote": "Therefore, it becomes a crucial task to reduce the memory footprint of KV cache without costly retraining or fine-tuning.",
+        "section": "INTRODUCTION"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "FastGen",
+        "evidence": {
+          "quote": "Based on the recognized structure, we propose FastGen, which constructs the KV cache in an adaptive manner: evicting long-range contexts on attention heads emphasizing local contexts, discarding non-special tokens on attention heads centered on special tokens, and only employing the standard KV cache for attention heads that broadly attend to all tokens.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Special Tokens cache policy (C_special)",
+        "evidence": {
+          "quote": "Special Tokens. We keep in KV cache only special tokens, such as the begin-of-the-sentence token <s>, the instruction token [INST], and so on.",
+          "section": "METHOD 3.4"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Locality cache policy (C_local)",
+        "evidence": {
+          "quote": "Locality This policy evicts long-range contexts.",
+          "section": "METHOD 3.4"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Frequency (Heavy Hitter) cache policy (C_frequent)",
+        "evidence": {
+          "quote": "Frequency (Heavy Hitter) This policy has been used in multiple previous studies (e.g., Sheng et al., 2023; Zhang et al., 2023; Liu et al., 2023a).",
+          "section": "METHOD 3.4"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017)",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8k",
+        "evidence": {
+          "quote": "we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017)",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "NQ",
+        "evidence": {
+          "quote": "we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017)",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TQA",
+        "evidence": {
+          "quote": "we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017)",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AlpacaEval",
+        "evidence": {
+          "quote": "We evaluate the instruction finetuned LLaMa model on the instruction tuning benchmark AlpacaEval (Li et al., 2023), which consists of 805 question prompts from diverse domains.",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Math reasoning (GSM8k)",
+        "evidence": {
+          "quote": "to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension)",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code generation (HumanEval)",
+        "evidence": {
+          "quote": "to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension)",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Instruction following (AlpacaEval)",
+        "evidence": {
+          "quote": "We evaluate the instruction finetuned LLaMa model on the instruction tuning benchmark AlpacaEval (Li et al., 2023), which consists of 805 question prompts from diverse domains.",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Pass@1 code execution rate (HumanEval)",
+        "evidence": {
+          "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "F1 score (GSM8k, NQ, TQA)",
+        "evidence": {
+          "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Win rate judged by GPT4 against full cache",
+        "evidence": {
+          "quote": "we input the FastGen generation and the generation from the same model with Full KV Cache as a pair, and ask GPT4 to judge which one is better.We then calculate the win rate of FastGen over Full Cache.",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "For 30B models, FastGen (50% cache compressed) surpasses all non-adaptive KV compression methods (15% cache compressed).",
+        "evidence": {
+          "quote": "For 30B models, FastGen (50% cache compressed) surpasses all non-adaptive KV compression methods (15% cache compressed) .",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "FastGen achieves ~40% memory reduction in Llama 1-65B at little-to-no quality regression (win rate over 45%).",
+        "evidence": {
+          "quote": "Taking a win rate over 45% as little-to-no quality regression, FastGen can achieve ∼40% memory reduction in Llama 1-65B, ∼30% in Llama 1-30B, ∼20% in Llama 1-13B and Llama 1-7B.",
+          "section": "EXPERIMENT 5.2"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to 55.0% end-to-end latency reduction over Hugging Face at generation length 16k with batch size 1.",
+        "evidence": {
+          "quote": "In the best cases, we can achieve up to 55.0% latency reduction over HF with FastGen at a generation length of 16k.",
+          "section": "EXPERIMENT 5.3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Profiling time accounts for at most 0.35% of total generation duration.",
+        "evidence": {
+          "quote": "We can observe that the profiling time only accounts for a very small percentage of the total generation duration, up to 0.35% in our tested cases.",
+          "section": "EXPERIMENT 5.4"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Grouped-query attention architectures were not used; the authors use original multi-head attention and leave grouped-query attention integration to future work.",
+        "evidence": {
+          "quote": "Instead, we use the original multi-head attention architecture in this study and leave the integration of grouped-query attention to future work.",
+          "section": "EXPERIMENT 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speed-up over DeepSpeed remains modest and the sparsity kernel could be further optimized.",
+        "evidence": {
+          "quote": "Considering DeepSpeed is a fullstack optimized inference system, where not only attention computation is optimized, there is still much room to further improve FastGen by polishing the sparsity kernel.",
+          "section": "EXPERIMENT 5.3"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combining FastGen with other model compression techniques such as quantization and distillation, and with efficient attention architectures such as grouped-query attention.",
+        "evidence": {
+          "quote": "Areas for future explorations include combining FastGen with other model compression techniques, such as quantization and distillation, and other efficient attention architectures, such as grouped-query attention.",
+          "section": "CONCLUSION"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "sliding_window_sink"
+      ],
+      "granularity": [
+        "head",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "~40% memory reduction for Llama 1-65B at win rate over 45%",
+      "base_models": [
+        {
+          "value": "Llama 1 (7B, 13B, 30B, 65B)",
+          "evidence": {
+            "quote": "We conduct experiments with both Llama 1 (Touvron et al., 2023a) and its fine-tuned variants, with model sizes ranging from 7B to 65B.",
+            "section": "EXPERIMENT 5.1"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 16384,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2310.01801",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "profiling",
+            "value": "per-head policy selection during prompt encoding"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "policies",
+            "value": "Cspecial, Cspecial+punct, Cspecial+punct+frequent, Cspecial+punct+frequent+local, Cfull"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-65B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:huggyllama/llama-65b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-65B",
+      "n_layers": 80,
+      "n_heads": 64,
+      "n_kv_heads": 64,
+      "head_dim": 128,
+      "hidden_size": 8192,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "adaptive per-head KV cache compression (FastGen)",
+      "granularity": "per attention head",
+      "budget": "recover ratio T=0.95 with ~40% compression for 65B",
+      "phase": "prompt encoding for profiling; token generation for cache management"
+    },
+    "reported_kv_memory_gb": 11.8,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2310.01801",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

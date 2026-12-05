@@ -1,0 +1,343 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can autoregressive LLM decoding be accelerated exactly, in parallel, without auxiliary draft models or data stores?",
+      "evidence": {
+        "quote": "In this paper, we introduce LOOKAHEAD DECODING, an exact, parallel decoding algorithm that accelerates LLM decoding without needing auxiliary models or data stores.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "LOOKAHEAD DECODING",
+        "evidence": {
+          "quote": "In nutshell, LOOKAHEAD DECODING consists of a lookahead branch that generates n-grams and a verification branch that verifies n-grams, both executing in a single step.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Jacobi decoding",
+        "evidence": {
+          "quote": "We build upon a key observation: autoregressive decoding can be equivalently formulated as solving a non-linear system via the fixed point Jacobi iteration method (§2), which we term as Jacobi decoding (Santilli et al., 2023).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lookahead Parallelism",
+        "evidence": {
+          "quote": "We name this new parallelism as lookahead parallelism (LP).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Prompt lookup",
+        "evidence": {
+          "quote": "We use the implementation in transformers v4.37 of prompt lookup as a baseline (②, with prompt lookup num tokens=10).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "MT-Bench (Zheng et al., 2023) is a diverse set of multi-turn questions with many unique tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "GSM8K (Cobbe et al., 2021) contains a set of math questions, in which we use the first 1k questions.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "HumanEval (Chen et al., 2021) covers both code completion and infilling tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "We also test on MBPP (Austin et al., 2021) dataset for instruction-based code generation, and on ClassEval (Du et al., 2023) for class-level code completion.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ClassEval",
+        "evidence": {
+          "quote": "We also test on MBPP (Austin et al., 2021) dataset for instruction-based code generation, and on ClassEval (Du et al., 2023) for class-level code completion.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "In addition, we validate the effectiveness of sampling (§3.2) on XSum (Narayan et al., 2018) and CNN/Daily Mail (See et al., 2017) datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/Daily Mail",
+        "evidence": {
+          "quote": "In addition, we validate the effectiveness of sampling (§3.2) on XSum (Narayan et al., 2018) and CNN/Daily Mail (See et al., 2017) datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multi-turn chat",
+        "evidence": {
+          "quote": "It achieves 1.8x speedup on the challenging multi-turn chat dataset MT-Bench (Zheng et al., 2023) and up to 4x speedup in code completion tasks with Lookahead Parallelism on 8 GPUs.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code completion",
+        "evidence": {
+          "quote": "Generally, our method exhibits better performance in code completion tasks (e.g., 2.3x), given the higher occurrence of repetitive tokens during code completions, making predictions easier.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Summarization",
+        "evidence": {
+          "quote": "We assess the generation quality of LOOKAHEAD DECODING on LLaMA-2-7B-Chat model with the prompts in Appendix D on summarization datasets (Chen et al., 2023; Leviathan et al., 2023) in Tab. 2.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Throughput speedup over autoregressive decoding",
+        "evidence": {
+          "quote": "We measure the throughput of single batch inference against these baseline settings (Cai et al., 2024; He et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ROUGE-1, ROUGE-2, ROUGE-L",
+        "evidence": {
+          "quote": "which is evaluated in rouge-1, rouge- 2, and rouge-L (Lin, 2004), while achieving 1.46x-1.60x speedups compared with autoregressive decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Across various datasets, LOOKAHEAD DECODING demonstrates a 1.5x-2.3x speedup.",
+        "evidence": {
+          "quote": "Across various datasets, LOOKAHEAD DECODING demonstrates a 1.5x-2.3x speedup.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "FlashAttention-integrated LOOKAHEAD DECODING shows 1.8x speedups for the 7B model on MT-Bench compared with autoregressive decoding with FlashAttention.",
+        "evidence": {
+          "quote": "Notably, FlashAttention-integrated LOOKAHEAD DECODING shows 1.8x speedups for the 7B model on MT-Bench compared with autoregressive decoding with FlashAttention (i.e., 1.9x vs 1.07x in Fig. 6).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedups of 1.46x-1.60x on summarization with generation quality preserved.",
+        "evidence": {
+          "quote": "Whether the sampling is activated, LOOKAHEAD DECODING can reserve the output distribution quality, which is evaluated in rouge-1, rouge- 2, and rouge-L (Lin, 2004), while achieving 1.46x-1.60x speedups compared with autoregressive decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to 4x speedup with strong scaling on ClassEval using LP across GPUs.",
+        "evidence": {
+          "quote": "However, with LOOKAHEAD DECODING, we can further utilize the FLOPs of multiple GPUs to reduce the inference latency (e.g., 4x on ClassEval).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The main limitation of LOOKAHEAD DECODING is that it requires extra computations.",
+        "evidence": {
+          "quote": "The main limitation of LOOKAHEAD DECODING is that it requires extra computations.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Running in compute-bound environments (e.g., serving with a large batch size) may cause slowdowns.",
+        "evidence": {
+          "quote": "Running in compute-bound environments (e.g., serving with a large batch size) may cause slowdowns.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The setting faces a diminishing return as per-step FLOPs must grow exponentially for linear step reduction.",
+        "evidence": {
+          "quote": "Based on §4, we need to exponentially increase the per-step FLOPs to obtain a linear reduction in decoding steps. Hence, the setting in Tab. 4 faces a diminishing return.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lower speedup is observed on GPUs with smaller FLOPs cap such as RTX 3090.",
+        "evidence": {
+          "quote": "Another example is shown in Fig. 8, where lower speedup is observed when the GPU’s cap FLOPs is smaller (e.g., on RTX 3090 GPUs).",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2402.02057",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 96.2,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "mask",
+            "value": "lookahead decoding mask with W, N, G"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "lookahead_branch",
+        "type": "added_module",
+        "params": [
+          {
+            "key": "W",
+            "value": "lookahead size"
+          },
+          {
+            "key": "N",
+            "value": "lookback steps"
+          }
+        ]
+      },
+      {
+        "id": "ngram_pool",
+        "type": "added_module",
+        "params": []
+      },
+      {
+        "id": "verification_branch",
+        "type": "added_module",
+        "params": [
+          {
+            "key": "G",
+            "value": "candidate cap, G=W"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-Chat-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "lookahead_branch",
+        "dst": "ngram_pool"
+      },
+      {
+        "src": "ngram_pool",
+        "dst": "verification_branch"
+      },
+      {
+        "src": "verification_branch",
+        "dst": "head"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.02057",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

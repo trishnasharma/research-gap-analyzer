@@ -10,6 +10,7 @@ from ui.run_data import RunData, evidence_for, matrix_title, total_cost
 
 
 TOP_ROWS = 12          # coverage rows shown before "Show all rows"
+TOP_COLS = 10          # coverage columns shown before "Show all columns"
 CONTEXT_BUCKETS = ["<=4k", "4k-16k", "16k-64k", "64k-256k", ">256k"]   # app.analyze.coverage.bucket_context
 
 
@@ -33,13 +34,21 @@ def kpi_row(data: RunData) -> None:
     cols[3].metric("run cost", _fmt(k.get("cost_usd"), "${:.2f}"), help="Total of the cost column in the Run log tab")
 
 
-def top_rows(cells, limit: int = TOP_ROWS) -> list[str]:
-    """Matrix rows ordered by how many papers they cover (most first), at most `limit`."""
+def top_values(cells, attr: str, limit: int) -> list[str]:
+    """Matrix rows (attr="method") or columns (attr="dataset") ordered by how many papers they cover,
+    most first, at most `limit`. Ties keep matrix order."""
     papers: dict[str, set] = {}
     for c in cells:
-        papers.setdefault(c.method, set()).update(c.paper_ids)
-    ranked = sorted(papers, key=lambda r: -len(papers[r]))     # stable: ties keep matrix order
-    return ranked[:limit]
+        papers.setdefault(getattr(c, attr), set()).update(c.paper_ids)
+    return sorted(papers, key=lambda v: -len(papers[v]))[:limit]
+
+
+def top_rows(cells, limit: int = TOP_ROWS) -> list[str]:
+    return top_values(cells, "method", limit)
+
+
+def top_cols(cells, limit: int = TOP_COLS) -> list[str]:
+    return top_values(cells, "dataset", limit)
 
 
 def with_total(run_log: list[dict]) -> pd.DataFrame:
@@ -79,17 +88,23 @@ def coverage_panel(data: RunData) -> None:
             st.info("Empty matrix: no paper reports both a technique and a value for this column.")
         else:
             df = pd.DataFrame([{"row": c.method, "col": c.dataset, "papers": len(c.paper_ids)} for c in cells])
-            cols = order_columns(list(dict.fromkeys(c.dataset for c in cells)))
+            all_cols = list(dict.fromkeys(c.dataset for c in cells))
             all_rows = list(dict.fromkeys(c.method for c in cells))
-            show_all = len(all_rows) <= TOP_ROWS or st.checkbox(
+            t1, t2 = st.columns(2)
+            show_all = len(all_rows) <= TOP_ROWS or t1.checkbox(
                 f"Show all {len(all_rows)} rows", key=f"ov_all_{data.label}_{name}")
+            show_all_cols = len(all_cols) <= TOP_COLS or t2.checkbox(
+                f"Show all {len(all_cols)} columns", key=f"ov_allc_{data.label}_{name}")
             rows = all_rows if show_all else top_rows(cells)
+            keep = set(all_cols if show_all_cols else top_cols(cells))
+            cols = order_columns([c for c in all_cols if c in keep])
             m = df.pivot(index="row", columns="col", values="papers").reindex(index=rows, columns=cols)
             fig = px.imshow(m, text_auto=True, color_continuous_scale="Blues", aspect="auto")
             fig.update_layout(xaxis_title=None, yaxis_title=None, coloraxis_showscale=False,
                               margin=dict(l=0, r=0, t=10, b=0), height=80 + 45 * len(m))
             st.plotly_chart(fig, use_container_width=True)
-            note = "" if show_all else f"Showing the {len(rows)} rows used by the most papers. "
+            parts = ([] if show_all else [f"{len(rows)} rows"]) + ([] if show_all_cols else [f"{len(cols)} columns"])
+            note = f"Showing the {' and '.join(parts)} used by the most papers. " if parts else ""
             st.caption(note + "0 = empty cell: a candidate gap, not a confirmed one until verified.")
             c1, c2 = st.columns(2)
             row = c1.selectbox("Row", list(m.index), key=f"ov_row_{data.label}_{name}")

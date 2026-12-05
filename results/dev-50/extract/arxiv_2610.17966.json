@@ -1,0 +1,322 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "BELT",
+        "evidence": {
+          "quote": "We propose BELT, a low-rank KV cache compression framework.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Palu-Q",
+        "evidence": {
+          "quote": "We integrate Palu [9] and STAR-KV [10].",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "STAR-Q",
+        "evidence": {
+          "quote": "We combine BELT with the quantizers of Palu [9] and STAR-KV [10], denoted Palu-Q and STAR-Q.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WikiText-2",
+        "evidence": {
+          "quote": "For accuracy, we measure perplexity on WikiText-2 [34] and C4 [35], and zero-shot accuracy on six tasks via LM-Evaluation-Harness [36].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "For accuracy, we measure perplexity on WikiText-2 [34] and C4 [35], and zero-shot accuracy on six tasks via LM-Evaluation-Harness [36].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "For long-context evaluation, we additionally test on LongBench [37] and RULER [38], covering diverse document-level and structured tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RULER",
+        "evidence": {
+          "quote": "For long-context evaluation, we additionally test on LongBench [37] and RULER [38], covering diverse document-level and structured tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Zero-shot commonsense reasoning evaluation",
+        "evidence": {
+          "quote": "zero-shot accuracy on six tasks via LM-Evaluation-Harness [36].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context evaluation",
+        "evidence": {
+          "quote": "For long-context evaluation, we additionally test on LongBench [37] and RULER [38], covering diverse document-level and structured tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "For accuracy, we measure perplexity on WikiText-2 [34] and C4 [35], and zero-shot accuracy on six tasks via LM-Evaluation-Harness [36].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Decoding throughput (tokens/s)",
+        "evidence": {
+          "quote": "Table 3: End-to-end generation throughput (tokens/s).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "BELT outperforms the strongest baseline by up to 23.3 points on LongBench",
+        "evidence": {
+          "quote": "while outperforming the strongest baseline by up to 23.3 points on LongBench, and up to 17.8× overall KV cache reduction when combined with quantization.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to 3.26× end-to-end decoding throughput speedup on LLaMA-2-7B",
+        "evidence": {
+          "quote": "System-level measurements show up to 3.26× higher decoding throughput and 87% lower KV cache memory than full-cache inference on LLaMA-2-7B with KV quantization.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Attention KL does not directly incorporate the value vectors or downstream network sensitivity; its connection to attention-output preservation is through the conditional bound in Appendix A.",
+        "evidence": {
+          "quote": "Moreover, attention KL does not directly incorporate the value vectors or downstream network sensitivity; its connection to attention-output preservation is through the conditional bound in Appendix A.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BELT does not establish that its solution globally minimizes the original attention KL, nor that it universally dominates logit reconstruction.",
+        "evidence": {
+          "quote": "BELT does not establish that its solution globally minimizes the original attention KL, nor that it universally dominates logit reconstruction.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "low_rank",
+        "quantization"
+      ],
+      "granularity": [
+        "head"
+      ],
+      "training_free": true,
+      "compression_ratio": "70% low-rank KV cache compression; up to 17.8x with quantization",
+      "base_models": [
+        {
+          "value": "LLaMA-2-7B",
+          "evidence": {
+            "quote": "We evaluate on four LLMs: LLaMA-2-7B [31], LLaMA-3.1-8B-Instruct [32], Qwen3-32B [33], and MPT-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We evaluate on four LLMs: LLaMA-2-7B [31], LLaMA-3.1-8B-Instruct [32], Qwen3-32B [33], and MPT-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Qwen3-32B",
+          "evidence": {
+            "quote": "We evaluate on four LLMs: LLaMA-2-7B [31], LLaMA-3.1-8B-Instruct [32], Qwen3-32B [33], and MPT-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "MPT-7B",
+          "evidence": {
+            "quote": "We evaluate on four LLMs: LLaMA-2-7B [31], LLaMA-3.1-8B-Instruct [32], Qwen3-32B [33], and MPT-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 16384,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2610.17966",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "input_hidden",
+        "type": "input",
+        "params": []
+      },
+      {
+        "id": "k_proj",
+        "type": "projection",
+        "params": [
+          {
+            "key": "method",
+            "value": "low-rank factorization of W_K via key-side Taylor/Kronecker surrogate"
+          }
+        ]
+      },
+      {
+        "id": "v_proj",
+        "type": "projection",
+        "params": [
+          {
+            "key": "method",
+            "value": "low-rank factorization of W_V via weighted SVD"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "storage",
+            "value": "low-rank latent KV cache"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "pos_encoding",
+            "value": "RoPE"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_hidden",
+        "dst": "k_proj"
+      },
+      {
+        "src": "input_hidden",
+        "dst": "v_proj"
+      },
+      {
+        "src": "k_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "v_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "low-rank KV projection decomposition",
+      "granularity": "per-head ranks allocated globally across all heads and layers",
+      "budget": "50%, 70%",
+      "phase": "offline, applied to projection weights without fine-tuning"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "k_proj",
+      "v_proj",
+      "kv_cache",
+      "attention"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2610.17966",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.5,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

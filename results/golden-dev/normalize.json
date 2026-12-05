@@ -1,0 +1,1804 @@
+{
+  "output": [
+    {
+      "research_question": {
+        "value": "Can a KV cache eviction policy that retains heavy-hitter and recent tokens reduce KV cache memory while preserving LLM generation quality and improving throughput?",
+        "evidence": {
+          "quote": "Based on these insights, we propose Heavy Hitter Oracle (H2O), a KV cache eviction policy that dynamically retains a balance of recent and H2 tokens.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      "methods": [
+        {
+          "value": "H2O",
+          "evidence": {
+            "quote": "Based on these insights, we propose Heavy Hitter Oracle (H2O), a KV cache eviction policy that dynamically retains a balance of recent and H2 tokens.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Local strategy (most recent KV only)",
+          "evidence": {
+            "quote": "Since H2O evenly assigns the caching budget to H2 and the most recent KV, except for full KV cache, we consider the \"Local\" strategy as a baseline method.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "datasets": [
+        {
+          "value": "COPA",
+          "evidence": {
+            "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "MathQA",
+          "evidence": {
+            "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "OpenBookQA",
+          "evidence": {
+            "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "PiQA",
+          "evidence": {
+            "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "RTE",
+          "evidence": {
+            "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Winogrande",
+          "evidence": {
+            "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "XSum",
+          "evidence": {
+            "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "CNN/DailyMail",
+          "evidence": {
+            "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "tasks": [
+        {
+          "value": "Long-content generation and summarization (XSUM, CNN/Daily Mail)",
+          "evidence": {
+            "quote": "(4) Our H2O shows consistent effectiveness in the more challenging long sequence generation tasks, XSUM, and CNN/Daily Mail.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Generation throughput (token/s)",
+          "evidence": {
+            "quote": "The evaluation metric is generation throughput, which is the number of generated tokens / (prompt time + decoding time).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Self-BELU",
+          "evidence": {
+            "quote": "We conducted a quantitative comparison via diversity metric(Self-BELU [93]).",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "results": [
+        {
+          "value": "H2O with 20% heavy hitters improves throughput over FlexGen, DeepSpeed, and Accelerate by up to 3x, 29x, and 29x",
+          "evidence": {
+            "quote": "H2O with a 20% budget improves the generation throughput over FlexGen, DeepSpeed, and Accelerate by up to 3×, 29×, and 29×, respectively, across both synthetic and real-world dataset.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "With the same batch size, H2O reduces latency by 1.1-1.9x compared to FlexGen",
+          "evidence": {
+            "quote": "With the same batch size, H2O can reduce the latency by 1.1 −1.9× compared to FlexGen.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "With less than 20% KV cache budget, H2O achieves comparable performance as the model with full KV embeddings",
+          "evidence": {
+            "quote": "Meanwhile, with less than 20% KV cache budget(i.e., more than 5× memory reduction), H2O achieves comparable performance as the model with full KV embeddings;",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        {
+          "value": "Using accumulated attention scores to evict KV embeddings can lead to a potential bias favoring the least recent tokens.",
+          "evidence": {
+            "quote": "In H2O, employing the accumulated attention score to evict KV embeddings can lead to a potential bias favoring the least recent tokens.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Implementing LLMs for generative inference remains challenging due to the immense parameter count.",
+          "evidence": {
+            "quote": "Furthermore, despite the notable advancements in throughput of our H2O, implementing LLMs for generative inference remains challenging due to the immense parameter count.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "future_work": [
+        {
+          "value": "Leveraging the characteristics of H2 in MLP blocks to devise an offloading policy.",
+          "evidence": {
+            "quote": "future research efforts can be directed towards leveraging the characteristics of H2 to devise an offloading policy.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "kv": {
+        "technique_family": [
+          "eviction"
+        ],
+        "granularity": [
+          "token"
+        ],
+        "training_free": true,
+        "compression_ratio": "20% budget",
+        "base_models": [
+          {
+            "value": "OPT",
+            "evidence": {
+              "quote": "Our experiments are based on three representative model families of LLMs, including the OPT [39] with model sizes, LLaMA [40], and GPT-NeoX-20B [41].",
+              "section": "experiments"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "LLaMA",
+            "evidence": {
+              "quote": "Our experiments are based on three representative model families of LLMs, including the OPT [39] with model sizes, LLaMA [40], and GPT-NeoX-20B [41].",
+              "section": "experiments"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "GPT-NeoX-20B",
+            "evidence": {
+              "quote": "Our experiments are based on three representative model families of LLMs, including the OPT [39] with model sizes, LLaMA [40], and GPT-NeoX-20B [41].",
+              "section": "experiments"
+            },
+            "confidence": "high"
+          }
+        ],
+        "max_context_tested": 4000000,
+        "phase": [
+          "decode"
+        ]
+      },
+      "paper_id": "arxiv:2306.14048",
+      "abstract_only": false,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "text-v1",
+      "schema_version": "1.1",
+      "grounded_pct": 100.0,
+      "dropped_ungrounded": 0
+    },
+    {
+      "research_question": {
+        "value": "Can LLMs trained with a finite attention window be deployed for infinite-length streaming inputs without fine-tuning?",
+        "evidence": {
+          "quote": "Can we deploy an LLM for infinite-length inputs without sacrificing efficiency and performance?",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      "methods": [
+        {
+          "value": "StreamingLLM",
+          "evidence": {
+            "quote": "Based on the above insights, we propose StreamingLLM, a simple and efficient framework that enables LLMs trained with a finite attention window to work on text of infinite length without finetuning.",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Window attention",
+          "evidence": {
+            "quote": "Window attention, where only the most recent KVs are cached, is a natural approach — but we show that it fails when the text length surpasses the cache size.",
+            "section": "Abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Sliding window with re-computation",
+          "evidence": {
+            "quote": "Another strategy is the sliding window with re-computation (shown in Figure 1 c), which rebuilds the KV states of recent tokens for each generated token.",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Sink Token pre-training (learnable placeholder sink token)",
+          "evidence": {
+            "quote": "In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment.",
+            "section": "Abstract"
+          },
+          "confidence": "high"
+        }
+      ],
+      "datasets": [
+        {
+          "value": "PG-19 test set",
+          "evidence": {
+            "quote": "We firstly evaluate StreamingLLM’s language modeling perplexity using the concatenated PG19 (Rae et al., 2020) test set, which contains 100 long books.",
+            "section": "Experiments 4.1"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "ARC-Easy and ARC-Challenge",
+          "evidence": {
+            "quote": "We first concatenate all question-answer pairs from the ARC-[Challenge, Easy] datasets, feed the continuous stream to Llama-2-[7,13,70]B-Chat models, and assess model completions at each answer position using an exact match criterion.",
+            "section": "Experiments 4.3"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "StreamEval",
+          "evidence": {
+            "quote": "Highlighting a more fitting scenario for StreamingLLM, we introduce a dataset, StreamEval, inspired by the LongEval (Li et al., 2023) benchmark.",
+            "section": "Experiments 4.3"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Deduplicated Pile",
+          "evidence": {
+            "quote": "We train the models on an 8xA6000 NVIDIA GPU server using the deduplicated Pile (Gao et al., 2020) dataset.",
+            "section": "Experiments 4.2"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongBench",
+          "evidence": {
+            "quote": "We evaluated StreamingLLM using the Llama-2-7B-chat model (max context length 4k) on LongBench (Bai et al., 2023), which encompasses three key NLP tasks",
+            "section": "Appendix"
+          },
+          "confidence": "low"
+        }
+      ],
+      "tasks": [
+        {
+          "value": "Long-sequence language modeling / streaming perplexity",
+          "evidence": {
+            "quote": "Figure 3 shows the perplexity of language modeling on a 20K token text.",
+            "section": "Method 3.1"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Streaming multi-round question answering",
+          "evidence": {
+            "quote": "To show StreamingLLM’s real-world applicability, we emulate multi-round question-answering using instruction-tuned LLMs",
+            "section": "Experiments 4.3"
+          },
+          "confidence": "high"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Accuracy (exact match)",
+          "evidence": {
+            "quote": "Accuracy (in %) on the ARC-[Easy, Challenge] datasets.",
+            "section": "Experiments 4.3"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Decoding latency and memory usage",
+          "evidence": {
+            "quote": "We benchmark StreamingLLM’s decoding latency and memory usage against the sliding window with re-computation",
+            "section": "Experiments 4.5"
+          },
+          "confidence": "high"
+        }
+      ],
+      "results": [
+        {
+          "value": "StreamingLLM achieves up to 22.2× per-token decoding speedup over sliding window with re-computation.",
+          "evidence": {
+            "quote": "Thus, StreamingLLM achieves an impressive speedup, reaching up to 22.2× per token.",
+            "section": "Experiments 4.5"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "StreamingLLM stably models up to 4 million tokens across Llama-2, MPT, Falcon, and Pythia.",
+          "evidence": {
+            "quote": "StreamingLLM can reliably handle exceptionally extended texts, encompassing more than 4 million tokens, across a spectrum of model families and scales.",
+            "section": "Experiments 4.1"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Window attention on Llama-2-13B PG19 yields PPL 5158.07 versus 5.40 with 4 initial tokens plus 1020 recent.",
+          "evidence": {
+            "quote": "Llama-2-13B PPL (↓) 0 + 1024 (Window) 5158.07 4 + 1020 5.40 4\"\\n\"+1020 5.60",
+            "section": "Method 3.1"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Sink-token pre-trained 160M model matches vanilla zero-shot accuracy on seven benchmarks.",
+          "evidence": {
+            "quote": "the model pre-trained with a sink token performs similarly to that trained using the vanilla approach.",
+            "section": "Experiments 4.2"
+          },
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        {
+          "value": "StreamingLLM does not extend the models' context window or enhance their long-term memory capabilities.",
+          "evidence": {
+            "quote": "While StreamingLLM improves the efficiency of LLMs in streaming contexts, it does not extend the models’ context window or enhance their long-term memory capabilities.",
+            "section": "Appendix Discussions"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "StreamingLLM is not suitable for tasks that demand long-term memory and extensive data dependency, such as long document question-answering (QA) and summarization.",
+          "evidence": {
+            "quote": "Consequently, StreamingLLM is not suitable for tasks that demand long-term memory and extensive data dependency, such as long document question-answering (QA) and summarization.",
+            "section": "Appendix Discussions"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Increasing cache size does not consistently lower perplexity, suggesting models may not fully utilize the context.",
+          "evidence": {
+            "quote": "Contrary to intuition, increasing the cache size doesn’t consistently lower the language modeling perplexity.",
+            "section": "Experiments 4.4"
+          },
+          "confidence": "high"
+        }
+      ],
+      "future_work": [
+        {
+          "value": "Future research efforts should target enhancing these models' capabilities to utilize extensive contexts better.",
+          "evidence": {
+            "quote": "Future research efforts should target enhancing these models’ capabilities to utilize extensive contexts better.",
+            "section": "Experiments 4.4"
+          },
+          "confidence": "high"
+        }
+      ],
+      "kv": {
+        "technique_family": [
+          "sliding_window_sink",
+          "eviction"
+        ],
+        "granularity": [
+          "token"
+        ],
+        "training_free": true,
+        "compression_ratio": null,
+        "base_models": [
+          {
+            "value": "Llama-2-7B",
+            "evidence": {
+              "quote": "Llama-2-[7, 13, 70]B",
+              "section": "Introduction"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "MPT-7B",
+            "evidence": {
+              "quote": "MPT-[7, 30]B",
+              "section": "Introduction"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Falcon-7B",
+            "evidence": {
+              "quote": "Falcon-[7, 40]B",
+              "section": "Introduction"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Pythia-12B",
+            "evidence": {
+              "quote": "Pythia- [2.9,6.9,12]B",
+              "section": "Introduction"
+            },
+            "confidence": "high"
+          }
+        ],
+        "max_context_tested": 4000000,
+        "phase": [
+          "decode"
+        ]
+      },
+      "paper_id": "arxiv:2309.17453",
+      "abstract_only": false,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "text-v1",
+      "schema_version": "1.1",
+      "grounded_pct": 96.3,
+      "dropped_ungrounded": 1
+    },
+    {
+      "research_question": {
+        "value": "How can KV cache memory be reduced for LLM generative inference without fine-tuning or re-training by adapting compression to each attention head's structure?",
+        "evidence": {
+          "quote": "Therefore, it becomes a crucial task to reduce the memory footprint of KV cache without costly retraining or fine-tuning.",
+          "section": "INTRODUCTION"
+        },
+        "confidence": "high"
+      },
+      "methods": [
+        {
+          "value": "FastGen",
+          "evidence": {
+            "quote": "Based on this intuition, we propose FastGen to accelerate the generative inference by adaptively compressing the KV cache on the fly.",
+            "section": "INTRODUCTION"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Adaptive KV cache compression",
+          "evidence": {
+            "quote": "In this study, we introduce adaptive KV cache compression, a plug-and-play method that reduces the memory footprint of generative inference for Large Language Models (LLMs).",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        }
+      ],
+      "datasets": [
+        {
+          "value": "HumanEval",
+          "evidence": {
+            "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017) to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "GSM8k",
+          "evidence": {
+            "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017) to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "NQ",
+          "evidence": {
+            "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017) to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "TQA",
+          "evidence": {
+            "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017) to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "AlpacaEval",
+          "evidence": {
+            "quote": "We evaluate the instruction finetuned LLaMa model on the instruction tuning benchmark AlpacaEval (Li et al., 2023), which consists of 805 question prompts from diverse domains.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "tasks": [
+        {
+          "value": "Code generation",
+          "evidence": {
+            "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Math reasoning",
+          "evidence": {
+            "quote": "to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Instruction following",
+          "evidence": {
+            "quote": "We evaluate the instruction finetuned LLaMa model on the instruction tuning benchmark AlpacaEval (Li et al., 2023), which consists of 805 question prompts from diverse domains.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "F1 score",
+          "evidence": {
+            "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Pass@1",
+          "evidence": {
+            "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "GPT4 pairwise win rate over full cache",
+          "evidence": {
+            "quote": "we input the FastGen generation and the generation from the same model with Full KV Cache as a pair, and ask GPT4 to judge which one is better.We then calculate the win rate of FastGen over Full Cache.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "results": [
+        {
+          "value": "For 30B models, FastGen (50% cache compressed) surpasses all non-adaptive KV compression methods (15% cache compressed).",
+          "evidence": {
+            "quote": "For 30B models, FastGen (50% cache compressed) surpasses all non-adaptive KV compression methods (15% cache compressed) .",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "FastGen can achieve ∼40% memory reduction in Llama 1-65B, ∼30% in Llama 1-30B, ∼20% in Llama 1-13B and Llama 1-7B.",
+          "evidence": {
+            "quote": "Taking a win rate over 45% as little-to-no quality regression, FastGen can achieve ∼40% memory reduction in Llama 1-65B, ∼30% in Llama 1-30B, ∼20% in Llama 1-13B and Llama 1-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "End-to-end speed-up over HF up to 55.0% at generation length 16k with batch size 1.",
+          "evidence": {
+            "quote": "In the best cases, we can achieve up to 55.0% latency reduction over HF with FastGen at a generation length of 16k.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        {
+          "value": "The authors use the original multi-head attention architecture and leave the integration of grouped-query attention to future work, since Llama 2-chat uses grouped-query attention.",
+          "evidence": {
+            "quote": "Instead, we use the original multi-head attention architecture in this study and leave the integration of grouped-query attention to future work.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "future_work": [
+        {
+          "value": "Combining FastGen with other model compression techniques such as quantization and distillation, and with efficient attention architectures such as grouped-query attention.",
+          "evidence": {
+            "quote": "Areas for future explorations include combining FastGen with other model compression techniques, such as quantization and distillation, and other efficient attention architectures, such as grouped-query attention.",
+            "section": "conclusion"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Further improving FastGen by polishing the sparsity kernel relative to DeepSpeed.",
+          "evidence": {
+            "quote": "Considering DeepSpeed is a fullstack optimized inference system, where not only attention computation is optimized, there is still much room to further improve FastGen by polishing the sparsity kernel.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "kv": {
+        "technique_family": [
+          "eviction"
+        ],
+        "granularity": [
+          "head",
+          "token"
+        ],
+        "training_free": true,
+        "compression_ratio": "up to ~40% memory reduction at ~45% win rate for Llama 1-65B; recovery ratio T-controlled",
+        "base_models": [
+          {
+            "value": "Llama 1 (7B, 13B, 30B, 65B)",
+            "evidence": {
+              "quote": "We conduct experiments with both Llama 1 (Touvron et al., 2023a) and its fine-tuned variants, with model sizes ranging from 7B to 65B.",
+              "section": "experiments"
+            },
+            "confidence": "high"
+          }
+        ],
+        "max_context_tested": 16384,
+        "phase": [
+          "prefill",
+          "decode"
+        ]
+      },
+      "paper_id": "arxiv:2310.01801",
+      "abstract_only": false,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "text-v1",
+      "schema_version": "1.1",
+      "grounded_pct": 100.0,
+      "dropped_ungrounded": 0
+    },
+    {
+      "research_question": null,
+      "methods": [
+        {
+          "value": "KVQuant",
+          "evidence": {
+            "quote": "Our work, KVQuant, facilitates low precision KV cache quantization by incorporating several novel methods: (i) Per-Channel Key Quantization, where we adjust the dimension along which we quantize the Key activations to better match the distribution;",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Per-Channel Key Quantization",
+          "evidence": {
+            "quote": "To inform our approach, we first performed a detailed analysis to understand the KV cache distributions.",
+            "section": "method"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Pre-RoPE Key Quantization",
+          "evidence": {
+            "quote": "(ii) Pre-RoPE Key Quantization, where we quantize Key activations before the rotary positional embedding to mitigate its impact on quantization;",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "nuqX (Non-Uniform KV Cache Quantization)",
+          "evidence": {
+            "quote": "We therefore facilitate efficient online non-uniform KV cache quantization by deriving a per-tensor non-uniform datatype offline on calibration data, which is then rescaled per-channel or per-token to accurately represent the key and value distributions.",
+            "section": "method"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Per-Vector Dense-and-Sparse Quantization",
+          "evidence": {
+            "quote": "(iv) Per-Vector Dense-and-Sparse Quantization, where we isolate outliers separately for each vector to minimize skews in quantization ranges.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Attention Sink-Aware Quantization",
+          "evidence": {
+            "quote": "By keeping only the first token in fp16, we can attain perplexity benefits, particularly for 2-bit quantization.",
+            "section": "method"
+          },
+          "confidence": "high"
+        }
+      ],
+      "datasets": [
+        {
+          "value": "Wikitext-2",
+          "evidence": {
+            "quote": "By applying our method to the LLaMA, Llama-2, Llama-3, and Mistral models, we achieve < 0.1 perplexity degradation with 3-bit quantization on both Wikitext-2 and C4, outperforming existing approaches.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "C4",
+          "evidence": {
+            "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4 [36, 37, 1, 16, 27, 31].",
+            "section": "results"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongBench",
+          "evidence": {
+            "quote": "LongBench contains a suite of long-context length evaluation benchmarks including QA tasks, summarization, and few-shot learning [3].",
+            "section": "results"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "RULER",
+          "evidence": {
+            "quote": "Finally in Table 4, we provide evaluation of KVQuant and KIVI on the RULER benchmark suite [15] using LLaMA-2-7B-32K.",
+            "section": "results"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Passkey retrieval",
+          "evidence": {
+            "quote": "We used the passkey evaluation framework from [45] (which is based on the methodology from [28]) to evaluate retrieval performance.",
+            "section": "results"
+          },
+          "confidence": "high"
+        }
+      ],
+      "tasks": [
+        {
+          "value": "Long-context language modeling (perplexity)",
+          "evidence": {
+            "quote": "Figure 3: Perplexity results for the LLaMA-2-7B-32K model [5] as well as the Llama-2-70B-32K LongLoRA model [6] on the Wikitext-2 dataset, evaluated using different sequence lengths.",
+            "section": "results"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Passkey retrieval",
+          "evidence": {
+            "quote": "Passkey retrieval involves evaluating the model’s capacity to locate specific information in long texts [19], and this can be used to effectively measure the maximum distance over which a token can attend during the inference stage.",
+            "section": "results"
+          },
+          "confidence": "high"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Perplexity",
+          "evidence": {
+            "quote": "Perplexity has been measured using teacher forcing with the output logits of all input tokens.",
+            "section": "results"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Success rate for passkey retrieval",
+          "evidence": {
+            "quote": "The values reported are the success rate for retrieving the passkey, computed over 50 samples.",
+            "section": "results"
+          },
+          "confidence": "high"
+        }
+      ],
+      "results": [
+        {
+          "value": "3-bit KVQuant achieves under 0.1 perplexity degradation relative to fp16 on Wikitext-2 across models",
+          "evidence": {
+            "quote": "3-bit quantization with under 0.1 perplexity degradation, and 2-bit quantization with under 0.5 perplexity degradation on Wikitext-2, relative to the fp16 baseline, across all models (while attaining 3.7×, 4.8×, and 6.9× memory savings, respectively).",
+            "section": "results"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Up to ~1.7× kernel speedup over fp16 matrix-vector multiplication for LLaMA-7B",
+          "evidence": {
+            "quote": "We develop custom CUDA kernels for KVQuant, showing that we can achieve up to ∼1.7× speedups, compared to baseline fp16 matrix-vector multiplications, for the LLaMA-7B model.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "3-bit KVQuant achieves 14% better score against KIVI on RULER with similar average bit-width",
+          "evidence": {
+            "quote": "As can be seen in the table, 3-bit KVQuant achieves 14% better score against KIVI with a similar average bit-width.",
+            "section": "results"
+          },
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        {
+          "value": "Training long context length models with greater than 100K context length requires significant work, which is orthogonal to this work",
+          "evidence": {
+            "quote": "While our work enables accurate long-context length inference by reducing the memory requirements, there is significant work required for training long context length models with greater than 100K context length.",
+            "section": "limitations"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Latency benchmarking focuses on memory-bandwidth bound generation rather than prompt processing",
+          "evidence": {
+            "quote": "Additionally, our latency benchmarking results currently focus on memory-bandwidth bound generation rather than prompt processing (where we need to compress multiple Keys and Values at once).",
+            "section": "limitations"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Inefficiencies in memory allocation for updating the sparse matrix in the end-to-end implementation",
+          "evidence": {
+            "quote": "Finally, in the current end-to-end implementation, there are inefficiencies in how memory allocation is handled for updating the sparse matrix (where the data corresponding to the previous tokens have to be copied when concatenating them with the data from the new token).",
+            "section": "limitations"
+          },
+          "confidence": "high"
+        }
+      ],
+      "future_work": [
+        {
+          "value": "Optimize sparse memory allocation by doing blocked allocation to avoid overheads from reallocating memory",
+          "evidence": {
+            "quote": "In future work, we plan to optimize this by doing blocked allocation to avoid overheads from reallocating memory.",
+            "section": "limitations"
+          },
+          "confidence": "high"
+        }
+      ],
+      "kv": {
+        "technique_family": [
+          "quantization"
+        ],
+        "granularity": [
+          "channel",
+          "token"
+        ],
+        "training_free": null,
+        "compression_ratio": "3-bit (4.8x) and 2-bit (6.9x) KV cache quantization with 1% dense-and-sparse outliers",
+        "base_models": [
+          {
+            "value": "LLaMA-7B",
+            "evidence": {
+              "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4",
+              "section": "results"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Llama-2-7B-32K",
+            "evidence": {
+              "quote": "We evaluated long context length performance using the LLaMA-2-7B- 32K model (uptrained for long sequence lengths using positional interpolation [5]) as well as the Llama-2-70B-32K LongLoRA model [6].",
+              "section": "results"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Mistral-7B",
+            "evidence": {
+              "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4",
+              "section": "results"
+            },
+            "confidence": "high"
+          }
+        ],
+        "max_context_tested": 32000,
+        "phase": [
+          "prefill",
+          "decode"
+        ]
+      },
+      "paper_id": "arxiv:2401.18079",
+      "abstract_only": false,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "text-v1",
+      "schema_version": "1.1",
+      "grounded_pct": 100.0,
+      "dropped_ungrounded": 0
+    },
+    {
+      "research_question": {
+        "value": "Can KV cache be quantized to 2 bits without tuning while preserving accuracy and improving memory and throughput?",
+        "evidence": {
+          "quote": "A straightforward and effective solution to reduce KV cache size is quantization, which decreases the total bytes taken by KV cache.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      "methods": [
+        {
+          "value": "KIVI",
+          "evidence": {
+            "quote": "From this analysis, we developed a tuning-free 2bit KV cache quantization algorithm named KIVI.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        }
+      ],
+      "datasets": [
+        {
+          "value": "CoQA",
+          "evidence": {
+            "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "TruthfulQA",
+          "evidence": {
+            "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "GSM8K",
+          "evidence": {
+            "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongBench",
+          "evidence": {
+            "quote": "For LongBench, we chose tasks from four subgroups.",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Needle-in-a-Haystack",
+          "evidence": {
+            "quote": "We also consider the needle-in-a-haystack 1The closed-end tasks such as MMLU are not ideal to evaluate KIVI since they only involve one decoding step and directly fetch the output logits, which is not suitable for studying the impact of compressed KV cache.",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        }
+      ],
+      "tasks": [
+        {
+          "value": "Long-context generation and reasoning evaluation of quantized KV cache",
+          "evidence": {
+            "quote": "Tasks. As we analyzed in Section 2, the KV cache size grows larger with a longer context.",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Exact match accuracy, BLEU, ROUGE, F1, classification and similarity scores",
+          "evidence": {
+            "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        }
+      ],
+      "results": [
+        {
+          "value": "KIVI enables up to 4× larger batch size and 2.35× to 3.47× throughput on Llama-2-7B.",
+          "evidence": {
+            "quote": "As shown in Figure 5, with similar maximum memory usage, KIVI enables up to 4× larger batch size and gives 2.35× ∼3.47× larger throughput.",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "KIVI-2 achieves almost the same quality with 2.6x less peak memory for Llama-2-7B.",
+          "evidence": {
+            "quote": "KIVI can efficiently compress KV cache to 2bit and bring 2.6× peak memory usage reduction for Llama-2-7B, with little to no accuracy drop.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        {
+          "value": "Falcon-7B with multi-query attention needs 4bit KIVI to maintain accuracy, while 2bit may have a large accuracy drop.",
+          "evidence": {
+            "quote": "Thus, in Table 3, 4bit KIVI is needed to maintain the accuracy, while 2bit KIVI may have a large accuracy drop in this case.",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Fake 2bit quantization significantly worsens GSM8K, which the full-precision sliding window mitigates.",
+          "evidence": {
+            "quote": "We also note that for hard generation tasks such as GSM8K, the fake “2bit (K per-channel, V per-token)” quantization results are significantly worse than the full precision counterparts.",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "future_work": [
+        {
+          "value": "Further optimize the implementation to reduce the overhead of quantization process during the prefill and decoding phase.",
+          "evidence": {
+            "quote": "In the future, we will further optimize the implementation to reduce the overhead of quantization process during the prefill and decoding phase.",
+            "section": "conclusion"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Fuse the KV cache quantization process with previous operations to greatly increase speed-up.",
+          "evidence": {
+            "quote": "We also note that this speed-up can be greatly increased if we further fuse the KV cache quantization process with previous operations. We leave it as one of future work.",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "kv": {
+        "technique_family": [
+          "quantization"
+        ],
+        "granularity": [
+          "channel",
+          "token"
+        ],
+        "training_free": true,
+        "compression_ratio": "2-bit",
+        "base_models": [
+          {
+            "value": "Llama-2-7B",
+            "evidence": {
+              "quote": "KIVI can efficiently compress KV cache to 2bit and bring 2.6× peak memory usage reduction for Llama-2-7B, with little to no accuracy drop.",
+              "section": "introduction"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Falcon-7B",
+            "evidence": {
+              "quote": "We evaluate KIVI using three popular model families: Llama/Llama-2 (Touvron et al., 2023a;b), Falcon (Penedo et al., 2023) and Mistral (Jiang et al., 2023).",
+              "section": "Settings"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Mistral-7B",
+            "evidence": {
+              "quote": "We evaluate KIVI using three popular model families: Llama/Llama-2 (Touvron et al., 2023a;b), Falcon (Penedo et al., 2023) and Mistral (Jiang et al., 2023).",
+              "section": "Settings"
+            },
+            "confidence": "high"
+          }
+        ],
+        "max_context_tested": 32000,
+        "phase": [
+          "prefill",
+          "decode"
+        ]
+      },
+      "paper_id": "arxiv:2402.02750",
+      "abstract_only": false,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "text-v1",
+      "schema_version": "1.1",
+      "grounded_pct": 94.7,
+      "dropped_ungrounded": 1
+    },
+    {
+      "research_question": {
+        "value": "Can KV cache for long prompts be compressed without fine-tuning while preserving accuracy and improving speed and memory efficiency?",
+        "evidence": {
+          "quote": "To address this problem, this paper introduces SnapKV, an innovative and fine-tuning-free approach that efficiently minimizes KV cache size while still delivering comparable performance in real-world applications.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      "methods": [
+        {
+          "value": "SnapKV",
+          "evidence": {
+            "quote": "Drawing on this insight, SnapKV automatically compresses KV caches by selecting clustered important KV positions for each attention head.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Observation window-based voting with pooling clustering",
+          "evidence": {
+            "quote": "Based on the insights, we propose a fine-grained clustering algorithm utilizing a pooling layer shown in Line 13.",
+            "section": "Efficient Clustering via Pooling"
+          },
+          "confidence": "high"
+        }
+      ],
+      "datasets": [
+        {
+          "value": "Ultrachat",
+          "evidence": {
+            "quote": "Our analysis utilizes samples from Ultrachat [11], a multi-turns, high-quality instruction dataset consisting of 1.4 million dialogues.",
+            "section": "Observations"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "QMSum",
+          "evidence": {
+            "quote": "we analyze its hit rate on multiple long documents QA datasets including QMSum [12], a query-based multi-domain meeting summarization",
+            "section": "Robustness Analysis of Hit Rate"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Needle-in-a-Haystack",
+          "evidence": {
+            "quote": "The Needle-in-a-Haystack test [18] challenges the model to accurately retrieve information from a specific sentence (\"needle\") concealed within an extensive document (the \"haystack\"), with the sentence placed at a random location.",
+            "section": "Needle-in-a-Haystack"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongEval-Lines",
+          "evidence": {
+            "quote": "Our evaluation utilizes the modified LongEval-Lines benchmark [19], incorporating randomly generated pairs and averaged scores.",
+            "section": "Ablation Study of Effectiveness of Pooling"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongBench",
+          "evidence": {
+            "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets",
+            "section": "Experiments on LongBench"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "NarrativeQA",
+          "evidence": {
+            "quote": "We extensively test Command-R on NarrativeQA and a modified version of the Needle-in-a-Haystack where it achieves promising results.",
+            "section": "Experiments on Command-R"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "bioasq",
+          "evidence": {
+            "quote": "To evaluate SnapKV’s impact on RAG, we ran tests on bioasq [21], multi-hop question answering with HotpotQA [22], and an internal benchmark on tool use",
+            "section": "Experiments on Command-R"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "HotpotQA",
+          "evidence": {
+            "quote": "We employed a modified version of the HotpotQA dataset [22] and leveraged Wikipedia as the document source.",
+            "section": "Retrieval Augmented Generation (RAG)"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "QASPER",
+          "evidence": {
+            "quote": "The experiments utilized a subset of the QASPER [37], with a fixed prompt instructing the LLM to summarize the paper.",
+            "section": "Case Study: Compatibility with Parallel Decoding"
+          },
+          "confidence": "high"
+        }
+      ],
+      "tasks": [
+        {
+          "value": "Long-context understanding and question answering",
+          "evidence": {
+            "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets, spanning single and multi-document QA, summarization, few-shot learning, synthetic tasks, and code completion.",
+            "section": "Experiments on LongBench"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Retrieval augmented generation (RAG) citation and end-to-end evaluation",
+          "evidence": {
+            "quote": "We assess SnapKV’s effectiveness in RAG tasks, which are more intricate than synthetic long-context tasks like Needle-in-a-Haystack and closer to real use cases compared to tasks like NarrativeQA.",
+            "section": "Retrieval Augmented Generation (RAG)"
+          },
+          "confidence": "high"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Hit rate",
+          "evidence": {
+            "quote": "The hit rate, H, is the number of important features successfully selected by the previous voting process over the total number of important features.",
+            "section": "SnapKV"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Decoding latency (ms/token)",
+          "evidence": {
+            "quote": "Decoding latency comparison of baseline implementation and SnapKV optimized solutions on various batch sizes.",
+            "section": "Decoding Speed and Memory Bound"
+          },
+          "confidence": "low"
+        },
+        {
+          "value": "F1-score",
+          "evidence": {
+            "quote": "We measured the model’s performance by calculating the F1-score when the model successfully retrieved the ground truth documents.",
+            "section": "Retrieval Augmented Generation (RAG)"
+          },
+          "confidence": "high"
+        }
+      ],
+      "results": [
+        {
+          "value": "SnapKV achieves a 3.6x increase in generation speed and an 8.2x enhancement in memory efficiency compared to the baseline when processing inputs of 16K tokens.",
+          "evidence": {
+            "quote": "Specifically, SnapKV achieves a consistent decoding speed with a 3.6x increase in generation speed and an 8.2x enhancement in memory efficiency compared to the baseline when processing inputs of 16K tokens.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "SnapKV can process up to 380K context tokens on a single A100-80GB GPU.",
+          "evidence": {
+            "quote": "Moreover, SnapKV can process up to 380K context tokens on a single A100-80GB GPU using HuggingFace implementation with minor changes, exhibiting only a negligible accuracy drop in the Needle-in-a-Haystack test.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Command-R + SnapKV shows -0.5% difference on Needle-in-a-Haystack score.",
+          "evidence": {
+            "quote": "applying SnapKV to Command-R shows no degradation in performance, even with a 128k sequence length resulting in 32x compression of KV cache.",
+            "section": "Needle-in-a-Haystack"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "SnapKV retains nearly 98.8% of Command-R's performance on RAG citation.",
+          "evidence": {
+            "quote": "SnapKV demonstrates a remarkable ability to retain nearly 98.8% of Command-R’s performance.",
+            "section": "Retrieval Augmented Generation (RAG)"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "SnapKV achieves 1.3x speedup over Medusa and 2.2x over native decoding for 10k sequences.",
+          "evidence": {
+            "quote": "which achieved a 1.3x speedup for sequences with 10k length compared to Medusa and a 2.2x speedup compared to the native decoding.",
+            "section": "Case Study: Compatibility with Parallel Decoding"
+          },
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        {
+          "value": "SnapKV’s scope is primarily confined to the generative aspect of models, specifically targeting the KV cache during the generation.",
+          "evidence": {
+            "quote": "Despite its strengths, SnapKV’s scope is primarily confined to the generative aspect of models, specifically targeting the KV cache during the generation.",
+            "section": "Discussions"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "SnapKV cannot extend a model’s long context capability if the model inherently struggles with long contexts or exhibits poor performance.",
+          "evidence": {
+            "quote": "This limitation implies that SnapKV cannot extend a model’s long context capability if the model inherently struggles with long contexts or exhibits poor performance.",
+            "section": "Discussions"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "SnapKV’s design does not cover the processing of the prompt inference, which limits its effectiveness in scenarios where the system cannot handle prompts of extensive length.",
+          "evidence": {
+            "quote": "Additionally, SnapKV’s design does not cover the processing of the prompt inference, which limits its effectiveness in scenarios where the system cannot handle prompts of extensive length.",
+            "section": "Discussions"
+          },
+          "confidence": "high"
+        }
+      ],
+      "future_work": [],
+      "kv": {
+        "technique_family": [
+          "eviction"
+        ],
+        "granularity": [
+          "head",
+          "token"
+        ],
+        "training_free": true,
+        "compression_ratio": "1024, 2048, or 4096 prompt KV tokens; up to 380x in Needle-in-a-Haystack",
+        "base_models": [
+          {
+            "value": "LWM-Text-Chat-1M",
+            "evidence": {
+              "quote": "First, we deliver a pressure test and benchmark the speed of LWM-Text-Chat-1M [16], which is state-of-the-art regarding its context length.",
+              "section": "Experiments"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Mistral-7B-Instruct-v0.2",
+            "evidence": {
+              "quote": "We perform an ablation study on Mistral-7B-Instruct-v0.2 to assess the impact of our pooling technique",
+              "section": "Ablation Study of Effectiveness of Pooling"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "LongChat-7b-v1.5-32k",
+            "evidence": {
+              "quote": "We choose LWM-Text-Chat-1M with 1 million context length, LongChat-7b-v1.5-32k, Mistral-7B-Instruct-v0.2, Mixtral-8x7B-Instruct-v0.1 with 32k context length as our baselines.",
+              "section": "Experiments on LongBench"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Mixtral-8x7B-Instruct-v0.1",
+            "evidence": {
+              "quote": "We choose LWM-Text-Chat-1M with 1 million context length, LongChat-7b-v1.5-32k, Mistral-7B-Instruct-v0.2, Mixtral-8x7B-Instruct-v0.1 with 32k context length as our baselines.",
+              "section": "Experiments on LongBench"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Command-R",
+            "evidence": {
+              "quote": "Further, we dive into a comprehensive examination of the Command-R [2] model, another leading open-source model in the field.",
+              "section": "Experiments"
+            },
+            "confidence": "high"
+          }
+        ],
+        "max_context_tested": 380000,
+        "phase": [
+          "prefill",
+          "decode"
+        ]
+      },
+      "paper_id": "arxiv:2404.14469",
+      "abstract_only": false,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "text-v1",
+      "schema_version": "1.1",
+      "grounded_pct": 100.0,
+      "dropped_ungrounded": 0
+    },
+    {
+      "research_question": {
+        "value": "Whether KV cache states can be merged across adjacent layers in the depth dimension to reduce memory footprint of LLM inference without substantial performance loss",
+        "evidence": {
+          "quote": "We observe that KV cache states exhibit high similarity between neighbouring layers in the middle-to-deep portions of LLMs.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      "methods": [
+        {
+          "value": "MiniCache",
+          "evidence": {
+            "quote": "In this paper, we propose MiniCache, a simple yet effective cross-layer KV cache compression method aimed at advancing the inference efficiency of LLMs.",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "SLERP-based cross-layer merging with magnitude rescaling",
+          "evidence": {
+            "quote": "For estimating the directional component el,l−1, we follow SLERP [64], which adaptively handles the interpolation, which often resembles rotation-like transformations.",
+            "section": "Method"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Unmergeable token retention",
+          "evidence": {
+            "quote": "To address this issue, we designed a token retention strategy to selectively retain tokens that cannot be merged based on their angular distance, defined as: d(xl, xl−1) = 1 πΩ.",
+            "section": "Method"
+          },
+          "confidence": "high"
+        }
+      ],
+      "datasets": [
+        {
+          "value": "COPA",
+          "evidence": {
+            "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "GSM8K",
+          "evidence": {
+            "quote": "We evaluate MiniCache by merging KV caches across all layers on GSM8K, COQA, and TruthfulQA.",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongBench",
+          "evidence": {
+            "quote": "We also evaluate long-sequence generation on LongBench [33].",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "ShareGPT",
+          "evidence": {
+            "quote": "We generate synthetic workloads derived from ShareGPT, which include real input and output texts from LLM services.",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "tasks": [
+        {
+          "value": "Question answering and generation across benchmarks",
+          "evidence": {
+            "quote": "Our method is benchmarked across a diverse range of question answering and generation datasets [24, 25, 26, 27, 28, 29, 30, 31] using the lm-eval-harness [32].",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Long-sequence generation",
+          "evidence": {
+            "quote": "Additionally, we evaluate our results on LongBench [33] for long-sequence generation.",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Compression ratio",
+          "evidence": {
+            "quote": "On the ShareGPT dataset, LLaMA-2-7B with 4-bit MiniCache achieves a remarkable compression ratio of up to 5.02×, enhances inference throughput by approximately 5×, and reduces the memory footprint by 41% compared to the FP16 full cache baseline, all while maintaining near-lossless performance.",
+            "section": "Abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Peak memory usage and decoding throughput",
+          "evidence": {
+            "quote": "comparing peak memory usage and throughput among 2-bit KIVI, 4-bit MiniCache, and an FP16 baseline.",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "results": [
+        {
+          "value": "MiniCache with 4-bit KIVI achieves 5.02x compression ratio on LongBench and reduces memory footprint by 41% with about 5x throughput versus FP16 baseline on LLaMA-2-7B",
+          "evidence": {
+            "quote": "On the ShareGPT dataset, LLaMA-2-7B with 4-bit MiniCache achieves a remarkable compression ratio of up to 5.02×, enhances inference throughput by approximately 5×, and reduces the memory footprint by 41% compared to the FP16 full cache baseline, all while maintaining near-lossless performance.",
+            "section": "Abstract"
+          },
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        {
+          "value": "SLERP is suitable only for merging two vectors and uses an interpolation approach that restricts our algorithm from merging multiple layers simultaneously and maximizing the compression ratio in further states.",
+          "evidence": {
+            "quote": "The current merging algorithm based on Spherical Linear Interpolation (SLERP) has its limitations. SLERP is suitable only for merging two vectors and uses an interpolation approach that restricts our algorithm from merging multiple layers simultaneously and maximizing the compression ratio in further states.",
+            "section": "Discussions and Limitations"
+          },
+          "confidence": "high"
+        }
+      ],
+      "future_work": [
+        {
+          "value": "Enhancing the compression ratio by cross-multiple-layer merging, developing advanced merging algorithms such as Spherical Cubic Interpolation, and further optimizing memory usage for large-scale deployments.",
+          "evidence": {
+            "quote": "Future work will focus on enhancing the compression ratio by cross-multiple-layer merging, developing advanced merging algorithms such as Spherical Cubic Interpolation [75], and further optimizing memory usage for large-scale deployments in diverse application scenarios.",
+            "section": "Conclusion and Future Work"
+          },
+          "confidence": "high"
+        }
+      ],
+      "kv": {
+        "technique_family": [
+          "merging",
+          "quantization",
+          "eviction"
+        ],
+        "granularity": [
+          "layer",
+          "token"
+        ],
+        "training_free": true,
+        "compression_ratio": "5.02x (4-bit MiniCache with KIVI on LongBench)",
+        "base_models": [
+          {
+            "value": "LLaMA-2-7B",
+            "evidence": {
+              "quote": "On the ShareGPT dataset, LLaMA-2-7B with 4-bit MiniCache achieves a remarkable compression ratio of up to 5.02×",
+              "section": "Abstract"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Mixtral-8x7B",
+            "evidence": {
+              "quote": "We conduct extensive experiments with representative LLMs, including Mixtral-8x7B [22], Phi- 3-Mini [23], and LLaMA-3 [6] 8B and 70B, respectively.",
+              "section": "Introduction"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Phi-3-Mini",
+            "evidence": {
+              "quote": "Our experiments are based on representative model families of LLMs, including a compact LLM Phi-3-Mini [23] and an MoE LLM Mixtral-8x7B [22].",
+              "section": "Experiments"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "LLaMA-3-70B",
+            "evidence": {
+              "quote": "based on LLaMA-3-70B, MiniCache shows nearly zero performance drop even with the KV cache in 87.5% of the layers merged on the COQA dataset.",
+              "section": "Experiments"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Mistral-7B",
+            "evidence": {
+              "quote": "Our experiments applied MiniCache over several models: LLaMA-2-7B-Chat, LLaMA-2-13B-Chat, Mistral-7B, and Mistral-7B-Instruct.",
+              "section": "Experiments"
+            },
+            "confidence": "high"
+          }
+        ],
+        "max_context_tested": null,
+        "phase": [
+          "prefill",
+          "decode"
+        ]
+      },
+      "paper_id": "arxiv:2405.14366",
+      "abstract_only": false,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "text-v1",
+      "schema_version": "1.1",
+      "grounded_pct": 100.0,
+      "dropped_ungrounded": 0
+    },
+    {
+      "research_question": null,
+      "methods": [
+        {
+          "value": "PyramidKV",
+          "evidence": {
+            "quote": "Motivated by these insights, we developed PyramidKV, a novel and effective KV cache compression method.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "SnapKV",
+          "evidence": {
+            "quote": "Following SnapKV (Li et al., 2024), the selection of the remaining tokens is then guided by the attention scores derived from these instruction tokens—tokens receiving higher attention scores are deemed more relevant to the generation process and are thus their KV states are prioritized for retention in the GPU cache.",
+            "section": "method"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "StreamingLLM",
+          "evidence": {
+            "quote": "We compare PyramidKV with three baselines, all of which keep the same KV cache size across different layers, with different strategies for KV cache selection.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "H2O",
+          "evidence": {
+            "quote": "Heavy Hitter Oracle (H2O) (Zhang et al., 2024) is a KV cache compression policy that dynamically retains a balance of recent and Heavy Hitter (H2) tokens.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "datasets": [
+        {
+          "value": "LongBench",
+          "evidence": {
+            "quote": "We use LongBench (Bai et al., 2023) to assess the performance of PyramidKV on tasks involving long-context inputs.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Needle-in-a-Haystack",
+          "evidence": {
+            "quote": "We conduct the \"Fact Retrieval Across Context Lengths\" (Needle In A Haystack) experiment (Liu et al., 2023a; Fu et al., 2024), which is a dataset designed to test whether a model can find key information in long input sequences, to evaluate the in-context retrieval capabilities of LLMs when utilizing various KV cache compression methods.",
+            "section": "discussion"
+          },
+          "confidence": "high"
+        }
+      ],
+      "tasks": [
+        {
+          "value": "Multi-document question answering",
+          "evidence": {
+            "quote": "We first investigate how information flow is aggregated via attention mechanisms across different layers in multi-document question answering (QA), a classic task involving long contexts.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Long-context processing / KV cache compression for LLM inference",
+          "evidence": {
+            "quote": "In this study, we investigate whether attention-based information flow inside large language models (LLMs) is aggregated through noticeable patterns for long context processing.",
+            "section": "abstract"
+          },
+          "confidence": "low"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "F1, Rouge-L, Accuracy, Edit Similarity (per LongBench task)",
+          "evidence": {
+            "quote": "For all these tasks, we adhered to the standard metrics recommended by LongBench (Bai et al., 2023) (i.e., F1 for QA, Rouge-L for summarization, Acc. for synthetic and Edit Sim. for code generation.)",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "results": [
+        {
+          "value": "PyramidKV matches the performance of models with a full KV cache while retaining only 12% of the KV cache",
+          "evidence": {
+            "quote": "Our experimental evaluations, utilizing the LongBench benchmark, show that PyramidKV matches the performance of models with a full KV cache while retaining only 12% of the KV cache, thus significantly reducing memory usage.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Up to 20.5 absolute accuracy improvement on TREC dataset in the 0.7% KV cache setting",
+          "evidence": {
+            "quote": "achieving up to a 20.5 absolute accuracy improvement on TREC dataset.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Retaining 128 KV cache entries enables LLaMA-3-70B to achieve 100.0 Acc. on Needle-in-a-Haystack",
+          "evidence": {
+            "quote": "notably, retaining just 128 KV cache entries enables the LLAMA-3-70B model to achieve 100.0 Acc. performance.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        {
+          "value": "Experiments were limited to three base models, so robustness could be enhanced by testing a broader array of model families.",
+          "evidence": {
+            "quote": "Our experiments were limited to three base models: LLAMA-3-8B-Instruct, LLAMA-3-70B- Instruct and Mistral-7B-Instruct.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Research was conducted exclusively in English, with no investigation of transfer to other languages.",
+          "evidence": {
+            "quote": "Additionally, our research was conducted exclusively in English, with no investigations into how these findings might be transferred to other languages.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "The authors have not observed decoding collapse in some tasks, which remains a topic for future work.",
+          "evidence": {
+            "quote": "This remains a new topic for future work to explore.",
+            "section": "appendix"
+          },
+          "confidence": "low"
+        }
+      ],
+      "future_work": [
+        {
+          "value": "Dynamically modifying per-layer KV cache retention based on real-time analysis of attention matrices.",
+          "evidence": {
+            "quote": "For instance, the retention of KV cache for each layer could be dynamically modified based on real-time analysis of the attention matrices, ensuring that the compression strategy is consistently aligned with the changing attention dynamics within LLMs.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Adjusting KV cache retention per head as well as per layer.",
+          "evidence": {
+            "quote": "Our investigation on PyramidKV highlights considerable opportunities for optimizing KV cache compression by adjusting the number of KV caches retained according to the distinct attention patterns of each layer (or even for each head).",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Applications of KV cache to in-context learning, enabling more shots within memory limits.",
+          "evidence": {
+            "quote": "This approach could potentially enable the use of more shots within constrained memory limits.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "kv": {
+        "technique_family": [
+          "eviction"
+        ],
+        "granularity": [
+          "token",
+          "layer"
+        ],
+        "training_free": null,
+        "compression_ratio": "12% of KV cache for full-cache-matching performance; 0.7% in memory-efficient setting",
+        "base_models": [
+          {
+            "value": "LLaMa-3-8B-Instruct",
+            "evidence": {
+              "quote": "We conducted comprehensive experiments on LongBench (Bai et al., 2023) using 17 datasets across various tasks and domains with three backbone models (LLaMa-3-8B-Instruct, LLaMa-3-70B-Instruct and Mistral-7B (Jiang et al., 2023)).",
+              "section": "introduction"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "LLaMa-3-70B-Instruct",
+            "evidence": {
+              "quote": "Backbone LLMs We compare PyramidKV against baselines using state-of-the-art open-sourced LLMs, namely LLaMa-3-8B-Instruct, Mistral-7B-Instruct (Jiang et al., 2023) and LLaMa-3-70B-Instruct.",
+              "section": "experiments"
+            },
+            "confidence": "high"
+          },
+          {
+            "value": "Mistral-7B-Instruct",
+            "evidence": {
+              "quote": "Backbone LLMs We compare PyramidKV against baselines using state-of-the-art open-sourced LLMs, namely LLaMa-3-8B-Instruct, Mistral-7B-Instruct (Jiang et al., 2023) and LLaMa-3-70B-Instruct.",
+              "section": "experiments"
+            },
+            "confidence": "high"
+          }
+        ],
+        "max_context_tested": 131072,
+        "phase": [
+          "prefill",
+          "decode"
+        ]
+      },
+      "paper_id": "arxiv:2406.02069",
+      "abstract_only": false,
+      "model": "claude-haiku-5-5",
+      "prompt_version": "text-v1",
+      "schema_version": "1.1",
+      "grounded_pct": 100.0,
+      "dropped_ungrounded": 0
+    }
+  ]
+}

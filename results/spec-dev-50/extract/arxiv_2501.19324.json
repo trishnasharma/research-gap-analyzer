@@ -1,0 +1,340 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can reward-guided speculative decoding with a process reward model improve accuracy and efficiency of LLM reasoning compared to standard speculative decoding and the target model alone?",
+      "evidence": {
+        "quote": "We introduce Reward-Guided Speculative Decoding (RSD), a novel framework aimed at improving the efficiency of inference in large language models (LLMs).",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Reward-Guided Speculative Decoding (RSD)",
+        "evidence": {
+          "quote": "We introduce Reward-Guided Speculative Decoding (RSD), a novel framework aimed at improving the efficiency of inference in large language models (LLMs).",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speculative decoding (SD)",
+        "evidence": {
+          "quote": "We also include speculative decoding with a number of speculative tokens as 7, a method designed to accelerate inference (Leviathan et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Majority voting",
+        "evidence": {
+          "quote": "Specifically, we consider majority voting, Best-of-N (BoN) (Brown et al., 2024; Cobbe et al., 2021a) that selects the highest-scoring response (last step) among N candidates based on a PRM, beam search (Chen et al., 2024a) that leverages a PRM to choose the optimal decoding path, process Best-of-N that samples N candidate steps and selects the one with the highest reward.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Process Best-of-N",
+        "evidence": {
+          "quote": "process Best-of-N that samples N candidate steps and selects the one with the highest reward.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Beam search",
+        "evidence": {
+          "quote": "beam search (Chen et al., 2024a) that leverages a PRM to choose the optimal decoding path",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We evaluate our method on a diverse set of reasoning tasks, including GSM8K (Cobbe et al., 2021b), MATH500 (Hendrycks et al., 2021), MMLU STEM (Hendrycks et al., 2020), OlympiadBench (He et al., 2024), GaoKao-2023-En (Liao et al., 2024), GPQA (Rein et al., 2023), and Minerva Math (Lewkowycz et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH500",
+        "evidence": {
+          "quote": "We evaluate our method on a diverse set of reasoning tasks, including GSM8K (Cobbe et al., 2021b), MATH500 (Hendrycks et al., 2021), MMLU STEM (Hendrycks et al., 2020), OlympiadBench (He et al., 2024), GaoKao-2023-En (Liao et al., 2024), GPQA (Rein et al., 2023), and Minerva Math (Lewkowycz et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OlympiadBench",
+        "evidence": {
+          "quote": "We evaluate our method on a diverse set of reasoning tasks, including GSM8K (Cobbe et al., 2021b), MATH500 (Hendrycks et al., 2021), MMLU STEM (Hendrycks et al., 2020), OlympiadBench (He et al., 2024), GaoKao-2023-En (Liao et al., 2024), GPQA (Rein et al., 2023), and Minerva Math (Lewkowycz et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GPQA Diamond",
+        "evidence": {
+          "quote": "We evaluate our method on a diverse set of reasoning tasks, including GSM8K (Cobbe et al., 2021b), MATH500 (Hendrycks et al., 2021), MMLU STEM (Hendrycks et al., 2020), OlympiadBench (He et al., 2024), GaoKao-2023-En (Liao et al., 2024), GPQA (Rein et al., 2023), and Minerva Math (Lewkowycz et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MMLU STEM",
+        "evidence": {
+          "quote": "We evaluate our method on a diverse set of reasoning tasks, including GSM8K (Cobbe et al., 2021b), MATH500 (Hendrycks et al., 2021), MMLU STEM (Hendrycks et al., 2020), OlympiadBench (He et al., 2024), GaoKao-2023-En (Liao et al., 2024), GPQA (Rein et al., 2023), and Minerva Math (Lewkowycz et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GaoKao-2023-En",
+        "evidence": {
+          "quote": "We evaluate our method on a diverse set of reasoning tasks, including GSM8K (Cobbe et al., 2021b), MATH500 (Hendrycks et al., 2021), MMLU STEM (Hendrycks et al., 2020), OlympiadBench (He et al., 2024), GaoKao-2023-En (Liao et al., 2024), GPQA (Rein et al., 2023), and Minerva Math (Lewkowycz et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Minerva Math",
+        "evidence": {
+          "quote": "We evaluate our method on a diverse set of reasoning tasks, including GSM8K (Cobbe et al., 2021b), MATH500 (Hendrycks et al., 2021), MMLU STEM (Hendrycks et al., 2020), OlympiadBench (He et al., 2024), GaoKao-2023-En (Liao et al., 2024), GPQA (Rein et al., 2023), and Minerva Math (Lewkowycz et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Mathematical and STEM reasoning",
+        "evidence": {
+          "quote": "Extensive evaluations on challenging reasoning benchmarks, including Olympiad-level tasks, show that RSD delivers significant efficiency gains against decoding with the target model only (up to 4.4× fewer FLOPs), while achieving significant better accuracy than parallel decoding method on average (up to +3.5).",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy",
+        "evidence": {
+          "quote": "Table 2. Accuracy on reasoning benchmarks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "FLOPs",
+        "evidence": {
+          "quote": "Following (Kang et al., 2024; Sardana et al., 2023), we adopt the standard approximation of FLOPs for transformers with N parameters, i.e. 2N per inference token.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AlpacaEval 2.0 win rate",
+        "evidence": {
+          "quote": "And the model outputs are evaluated with AlpacaEval2.0 (Li et al., 2023) against the outputs from gpt4 turbo.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "RSD (7B/72B/7B) achieves 88.0 on MATH500 versus 85.6 for Target (72B), with nearly 4.4× fewer FLOPs.",
+        "evidence": {
+          "quote": "Moreover, RSD (7B/72B/7B) achieves a notable accuracy of 88.0 on MATH500, compared to 85.6 for Target (72B), with nearly 4.4× fewer FLOPs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RSD consistently outperforms the single target model on average when using an optimized δ.",
+        "evidence": {
+          "quote": "(3) Among all evaluated methods, RSD consistently outperforms the single target model on average when using an optimized δ.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Test-time scaling methods like majority voting and Best-of-N consistently underperform a single target model on average.",
+        "evidence": {
+          "quote": "(1) Test-time scaling methods like majority voting and Best-of-N, which rely on extensive sampling with a draft model, consistently underperform a single target model on average.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RSD achieves a significantly better win rate than the draft model on AlpacaEval (18.85 vs 7.09).",
+        "evidence": {
+          "quote": "As shown in the In Table 6, even with an ORM instead of a PRM, RSD achieves a significantly better win rate than the draft model, showing RSD’s robustness across different tasks.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "SD underperforms in practice due to floating-point errors, and its strict unbiasedness can lead to worse performance than the draft model.",
+        "evidence": {
+          "quote": "(2) While SD is theoretically unbiased, guaranteeing accuracy equal to the target model, it often underperforms in practice.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "There is not yet a PRM for general-domain generation, so an ORM was used instead.",
+        "evidence": {
+          "quote": "To the best of our knowledge, there is not yet a PRM for general-domain generation.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Exploring other rejection schemes beyond the binary step function.",
+        "evidence": {
+          "quote": "Thus, we use the binary step function in this paper, and leave the exploration of other rejection schemes to future.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Training or fine-tuning a specialized PRM aligned with the draft model could further enhance performance.",
+        "evidence": {
+          "quote": "However, training or fine-tuning a specialized PRM that is closely aligned with the draft model could further enhance performance.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combining RSD with SD by regenerating rejected steps with SD.",
+        "evidence": {
+          "quote": "For instance, during a rejected step, SD (draft+target) can be utilized to regenerate the step.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2501.19324",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen2.5-Math-1.5B-Instruct"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen2.5-Math-7B-Instruct"
+          }
+        ]
+      },
+      {
+        "id": "prm",
+        "type": "process_reward_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Skywork-o1-Open-PRM-7B"
+          }
+        ]
+      },
+      {
+        "id": "acceptance_criterion",
+        "type": "acceptance",
+        "params": [
+          {
+            "key": "weighting",
+            "value": "binary step 1(r>=delta)"
+          },
+          {
+            "key": "delta",
+            "value": "0.7"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen2.5-Math-7B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen2.5-Math-7B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "prm"
+      },
+      {
+        "src": "prm",
+        "dst": "acceptance_criterion"
+      },
+      {
+        "src": "acceptance_criterion",
+        "dst": "draft_model"
+      },
+      {
+        "src": "acceptance_criterion",
+        "dst": "target_model"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen2.5-Math-7B-Instruct",
+      "n_layers": 28,
+      "n_heads": 28,
+      "n_kv_heads": 4,
+      "head_dim": 128,
+      "hidden_size": 3584,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2501.19324",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

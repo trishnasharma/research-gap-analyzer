@@ -1,0 +1,309 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can a block diffusion drafter's one-pass per-position distributions be used to construct a draft tree that increases acceptance length in speculative decoding under a node budget?",
+      "evidence": {
+        "quote": "We introduce DDTree (Diffusion Draft Tree), a method that constructs a draft tree directly from the per-position distributions of a block diffusion drafter.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DDTree (Diffusion Draft Tree)",
+        "evidence": {
+          "quote": "We introduce DDTree (Diffusion Draft Tree), a method that constructs a draft tree directly from the per-position distributions of a block diffusion drafter.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Best-first heap draft-tree construction (Algorithm 1)",
+        "evidence": {
+          "quote": "Algorithm 1 enumerates the retained prefixes SK in descending order of σ(ρ) using a max-heap.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "DFlash+DDTree",
+        "evidence": {
+          "quote": "DDTree builds on DFlash, a leading draft model for speculative decoding",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "AIME 2024",
+        "evidence": {
+          "quote": "Our benchmark suite spans reasoning tasks such as MATH-500 [17], GSM8K [18], AIME 2024, and AIME 2025",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AIME 2025",
+        "evidence": {
+          "quote": "Our benchmark suite spans reasoning tasks such as MATH-500 [17], GSM8K [18], AIME 2024, and AIME 2025",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH-500",
+        "evidence": {
+          "quote": "Our benchmark suite spans reasoning tasks such as MATH-500 [17], GSM8K [18], AIME 2024, and AIME 2025",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "Our benchmark suite spans reasoning tasks such as MATH-500 [17], GSM8K [18], AIME 2024, and AIME 2025",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "code tasks such as HumanEval [19], MBPP [20], LiveCodeBench [21], and SWE-bench Lite [22]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "code tasks such as HumanEval [19], MBPP [20], LiveCodeBench [21], and SWE-bench Lite [22]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LiveCodeBench",
+        "evidence": {
+          "quote": "code tasks such as HumanEval [19], MBPP [20], LiveCodeBench [21], and SWE-bench Lite [22]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SWE-bench Lite",
+        "evidence": {
+          "quote": "code tasks such as HumanEval [19], MBPP [20], LiveCodeBench [21], and SWE-bench Lite [22]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "general instruction and dialogue tasks such as MT-Bench [23] and Alpaca [24]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "general instruction and dialogue tasks such as MT-Bench [23] and Alpaca [24]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Accelerating autoregressive LLM decoding via speculative decoding",
+        "evidence": {
+          "quote": "Speculative decoding accelerates autoregressive language models by using a lightweight drafter to propose multiple future tokens, which the target model then verifies in parallel.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "End-to-end speedup relative to autoregressive decoding",
+        "evidence": {
+          "quote": "We run the benchmark on 8 H200 GPUs at temperatures 0.0 and 1.0 and report speedup relative to autoregressive decoding, mean acceptance length τ including the bonus token",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean acceptance length τ",
+        "evidence": {
+          "quote": "report speedup relative to autoregressive decoding, mean acceptance length τ including the bonus token",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "DDTree improves every entry in Table 1, covering all 10 × 3 × 2 = 60 dataset-model-temperature settings.",
+        "evidence": {
+          "quote": "DDTree improves every entry in Table 1, covering all 10 × 3 × 2 = 60 dataset-model-temperature settings.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup peaks around budgets of 256 to 512 on MATH-500 with Qwen3-8B.",
+        "evidence": {
+          "quote": "As our DDTree node budget grows, acceptance length increases steadily, and the end-to-end speedup improves until it peaks around budgets of 256 to 512.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The optimal budget can shift across hardware platforms and implementations.",
+        "evidence": {
+          "quote": "Note that the optimal budget can shift across hardware platforms and implementations.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The tree-construction result is exact only for the surrogate objective under the factorized draft distribution, not for the true target-model distribution.",
+        "evidence": {
+          "quote": "The result stated in Proposition 2 is exact for the surrogate objective induced by the factorized draft distribution Q(· | c, b), not for the true target-model distribution.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2604.12989",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "drafter",
+        "type": "block_diffusion_drafter",
+        "params": [
+          {
+            "key": "block_size",
+            "value": "16"
+          },
+          {
+            "key": "forward_passes_per_round",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "tree_builder",
+        "type": "best_first_draft_tree",
+        "params": [
+          {
+            "key": "node_budget",
+            "value": "B in {16,32,64,128,256,512,1024}"
+          }
+        ]
+      },
+      {
+        "id": "target_verifier",
+        "type": "target_model_tree_attention",
+        "params": [
+          {
+            "key": "forward_passes_per_round",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "verifier_walk",
+        "type": "acceptance_walk",
+        "params": [
+          {
+            "key": "decoding_rule",
+            "value": "greedy_or_temperature_sampling"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache_compaction",
+        "type": "cache_update",
+        "params": [
+          {
+            "key": "retains",
+            "value": "accepted_path_only"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen3-4B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen3-4B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "drafter",
+        "dst": "tree_builder"
+      },
+      {
+        "src": "tree_builder",
+        "dst": "target_verifier"
+      },
+      {
+        "src": "target_verifier",
+        "dst": "verifier_walk"
+      },
+      {
+        "src": "verifier_walk",
+        "dst": "kv_cache_compaction"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen3-4B",
+      "n_layers": 36,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 2560,
+      "max_context": 40960
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2604.12989",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

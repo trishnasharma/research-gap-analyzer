@@ -1,0 +1,350 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can LLMs trained with a finite attention window be deployed for infinite-length streaming inputs without fine-tuning?",
+      "evidence": {
+        "quote": "Can we deploy an LLM for infinite-length inputs without sacrificing efficiency and performance?",
+        "section": "Introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "StreamingLLM",
+        "evidence": {
+          "quote": "Based on the above insights, we propose StreamingLLM, a simple and efficient framework that enables LLMs trained with a finite attention window to work on text of infinite length without finetuning.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Window attention",
+        "evidence": {
+          "quote": "Window attention, where only the most recent KVs are cached, is a natural approach — but we show that it fails when the text length surpasses the cache size.",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sliding window with re-computation",
+        "evidence": {
+          "quote": "Another strategy is the sliding window with re-computation (shown in Figure 1 c), which rebuilds the KV states of recent tokens for each generated token.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sink Token pre-training (learnable placeholder sink token)",
+        "evidence": {
+          "quote": "In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment.",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "PG-19 test set",
+        "evidence": {
+          "quote": "We firstly evaluate StreamingLLM’s language modeling perplexity using the concatenated PG19 (Rae et al., 2020) test set, which contains 100 long books.",
+          "section": "Experiments 4.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ARC-Easy and ARC-Challenge",
+        "evidence": {
+          "quote": "We first concatenate all question-answer pairs from the ARC-[Challenge, Easy] datasets, feed the continuous stream to Llama-2-[7,13,70]B-Chat models, and assess model completions at each answer position using an exact match criterion.",
+          "section": "Experiments 4.3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "StreamEval",
+        "evidence": {
+          "quote": "Highlighting a more fitting scenario for StreamingLLM, we introduce a dataset, StreamEval, inspired by the LongEval (Li et al., 2023) benchmark.",
+          "section": "Experiments 4.3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Deduplicated Pile",
+        "evidence": {
+          "quote": "We train the models on an 8xA6000 NVIDIA GPU server using the deduplicated Pile (Gao et al., 2020) dataset.",
+          "section": "Experiments 4.2"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We evaluated StreamingLLM using the Llama-2-7B-chat model (max context length 4k) on LongBench (Bai et al., 2023), which encompasses three key NLP tasks",
+          "section": "Appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-sequence language modeling / streaming perplexity",
+        "evidence": {
+          "quote": "Figure 3 shows the perplexity of language modeling on a 20K token text.",
+          "section": "Method 3.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Streaming multi-round question answering",
+        "evidence": {
+          "quote": "To show StreamingLLM’s real-world applicability, we emulate multi-round question-answering using instruction-tuned LLMs",
+          "section": "Experiments 4.3"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy (exact match)",
+        "evidence": {
+          "quote": "Accuracy (in %) on the ARC-[Easy, Challenge] datasets.",
+          "section": "Experiments 4.3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Decoding latency and memory usage",
+        "evidence": {
+          "quote": "We benchmark StreamingLLM’s decoding latency and memory usage against the sliding window with re-computation",
+          "section": "Experiments 4.5"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "StreamingLLM achieves up to 22.2× per-token decoding speedup over sliding window with re-computation.",
+        "evidence": {
+          "quote": "Thus, StreamingLLM achieves an impressive speedup, reaching up to 22.2× per token.",
+          "section": "Experiments 4.5"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "StreamingLLM stably models up to 4 million tokens across Llama-2, MPT, Falcon, and Pythia.",
+        "evidence": {
+          "quote": "StreamingLLM can reliably handle exceptionally extended texts, encompassing more than 4 million tokens, across a spectrum of model families and scales.",
+          "section": "Experiments 4.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Window attention on Llama-2-13B PG19 yields PPL 5158.07 versus 5.40 with 4 initial tokens plus 1020 recent.",
+        "evidence": {
+          "quote": "Llama-2-13B PPL (↓) 0 + 1024 (Window) 5158.07 4 + 1020 5.40 4\"\\n\"+1020 5.60",
+          "section": "Method 3.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sink-token pre-trained 160M model matches vanilla zero-shot accuracy on seven benchmarks.",
+        "evidence": {
+          "quote": "the model pre-trained with a sink token performs similarly to that trained using the vanilla approach.",
+          "section": "Experiments 4.2"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "StreamingLLM does not extend the models' context window or enhance their long-term memory capabilities.",
+        "evidence": {
+          "quote": "While StreamingLLM improves the efficiency of LLMs in streaming contexts, it does not extend the models’ context window or enhance their long-term memory capabilities.",
+          "section": "Appendix Discussions"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "StreamingLLM is not suitable for tasks that demand long-term memory and extensive data dependency, such as long document question-answering (QA) and summarization.",
+        "evidence": {
+          "quote": "Consequently, StreamingLLM is not suitable for tasks that demand long-term memory and extensive data dependency, such as long document question-answering (QA) and summarization.",
+          "section": "Appendix Discussions"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Increasing cache size does not consistently lower perplexity, suggesting models may not fully utilize the context.",
+        "evidence": {
+          "quote": "Contrary to intuition, increasing the cache size doesn’t consistently lower the language modeling perplexity.",
+          "section": "Experiments 4.4"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Future research efforts should target enhancing these models' capabilities to utilize extensive contexts better.",
+        "evidence": {
+          "quote": "Future research efforts should target enhancing these models’ capabilities to utilize extensive contexts better.",
+          "section": "Experiments 4.4"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "sliding_window_sink",
+        "eviction"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": null,
+      "base_models": [
+        {
+          "value": "Llama-2-7B",
+          "evidence": {
+            "quote": "Llama-2-[7, 13, 70]B",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "MPT-7B",
+          "evidence": {
+            "quote": "MPT-[7, 30]B",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Falcon-7B",
+          "evidence": {
+            "quote": "Falcon-[7, 40]B",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Pythia-12B",
+          "evidence": {
+            "quote": "Pythia- [2.9,6.9,12]B",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 4000000,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2309.17453",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 96.3,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "positional_encoding",
+            "value": "RoPE or ALiBi"
+          },
+          {
+            "key": "kv_cache",
+            "value": "rolling cache with 4 attention sink tokens plus recent tokens"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "policy",
+            "value": "attention sinks (4 initial tokens) + rolling window of recent tokens"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction",
+      "granularity": "token",
+      "budget": "cache size 2048 for Llama-2 (4 attention sink tokens + rolling recent window)",
+      "phase": "decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "embedding",
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE and ALiBi (positions assigned within cache)",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2309.17453",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

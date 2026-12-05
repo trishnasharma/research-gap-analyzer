@@ -1,0 +1,293 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Whether head-wise adaptive budget allocation improves Top-k KV cache eviction methods under fixed overall budgets, especially in question-agnostic compression",
+      "evidence": {
+        "quote": "In this paper, we establish a theoretical loss upper bound between pre- and post-eviction attention output, explaining the optimization target of prior cache eviction methods, while guiding the optimization of adaptive budget allocation.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Ada-KV",
+        "evidence": {
+          "quote": "Base on this, we propose Ada-KV, the first head-wise adaptive budget allocation strategy.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ada-SnapKV",
+        "evidence": {
+          "quote": "By integrating the Ada-KV into two state-of-the-art (SOTA) methods, SnapKV [11] and Pyramid [9, 10], we have developed two integration cases: Ada-SnapKV and Ada-Pyramid 3.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ada-Pyramid",
+        "evidence": {
+          "quote": "By integrating the Ada-KV into two state-of-the-art (SOTA) methods, SnapKV [11] and Pyramid [9, 10], we have developed two integration cases: Ada-SnapKV and Ada-Pyramid 3.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Ruler",
+        "evidence": {
+          "quote": "Ruler includes 13 long-sequence tasks, primarily variations of the Needle-in-a-Haystack test, offering a range of difficulty levels for comprehensive model assessment.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "Additionally, we also conduct evaluations using LongBench, including 16 datasets covering multiple task domains.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-sequence inference with KV cache eviction (question-aware and question-agnostic compression)",
+        "evidence": {
+          "quote": "Extensive evaluations on 13 datasets from Ruler and 16 datasets from LongBench, all conducted under both question-aware and question-agnostic scenarios, demonstrate substantial quality improvements over existing methods.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Score (quality score) on Ruler and LongBench; Edit Sim, F1, Rouge-L, Accuracy per dataset",
+        "evidence": {
+          "quote": "We evaluate quality scores for each method using budgets set to 20%, 40%, 60%, and 80% of the original cache size.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Peak memory and decoding latency",
+        "evidence": {
+          "quote": "As shown in Figure 6, with a fixed budget of 1024, Ada-SnapKV achieves peak memory usage and decoding latency comparable to the original SnapKV, and both significantly outperform the full cache case.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "For Llama-3.1-8B-Instruct question-agnostic on Ruler, Ada-SnapKV improves SnapKV's scores at 80% and 20% cache sizes from 87.59 and 44.02 to 92.67 and 53.29, respectively.",
+        "evidence": {
+          "quote": "leveraging the adaptive allocation strategy, Ada-SnapKV improves SnapKV’s scores at 80% and 20% cache sizes from 87.59 and 44.02 to 92.67 and 53.29, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Across 18 domain cases and three cache budgets, Ada-SnapKV delivers quality improvements in 15 domains.",
+        "evidence": {
+          "quote": "Across 18 domain cases and three cache budgets, Ada-SnapKV delivers quality improvements in 15 domains, demonstrating its robust benefits.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "With Llama and a 2048 budget, SnapKV average score decreases from 49.09 to 42.86 when transferring from question-aware to question-agnostic settings.",
+        "evidence": {
+          "quote": "For example, with Llama and a 2048 budget, the average score of SnapKV decreases from 49.09 to 42.86 while transfer from question-aware to question-agnostic settings.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The head-wise allocation is still limited to within a single layer.",
+        "evidence": {
+          "quote": "However, this head-wise allocation is still limited to within single layer.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Extend the head-wise allocation mechanism across layers and develop corresponding theoretical analysis.",
+        "evidence": {
+          "quote": "In future work, we plan to extend the head-wise allocation mechanism across layers and further develop corresponding theoretical analysis to demonstrate advantages.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Future evaluations of cache eviction techniques should place greater emphasis on question-agnostic compression.",
+        "evidence": {
+          "quote": "We therefore suggest that future evaluations of cache eviction techniques should place greater emphasis on question-agnostic compression to improve robustness in practical applications.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "head",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "20%, 40%, 60%, 80% of original cache size",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We employ two open-source base models: Llama-3.1-8B-Instruct [29] and Mistral-7Binstruct-v0.2 [30].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "We employ two open-source base models: Llama-3.1-8B-Instruct [29] and Mistral-7Binstruct-v0.2 [30].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 16000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.11550",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "multi-head self-attention with GQA"
+          },
+          {
+            "key": "cache_eviction",
+            "value": "Ada-KV adaptive head-wise budget allocation on top of SnapKV/Pyramid Top-k eviction"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "policy",
+            "value": "Top-k eviction with adaptive per-head budgets after prefill"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "Top-k eviction (Ada-KV on SnapKV/Pyramid)",
+      "granularity": "per-head",
+      "budget": "20%, 40%, 60%, 80% of cache size; fixed average per-head budgets 128-2048 on LongBench",
+      "phase": "after prefilling, per layer"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.11550",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": 0.2,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

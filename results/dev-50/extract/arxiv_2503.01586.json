@@ -1,0 +1,299 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can RoPE-based LLMs be modified to support variable KV cache compression by retaining only elite RoPE dimensions per head and jointly low-rank compressing keys and values?",
+      "evidence": {
+        "quote": "This paper introduces EliteKV, a flexible modification framework for RoPEbased models supporting variable KV cache compression ratios.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "EliteKV",
+        "evidence": {
+          "quote": "This paper introduces EliteKV, a flexible modification framework for RoPEbased models supporting variable KV cache compression ratios.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RoPElite",
+        "evidence": {
+          "quote": "EliteKV first identifies the intrinsic frequency preference of each head using RoPElite, selectively restoring linearity to certain dimensions of key within attention computation.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Joint Low-Rank Decomposition (J-LRD)",
+        "evidence": {
+          "quote": "Then, a joint lowrank decomposition (J-LRD) is performed on the projection matrices of the parts of the key without RoPE and the entire value for all heads in the same layer, enabling them to be decomposed into a shared down-projection matrix and corresponding Multi-head Attention Output Rotate Rotate Joint Low-Rank Compression RoPElite Input 𝒄𝑘𝑣 𝑾𝑒,0:𝑛ℎ−1 𝑘 𝑾𝑞 𝒌𝑒 q 𝒒𝑒 [𝒒𝑒; 𝒒Ƹ𝑒] [𝒌𝑒; 𝒌Ƹ𝑒] Cached During Inference 𝒌𝑒 𝒒𝑒 Split 𝑩𝐽 𝑉 𝑩𝐽 𝑘 𝑨𝑘𝑣 v Figure 1: The attention computation flow after applying EliteKV.",
+          "section": "introduction"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Separated Low-Rank Decomposition (S-LRD)",
+        "evidence": {
+          "quote": "Depending on whether the K and V caches are optimized together, we explore separated lowrank decomposition (S-LRD) and joint low-rank decomposition (J-LRD).",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "RefinedWeb",
+        "evidence": {
+          "quote": "The pretraining data, RefinedWeb (Penedo et al., 2023), is open-source and of comparable quality to the original LLaMA2 pretraining data (something not achievable by the newer models), which is also the source of all the training data we used.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BoolQ",
+        "evidence": {
+          "quote": "Specifically, we employ lm-evaluation-harness (Gao et al., 2024) to assess its performance on 8 tasks, including BoolQ (Clark et al., 2019), HellaSwag (Zellers et al., 2019), OpenBookQA (Mihaylov et al., 2018), Winogrande (Sakaguchi et al., 2021), GSM8K (Cobbe et al., 2021), TriviaQA (Joshi et al., 2017), ARC easy and challenge (Clark et al., 2018).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "All tasks are evaluated under the zero-shot setting, except for GSM8K (8-shot) and TriviaQA (5-shot).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TriviaQA",
+        "evidence": {
+          "quote": "All tasks are evaluated under the zero-shot setting, except for GSM8K (8-shot) and TriviaQA (5-shot).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Commonsense reasoning, world knowledge, reading comprehension, and math reasoning",
+        "evidence": {
+          "quote": "Benchmarks. To comprehensively evaluate the capabilities of the model, we assess its ability in commonsense reasoning, world knowledge, reading comprehension, and math reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity on holdout dataset",
+        "evidence": {
+          "quote": "Perplexity Evaluation. We extracted a portion of the data from RefinedWeb as a holdout dataset to calculate the language perplexity of the model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average score across benchmarks",
+        "evidence": {
+          "quote": "Avg.(6) for the first 6 and Avg.(8) represents all.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "With minimal uptraining on only 0.6% of the original training data, RoPE-based models achieve a 75% reduction in KV cache size while preserving performance within a negligible margin.",
+        "evidence": {
+          "quote": "Experimental results show that with minimal uptraining on only 0.6% of the original training data, RoPEbased models achieve a 75% reduction in KV cache size while preserving performance within a negligible margin.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RoPElite consistently outperforms Uniform and Contribution rotation dimension selection methods across proportions.",
+        "evidence": {
+          "quote": "Across all tested proportions, RoPElite consistently outperform the other approaches, with the performance difference becoming more pronounced at lower proportions.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Pretrained models with publicly available datasets are becoming increasingly rare, and foundation models are becoming increasingly welltrained, leading to a higher demand for tokens during modifications to restore model performance. Therefore, the models explored in this paper are limited.",
+        "evidence": {
+          "quote": "Therefore, the models explored in this paper are limited.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "For KV cache sizes smaller than 25% of the original, more training effort is required.",
+        "evidence": {
+          "quote": "However, for lower ratios, such as 12.5%, more training effort is required.",
+          "section": "analysis and discussion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combining with other techniques such as quantization to further reduce KV cache size.",
+        "evidence": {
+          "quote": "Therefore, when aiming for a model with a KV cache size smaller than 25% of the original, one must choose the cache size based on the acceptable training cost, or combine it with other techniques to reduce KV cache size, such as quantization (Zhao et al., 2024; Hooper et al., 2024; Liu et al., 2024).",
+          "section": "analysis and discussion"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "low_rank",
+        "architectural"
+      ],
+      "granularity": [
+        "channel",
+        "head"
+      ],
+      "training_free": false,
+      "compression_ratio": "75% reduction in KV cache size (KV cache at 25%, 12.5% also tested)",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B",
+          "evidence": {
+            "quote": "We conducted the primary experiments on the widely used open-source LLaMA2-7B (Touvron et al., 2023) model, and scaling experiments at the model size level on the LLaMA2-13B model.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA2-13B",
+          "evidence": {
+            "quote": "We conducted the primary experiments on the widely used open-source LLaMA2-7B (Touvron et al., 2023) model, and scaling experiments at the model size level on the LLaMA2-13B model.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 4096,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2503.01586",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "rope_elite",
+        "type": "attention",
+        "params": [
+          {
+            "key": "rotated_dims",
+            "value": "top-r elite RoPE chunks per head"
+          }
+        ]
+      },
+      {
+        "id": "jlrd",
+        "type": "low_rank_decomposition",
+        "params": [
+          {
+            "key": "method",
+            "value": "joint low-rank decomposition of non-elite W_k and W_v"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "shared low-rank latent c_kv plus elite-chunk key dims"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "rope_elite",
+        "dst": "attention"
+      },
+      {
+        "src": "jlrd",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "partial RoPE retention plus low-rank KV compression",
+      "granularity": "per-head frequency chunks with joint K/V low-rank projection",
+      "budget": "12.5%-34.4% of original KV cache",
+      "phase": "uptraining after structural modification"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "rope_elite",
+      "jlrd",
+      "kv_cache",
+      "attention"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2503.01586",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,111 @@
+{
+  "run_dir": "C:\\WSL\\Columbia\\gap-analyzer\\data\\runs\\spec-dev-50",
+  "topic": "Speculative decoding",
+  "topic_slug": "spec-decoding",
+  "started": "2026-12-05T18:21:43",
+  "finished": "2026-12-05T18:28:36",
+  "papers_in": 50,
+  "records_out": 50,
+  "cells": 16665,
+  "empty_cells": 15846,
+  "gap_cards": 15,
+  "matrices": {
+    "technique_x_dataset": 16665,
+    "technique_x_draft_source": 825,
+    "technique_x_verification_structure": 495,
+    "technique_x_training_requirement": 495,
+    "technique_x_distribution_guarantee": 330,
+    "technique_x_deployment_setting": 495
+  },
+  "verifier_flags": 0,
+  "baseline_gaps": 11,
+  "facets": [
+    "draft_source",
+    "verification_structure",
+    "training_requirement",
+    "distribution_guarantee",
+    "deployment_setting"
+  ],
+  "facet_coverage": {
+    "deployment_setting": 0.92,
+    "distribution_guarantee": 0.96,
+    "draft_source": 0.96,
+    "training_requirement": 0.9,
+    "verification_structure": 0.98
+  },
+  "facet_items_dropped": 16,
+  "grounded_pct": 99.5,
+  "items_dropped": 5,
+  "stages": {
+    "parse": {
+      "status": "ok",
+      "done": 50,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 0.1
+    },
+    "schema": {
+      "status": "ok",
+      "seconds": 19.43
+    },
+    "extract": {
+      "status": "ok",
+      "done": 50,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 157.17
+    },
+    "verify": {
+      "status": "ok",
+      "done": 50,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 30.88
+    },
+    "facets": {
+      "status": "ok",
+      "done": 50,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 96.53
+    },
+    "normalize": {
+      "status": "ok",
+      "seconds": 0.15
+    },
+    "compare": {
+      "status": "ok",
+      "seconds": 0.52
+    },
+    "gap_check": {
+      "status": "skipped",
+      "reason": "network search off (pass --search)"
+    },
+    "synthesize": {
+      "status": "ok",
+      "seconds": 63.46
+    },
+    "judge": {
+      "status": "ok",
+      "seconds": 35.68
+    },
+    "baseline": {
+      "status": "ok",
+      "seconds": 9.62
+    }
+  },
+  "tier": "dev",
+  "models": {
+    "extract": "claude-haiku-5-5",
+    "verify": "claude-haiku-5-5",
+    "schema": "claude-haiku-5-5",
+    "synthesize": "claude-haiku-5-5",
+    "judge": "claude-sonnet-5-5"
+  },
+  "usage": {
+    "calls": 233,
+    "input_tokens": 2928189,
+    "output_tokens": 224138,
+    "cost_usd": 0.453
+  }
+}

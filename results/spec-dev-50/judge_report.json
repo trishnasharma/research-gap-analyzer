@@ -1,0 +1,127 @@
+[
+  {
+    "gap_id": "gap-02",
+    "claim": "Several papers in this corpus (arxiv:1811.03115, 2311.08252, 2312.11462, 2406.02532, 2408.11850, 2410.06916) state as future work that their own acceleration method still needs to be combined with other orthogonal speedup methods, such as discrete latent variables, Lookahead Decoding, or other accelerated inference methods, and this combination is left unexplored.",
+    "verdict": "supported",
+    "reason": "Each quote states a combination with other or orthogonal methods as future work or out of scope. The examples named in the claim (discrete latent variables, Lookahead Decoding) appear in quotes 0 and 5, and the others fit the general phrasing.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-04",
+    "claim": "Several papers in this corpus note that speculative decoding speedups shrink as batch size grows, and batched decoding is left as future work or only studied at batch size 1.",
+    "verdict": "supported",
+    "reason": "Quotes [0],[3],[4],[5] show speedups shrinking with larger batch size across several papers; [1] frames batched decoding as a further adaptation and [2] states a batch size 1 focus, matching the future-work/batch-size-1 part.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-06",
+    "claim": "In this corpus, several papers (arxiv:1811.03115, 2310.07177, 2310.15141, 2403.09919, 2406.17276) report that measured wall-clock speedup of speculative or block-parallel decoding falls short of theoretical or iteration-count gains, attributing this to overheads such as higher per-step cost for larger blocks, kernel-launch and Python delays in the draft model, and the cost of drafting deeper trees.",
+    "verdict": "supported",
+    "reason": "Each quote matches a part of the claim: larger blocks cost more per step (1811.03115), kernel-launch and Python delays in the draft model (2310.07177), wall-clock speedup below theoretical block efficiency (2310.15141), a gap from speculative decoding overhead (2403.09919), and deeper OPT-Trees incurring more drafting overhead (2406.17276).",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-08",
+    "claim": "Several papers in this corpus state that measured speedups or throughput depend on the hardware platform, leaving it open how reported gains transfer across different hardware, memory bandwidth, and kernel implementations.",
+    "verdict": "supported",
+    "reason": "Three quotes state that throughput or speedup (or optimal budget) varies with hardware platform; the third explicitly names memory bandwidth, compute, and kernel efficiency. Together they back the claim that transfer of gains across hardware is left open.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-10",
+    "claim": "In this corpus, several papers (arxiv:2311.08252, arxiv:2404.08856, arxiv:2406.17276) note that sampling-based decoding (nucleus sampling or temperature variation) reduces the speedup of speculative decoding relative to greedy decoding, and they leave this as an open problem.",
+    "verdict": "partly",
+    "reason": "2311.08252 backs the reduced speedup under nucleus sampling, but 2404.08856 only defers sampling-based decoding to future work without stating reduced speedup, and 2406.17276 only says the correlation weakens under random sampling without calling it open or stating reduced speedup.",
+    "unsupported_parts": [
+      "2404.08856 notes that sampling-based decoding reduces speedup relative to greedy decoding",
+      "2406.17276 leaves this as an open problem",
+      "all three papers both note the reduced speedup and leave it open"
+    ]
+  },
+  {
+    "gap_id": "gap-12",
+    "claim": "In this corpus, three papers (arXiv:2305.09781, arXiv:2408.08696, arXiv:2510.04147) state that dynamic or adaptive draft-tree expansion or structure is an open problem they leave for future work.",
+    "verdict": "supported",
+    "reason": "Each paper's quote points to dynamic or adaptive tree expansion or structure as future work: 2305.09781 calls it an open problem left for future work, 2408.08696 says a dynamic tree could be employed and shows potential, and 2510.04147 lists adaptive verification trees as future work. Only 2305.09781 literally says 'open problem', but the claim's grouping is a reasonable paraphrase.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-01",
+    "claim": "In this corpus, no paper evaluates tree attention on HumanEval: tree attention is used in some papers (e.g., for sharing generated-token caches among candidates), while HumanEval appears in others, but none reports the two together.",
+    "verdict": "partly",
+    "reason": "Quotes show tree attention is used (papers 0, 1) and HumanEval is used (papers 2, 3), but they cannot show that no paper in the corpus combines them; the negative claim about the whole corpus is not backed by these quotes.",
+    "unsupported_parts": [
+      "none reports the two together",
+      "no paper evaluates tree attention on HumanEval"
+    ]
+  },
+  {
+    "gap_id": "gap-03",
+    "claim": "In this corpus, no paper evaluates tree attention on CNN/DailyMail: tree attention appears in papers that generalize attention to tree structures and share generated-token caches across candidates, while CNN/DailyMail appears only in summarization work (BiLD and a paper using CNN/DM alongside XSum and HumanEval) that does not use tree attention.",
+    "verdict": "supported",
+    "reason": "The quotes show tree attention generalizing attention to trees and sharing caches of generated tokens (0, 1), and CNN/DM used in summarization work by BiLD and the CNN/DM+XSum+HumanEval paper (2, 3). Nothing in the quotes ties tree attention to CNN/DM, so the gap claim follows from them.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-05",
+    "claim": "In this corpus, no paper evaluates Speculative Decoding on MT-Bench, even though speculative decoding appears in some papers and MT-Bench in others, so its speed and output behaviour on multi-turn dialogue is not reported here.",
+    "verdict": "partly",
+    "reason": "Quotes show speculative decoding is studied (0, 1) and MT-Bench is used (2, 3), but they cannot establish the absence claim across the corpus. Quote 2 comes from a paper that may be about a related drafting method, so overlap is not ruled out.",
+    "unsupported_parts": [
+      "no paper evaluates Speculative Decoding on MT-Bench",
+      "its speed and output behaviour on multi-turn dialogue is not reported here"
+    ]
+  },
+  {
+    "gap_id": "gap-07",
+    "claim": "In this corpus, no paper evaluates self-speculative decoding on GSM8K, even though two papers present self-speculative decoding methods and GSM8K appears in 23 papers, so its inference acceleration on GSM8K-style math reasoning is not reported here.",
+    "verdict": "partly",
+    "reason": "Quotes show two papers presenting self-speculative decoding and other papers using GSM8K, but none establish the corpus-wide absence, the count of 23, or that no paper reports the combination.",
+    "unsupported_parts": [
+      "no paper evaluates self-speculative decoding on GSM8K",
+      "GSM8K appears in 23 papers",
+      "its inference acceleration on GSM8K-style math reasoning is not reported here"
+    ]
+  },
+  {
+    "gap_id": "gap-09",
+    "claim": "In this corpus, no paper evaluates SpecInfer on GSM8K, although SpecInfer is used as a baseline in one paper and GSM8K appears in two others, so tree-based speculative inference has not been reported on this math benchmark here.",
+    "verdict": "supported",
+    "reason": "Quotes show SpecInfer as tree-based speculative inference (0), used as a baseline in one paper (1), and GSM8K evaluated in two other papers (2, 3); the claim is scoped to this corpus and adds no unstated details.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-11",
+    "claim": "In this corpus, no paper evaluates SpecInfer on HumanEval: SpecInfer appears as the system introduced in one paper and as a baseline in another, while HumanEval is used in other papers for code evaluation.",
+    "verdict": "supported",
+    "reason": "Quotes show SpecInfer introduced in 2305.09781 and used as a baseline in 2406.02532, while HumanEval appears in 2506.00413 and 2309.08168. The quotes do not show any paper combining them, which matches the structural gap claim without adding extra details.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-13",
+    "claim": "In this corpus, no paper evaluates Speculative Decoding on Alpaca: the speculative decoding papers (e.g., Leviathan et al. style sampling and Chen et al. 2023) and the Alpaca-evaluating papers do not overlap in the evidence provided.",
+    "verdict": "partly",
+    "reason": "Quotes show speculative decoding papers (0, 1) and Alpaca-evaluating papers (2, 3), but none state that these sets are disjoint. Quote 2 or 3 may well involve speculative decoding evaluation, so the absence claim is not backed by these quotes.",
+    "unsupported_parts": [
+      "no paper evaluates Speculative Decoding on Alpaca",
+      "the speculative decoding papers and the Alpaca-evaluating papers do not overlap"
+    ]
+  },
+  {
+    "gap_id": "gap-14",
+    "claim": "Several papers in this corpus state that the draft length or threshold is fixed during inference, and they leave adaptive adjustment of it as an open problem.",
+    "verdict": "supported",
+    "reason": "Two papers are quoted: one fixes the number of guesses γ during inference and suggests varying it could help, and the other calls for dynamically adjusting the threshold. Together these back the claim that several papers fix draft length or threshold and leave adaptive adjustment open.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-15",
+    "claim": "In this corpus, no paper evaluates Lookahead Decoding on Alpaca, even though Alpaca is used in other papers for instruction and dialogue evaluation, so its acceleration on that benchmark is not reported here.",
+    "verdict": "partly",
+    "reason": "Quotes show Lookahead Decoding is studied (0) and Alpaca is used for dialogue/instruction evaluation in other papers (1, 2), but none shows the absence of a Lookahead-on-Alpaca evaluation across the corpus; the negative claim cannot be confirmed from these quotes.",
+    "unsupported_parts": [
+      "no paper evaluates Lookahead Decoding on Alpaca",
+      "its acceleration on that benchmark is not reported here"
+    ]
+  }
+]

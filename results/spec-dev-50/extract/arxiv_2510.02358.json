@@ -1,0 +1,340 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can a pretrained diffusion language model be used as a training-free drafter for speculative decoding with autoregressive verifiers, addressing causal alignment and draft length?",
+      "evidence": {
+        "quote": "We revisit the drafting stage and present DiffuSpec, a training-free drop-in framework that uses a pretrained diffusion language model (DLM) to produce multi-token drafts in a single forward pass, while remaining compatible with standard AR verifiers.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DiffuSpec",
+        "evidence": {
+          "quote": "We introduce DiffuSpec, a training-free drop-in drafter that (i) performs CPS to align proposals with AR verification and boost acceptance, and (ii) uses an ADL controller to choose the next draft length near the speed–quality sweet spot; DiffuSpec integrates with existing AR verifiers with minimal serving-stack adjustments.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "causal-consistency path search (CPS)",
+        "evidence": {
+          "quote": "(i) a causal-consistency path search (CPS) over this lattice that extracts a left-to-right path aligned with AR verification;",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "adaptive draft-length (ADL) controller",
+        "evidence": {
+          "quote": "(ii) an adaptive draft-length (ADL) controller that adjusts next proposal size based on recent acceptance feedback and realized generated length.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "For Multi-turn Conversation (MT) we use MT-Bench with pairwise judging (Zheng et al., 2023).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Spec-Bench translation (WMT-style)",
+        "evidence": {
+          "quote": "Machine Translation (Trans) follows Spec-Bench’s public WMT-style news configuration.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/DailyMail",
+        "evidence": {
+          "quote": "Summarization (Sum) is CNN/DailyMail (Nallapati et al., 2016).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Natural Questions",
+        "evidence": {
+          "quote": "Open-domain QA (QA) is Natural Questions (Kwiatkowski et al., 2019).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "Mathematical Reasoning (Math) uses GSM8K (Cobbe et al., 2021).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "DPR over Wikipedia",
+        "evidence": {
+          "quote": "Retrieval-Augmented Generation (RAG) follows the DPR pipeline over Wikipedia (Karpukhin et al., 2020).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multiturn Conversation",
+        "evidence": {
+          "quote": "span six task families: Multiturn Conversation (MT; Zheng et al., 2023), Machine Translation (Trans), Summarization (Sum; Nallapati et al., 2016), Open-domain QA (QA; Kwiatkowski et al., 2019), Mathematical Reasoning (Math; Cobbe et al., 2021), and Retrieval-Augmented Generation (RAG; Karpukhin et al., 2020).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speculative decoding acceleration of LLM inference",
+        "evidence": {
+          "quote": "Across benchmarks, DiffuSpec yields up to 3× wall-clock speedup, establishing diffusion-based drafting as a robust alternative to autoregressive drafters for speculative decoding.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean Accepted Tokens (MAT)",
+        "evidence": {
+          "quote": "We report (i) Mean Accepted Tokens (MAT), the expected length of consecutively accepted prefixes per speculative step, averaged over all steps and examples;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup (end-to-end throughput relative to AR-greedy baseline)",
+        "evidence": {
+          "quote": "and (ii) Speedup, defined as end-to-end throughput relative to the AR-greedy baseline on the same target model and hardware.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BLEU",
+        "evidence": {
+          "quote": "Trans Spec-Bench translation (WMT-style) BLEU Sum CNN/DailyMail (Nallapati et al., 2016) ROUGE-L",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "DiffuSpec achieves Mean-MAT 6.99 and Mean-Speedup 3.08× on Spec-Bench in the training-free comparison.",
+        "evidence": {
+          "quote": "DiffuSpec achieves the best trainingfree average with Mean-MAT 6.99 and Mean-Speedup 3.08×.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "DiffuSpec attains up to 3.38× speedup on Trans task.",
+        "evidence": {
+          "quote": "At the task level, DiffuSpec attains the highest speedups on MT/Trans/QA/Math with 3.09 × /3.38 × /3.03 × /4.02×, indicating consistently longer accepted prefixes and faster end-toend progress at matched quality.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CPS adds only minor overhead averaging 1.1% across tasks.",
+        "evidence": {
+          "quote": "CPS adds only minor overhead (averaging 1.1% across tasks).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Training-based and training-free results use different target models, so training-based numbers are only for contextual reference.",
+        "evidence": {
+          "quote": "We report the results of Medusa/Hydra/EAGLE/EAGLE2 for contextual reference only, as they rely on different target models and decoding stacks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Very long drafts tend not to yield longer accepted prefixes; diffusion proposals drift or repeat, causing earlier rejection.",
+        "evidence": {
+          "quote": "Beyond a task-dependent sweet spot, however, we observe a clear plateau: very long drafts tend not to yield longer accepted prefixes—diffusion proposals begin to drift, repeat, or include partial phrases, so the AR verifier rejects earlier.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "System-level acceleration for DLM drafting such as KV-cache-style reuse and fused kernels.",
+        "evidence": {
+          "quote": "(i) system-level acceleration for DLM drafting (e.g., KV-cache–style reuse and fused kernels);",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Stronger proposal selection via improved causal proxies or verifier-aware scoring.",
+        "evidence": {
+          "quote": "(ii) stronger proposal selection via improved causal proxies or verifier-aware scoring to further increase acceptance;",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Richer adaptive control that jointly tunes draft length and search/pruning breadth online.",
+        "evidence": {
+          "quote": "(iii) richer adaptive control that jointly tunes draft length and search/pruning breadth online.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2510.02358",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "dlm_drafter",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Dream-7B"
+          },
+          {
+            "key": "training",
+            "value": "training-free"
+          },
+          {
+            "key": "role",
+            "value": "proposes length-kt block in one refinement pass"
+          }
+        ]
+      },
+      {
+        "id": "cps",
+        "type": "search",
+        "params": [
+          {
+            "key": "method",
+            "value": "causal-consistency path search"
+          },
+          {
+            "key": "beam",
+            "value": "3"
+          },
+          {
+            "key": "mass_threshold",
+            "value": "0.8"
+          }
+        ]
+      },
+      {
+        "id": "verifier",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen2.5-32B"
+          },
+          {
+            "key": "role",
+            "value": "parallel verification with greedy decoding"
+          }
+        ]
+      },
+      {
+        "id": "adl",
+        "type": "controller",
+        "params": [
+          {
+            "key": "method",
+            "value": "adaptive draft-length controller"
+          },
+          {
+            "key": "k_min",
+            "value": "20"
+          },
+          {
+            "key": "k_max",
+            "value": "30"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen2.5-32B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen2.5-32B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "dlm_drafter",
+        "dst": "cps"
+      },
+      {
+        "src": "cps",
+        "dst": "verifier"
+      },
+      {
+        "src": "verifier",
+        "dst": "adl"
+      },
+      {
+        "src": "adl",
+        "dst": "dlm_drafter"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen2.5-32B",
+      "n_layers": 64,
+      "n_heads": 40,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 5120,
+      "max_context": 131072
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2510.02358",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

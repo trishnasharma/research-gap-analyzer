@@ -1,0 +1,264 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can an adaptive draft tree structure that maximizes the expected acceptance length improve speculative decoding over fixed heuristic draft structures?",
+      "evidence": {
+        "quote": "Existing methods mainly adopt fixed heuristic draft structures, which fail to adapt to different situations to maximize the acceptance length during verification.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "OPT-Tree",
+        "evidence": {
+          "quote": "It searches the optimal tree structure that maximizes the mathematical expectation of the acceptance length in each decoding step.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "We conduct evaluation on MT- Bench (Zheng et al., 2024) and GSM8K (Cobbe et al., 2021).",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We conduct evaluation on MT- Bench (Zheng et al., 2024) and GSM8K (Cobbe et al., 2021).",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "We use 200 samples in C4 (Raffel et al., 2020) to construct the Sequoia trees.",
+          "section": "Scaling the Draft Tree Size"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Lossless accelerated decoding (speculative decoding) for LLM inference",
+        "evidence": {
+          "quote": "Speculative decoding employs a \"draft and then verify\" mechanism to allow multiple tokens to be generated in one step, realizing lossless acceleration.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean acceptance length",
+        "evidence": {
+          "quote": "We compare the average acceptance length and number of tokens generated per second decoding with different tree structures.",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tokens per second",
+        "evidence": {
+          "quote": "We compare the average acceptance length and number of tokens generated per second decoding with different tree structures.",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup ratio",
+        "evidence": {
+          "quote": "The speedup ratio is calculated according to generation speed.",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "OPT-Tree achieves a speed-up ratio of up to 3.2 compared with autoregressive decoding.",
+        "evidence": {
+          "quote": "Experimental results reveal that OPT-Tree outperforms the existing draft structures and achieves a speed-up ratio of up to 3.2 compared with autoregressive decoding.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The mean acceptance length can achieve 10 with an OPT-Tree of 500 nodes for LLaMA-2-70B with LLaMA-2-7B draft.",
+        "evidence": {
+          "quote": "Since LLaMA-2-7B is a strong draft model for LLaMA-2-70B, the mean acceptance length can achieve 10 with an OPT-Tree of 500 nodes.",
+          "section": "Scaling the Draft Tree Size"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OPT-Tree outperforms other tree structures in terms of mean acceptance length in each group of experiments.",
+        "evidence": {
+          "quote": "OPT-Tree outperforms other tree structures in terms of mean acceptance length in each group of experiments, especially when the performance of the draft model is close to the target model",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Different hardware resources and environments will affect the throughput speed reported in the experiments in this article.",
+        "evidence": {
+          "quote": "Different hardware resources and environments will affect the throughput speed reported in the experiments in this article.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Since OPT-Trees are usually deeper than binary trees and EAGLE trees, they incur more overhead when drafting, so the tokens-per-second improvement is not as significant as the mean acceptance length improvement.",
+        "evidence": {
+          "quote": "Since OPT-Trees are usually deeper than binary trees and EAGLE trees, they incur more overhead when drafting.",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "A tree with 500 nodes costs a large amount of computation time for LLaMA-2-70B with A100-PCIE-40GB GPUs, thus being unable to speed up decoding in our practice.",
+        "evidence": {
+          "quote": "A tree with 500 nodes costs a large amount of computation time for LLaMA-2-70B with A100-PCIE-40GB GPUs, thus being unable to speed up decoding in our practice.",
+          "section": "Scaling the Draft Tree Size"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup gains from the method are reduced when temperature is greater than 0.",
+        "evidence": {
+          "quote": "Since the draft tree greedily samples tokens with higher probability, the positive correlation between E(A) and A will be weakened in the decoding of random sampling.",
+          "section": "Performance on Non-greedy Settings"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Decoding algorithm can be optimized from other perspectives to further improve the decoding speed, which is not explored in this paper.",
+        "evidence": {
+          "quote": "In practice, the decoding algorithm can be optimized from other perspectives to further improve the decoding speed, which is not explored in this paper.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2406.17276",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "base_model",
+        "params": [
+          {
+            "key": "name",
+            "value": "LLaMA-2-7B"
+          },
+          {
+            "key": "role",
+            "value": "target model verifying the draft tree with a tree attention mask"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "autoregressive draft model (same-series small LLM or EAGLE head) that generates next-token distributions for tree expansion"
+          }
+        ]
+      },
+      {
+        "id": "draft_tree",
+        "type": "draft_tree",
+        "params": [
+          {
+            "key": "construction",
+            "value": "OPT-Tree: greedy top-k expansion over drafting steps, then select n nodes with largest path probability; stopped by threshold delta"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "method",
+            "value": "compare target next tokens with draft tree to find longest accepted candidate"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "draft_tree"
+      },
+      {
+        "src": "draft_tree",
+        "dst": "verification"
+      },
+      {
+        "src": "target_model",
+        "dst": "verification"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.17276",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

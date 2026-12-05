@@ -1,0 +1,376 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative sampling be accelerated by using a context-aware dynamic draft tree that leverages the draft model's confidence scores as acceptance-rate estimates?",
+      "evidence": {
+        "quote": "Interestingly, we found that the acceptance rate of draft tokens is also context-dependent.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "EAGLE-2",
+        "evidence": {
+          "quote": "In this paper, building upon EAGLE, we propose EAGLE-2, which introduces a new technique of context-aware dynamic draft tree into drafting modeling.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EAGLE",
+        "evidence": {
+          "quote": "EAGLE (Li et al., 2024b) is an improvement over speculative sampling.",
+          "section": "Related Work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Standard speculative sampling",
+        "evidence": {
+          "quote": "We use the assisted generation feature from the HuggingFace Transformers library.",
+          "section": "Appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PLD",
+        "evidence": {
+          "quote": "PLD and Lookahead do not require training, while Medusa, Hydra, EAGLE, and EAGLE-2 use SFT datasets for training their draft models.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Medusa",
+        "evidence": {
+          "quote": "Medusa (Cai et al., 2024) trains a set of MLPs to parallelly predict multiple tokens using the original LLM's features, significantly reducing the latency during the drafting phase.",
+          "section": "Related Work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lookahead",
+        "evidence": {
+          "quote": "PLD and Lookahead do not require training, while Medusa, Hydra, EAGLE, and EAGLE-2 use SFT datasets for training their draft models.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hydra",
+        "evidence": {
+          "quote": "This principle of eliminating uncertainty is also used in Hydra (Ankner et al., 2024) and Recurrent Drafter (Zhang et al., 2024).",
+          "section": "Related Work"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-bench",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/Daily Mail",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Natural Questions",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "multi-turn conversation",
+        "evidence": {
+          "quote": "We conducted comprehensive and extensive tests on six tasks: multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "code generation",
+        "evidence": {
+          "quote": "Most speculative sampling methods exhibit the highest speedup on the code generation task (HumanEval), benefiting from the extensive use of fixed templates in code.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "mathematical reasoning",
+        "evidence": {
+          "quote": "We conducted comprehensive and extensive tests on six tasks: multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "summarization",
+        "evidence": {
+          "quote": "PLD achieved the highest speedup ratio on summarization tasks (CNN/DM) when using Vicuna as the original LLM, due to PLD's retrieval-based draft generation and the high overlap in context when Vicuna performs summarization.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup Ratio",
+        "evidence": {
+          "quote": "Speedup Ratio: The actual test speedup ratio relative to vanilla autoregressive decoding.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average Acceptance Length τ",
+        "evidence": {
+          "quote": "Average Acceptance Length τ: The average number of tokens generated per drafting-verification cycle, which corresponds to the number of tokens accepted from the draft.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "EAGLE-2 achieves speedup ratios of 3.05x-4.26x, which is 20%-40% faster than EAGLE-1.",
+        "evidence": {
+          "quote": "with EAGLE-2 achieving speedup ratios 3.05x- 4.26x, which is 20%-40% faster than EAGLE-1.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On the MT-bench dataset, EAGLE-2 is approximately 2x faster than Medusa and about 2.3x faster than Lookahead, while ensuring the output distribution remains unchanged.",
+        "evidence": {
+          "quote": "On the MT-bench dataset, EAGLE-2 is approximately 2x faster than Medusa and about 2.3x faster than Lookahead, while ensuring the output distribution remains unchanged.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Across all datasets and LLMs we tested, EAGLE-2 achieved the highest speedup ratios.",
+        "evidence": {
+          "quote": "Across all datasets and LLMs we tested, EAGLE-2 achieved the highest speedup ratios.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Across all datasets and LLMs we tested, EAGLE- 2 achieved the longest average acceptance length.",
+        "evidence": {
+          "quote": "Across all datasets and LLMs we tested, EAGLE- 2 achieved the longest average acceptance length.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Reranking improved both the average acceptance length and the speedup ratio.",
+        "evidence": {
+          "quote": "As shown in Table 3, reranking improved both the average acceptance length and the speedup ratio.",
+          "section": "Ablation Study"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [
+      {
+        "value": "This suggests the potential benefits of expanding the draft model's training data.",
+        "evidence": {
+          "quote": "This suggests the potential benefits of expanding the draft model's training data.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2406.16858",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "description",
+            "value": "EAGLE draft model, lightweight autoregressive head on the base LLM's features; unchanged by EAGLE-2"
+          }
+        ]
+      },
+      {
+        "id": "draft_tree_expansion",
+        "type": "expansion",
+        "params": [
+          {
+            "key": "description",
+            "value": "expand top-k nodes by value (product of confidence scores along path) from latest tree layer"
+          }
+        ]
+      },
+      {
+        "id": "draft_tree_reranking",
+        "type": "reranking",
+        "params": [
+          {
+            "key": "description",
+            "value": "rerank all draft tokens by value and keep top m, flattened to 1D with tree attention mask"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "description",
+            "value": "base LLM verifies flattened draft tokens with tree attention mask"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "head"
+      },
+      {
+        "src": "draft_model",
+        "dst": "draft_tree_expansion"
+      },
+      {
+        "src": "draft_tree_expansion",
+        "dst": "draft_model"
+      },
+      {
+        "src": "draft_tree_expansion",
+        "dst": "draft_tree_reranking"
+      },
+      {
+        "src": "draft_tree_reranking",
+        "dst": "verification"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "embedding",
+      "attention",
+      "ffn",
+      "norm"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.16858",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

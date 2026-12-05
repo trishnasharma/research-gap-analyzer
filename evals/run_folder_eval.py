@@ -163,6 +163,9 @@ def evaluate_run(run_dir: Path, golden_dir: Path = GOLDEN_DIR, provider=None) ->
     usage = s.get("usage", {})
     n = s.get("papers_in") or 0
     seconds = sum((st.get("seconds") or 0) for st in s.get("stages", {}).values())
+    calls = [json.loads(line) for line in (run_dir / "usage.jsonl").read_text(encoding="utf-8").splitlines()
+             if line.strip()] if (run_dir / "usage.jsonl").exists() else []
+    total_cost = sum(c.get("cost_usd") or 0 for c in calls) if calls else usage.get("cost_usd")
 
     human = {}
     sheet = run_dir / "human" / "judge_sheet.csv"
@@ -201,9 +204,10 @@ def evaluate_run(run_dir: Path, golden_dir: Path = GOLDEN_DIR, provider=None) ->
         {"metric": "Gap cards: judge supported / partly / unsupported",
          "ours": " / ".join(str(verdicts[k]) for k in verdicts) if report else "—", "baseline": "not judged"},
         {"metric": "Gaps produced", "ours": str(s.get("gap_cards", "—")), "baseline": str(s.get("baseline_gaps", "—"))},
-        {"metric": "Cost per paper", "ours": f"${usage['cost_usd'] / n:.4f}" if n and usage.get("cost_usd") is not None else "—",
-         "baseline": "—"},
-        {"metric": "Run time (sum of stages)", "ours": f"{seconds / 60:.1f} min" if seconds else "—", "baseline": "—"},
+        {"metric": "Cost per paper (every call in the run folder, reruns included)",
+         "ours": f"${total_cost / n:.4f}" if n and total_cost is not None else "—", "baseline": "—"},
+        {"metric": "Run time, last invocation (sum of stages; cached stages take ~0 s)",
+         "ours": f"{seconds / 60:.1f} min" if seconds else "—", "baseline": "—"},
     ]
     if "judge" in human:
         j = human["judge"]

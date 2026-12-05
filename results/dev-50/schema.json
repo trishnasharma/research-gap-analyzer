@@ -1,0 +1,509 @@
+{
+  "output": {
+    "topic": "KV cache compression",
+    "facets": [
+      {
+        "name": "compression_approach",
+        "description": "The primary family of KV cache compression technique the paper uses.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "token_eviction",
+            "paper_ids": [
+              "arxiv:2305.17118",
+              "arxiv:2306.14048",
+              "arxiv:2309.17453",
+              "arxiv:2402.09398",
+              "arxiv:2402.18096",
+              "arxiv:2403.04643",
+              "arxiv:2404.14469",
+              "arxiv:2406.11430",
+              "arxiv:2406.13035",
+              "arxiv:2407.08454",
+              "arxiv:2407.15891",
+              "arxiv:2408.03675",
+              "arxiv:2410.10819",
+              "arxiv:2410.19258",
+              "arxiv:2410.23079",
+              "arxiv:2411.18077",
+              "arxiv:2412.14838",
+              "arxiv:2501.04987",
+              "arxiv:2502.00299",
+              "arxiv:2503.12491",
+              "arxiv:2611.24969"
+            ]
+          },
+          {
+            "value": "quantization",
+            "paper_ids": [
+              "arxiv:2401.18079",
+              "arxiv:2402.02750",
+              "arxiv:2402.12065",
+              "arxiv:2403.05527",
+              "arxiv:2405.06219",
+              "arxiv:2405.14256",
+              "arxiv:2410.13212",
+              "arxiv:2411.18077",
+              "arxiv:2502.02617",
+              "arxiv:2503.10714",
+              "arxiv:2610.03027"
+            ]
+          },
+          {
+            "value": "low_rank_projection",
+            "paper_ids": [
+              "arxiv:2406.07056",
+              "arxiv:2407.21118",
+              "arxiv:2408.05646",
+              "arxiv:2410.03111",
+              "arxiv:2410.14731",
+              "arxiv:2503.01586",
+              "arxiv:2610.17966"
+            ]
+          },
+          {
+            "value": "layer_or_head_sharing_or_merging",
+            "paper_ids": [
+              "arxiv:2405.14366",
+              "arxiv:2407.08454",
+              "arxiv:2407.11550",
+              "arxiv:2407.15891",
+              "arxiv:2410.10819",
+              "arxiv:2410.18517",
+              "arxiv:2503.10714"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2305.17118",
+          "arxiv:2306.14048",
+          "arxiv:2309.17453",
+          "arxiv:2310.01801",
+          "arxiv:2401.18079",
+          "arxiv:2402.02750",
+          "arxiv:2402.09398",
+          "arxiv:2402.12065",
+          "arxiv:2402.18096",
+          "arxiv:2403.04643",
+          "arxiv:2403.05527",
+          "arxiv:2403.09054",
+          "arxiv:2404.14469",
+          "arxiv:2405.06219",
+          "arxiv:2405.12532",
+          "arxiv:2405.14256",
+          "arxiv:2405.14366",
+          "arxiv:2406.02069",
+          "arxiv:2406.07056",
+          "arxiv:2406.11430",
+          "arxiv:2406.13035",
+          "arxiv:2407.01527",
+          "arxiv:2407.08454",
+          "arxiv:2407.11550",
+          "arxiv:2407.12820",
+          "arxiv:2407.15891",
+          "arxiv:2407.21118",
+          "arxiv:2408.03675",
+          "arxiv:2408.05646",
+          "arxiv:2410.03111",
+          "arxiv:2410.10819",
+          "arxiv:2410.13212",
+          "arxiv:2410.14731",
+          "arxiv:2410.18517",
+          "arxiv:2410.19258",
+          "arxiv:2410.23079",
+          "arxiv:2411.18077",
+          "arxiv:2412.03213",
+          "arxiv:2412.10319",
+          "arxiv:2412.14838",
+          "arxiv:2501.04987",
+          "arxiv:2502.00299",
+          "arxiv:2502.02617",
+          "arxiv:2502.14051",
+          "arxiv:2503.01586",
+          "arxiv:2503.10714",
+          "arxiv:2503.12491",
+          "arxiv:2610.03027",
+          "arxiv:2610.17966",
+          "arxiv:2611.24969"
+        ]
+      },
+      {
+        "name": "retention_granularity",
+        "description": "The unit at which the method decides what to keep or drop (individual token, chunk, head, layer, or channel/dimension).",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "individual_token",
+            "paper_ids": [
+              "arxiv:2305.17118",
+              "arxiv:2306.14048",
+              "arxiv:2309.17453",
+              "arxiv:2402.09398",
+              "arxiv:2402.18096",
+              "arxiv:2403.04643",
+              "arxiv:2404.14469",
+              "arxiv:2406.11430",
+              "arxiv:2406.13035",
+              "arxiv:2407.08454",
+              "arxiv:2407.11550",
+              "arxiv:2407.15891",
+              "arxiv:2412.14838",
+              "arxiv:2501.04987",
+              "arxiv:2611.24969"
+            ]
+          },
+          {
+            "value": "semantic_chunk_or_cluster",
+            "paper_ids": [
+              "arxiv:2412.03213",
+              "arxiv:2502.00299"
+            ]
+          },
+          {
+            "value": "attention_head",
+            "paper_ids": [
+              "arxiv:2310.01801",
+              "arxiv:2407.11550",
+              "arxiv:2407.15891",
+              "arxiv:2410.10819",
+              "arxiv:2410.19258",
+              "arxiv:2503.10714"
+            ]
+          },
+          {
+            "value": "layer",
+            "paper_ids": [
+              "arxiv:2405.12532",
+              "arxiv:2406.02069",
+              "arxiv:2407.11550",
+              "arxiv:2410.18517",
+              "arxiv:2412.14838",
+              "arxiv:2503.12491"
+            ]
+          },
+          {
+            "value": "channel_or_hidden_dimension",
+            "paper_ids": [
+              "arxiv:2401.18079",
+              "arxiv:2402.02750",
+              "arxiv:2405.06219",
+              "arxiv:2407.21118",
+              "arxiv:2410.14731",
+              "arxiv:2503.01586",
+              "arxiv:2503.10714",
+              "arxiv:2610.17966"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2305.17118",
+          "arxiv:2306.14048",
+          "arxiv:2309.17453",
+          "arxiv:2310.01801",
+          "arxiv:2401.18079",
+          "arxiv:2402.02750",
+          "arxiv:2402.09398",
+          "arxiv:2402.18096",
+          "arxiv:2403.04643",
+          "arxiv:2404.14469",
+          "arxiv:2405.06219",
+          "arxiv:2405.12532",
+          "arxiv:2406.02069",
+          "arxiv:2406.11430",
+          "arxiv:2406.13035",
+          "arxiv:2407.08454",
+          "arxiv:2407.11550",
+          "arxiv:2407.15891",
+          "arxiv:2407.21118",
+          "arxiv:2410.10819",
+          "arxiv:2410.14731",
+          "arxiv:2410.18517",
+          "arxiv:2410.19258",
+          "arxiv:2412.03213",
+          "arxiv:2412.14838",
+          "arxiv:2501.04987",
+          "arxiv:2502.00299",
+          "arxiv:2503.01586",
+          "arxiv:2503.10714",
+          "arxiv:2503.12491",
+          "arxiv:2610.17966",
+          "arxiv:2611.24969"
+        ]
+      },
+      {
+        "name": "memory_budget_regime",
+        "description": "The reported compression level or memory budget the paper targets.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "moderate_50_percent_or_less_reduction",
+            "paper_ids": [
+              "arxiv:2402.02750",
+              "arxiv:2406.11430",
+              "arxiv:2407.21118",
+              "arxiv:2408.05646",
+              "arxiv:2410.03111",
+              "arxiv:2410.13212",
+              "arxiv:2410.18517"
+            ]
+          },
+          {
+            "value": "aggressive_5x_to_20x_reduction",
+            "paper_ids": [
+              "arxiv:2305.17118",
+              "arxiv:2402.12065",
+              "arxiv:2403.04643",
+              "arxiv:2405.14256",
+              "arxiv:2406.02069",
+              "arxiv:2407.11550",
+              "arxiv:2410.19258",
+              "arxiv:2412.14838",
+              "arxiv:2502.02617",
+              "arxiv:2502.14051",
+              "arxiv:2503.10714"
+            ]
+          },
+          {
+            "value": "extreme_over_20x_reduction",
+            "paper_ids": [
+              "arxiv:2405.06219",
+              "arxiv:2406.02069",
+              "arxiv:2412.14838",
+              "arxiv:2501.04987",
+              "arxiv:2502.14051"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2305.17118",
+          "arxiv:2402.02750",
+          "arxiv:2402.12065",
+          "arxiv:2403.04643",
+          "arxiv:2405.06219",
+          "arxiv:2405.14256",
+          "arxiv:2406.02069",
+          "arxiv:2406.11430",
+          "arxiv:2407.11550",
+          "arxiv:2407.21118",
+          "arxiv:2408.05646",
+          "arxiv:2410.03111",
+          "arxiv:2410.13212",
+          "arxiv:2410.18517",
+          "arxiv:2410.19258",
+          "arxiv:2412.14838",
+          "arxiv:2501.04987",
+          "arxiv:2502.02617",
+          "arxiv:2502.14051",
+          "arxiv:2503.10714"
+        ]
+      },
+      {
+        "name": "tuning_requirement",
+        "description": "Whether the method needs fine-tuning, retraining, or uptraining versus being training-free.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "training_free",
+            "paper_ids": [
+              "arxiv:2305.17118",
+              "arxiv:2306.14048",
+              "arxiv:2309.17453",
+              "arxiv:2310.01801",
+              "arxiv:2401.18079",
+              "arxiv:2402.02750",
+              "arxiv:2402.09398",
+              "arxiv:2404.14469",
+              "arxiv:2405.14256",
+              "arxiv:2405.14366",
+              "arxiv:2406.02069",
+              "arxiv:2406.11430",
+              "arxiv:2406.13035",
+              "arxiv:2407.08454",
+              "arxiv:2407.11550",
+              "arxiv:2407.12820",
+              "arxiv:2407.15891",
+              "arxiv:2408.03675",
+              "arxiv:2410.23079",
+              "arxiv:2411.18077",
+              "arxiv:2412.03213",
+              "arxiv:2412.14838",
+              "arxiv:2501.04987",
+              "arxiv:2502.00299",
+              "arxiv:2502.02617",
+              "arxiv:2502.14051",
+              "arxiv:2503.10714",
+              "arxiv:2503.12491",
+              "arxiv:2611.24969"
+            ]
+          },
+          {
+            "value": "requires_training_or_tuning",
+            "paper_ids": [
+              "arxiv:2402.12065",
+              "arxiv:2403.05527",
+              "arxiv:2405.06219",
+              "arxiv:2406.07056",
+              "arxiv:2407.21118",
+              "arxiv:2408.05646",
+              "arxiv:2410.03111",
+              "arxiv:2410.10819",
+              "arxiv:2410.13212",
+              "arxiv:2410.14731",
+              "arxiv:2503.01586",
+              "arxiv:2610.03027",
+              "arxiv:2610.17966"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2305.17118",
+          "arxiv:2306.14048",
+          "arxiv:2309.17453",
+          "arxiv:2310.01801",
+          "arxiv:2401.18079",
+          "arxiv:2402.02750",
+          "arxiv:2402.09398",
+          "arxiv:2402.12065",
+          "arxiv:2403.05527",
+          "arxiv:2404.14469",
+          "arxiv:2405.06219",
+          "arxiv:2405.14256",
+          "arxiv:2405.14366",
+          "arxiv:2406.02069",
+          "arxiv:2406.07056",
+          "arxiv:2406.11430",
+          "arxiv:2406.13035",
+          "arxiv:2407.08454",
+          "arxiv:2407.11550",
+          "arxiv:2407.12820",
+          "arxiv:2407.15891",
+          "arxiv:2407.21118",
+          "arxiv:2408.03675",
+          "arxiv:2408.05646",
+          "arxiv:2410.03111",
+          "arxiv:2410.10819",
+          "arxiv:2410.13212",
+          "arxiv:2410.14731",
+          "arxiv:2410.23079",
+          "arxiv:2411.18077",
+          "arxiv:2412.03213",
+          "arxiv:2412.14838",
+          "arxiv:2501.04987",
+          "arxiv:2502.00299",
+          "arxiv:2502.02617",
+          "arxiv:2502.14051",
+          "arxiv:2503.01586",
+          "arxiv:2503.10714",
+          "arxiv:2503.12491",
+          "arxiv:2610.03027",
+          "arxiv:2610.17966",
+          "arxiv:2611.24969"
+        ]
+      },
+      {
+        "name": "evaluation_benchmark_focus",
+        "description": "Whether evaluation centers on long-context QA or retrieval benchmarks versus short generation or perplexity-based tasks.",
+        "value_type": "category",
+        "unit": null,
+        "multi": true,
+        "allowed_values": [
+          {
+            "value": "long_context_benchmarks",
+            "paper_ids": [
+              "arxiv:2402.02750",
+              "arxiv:2403.04643",
+              "arxiv:2404.14469",
+              "arxiv:2405.06219",
+              "arxiv:2406.02069",
+              "arxiv:2407.01527",
+              "arxiv:2407.11550",
+              "arxiv:2407.15891",
+              "arxiv:2408.03675",
+              "arxiv:2410.10819",
+              "arxiv:2410.19258",
+              "arxiv:2410.23079",
+              "arxiv:2412.03213",
+              "arxiv:2412.10319",
+              "arxiv:2412.14838",
+              "arxiv:2501.04987",
+              "arxiv:2502.00299",
+              "arxiv:2502.14051",
+              "arxiv:2503.10714",
+              "arxiv:2503.12491",
+              "arxiv:2610.03027",
+              "arxiv:2610.17966",
+              "arxiv:2611.24969"
+            ]
+          },
+          {
+            "value": "perplexity_or_short_generation",
+            "paper_ids": [
+              "arxiv:2305.17118",
+              "arxiv:2306.14048",
+              "arxiv:2309.17453",
+              "arxiv:2401.18079",
+              "arxiv:2402.09398",
+              "arxiv:2402.18096",
+              "arxiv:2403.05527",
+              "arxiv:2405.14366",
+              "arxiv:2406.07056",
+              "arxiv:2406.13035",
+              "arxiv:2407.08454",
+              "arxiv:2410.13212",
+              "arxiv:2410.14731"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2305.17118",
+          "arxiv:2306.14048",
+          "arxiv:2309.17453",
+          "arxiv:2401.18079",
+          "arxiv:2402.02750",
+          "arxiv:2402.09398",
+          "arxiv:2402.18096",
+          "arxiv:2403.04643",
+          "arxiv:2403.05527",
+          "arxiv:2404.14469",
+          "arxiv:2405.06219",
+          "arxiv:2405.14366",
+          "arxiv:2406.02069",
+          "arxiv:2406.07056",
+          "arxiv:2406.13035",
+          "arxiv:2407.01527",
+          "arxiv:2407.08454",
+          "arxiv:2407.11550",
+          "arxiv:2407.15891",
+          "arxiv:2408.03675",
+          "arxiv:2410.10819",
+          "arxiv:2410.13212",
+          "arxiv:2410.14731",
+          "arxiv:2410.19258",
+          "arxiv:2410.23079",
+          "arxiv:2412.03213",
+          "arxiv:2412.10319",
+          "arxiv:2412.14838",
+          "arxiv:2501.04987",
+          "arxiv:2502.00299",
+          "arxiv:2502.14051",
+          "arxiv:2503.10714",
+          "arxiv:2503.12491",
+          "arxiv:2610.03027",
+          "arxiv:2610.17966",
+          "arxiv:2611.24969"
+        ]
+      }
+    ],
+    "n_papers": 50,
+    "samples": 1,
+    "validation_notes": []
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can LLM serving be accelerated by using tree-based speculative inference and verification instead of sequence-based speculation or incremental decoding?",
+      "evidence": {
+        "quote": "This paper introduces SpecInfer, a system that improves the end-to-end latency and computational efficiency of LLM serving with tree-based speculative inference and verification.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SpecInfer",
+        "evidence": {
+          "quote": "This paper introduces SpecInfer, a system that accelerates generative large language model (LLM) serving with treebased speculative inference and verification.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Expansion-based token tree construction",
+        "evidence": {
+          "quote": "Expansion-based token tree construction. One approach to creating a token tree involves deriving multiple tokens from an SSM within a single decoding step.",
+          "section": "learning-based speculator"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Merge-based token tree construction",
+        "evidence": {
+          "quote": "Merge-based token tree construction. In addition to using a single SSM, SpecInfer can also combine multiple SSMs to jointly predict an LLM’s output.",
+          "section": "learning-based speculator"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree-based parallel decoding",
+        "evidence": {
+          "quote": "SpecInfer introduces a tree-based parallel decoding mechanism to simultaneously verify all tokens of a token tree against the LLM’s output in a single LLM decoding step.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-step speculative sampling (MSS)",
+        "evidence": {
+          "quote": "To achieve this goal, we propose multi-step speculative sampling, a new sampling approach for SSMs that guarantees equivalence while maximizing the number of LLM machine learning system optimization learning system optimization is Iterations",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree attention",
+        "evidence": {
+          "quote": "To this end, we introduce tree attention, which generalizes the attention mechanism [48] from sequence to tree structure.",
+          "section": "token tree verifier"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Topology-aware causal mask",
+        "evidence": {
+          "quote": "We introduce topology-aware casual mask to fuse tree attention computation of all tokens in a single kernel.",
+          "section": "tree-based parallel decoding"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Chatbot Instruction Prompts (CIP)",
+        "evidence": {
+          "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ChatGPT Prompts (CP)",
+        "evidence": {
+          "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WebQA",
+        "evidence": {
+          "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PIQA",
+        "evidence": {
+          "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Generative LLM serving (text generation with prompts)",
+        "evidence": {
+          "quote": "We only use the prompts/questions from these datasets to form our input prompts to simulate real-world conversation traces.",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "End-to-end per-token latency",
+        "evidence": {
+          "quote": "For each prompt, we let all systems generate up to 128 new tokens and report the average per-token latency in Figure 7.",
+          "section": "Distributed LLM Inference"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average number of verified tokens per decoding step",
+        "evidence": {
+          "quote": "Table 2. Average number of tokens verified by SpecInfer in a decoding step.",
+          "section": "Token Tree Construction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "SpecInfer outperforms incremental decoding systems by 1.5-2.5× for single-node, multi-GPU inference and by 2.4-2.8× for multinode, multi-GPU inference.",
+        "evidence": {
+          "quote": "With tree-based speculative inference and verification, SpecInfer outperforms incremental decoding systems by 1.5-2.5× for single-node, multi-GPU inference and by 2.4-2.8× for multinode, multi-GPU inference, while generating the exact same sequence of tokens as incremental decoding for all prompts.",
+          "section": "Distributed LLM Inference"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpecInfer reduces the per-token latency by 2.6-3.5× compared to FlexGen in offloading-based inference.",
+        "evidence": {
+          "quote": "Compared to FlexGen, SpecInfer reduces the per-token latency by 2.6-3.5×.",
+          "section": "Offloading-based LLM Inference"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MSS improves the number of verified tokens by 1.2-1.3× over naive sampling.",
+        "evidence": {
+          "quote": "Compared to naive sampling, MSS can consistently improve the number of verified tokens by 1.2-1.3× on average across a variety of prompt datasets, while guaranteeing the same output distribution with the LLM.",
+          "section": "Multi-Step Speculative Sampling"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Dynamically expanding a token tree from an SSM is an opening research problem beyond the scope of this paper.",
+        "evidence": {
+          "quote": "We acknowledge that dynamically expanding a token tree from an SSM is an opening research problem beyond the scope of this paper, which we leave as future work.",
+          "section": "Learning-based Speculator"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The memory overhead of SpecInfer's speculation-verification approach is not negligible for larger batches; SpecInfer's performance improvement reduces as batch size increases.",
+        "evidence": {
+          "quote": "Note that SpecInfer’s performance improvement over existing systems reduces as the batch size (i.e., number of concurrent requests) increases.",
+          "section": "Distributed LLM Inference"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Dynamically expanding a token tree from an SSM is left as future work.",
+        "evidence": {
+          "quote": "We acknowledge that dynamically expanding a token tree from an SSM is an opening research problem beyond the scope of this paper, which we leave as future work.",
+          "section": "Learning-based Speculator"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Exploring other ensemble learning methods (voting, bagging, stacking) to combine SSM outputs is left as future work.",
+        "evidence": {
+          "quote": "there are several other ensemble learning methods (e.g., voting, bagging, and stacking) [14] that can be used to combine the outputs from multiple SSMs, and we leave the exploration as future work.",
+          "section": "Learning-based Speculator"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combining SpecInfer's techniques with tensor compilers and graph optimization systems is a promising avenue for future work.",
+        "evidence": {
+          "quote": "SpecInfer’s techniques are orthogonal and can be combined with these systems to accelerate generative LLM computation, which we believe is a promising avenue for future work.",
+          "section": "Related Work"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2305.09781",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "tree_attention",
+            "value": "topology-aware causal mask over token tree"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "ssm_speculator",
+        "type": "speculator",
+        "params": [
+          {
+            "key": "models",
+            "value": "LLaMA-68M, OPT-125M"
+          },
+          {
+            "key": "construction",
+            "value": "expansion-based token tree with expansion configuration <1,1,3,1,1,1,1,1>"
+          }
+        ]
+      },
+      {
+        "id": "token_tree_verifier",
+        "type": "verifier",
+        "params": [
+          {
+            "key": "decoding",
+            "value": "greedy or multi-step speculative sampling"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:LLaMA-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "ssm_speculator",
+        "dst": "attention"
+      },
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "head"
+      },
+      {
+        "src": "head",
+        "dst": "token_tree_verifier"
+      },
+      {
+        "src": "token_tree_verifier",
+        "dst": "ssm_speculator"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "embedding",
+      "attention",
+      "ffn",
+      "norm",
+      "head"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2305.09781",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

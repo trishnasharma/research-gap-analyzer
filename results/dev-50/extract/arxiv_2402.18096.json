@@ -1,0 +1,408 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache compression avoid the context damage caused by eviction by retaining evicted KV pairs in low precision while keeping important KV pairs in high precision?",
+      "evidence": {
+        "quote": "Motivated by these observations, we propose Mixed-precision KV cache (MiKV), a reliable cache compression method that simultaneously preserves the context details by retaining the evicted KV pairs in low-precision and ensure generation quality by keeping the important KV pairs in high-precision.",
+        "section": "Abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Mixed-precision KV cache (MiKV)",
+        "evidence": {
+          "quote": "we propose Mixed-precision KV cache (MiKV), a reliable cache compression method that simultaneously preserves the context details by retaining the evicted KV pairs in low-precision and ensure generation quality by keeping the important KV pairs in high-precision.",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O (Heavy-Hitter Oracle eviction)",
+        "evidence": {
+          "quote": "For baselines, we compare the performance of MiKV against H2O (Zhang et al., 2023), a frequency-based eviction strategy.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RTN per-token asymmetric round-to-nearest quantization",
+        "evidence": {
+          "quote": "We also compare with conventional uniform-precision, per-token asymmetric round-to-nearest quantization (RTN).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Channel balancer for outlier-aware query-key quantization",
+        "evidence": {
+          "quote": "we propose to multiply and divide a channel balancer to the keys and queries to reduce the key outlier magnitudes and promote query outlier awareness.",
+          "section": "Method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MMLU",
+        "evidence": {
+          "quote": "We conduct evaluations on four common benchmarks: MMLU (Hendrycks et al., 2020) for general natural language understanding, GSM8k (Cobbe et al., 2021a) and Humaneval (Chen et al., 2021) for generation quality, and Line Retrieval (Li et al., 2023a) for detail preservation.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8k",
+        "evidence": {
+          "quote": "We conduct evaluations on four common benchmarks: MMLU (Hendrycks et al., 2020) for general natural language understanding, GSM8k (Cobbe et al., 2021a) and Humaneval (Chen et al., 2021) for generation quality, and Line Retrieval (Li et al., 2023a) for detail preservation.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We use the 164 evaluation samples provided by Chen et al. (2021).",
+          "section": "Appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Line Retrieval",
+        "evidence": {
+          "quote": "Line Retrieval (Li et al., 2023a) for detail preservation.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AlpacaEval",
+        "evidence": {
+          "quote": "We further evaluate the generation quality of MiKV on a chatbot benchmark for instruction-tuned models by measuring AlpacaEval (Li et al., 2023b) win rate of MiKV against a full cache model for Llama-2-70b-chat.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Natural language understanding (MMLU)",
+        "evidence": {
+          "quote": "MMLU (Hendrycks et al., 2020) for general natural language understanding",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Math reasoning (GSM8k)",
+        "evidence": {
+          "quote": "GSM8k (Cobbe et al., 2021a) and Humaneval (Chen et al., 2021) for generation quality",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code generation (HumanEval)",
+        "evidence": {
+          "quote": "GSM8k (Cobbe et al., 2021a) and Humaneval (Chen et al., 2021) for generation quality",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Detail retrieval (Line Retrieval)",
+        "evidence": {
+          "quote": "Line Retrieval (Li et al., 2023a) for detail preservation.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Chatbot generation quality",
+        "evidence": {
+          "quote": "In Section 4.3 we present results on chatbot generation quality w.r.t. the compression ratio.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy (%)",
+        "evidence": {
+          "quote": "The y axes represent the benchmark accuracy (%).",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AlpacaEval win rate",
+        "evidence": {
+          "quote": "Results in Table 4 show that the win rate of MiKV does not exhibit a drop in win rate, for cache sizes as small as 25%.",
+          "section": "AlpacaEval Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Memory footprint (GB)",
+        "evidence": {
+          "quote": "We now report the reduction in KV cache memory footprint for the models used in our experiments.",
+          "section": "Memory Footprint Analysis"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Retaining evicted KVs in INT4 restores line retrieval accuracy from 43.2% to 63% at 50% importance ratio.",
+        "evidence": {
+          "quote": "Importance ratio Retained prec. Cache size Acc. 50% INT4 63% 100.0%",
+          "section": "Quantitative Analysis"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "MiKV win rate vs full cache for Llama-2-70b-chat at 25% cache is 51.1%.",
+        "evidence": {
+          "quote": "Llama-2-70b-chat 100% 50.0% 50% 50.9% 25% 51.1% 20% 48.6%",
+          "section": "AlpacaEval Results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Per-channel key quantization would require altering the eviction policy and caching mechanism, so the per-channel results are hypothetical.",
+        "evidence": {
+          "quote": "For actual quantization, the underlying eviction policy must be modified to incorporate per-channel quantization, so the performance result may differ.",
+          "section": "Appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "quantization"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": null,
+      "compression_ratio": "up to 80% compression with minimal degradation",
+      "base_models": [
+        {
+          "value": "Llama-2-7b",
+          "evidence": {
+            "quote": "For our experiments, we use four open-source LLMs with varying sizes and architectures: Llama-2 7b, 13b, 70b (Touvron et al., 2023b), and Mistral-7b (Jiang et al., 2023).",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-2-13b",
+          "evidence": {
+            "quote": "For our experiments, we use four open-source LLMs with varying sizes and architectures: Llama-2 7b, 13b, 70b (Touvron et al., 2023b), and Mistral-7b (Jiang et al., 2023).",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-2-70b",
+          "evidence": {
+            "quote": "For our experiments, we use four open-source LLMs with varying sizes and architectures: Llama-2 7b, 13b, 70b (Touvron et al., 2023b), and Mistral-7b (Jiang et al., 2023).",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7b",
+          "evidence": {
+            "quote": "For our experiments, we use four open-source LLMs with varying sizes and architectures: Llama-2 7b, 13b, 70b (Touvron et al., 2023b), and Mistral-7b (Jiang et al., 2023).",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 4096,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2402.18096",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 96.2,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "q_proj",
+        "type": "query",
+        "params": [
+          {
+            "key": "precision",
+            "value": "FP16"
+          },
+          {
+            "key": "outlier_handling",
+            "value": "divided by channel balancer b_lhc"
+          }
+        ]
+      },
+      {
+        "id": "k_proj",
+        "type": "key",
+        "params": [
+          {
+            "key": "outlier_handling",
+            "value": "multiplied by channel balancer b_lhc before quantization"
+          }
+        ]
+      },
+      {
+        "id": "v_proj",
+        "type": "value",
+        "params": [
+          {
+            "key": "precision",
+            "value": "low-bit for evicted tokens"
+          }
+        ]
+      },
+      {
+        "id": "rope",
+        "type": "positional_encoding",
+        "params": [
+          {
+            "key": "group_size",
+            "value": "half of head dimension"
+          }
+        ]
+      },
+      {
+        "id": "importance_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "role",
+            "value": "high-precision cache of important KV pairs selected by H2O"
+          },
+          {
+            "key": "precision",
+            "value": "FP16"
+          }
+        ]
+      },
+      {
+        "id": "retained_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "role",
+            "value": "evicted KV pairs kept in low precision"
+          },
+          {
+            "key": "precision",
+            "value": "INT2/INT3/INT4 per-token asymmetric quantization"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "batch-GEMV replaced by weight-only quantized kernels"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7b"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "q_proj",
+        "dst": "attention"
+      },
+      {
+        "src": "k_proj",
+        "dst": "rope"
+      },
+      {
+        "src": "rope",
+        "dst": "importance_cache"
+      },
+      {
+        "src": "rope",
+        "dst": "retained_cache"
+      },
+      {
+        "src": "v_proj",
+        "dst": "importance_cache"
+      },
+      {
+        "src": "v_proj",
+        "dst": "retained_cache"
+      },
+      {
+        "src": "importance_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "retained_cache",
+        "dst": "attention"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7b",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "importance-based eviction (H2O) combined with mixed-precision quantization of evicted KVs",
+      "granularity": "per-token",
+      "budget": "20%-50% KV cache size",
+      "phase": "prefill computes channel balancer; generation applies mixed-precision cache"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.18096",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

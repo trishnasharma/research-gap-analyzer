@@ -1,0 +1,388 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can exclusive quantization of weights and KV cache (WKVQuant) achieve a better accuracy-memory trade-off than weight-activation quantization for LLMs?",
+      "evidence": {
+        "quote": "In this paper, we propose the WKVQuant framework, which is specifically designed for quantizing weights and KV cache.",
+        "section": "Introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "WKVQuant",
+        "evidence": {
+          "quote": "To overcome the dilemma between the accuracy and efficiency of the quantized LLMs, we consider the activation quantization on a finer-grained scale.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Past Only Quantization (POQ)",
+        "evidence": {
+          "quote": "To this end, we propose a novel inference process called Past Only Quantization (POQ) to preserve the accuracy of the current key and value.",
+          "section": "Past Only Quantization"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Two-dimensional Quantization (2D-Quantization)",
+        "evidence": {
+          "quote": "To tackle this issue, we introduce Two-dimensional Quantization.",
+          "section": "Two-dimensional Quantization"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Cross-block Reconstruction Regularization (CRR)",
+        "evidence": {
+          "quote": "We propose a method called Cross-block Reconstruction Regularization (CRR) to mitigate this issue without significantly increasing computational and memory overhead.",
+          "section": "Cross-block Reconstruction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WikiText2",
+        "evidence": {
+          "quote": "The calibration dataset contains 128 randomly selected 2048-token segments from WikiText2 (Merity et al., 2016).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench (Qasper, 2WikiMultihopQA, HotpotQA, TriviaQA, LCC, MultiFieldQA-en)",
+        "evidence": {
+          "quote": "To eliminate the effectiveness of quantized LLMs under long input sequence circumstances, we perform experiments by using LongBench (Bai et al., 2023) framework on various datasets, i.e., Qasper (Dasigi et al., 2021), 2WikiMultihopQA (Ho et al., 2020), HotpotQA (Yang et al., 2018), TriviaQA (Joshi et al., 2017), LCC (Guo et al., 2023), and MultiFieldQAen (Bai et al., 2023).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PIQA, ARC-Challenge, HellaSwag, WinoGrande",
+        "evidence": {
+          "quote": "we also evaluate them on five zero-shot common sense reasoning tasks, i.e., PIQA (Tata and Patel, 2003), ARC-Challenge (Clark et al., 2018), HellaSwag (Zellers et al., 2019), and Wino- Grande (Sakaguchi et al., 2021).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PTB",
+        "evidence": {
+          "quote": "Moreover, we basically evaluate the quantized models’ perplexity (ppl) scores on WikiText2 (Merity et al., 2016), Pen Treebank (PTB) (Marcus et al., 1994) and C4 (Raffel et al., 2020).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "Moreover, we basically evaluate the quantized models’ perplexity (ppl) scores on WikiText2 (Merity et al., 2016), Pen Treebank (PTB) (Marcus et al., 1994) and C4 (Raffel et al., 2020).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context question answering and code completion (LongBench Longtext evaluation)",
+        "evidence": {
+          "quote": "To eliminate the effectiveness of quantized LLMs under long input sequence circumstances, we perform experiments by using LongBench (Bai et al., 2023) framework on various datasets",
+          "section": "Experimental Settings"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Zero-shot commonsense reasoning",
+        "evidence": {
+          "quote": "Following previous works, we also evaluate them on five zero-shot common sense reasoning tasks",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Language modeling perplexity evaluation",
+        "evidence": {
+          "quote": "Moreover, we basically evaluate the quantized models’ perplexity (ppl) scores on WikiText2 (Merity et al., 2016), Pen Treebank (PTB) (Marcus et al., 1994) and C4 (Raffel et al., 2020).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "Moreover, we basically evaluate the quantized models’ perplexity (ppl) scores on WikiText2 (Merity et al., 2016), Pen Treebank (PTB) (Marcus et al., 1994) and C4 (Raffel et al., 2020).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Longtext average score",
+        "evidence": {
+          "quote": "The corresponding results are shown as Longtext score.",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Zero-shot accuracy",
+        "evidence": {
+          "quote": "Following previous works, we also evaluate them on five zero-shot common sense reasoning tasks",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Memory consumption (GB)",
+        "evidence": {
+          "quote": "Table 7: The memory consumption (GB) of decoding using different quantization settings.",
+          "section": "Ablation Study"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "WKVQuant W4KV4 on LLaMA-2-7B achieves Longtext avg 34.48 vs OmniQuant† W4KV4 31.34 and GPTQ W4 34.71.",
+        "evidence": {
+          "quote": "As shown in Table 3, WKVQuant outperforms OmniQuant† in terms of average performance on the Longtext evaluation datasets, indicating the superior accuracy of our method for weigh-KV cache quantization.",
+          "section": "Overall Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WKVQuant achieves comparable performance with GPTQ on Longtext datasets without significant accuracy degradation.",
+        "evidence": {
+          "quote": "it can effectively quantize huge memory consumption caused by KV cache based on weight-only quantization, without introducing significant accuracy degradation.",
+          "section": "Overall Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CRR outperforms block-wise MSE loss in ablation (Longtext avg 34.48 vs 34.07).",
+        "evidence": {
+          "quote": "As shown in Table 6, the proposed CRR is more effective than the commonly utilized block-wise MSE loss",
+          "section": "Ablation Study"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Weight-KV cache quantization has comparable memory savings with weight-activation quantization.",
+        "evidence": {
+          "quote": "It can be observed that the weight-KV cache quantization has comparable memory savings with the weight-activation quantization, which means that WKVQuant improves the accuracy with almost negligibly increased memory.",
+          "section": "Memory Consumption"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Temporary activations remain in full precision, increasing memory consumption, especially in prefill stage and with large batch size or sequence length.",
+        "evidence": {
+          "quote": "Specifically, (1) this limitation means increased memory consumption since the temporary activations are remained in full-precision, especially when in prefill stage and when the batchsize/sequence length is large.",
+          "section": "Limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Cannot utilize faster computation units such as Nvidia's INT8 acceleration units.",
+        "evidence": {
+          "quote": "(2) This limitation means that our approach can not utilize faster computation units, such as Nvidia’s INT8 acceleration units.",
+          "section": "Limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CRR increases the time required for optimizing quantization parameters (about 3 hours for 7b, 4 hours for 13b).",
+        "evidence": {
+          "quote": "In addition, we note that the cross-block reconstruction regularization will lead to an increase in the time required for optimizing quantization parameters.",
+          "section": "Limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "token",
+        "channel"
+      ],
+      "training_free": false,
+      "compression_ratio": "4-bit (W4KV4)",
+      "base_models": [
+        {
+          "value": "LLaMA-2-7B",
+          "evidence": {
+            "quote": "We evaluate our WKVQuant on LLaMA (Touvron et al., 2023a) and LLaMA- 2 (Touvron et al., 2023b) models (i.e., LLaMA- 2-7B, LLaMA-2-13B, LLaMA-7B, and LLaMA- 13B).",
+            "section": "Experimental Settings"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-2-13B",
+          "evidence": {
+            "quote": "We evaluate our WKVQuant on LLaMA (Touvron et al., 2023a) and LLaMA- 2 (Touvron et al., 2023b) models (i.e., LLaMA- 2-7B, LLaMA-2-13B, LLaMA-7B, and LLaMA- 13B).",
+            "section": "Experimental Settings"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-7B",
+          "evidence": {
+            "quote": "We evaluate our WKVQuant on LLaMA (Touvron et al., 2023a) and LLaMA- 2 (Touvron et al., 2023b) models (i.e., LLaMA- 2-7B, LLaMA-2-13B, LLaMA-7B, and LLaMA- 13B).",
+            "section": "Experimental Settings"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-13B",
+          "evidence": {
+            "quote": "We evaluate our WKVQuant on LLaMA (Touvron et al., 2023a) and LLaMA- 2 (Touvron et al., 2023b) models (i.e., LLaMA- 2-7B, LLaMA-2-13B, LLaMA-7B, and LLaMA- 13B).",
+            "section": "Experimental Settings"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2402.12065",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "input_norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "weights",
+            "value": "INT4 (W4, group size 128)"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "cache",
+        "params": [
+          {
+            "key": "bits",
+            "value": "4"
+          },
+          {
+            "key": "quantization",
+            "value": "past-only quantization (POQ)"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "current_kv",
+            "value": "full precision (FP16)"
+          }
+        ]
+      },
+      {
+        "id": "o_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "weights",
+            "value": "INT4 (W4, group size 128)"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_norm",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "attention"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "o_proj"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "2D: static channel smoothing plus dynamic token-wise fine-grained quantization",
+      "budget": "4-bit",
+      "phase": "past-only: quantized in decode, current token kept full precision"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "input_norm",
+      "qkv_proj",
+      "kv_cache",
+      "attention",
+      "o_proj"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.12065",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,490 @@
+{
+  "output": [
+    {
+      "gap_id": "gap-02",
+      "claim": "Several papers in this corpus name combining KV cache eviction or compression with quantization, distillation, or other compression techniques as an open future direction.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2310.01801",
+          "quote": "Areas for future explorations include combining FastGen with other model compression techniques, such as quantization and distillation, and other efficient attention architectures, such as grouped-query attention."
+        },
+        {
+          "paper_id": "arxiv:2406.13035",
+          "quote": "Future research could explore integrating D2O with additional compression methods like quantization, distillation, and efficient attention architectures."
+        },
+        {
+          "paper_id": "arxiv:2410.23079",
+          "quote": "Because BUZZ is highly compatible with other inference optimization modules such as quantization methods and IO-aware optimization algorithms, we could carry out in-depth performance analysis of BUZZ in conjunction with other inference acceleration methods to achieve further performance improvements."
+        },
+        {
+          "paper_id": "arxiv:2503.01586",
+          "quote": "Therefore, when aiming for a model with a KV cache size smaller than 25% of the original, one must choose the cache size based on the acceptable training cost, or combine it with other techniques to reduce KV cache size, such as quantization (Zhao et al., 2024; Hooper et al., 2024; Liu et al., 2024)."
+        },
+        {
+          "paper_id": "arxiv:2406.07056",
+          "quote": "Besides, our approach can potentially be combined with previous KV cache compression methods to achieve an extreme KV cache compression ratio, which we leave as a viable direction for the future."
+        },
+        {
+          "paper_id": "arxiv:2408.05646",
+          "quote": "(2) finding the best combination of various compression techniques described in Section 3 to achieve extreme KV cache compression."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "The quotes do not state whether benchmarks, code, or models are available or what compute is required; they only describe quantization as compatible with these methods.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-04",
+      "claim": "In this corpus, six papers state that their sparse or KV-related methods still need kernel-level and implementation-level optimization (custom kernels, system-level memory and sparse-computation work, or better frameworks) before real speedups can be realized.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2310.01801",
+          "quote": "Considering DeepSpeed is a fullstack optimized inference system, where not only attention computation is optimized, there is still much room to further improve FastGen by polishing the sparsity kernel."
+        },
+        {
+          "paper_id": "arxiv:2402.09398",
+          "quote": "There are many exciting avenues of work that can enhance LESS or build upon it, such as improving kernel design and investigating the residual of LESS."
+        },
+        {
+          "paper_id": "arxiv:2405.06219",
+          "quote": "In the future, we will further optimize the filter rules and the kernel implementation."
+        },
+        {
+          "paper_id": "arxiv:2410.14731",
+          "quote": "This is because we have not performed system-level optimizations for memory copy and sparse computations involved in our KV mechanism."
+        },
+        {
+          "paper_id": "arxiv:2410.23079",
+          "quote": "In future work, we aim to parallelize computations within the BUZZ algorithm and optimize its implementation to achieve log n latency in practice."
+        },
+        {
+          "paper_id": "arxiv:2502.14051",
+          "quote": "We found a python-based implementation of RocketKV under gpt-fast is sufficient to demonstrate its efficiency benefit, but it could be further improved with customized CUDA kernels and more advanced frameworks such as FlashInfer (Ye et al., 2025)."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "The quoted evidence does not report benchmark, code, or model availability or compute requirements, so feasibility cannot be determined from these items.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-06",
+      "claim": "Across four papers in this corpus, the authors evaluate their methods only on small models (about 8B parameters or less) and name testing on larger-scale models, such as 70B, as an open need.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2406.11430",
+          "quote": "While our research offers valuable insights, we tested only on relatively small models (Llama family and Gemma up to 8 billion parameters)."
+        },
+        {
+          "paper_id": "arxiv:2406.11430",
+          "quote": "In future work, we will assess our method on larger-scale models to ensure our findings generalize"
+        },
+        {
+          "paper_id": "arxiv:2407.01527",
+          "quote": "Specifically, we recognize that we only benchmark on models with <10B parameters2 and our tasks are more focused on long input but not long generation"
+        },
+        {
+          "paper_id": "arxiv:2412.14838",
+          "quote": "First, given the limited computational budget, we only validate our DynamicKV on models Scaling up to super-large model sizes (e.g., 70B), and applying DynamicKV to more cutting-edge model architectures will be more convincing model architectures."
+        },
+        {
+          "paper_id": "arxiv:2408.03675",
+          "quote": "First, due to constraints on resources, our method has not been extensively tested across various large-scale language models, especially for different lengths and even ultra-long texts."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "The evidence does not state benchmark, code, or model availability; the authors cite limited computational budget as the constraint, so evaluation at 70B scale would likely require substantially more compute.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-10",
+      "claim": "In this corpus, several papers note that accuracy degrades at high KV cache compression or eviction ratios, and this remains an open problem that the quoted papers flag without resolving.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2406.07056",
+          "quote": "In addition, when heavily compressing KV heads or the model size is too large, LLM's accuracy will decrease to some extent."
+        },
+        {
+          "paper_id": "arxiv:2406.13035",
+          "quote": "However, improper use, especially at high compression ratios, may degrade performance and impact usability."
+        },
+        {
+          "paper_id": "arxiv:2407.15891",
+          "quote": "Although we have successfully reduced the KV cache by 70%, we believe this number can be further RazorAttention: Efficient KV Cache Compression Through Retrieval Heads A PREPRINT improved."
+        },
+        {
+          "paper_id": "arxiv:2411.18077",
+          "quote": "Since GSM8K is a reasoning-intensive task, MiniKV requires a significant adaptive KV cache budget (∼90%) to match the performance of the full model."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "The evidence does not report benchmark, code, model availability, or compute requirements, so feasibility cannot be assessed from these quotes.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-08",
+      "claim": "In this corpus, several papers (arxiv:2407.11550, arxiv:2503.12491, arxiv:2406.11430) note that KV cache budget allocation is adaptive only along one axis, either across heads within a single layer or across layers, and list joint layer- and head-level allocation as future work.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2406.11430",
+          "quote": "we intend to investigate per-head compression ratios to leverage this observation."
+        },
+        {
+          "paper_id": "arxiv:2407.11550",
+          "quote": "However, this head-wise allocation is still limited to within single layer."
+        },
+        {
+          "paper_id": "arxiv:2407.11550",
+          "quote": "In future work, we plan to extend the head-wise allocation mechanism across layers and further develop corresponding theoretical analysis to demonstrate advantages."
+        },
+        {
+          "paper_id": "arxiv:2503.12491",
+          "quote": "While CAKE improves cache management at the layer level, it does not address finer-grained dynamics within layers."
+        },
+        {
+          "paper_id": "arxiv:2503.12491",
+          "quote": "Future work could explore integrating headlevel attention patterns with layer-specific variations, potentially offering more nuanced control over cache allocation."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.75,
+      "feasibility": "The quoted evidence does not state benchmark, code, model availability, or compute requirements for this direction.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-12",
+      "claim": "Several papers in this corpus (arXiv 2404.14469, 2405.12532, 2407.01527) identify KV cache compression during the prefill stage as an open problem: SnapKV does not cover prompt processing, PyramidInfer is not lossless in prefill, and the authors call for future prefill-time compression methods.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2404.14469",
+          "quote": "Additionally, SnapKV’s design does not cover the processing of the prompt inference, which limits its effectiveness in scenarios where the system cannot handle prompts of extensive length."
+        },
+        {
+          "paper_id": "arxiv:2405.12532",
+          "quote": "PyramidInfer is not a method to compress the KV cache losslessly in the prefill stage and more effective methods can be explored in future works."
+        },
+        {
+          "paper_id": "arxiv:2407.01527",
+          "quote": "Therefore, we advocate future research on prefilltime compression methods with FA compatibility in mind."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.75,
+      "feasibility": "The supplied quotes do not state benchmark, code, model availability, or compute requirements, so feasibility cannot be assessed from this evidence.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-14",
+      "claim": "In this corpus, several papers note that attention scores observed early in generation can fail to predict which tokens become important later, which is a shared open problem for attention-based KV eviction.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2306.14048",
+          "quote": "In H2O, employing the accumulated attention score to evict KV embeddings can lead to a potential bias favoring the least recent tokens."
+        },
+        {
+          "paper_id": "arxiv:2407.12820",
+          "quote": "However, the assumption often fails in real-world tasks, as tokens with initially low weights may gain importance in later steps and influence subsequent outputs [23, 50, 102]."
+        },
+        {
+          "paper_id": "arxiv:2611.24969",
+          "quote": "First, like other attention-based KV eviction methods, PRKV relies on observed attention as a starting point for future token relevance."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.75,
+      "feasibility": "The quoted evidence does not report benchmarks, code, model availability, or compute requirements, so feasibility cannot be assessed from these items.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-01",
+      "claim": "In this corpus, no paper evaluates StreamingLLM on GSM8K, although the quotes show StreamingLLM used as a KV simplification method for long-sequence generalization and GSM8K used for generation quality and for evaluating KV cache compression methods.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2410.23079",
+          "quote": "As an optimization over local window strategies shown in Figure 1(b), StreamingLLM [21], depicted in Figure 1(c), employs an attention sink and a sliding window mechanism to achieve key-value simplification."
+        },
+        {
+          "paper_id": "arxiv:2309.17453",
+          "quote": "Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence length without any fine-tuning."
+        },
+        {
+          "paper_id": "arxiv:2402.18096",
+          "quote": "We conduct evaluations on four common benchmarks: MMLU (Hendrycks et al., 2020) for general natural language understanding, GSM8k (Cobbe et al., 2021a) and Humaneval (Chen et al., 2021) for generation quality, and Line Retrieval (Li et al., 2023a) for detail preservation."
+        },
+        {
+          "paper_id": "arxiv:2502.00299",
+          "quote": "In the in-context learning scenario, we evaluated multiple KV cache compression methods for GSM8K [27], which contains more than 1,000 arithmetic questions"
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The evidence does not state whether GSM8K, code, or models are available or what compute is needed; GSM8K is described in the evidence only as containing more than 1,000 arithmetic questions.",
+      "cells": [
+        [
+          "StreamingLLM",
+          "GSM8K"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-03",
+      "claim": "In this corpus, no paper evaluates H2O on WikiText-2: H2O appears as a method in some papers and WikiText-2 perplexity is used in others, but none reports both together.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2410.23079",
+          "quote": "The H2O model [20], as shown in Figure 1(d), incorporates attention scores among intermediate tokens within a sliding window framework, resulting in improved predictive accuracy to some extent."
+        },
+        {
+          "paper_id": "arxiv:2402.18096",
+          "quote": "For baselines, we compare the performance of MiKV against H2O (Zhang et al., 2023), a frequency-based eviction strategy."
+        },
+        {
+          "paper_id": "arxiv:2401.18079",
+          "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4 [36, 37, 1, 16, 27, 31]."
+        },
+        {
+          "paper_id": "arxiv:2610.17966",
+          "quote": "For accuracy, we measure perplexity on WikiText-2 [34] and C4 [35], and zero-shot accuracy on six tasks via LM-Evaluation-Harness [36]."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The evidence does not state code or model availability for H2O or WikiText-2; WikiText-2 perplexity is run in [2] and [3] on 7B-scale models such as LLaMA-7B and Mistral-7B, which suggests modest compute.",
+      "cells": [
+        [
+          "H2O",
+          "WikiText-2"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-11",
+      "claim": "In this corpus, no paper evaluates H2O (a KV-cache eviction method, used in 9 papers, e.g. as a baseline in MiKV) on RULER (a long-context benchmark of 13 Needle-in-a-Haystack-style tasks, used in 5 papers).",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2410.23079",
+          "quote": "The H2O model [20], as shown in Figure 1(d), incorporates attention scores among intermediate tokens within a sliding window framework, resulting in improved predictive accuracy to some extent."
+        },
+        {
+          "paper_id": "arxiv:2402.18096",
+          "quote": "For baselines, we compare the performance of MiKV against H2O (Zhang et al., 2023), a frequency-based eviction strategy."
+        },
+        {
+          "paper_id": "arxiv:2407.11550",
+          "quote": "Ruler includes 13 long-sequence tasks, primarily variations of the Needle-in-a-Haystack test, offering a range of difficulty levels for comprehensive model assessment."
+        },
+        {
+          "paper_id": "arxiv:2502.14051",
+          "quote": "For downstream tasks, we utilize LongBench (Bai et al., 2024), Needle-in-a-Haystack (Kamradt, 2023), RULER (Hsieh et al., 2024), and SCBench (Li et al., 2025)."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The quoted evidence does not state whether RULER, H2O code, or model checkpoints are publicly available, and it gives no compute requirements, so feasibility of running H2O on RULER cannot be confirmed from these excerpts.",
+      "cells": [
+        [
+          "H2O",
+          "RULER"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-15",
+      "claim": "In this corpus, no paper evaluates Ada-SnapKV on Needle-in-a-Haystack, though Ada-SnapKV is a combined SnapKV variant with Ada-KV budget allocation and NIAH is described as a widely used synthetic long-context stress test.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2407.11550",
+          "quote": "By integrating the Ada-KV into two state-of-the-art (SOTA) methods, SnapKV [11] and Pyramid [9, 10], we have developed two integration cases: Ada-SnapKV and Ada-Pyramid 3."
+        },
+        {
+          "paper_id": "arxiv:2410.19258",
+          "quote": "3) Ada-KV (Feng et al., 2024) dynamically allocates budgets to heads within each layer based on their concentration degrees, and can be combined with SnapKV or PyramidKV."
+        },
+        {
+          "paper_id": "arxiv:2406.11430",
+          "quote": "The needle-in-a-haystack task [Kamradt, 2023] and passkey retrieval task [Mohtashami and Jaggi, 2023] are two synthetic tasks that are widely used to pressure test the long-context modelling capability of LLMs."
+        },
+        {
+          "paper_id": "arxiv:2502.14051",
+          "quote": "For downstream tasks, we utilize LongBench (Bai et al., 2024), Needle-in-a-Haystack (Kamradt, 2023), RULER (Hsieh et al., 2024), and SCBench (Li et al., 2025)."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The quotes do not state whether the NIAH benchmark, Ada-SnapKV code, or model checkpoints are publicly available or what compute is needed; NIAH is cited as Kamradt (2023).",
+      "cells": [
+        [
+          "Ada-SnapKV",
+          "Needle-in-a-Haystack"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-07",
+      "claim": "In this corpus, no paper evaluates SnapKV on WikiText-2: SnapKV is described as an attention-score-based token selection method in one paper, while WikiText-2 perplexity is used as an evaluation in other papers, but none of the supplied quotes report the two together.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2407.12820",
+          "quote": "SnapKV [52] analyzes the attention scores from the prompt's last segment to identify important tokens and employs pooling to preserve their surrounding information."
+        },
+        {
+          "paper_id": "arxiv:2401.18079",
+          "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4 [36, 37, 1, 16, 27, 31]."
+        },
+        {
+          "paper_id": "arxiv:2610.17966",
+          "quote": "For accuracy, we measure perplexity on WikiText-2 [34] and C4 [35], and zero-shot accuracy on six tasks via LM-Evaluation-Harness [36]."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.55,
+      "feasibility": "The quotes show WikiText-2 perplexity is used in other papers, which suggests the benchmark is accessible, but they do not state code, model availability or compute cost for running SnapKV on it.",
+      "cells": [
+        [
+          "SnapKV",
+          "WikiText-2"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-09",
+      "claim": "In this corpus, no paper evaluates StreamingLLM on C4, although StreamingLLM is presented as a framework for generalizing LLMs to infinite sequence length without fine-tuning [1], and C4 is used as an evaluation benchmark for perplexity and few-shot tasks in other papers [2][3].",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2309.17453",
+          "quote": "Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence length without any fine-tuning."
+        },
+        {
+          "paper_id": "arxiv:2305.17118",
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29]."
+        },
+        {
+          "paper_id": "arxiv:2401.18079",
+          "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4 [36, 37, 1, 16, 27, 31]."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.55,
+      "feasibility": "The supplied quotes do not state benchmark, code, model, or compute availability for this pairing, so feasibility cannot be assessed from the evidence.",
+      "cells": [
+        [
+          "StreamingLLM",
+          "C4"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-13",
+      "claim": "In this corpus, no paper evaluates Ada-SnapKV on GSM8K, although Ada-SnapKV is introduced as an integration of Ada-KV with SnapKV and GSM8K is used to evaluate other KV cache compression methods.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2407.11550",
+          "quote": "By integrating the Ada-KV into two state-of-the-art (SOTA) methods, SnapKV [11] and Pyramid [9, 10], we have developed two integration cases: Ada-SnapKV and Ada-Pyramid 3."
+        },
+        {
+          "paper_id": "arxiv:2402.18096",
+          "quote": "We conduct evaluations on four common benchmarks: MMLU (Hendrycks et al., 2020) for general natural language understanding, GSM8k (Cobbe et al., 2021a) and Humaneval (Chen et al., 2021) for generation quality, and Line Retrieval (Li et al., 2023a) for detail preservation."
+        },
+        {
+          "paper_id": "arxiv:2502.00299",
+          "quote": "In the in-context learning scenario, we evaluated multiple KV cache compression methods for GSM8K [27], which contains more than 1,000 arithmetic questions"
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.55,
+      "feasibility": "The supplied evidence does not state whether the GSM8K benchmark, the Ada-KV or Ada-SnapKV code, or model checkpoints are publicly available, nor the compute required to run them.",
+      "cells": [
+        [
+          "Ada-SnapKV",
+          "GSM8K"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-05",
+      "claim": "In this corpus, no paper evaluates SnapKV on C4; SnapKV appears in 8 papers and C4 in 7, and in the quoted papers C4 is used for language-model evaluation such as perplexity, which leaves SnapKV's C4 results unreported here.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2407.12820",
+          "quote": "SnapKV [52] analyzes the attention scores from the prompt's last segment to identify important tokens and employs pooling to preserve their surrounding information."
+        },
+        {
+          "paper_id": "arxiv:2401.18079",
+          "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4 [36, 37, 1, 16, 27, 31]."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.4,
+      "feasibility": "The evidence does not state code, model, or dataset availability or rough compute requirements for running SnapKV on C4.",
+      "cells": [
+        [
+          "SnapKV",
+          "C4"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    }
+  ]
+}

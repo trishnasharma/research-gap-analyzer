@@ -1,0 +1,201 @@
+{
+  "output": {
+    "topic": "KV cache compression",
+    "facets": [
+      {
+        "name": "compression_mechanism",
+        "description": "The core technique the method uses to shrink the KV cache.",
+        "value_type": "category",
+        "unit": null,
+        "multi": true,
+        "allowed_values": [
+          {
+            "value": "eviction",
+            "paper_ids": [
+              "arxiv:2306.14048",
+              "arxiv:2309.17453",
+              "arxiv:2310.01801",
+              "arxiv:2404.14469",
+              "arxiv:2406.02069"
+            ]
+          },
+          {
+            "value": "quantization",
+            "paper_ids": [
+              "arxiv:2401.18079",
+              "arxiv:2402.02750"
+            ]
+          },
+          {
+            "value": "cross_layer_merging",
+            "paper_ids": [
+              "arxiv:2405.14366"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2306.14048",
+          "arxiv:2309.17453",
+          "arxiv:2310.01801",
+          "arxiv:2401.18079",
+          "arxiv:2402.02750",
+          "arxiv:2404.14469",
+          "arxiv:2405.14366",
+          "arxiv:2406.02069"
+        ]
+      },
+      {
+        "name": "budget_allocation_granularity",
+        "description": "Whether the cache budget is set uniformly or adapted per layer or per attention head.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "per_layer_adaptive",
+            "paper_ids": [
+              "arxiv:2406.02069"
+            ]
+          },
+          {
+            "value": "per_head_adaptive",
+            "paper_ids": [
+              "arxiv:2310.01801",
+              "arxiv:2404.14469"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2310.01801",
+          "arxiv:2404.14469",
+          "arxiv:2406.02069"
+        ]
+      },
+      {
+        "name": "token_selection_criterion",
+        "description": "What signal decides which KV entries are kept or evicted.",
+        "value_type": "category",
+        "unit": null,
+        "multi": true,
+        "allowed_values": [
+          {
+            "value": "recency_window",
+            "paper_ids": [
+              "arxiv:2306.14048",
+              "arxiv:2309.17453"
+            ]
+          },
+          {
+            "value": "accumulated_or_observed_attention_scores",
+            "paper_ids": [
+              "arxiv:2306.14048",
+              "arxiv:2404.14469",
+              "arxiv:2406.02069"
+            ]
+          },
+          {
+            "value": "attention_sink_or_special_tokens",
+            "paper_ids": [
+              "arxiv:2309.17453",
+              "arxiv:2310.01801",
+              "arxiv:2406.02069"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2306.14048",
+          "arxiv:2309.17453",
+          "arxiv:2310.01801",
+          "arxiv:2404.14469",
+          "arxiv:2406.02069"
+        ]
+      },
+      {
+        "name": "quantization_bit_width",
+        "description": "The number of bits per cached key or value element used by quantization methods.",
+        "value_type": "number",
+        "unit": "bits",
+        "multi": false,
+        "allowed_values": [],
+        "paper_ids": [
+          "arxiv:2401.18079",
+          "arxiv:2402.02750"
+        ]
+      },
+      {
+        "name": "deployment_setting",
+        "description": "The inference scenario the method is designed and evaluated for.",
+        "value_type": "category",
+        "unit": null,
+        "multi": true,
+        "allowed_values": [
+          {
+            "value": "streaming_generation",
+            "paper_ids": [
+              "arxiv:2306.14048",
+              "arxiv:2309.17453"
+            ]
+          },
+          {
+            "value": "long_prompt_prefill",
+            "paper_ids": [
+              "arxiv:2401.18079",
+              "arxiv:2404.14469",
+              "arxiv:2406.02069"
+            ]
+          },
+          {
+            "value": "batched_serving_throughput",
+            "paper_ids": [
+              "arxiv:2306.14048",
+              "arxiv:2402.02750"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2306.14048",
+          "arxiv:2309.17453",
+          "arxiv:2401.18079",
+          "arxiv:2402.02750",
+          "arxiv:2404.14469",
+          "arxiv:2406.02069"
+        ]
+      },
+      {
+        "name": "training_requirement",
+        "description": "Whether the method works without any fine-tuning or retraining of the model.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "training_free",
+            "paper_ids": [
+              "arxiv:2309.17453",
+              "arxiv:2310.01801",
+              "arxiv:2402.02750",
+              "arxiv:2404.14469",
+              "arxiv:2405.14366"
+            ]
+          },
+          {
+            "value": "requires_pretraining_change",
+            "paper_ids": [
+              "arxiv:2309.17453"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2309.17453",
+          "arxiv:2310.01801",
+          "arxiv:2402.02750",
+          "arxiv:2404.14469",
+          "arxiv:2405.14366"
+        ]
+      }
+    ],
+    "n_papers": 8,
+    "samples": 1,
+    "validation_notes": []
+  }
+}

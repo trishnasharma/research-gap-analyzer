@@ -1,0 +1,313 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Whether speculative decoding can accelerate inference of multimodal LLMs such as LLaVA 7B, using a language-only draft model that ignores image tokens",
+      "evidence": {
+        "quote": "In this paper, we explore the application of speculative decoding to enhance the inference efficiency of MLLMs, specifically the LLaVA 7B model.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Speculative decoding with a language-only draft model for LLaVA 7B",
+        "evidence": {
+          "quote": "We show that a languageonly model can serve as a good draft model for speculative decoding with LLaVA 7B, bypassing the need for image tokens and their associated processing components from the draft model.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Compact LLaVA draft model with image adapter (ft-llava)",
+        "evidence": {
+          "quote": "Additionally, we introduce a compact LLaVA draft model incorporating an image adapter, which shows marginal performance gains in image captioning while maintaining comparable results in other tasks.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Draft model pre-training with TVD++ instruction fine-tuning (chat-LLaMA)",
+        "evidence": {
+          "quote": "We follow the training pipeline of [6] to pre-train a draft model from scratch and fine-tune the draft model on instruction finetuning datasets using TVD++ loss [6].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LLaVA Instruct 150K",
+        "evidence": {
+          "quote": "To this end, we evaluate on 1) LLaVA Instruct 150K dataset [13], 2) Image captioning task on images from COCO dataset [11], and 3) Science QA (SQA) with chain-ofthought (CoT) reasoning [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "COCO captions",
+        "evidence": {
+          "quote": "2) Image captioning task on images from COCO dataset [11]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ScienceQA (SQA)",
+        "evidence": {
+          "quote": "3) Science QA (SQA) with chain-ofthought (CoT) reasoning [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Open-ended visual instruction following / image QA",
+        "evidence": {
+          "quote": "We run experiments on three visual instruction tasks using SPD with LLaVA-7B [12] as our target model",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Image captioning",
+        "evidence": {
+          "quote": "image captioning on Coco dataset [11]",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multiple choice question answering with chain-of-thought reasoning",
+        "evidence": {
+          "quote": "We focus on open-ended text generation and multiple choice question-answering with reasoning to encourage a higher number of token generation, which is beneficial when using SPD.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Block efficiency (τ)",
+        "evidence": {
+          "quote": "1) block efficiency (τ), the average number of tokens generated per block (or target model run)",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Memory-bound speedup (MBSU)",
+        "evidence": {
+          "quote": "2) memory-bound speedup (MBSU), the hypothetical speedup achieved by SPD for a given block efficiency τ(x) and a relative latency c",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Token rate",
+        "evidence": {
+          "quote": "3) token rate, the total number of tokens generated divided by the total time of generation, giving an estimate of tokens generated for per second.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Memory-bound speedup of up to 2.37× using a 115M parameter language model trained from scratch",
+        "evidence": {
+          "quote": "Our experiments across three different tasks show that speculative decoding can achieve a memory-bound speedup of up to 2.37× using a 115M parameter language model that we trained from scratch.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Text-only draft model achieves performance competitive with image-using draft model",
+        "evidence": {
+          "quote": "We show that using the textonly draft model achieves performance competitive to using a draft model utilizing image features.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ft-llava performs best on COCO captioning, while ft-llava-text performs best on LLaVA-eval",
+        "evidence": {
+          "quote": "For LLaVA-eval task on both block sizes (either 3 or 5), the ft-llava-text draft model performs the best closely followed by ft-llava.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Performing more rigorous training on a small multi-modal language model is left as future work, implying current draft training is not fully rigorous",
+        "evidence": {
+          "quote": "Lastly, performing more rigorous training on a small multi-modal language model is left as our future work.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Only greedy decoding was evaluated; sampling-based decoding was not explored",
+        "evidence": {
+          "quote": "We leave it as future work to explore sampling-based decoding (varying temperature, varying top-p, top-k) in the context of SPD for MLLMs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Explore sampling-based decoding (temperature, top-p, top-k) for SPD with MLLMs",
+        "evidence": {
+          "quote": "We leave it as future work to explore sampling-based decoding (varying temperature, varying top-p, top-k) in the context of SPD for MLLMs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Extend to other target models such as BLIP-2, MiniGPT-4 and OpenFlamingo, and other modalities such as audio",
+        "evidence": {
+          "quote": "Our work can be extended to other target models such as BLIP-2 [10], MiniGPT- 4 [22] and OpenFlamingo [1], and other modalities such as audio [4] which are also bottlenecked by autoregressive generation.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Use tree-based speculative decoding to further increase generation speed",
+        "evidence": {
+          "quote": "Furthermore, recent advancement in SPD algorithm to tree-based decoding can also be used following [2, 7, 15, 20] to further increase generation speed.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Experiment with more than one in-context example for SQA",
+        "evidence": {
+          "quote": "We leave it as a future work to experiment SPD with more than 1 in-context examples.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2404.08856",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "vision_encoder",
+        "type": "vision",
+        "params": [
+          {
+            "key": "name",
+            "value": "CLIP-based vision encoder (shared with target)"
+          }
+        ]
+      },
+      {
+        "id": "image_projector",
+        "type": "adapter",
+        "params": []
+      },
+      {
+        "id": "target_lm",
+        "type": "target_language_model",
+        "params": [
+          {
+            "key": "name",
+            "value": "LLaMA-7B backbone of LLaVA-7B"
+          }
+        ]
+      },
+      {
+        "id": "draft_lm",
+        "type": "draft_language_model",
+        "params": [
+          {
+            "key": "size",
+            "value": "115M"
+          },
+          {
+            "key": "architecture",
+            "value": "LLaMA-2"
+          }
+        ]
+      },
+      {
+        "id": "draft_image_adapter",
+        "type": "adapter",
+        "params": [
+          {
+            "key": "status",
+            "value": "optional, only in ft-llava draft"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaVA-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "vision_encoder",
+        "dst": "image_projector"
+      },
+      {
+        "src": "image_projector",
+        "dst": "target_lm"
+      },
+      {
+        "src": "draft_lm",
+        "dst": "target_lm"
+      },
+      {
+        "src": "vision_encoder",
+        "dst": "draft_image_adapter"
+      },
+      {
+        "src": "draft_image_adapter",
+        "dst": "draft_lm"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2404.08856",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

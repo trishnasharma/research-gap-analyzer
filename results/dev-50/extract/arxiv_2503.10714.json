@@ -1,0 +1,349 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache compression be made dynamic, zero-shot, and compatible with diverse LLM architectures without retraining while preserving generation quality?",
+      "evidence": {
+        "quote": "To this end, we propose ZSMerge, a dynamic KV cache compression framework for efficient cache management, featuring three key operations: (1) fine-grained memory allocation guided by multi-dimensional token importance metrics at headlevel granularity, (2) a residual merging mechanism that preserves critical context through compensated attention scoring, and (3) a zero-shot adaptation mechanism compatible with diverse LLM architectures without retraining.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "ZSMerge",
+        "evidence": {
+          "quote": "To this end, we propose ZSMerge, a dynamic KV cache compression framework for efficient cache management, featuring three key operations: (1) fine-grained memory allocation guided by multi-dimensional token importance metrics at headlevel granularity, (2) a residual merging mechanism that preserves critical context through compensated attention scoring, and (3) a zero-shot adaptation mechanism compatible with diverse LLM architectures without retraining.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "We evaluate text generation quality on the XSum abstractive summarization dataset (16k news articles with singlesentence summaries) using ROUGE- 1/2/L metrics.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We evaluate the effectiveness of ZS- Merge on the LongBench benchmark, which covers a diverse set of task types, including code completion, few-shot learning, multi-document QA, singledocument QA, summarization, and synthetic reasoning tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "InfiniteBench",
+        "evidence": {
+          "quote": "To address concerns about evaluation scope, we conducted comprehensive experiments on InfiniteBench [45] using LLaMA3-8B, a demanding benchmark featuring contexts exceeding 100K tokens.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM-Infinite-8k",
+        "evidence": {
+          "quote": "We evaluated on the GSM-Infinite-8k [46] benchmark across three difficulty levels (symbolic, medium, hard).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Text summarization (XSum)",
+        "evidence": {
+          "quote": "We evaluate text generation quality on the XSum abstractive summarization dataset (16k news articles with singlesentence summaries) using ROUGE- 1/2/L metrics.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context understanding across LongBench task categories",
+        "evidence": {
+          "quote": "We evaluate the effectiveness of ZS- Merge on the LongBench benchmark, which covers a diverse set of task types, including code completion, few-shot learning, multi-document QA, singledocument QA, summarization, and synthetic reasoning tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mathematical reasoning (GSM-Infinite-8k)",
+        "evidence": {
+          "quote": "We evaluated on the GSM-Infinite-8k [46] benchmark across three difficulty levels (symbolic, medium, hard).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "ROUGE-1/2/L",
+        "evidence": {
+          "quote": "We evaluate text generation quality on the XSum abstractive summarization dataset (16k news articles with singlesentence summaries) using ROUGE- 1/2/L metrics.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Throughput (tokens/sec) and latency (seconds)",
+        "evidence": {
+          "quote": "Table 1: Workload-Scalable KV Cache Compression: ZSMerge Outperforms Baselines in Throughput (tokens/sec) and Latency (seconds) Across Sequence Lengths and Batch Sizes.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "ZSMerge achieves 96.8% of FullKV performance on InfiniteBench (52.95 vs. 54.69 average) with LLaMA3-8B.",
+        "evidence": {
+          "quote": "ZSMerge achieves 96.8% of FullKV performance (52.95 vs. 54.69 average), maintaining quality despite compression.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "At 5% cache budget on LLaMA2-7B XSum, ZSMerge ROUGE-1 is 30.60 vs 30.59 FullKV.",
+        "evidence": {
+          "quote": "As shown in Table 2, when compressing the KV cache to 5% of its original size, ZSMerge maintains near-original performance on LLaMA2-7B, even slightly exceeding the uncompressed baseline in ROUGE scores, while H2O and LESS exhibit measurable degradation under the same conditions.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ZSMerge was the only method capable of processing requests at 13B, 4096+4096 seq, batch 16 (178.2 tokens/s).",
+        "evidence": {
+          "quote": "ZSMerge was the only method capable of processing requests (178.2 tokens/s), demonstrating its scalability advantage through dynamic compression.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The paper's authors state that the method's sensitivity to extreme budget allocations is notable.",
+        "evidence": {
+          "quote": "The method shows particular sensitivity to extreme budget allocations but maintains stable performance within recommended ranges.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "merging"
+      ],
+      "granularity": [
+        "head",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "5% cache budget (20:1)",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B",
+          "evidence": {
+            "quote": "When applied to LLaMA2-7B, it achieves a 20:1 compression ratio for KV cache retention (reducing memory footprint to 5% of baseline) while sustaining comparable generation quality and tripling throughput at extreme 54k-token contexts, eliminating out-of-memory failures.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Falcon-7B",
+          "evidence": {
+            "quote": "Core experiments use LLaMA2-7B, Falcon-7B, and Mistral-7B-Instruct on NVIDIA A800-80GB GPU.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct",
+          "evidence": {
+            "quote": "Core experiments use LLaMA2-7B, Falcon-7B, and Mistral-7B-Instruct on NVIDIA A800-80GB GPU.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We extend evaluation to LLaMA-3.1-8B-Instruct, Qwen2.5-7B-Instruct, and Yi-6B (Appendix C.4), spanning different attention mechanisms including Multi-Query Attention (MQA).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 54000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2503.10714",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "attention_type",
+            "value": "multi-head attention with KV cache"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "budget_partition",
+            "value": "proximity Bp, context Bc, residual Br"
+          }
+        ]
+      },
+      {
+        "id": "contribution_scores",
+        "type": "scoring",
+        "params": [
+          {
+            "key": "decay_lambda",
+            "value": "0.98"
+          }
+        ]
+      },
+      {
+        "id": "residual_merge",
+        "type": "merge",
+        "params": [
+          {
+            "key": "method",
+            "value": "similarity-driven incremental mean aggregation"
+          }
+        ]
+      },
+      {
+        "id": "log_fusion_compensation",
+        "type": "attention",
+        "params": [
+          {
+            "key": "alpha",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "contribution_scores"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "residual_merge"
+      },
+      {
+        "src": "residual_merge",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "contribution_scores",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "log_fusion_compensation"
+      },
+      {
+        "src": "log_fusion_compensation",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction plus residual merging",
+      "granularity": "token-level",
+      "budget": "20%, 10%, 5% cache budgets",
+      "phase": "decoding (online, dynamic during generation)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2503.10714",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

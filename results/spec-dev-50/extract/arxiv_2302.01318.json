@@ -1,0 +1,210 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "Speculative sampling (SpS)",
+        "evidence": {
+          "quote": "We present speculative sampling, an algorithm for accelerating transformer decoding by enabling the generation of multiple tokens from each transformer call.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Modified rejection sampling scheme",
+        "evidence": {
+          "quote": "This is combined with a novel modified rejection sampling scheme which preserves the distribution of the target model within hardware numerics.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "The XSum (Narayan et al., 2018) benchmark. This is a natural language summarisation task using a 1-shot prompt where we sample a total of 11,305 sequences with a maximum sequence length 128.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "The 100-shot HumanEval task (Chen et al., 2021). This is a code generation task involves the generation of 16,400 samples with a maximum sequence length of 512.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Natural language summarisation (XSum)",
+        "evidence": {
+          "quote": "This is a natural language summarisation task using a 1-shot prompt where we sample a total of 11,305 sequences with a maximum sequence length 128.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code generation (HumanEval)",
+        "evidence": {
+          "quote": "This is a code generation task involves the generation of 16,400 samples with a maximum sequence length of 512.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "ROUGE-2",
+        "evidence": {
+          "quote": "Sampling Method Benchmark Result Mean Token Time Speed Up ArS (Nucleus) XSum (ROUGE-2) 0.112 14.1ms/Token 1× SpS (Nucleus) 0.114 7.52ms/Token 1.92× ArS (Greedy) XSum (ROUGE-2) 0.157 14.1ms/Token 1× SpS (Greedy) 0.156 7.00ms/Token 2.01× ArS (Nucleus) HumanEval (100 Shot) 45.1% 14.1ms/Token 1× SpS (Nucleus) 47.0% 5.73ms/Token 2.46×",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean token time and speedup",
+        "evidence": {
+          "quote": "We run the tasks at batch size 1 with SpS and ArS.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "SpS achieves 2-2.5x decoding speedup when sampling from Chinchilla 70B in a distributed setup without compromising sample quality",
+        "evidence": {
+          "quote": "We benchmark speculative sampling with Chinchilla, a 70 billion parameter language model, achieving a 2-2.5x decoding speedup in a distributed setup, without compromising the sample quality or making modifications to the model itself.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval with nucleus sampling reached 2.46x speedup with parity in pass rate (45.1% vs 47.0%)",
+        "evidence": {
+          "quote": "We obtain a substantial speedup in both tasks, with HumanEval reaching speedups of almost 2.5×.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Acceptance rate is dependent on the application and the decoding method",
+        "evidence": {
+          "quote": "It is apparent that the acceptance rate is dependent on the application and the decoding method.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Larger values of K increase variance of the time to generate a full sequence, which could be problematic for settings where P90, P99 latencies are of concern",
+        "evidence": {
+          "quote": "Further, even though larger values of 𝐾may yield marginally greater mean speedups in certain circumstances, it also increases variance of the time to generate a full sequence.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2302.01318",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_chinchilla",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "model",
+            "value": "Chinchilla 70B"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "parameters",
+            "value": "4B"
+          },
+          {
+            "key": "layers",
+            "value": "8"
+          },
+          {
+            "key": "role",
+            "value": "draft model sampled autoregressively to propose K tokens"
+          }
+        ]
+      },
+      {
+        "id": "verifier",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "target scores draft tokens in parallel; modified rejection sampling accepts or rejects"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Chinchilla 70B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "verifier"
+      },
+      {
+        "src": "verifier",
+        "dst": "target_chinchilla"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2302.01318",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

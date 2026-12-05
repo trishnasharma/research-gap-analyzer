@@ -187,3 +187,17 @@ def test_unify_spellings_across_papers():
     out = orchestrator.unify_spellings(recs)
     assert [[d.value for d in r.datasets] for r in out] == [["GSM8K"], ["GSM8K"], ["GSM8K"]]
     assert recs[2].datasets[0].value == "GSM8k"                      # input records untouched
+
+
+def test_unify_spellings_merges_bracketed_and_suffixed_method_names():
+    from app.schemas import Evidence, Item, PaperRecord
+    it = lambda v: Item(value=v, evidence=Evidence(quote=f"uses {v}", section="method"))
+    recs = [PaperRecord(paper_id="a", methods=[it("Lookahead"), it("Speculative decoding (SD)")]),
+            PaperRecord(paper_id="b", methods=[it("LOOKAHEAD DECODING"), it("Speculative Decoding")]),
+            PaperRecord(paper_id="c", methods=[it("Lookahead (Lade)"), it("LOOKAHEAD DECODING")])]
+    out = orchestrator.unify_spellings(recs)
+    names = {m.value for r in out for m in r.methods}
+    assert names == {"Lookahead", "Speculative Decoding"} or names == {"Lookahead", "Speculative decoding (SD)"}
+    assert [len(r.methods) for r in out] == [2, 2, 1]                 # c's two spellings became one
+    assert orchestrator.spelling_key("Greedy", "datasets") == "greedy"
+    assert orchestrator.spelling_key("SnapKV Decoding", "datasets") == "snapkvdecoding"   # suffix rule: methods only

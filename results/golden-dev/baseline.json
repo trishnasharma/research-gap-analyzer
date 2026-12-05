@@ -1,0 +1,15 @@
+{
+  "output": [
+    "Most KV-cache compression methods are evaluated mainly on perplexity or a narrow set of long-context benchmarks, leaving downstream reasoning, multi-turn, and generation-quality effects underexplored.",
+    "Eviction-based methods (H2O, StreamingLLM, SnapKV, PyramidKV, FastGen) permanently discard tokens, and there is limited study of recovering information that is evicted but later becomes relevant.",
+    "Quantization and eviction are rarely combined and jointly optimized in a principled way, despite MiniCache noting they are complementary.",
+    "Layer-wise and head-wise budget allocation (PyramidKV, FastGen) is typically heuristic, with no principled method for automatically determining per-layer or per-head budgets across models.",
+    "Theoretical guarantees are scarce: only H2O offers a submodular-based bound, and the others rely on empirical observations about attention patterns.",
+    "Evaluations of compression rarely measure end-to-end system metrics such as tail latency, memory under variable batch sizes, and interaction with continuous batching and paged attention.",
+    "The effect of KV compression on safety, calibration, and faithfulness of LLM outputs is largely unstudied.",
+    "Attention-score-based importance estimates (H2O, SnapKV, PyramidKV) depend on the observation window or accumulated scores, which may be biased toward early or frequently attended tokens.",
+    "Compression methods are mostly validated on Llama, Mistral, and OPT families, with limited coverage of mixture-of-experts, state-space hybrids, and multimodal models beyond Mixtral in MiniCache.",
+    "Training-aware approaches that co-design models to produce compressible KV caches (e.g., via architecture changes like grouped-query attention or learned sink tokens) are underexplored relative to post-hoc training-free methods.",
+    "Generalization of compression across extremely long contexts (beyond 1M tokens) and across domains such as code and scientific text is not well characterized."
+  ]
+}

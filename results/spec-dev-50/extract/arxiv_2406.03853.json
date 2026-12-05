@@ -1,0 +1,302 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can early-exiting speculative decoding with Thompson Sampling control accelerate LLM inference losslessly while reducing training and deployment cost?",
+      "evidence": {
+        "quote": "To address these challenges, we propose a novel approach called Early-exiting Speculative Decoding (EESD) with lossless acceleration.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Early-exiting Speculative Decoding (EESD)",
+        "evidence": {
+          "quote": "To address these challenges, in this paper, we propose a novel Early-Exiting Speculative Decoding method, named EESD, to facilitate efficient and qualitative generation of draft tokens.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Thompson Sampling control mechanism (Beta-TS and Cali-TS)",
+        "evidence": {
+          "quote": "we propose a novel Control Mechanism based on Thompson Sampling (TS) that is well-studied for estimating unknown parameters and facilitating optimal decision making.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Self-distillation for early-exiting layer training",
+        "evidence": {
+          "quote": "Therefore, we propose to bridge the gap with self-distillation, which guides the learning of the early-exiting layer by transfering the knowledge from the generated text of the LLM.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Gsm8k",
+        "evidence": {
+          "quote": "We conduct experiments on three benchmarks under 1-shot setting: Gsm8k (Cobbe et al., 2021), XSum (Narayan et al., 2018) and Humaneval (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "We conduct experiments on three benchmarks under 1-shot setting: Gsm8k (Cobbe et al., 2021), XSum (Narayan et al., 2018) and Humaneval (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Humaneval",
+        "evidence": {
+          "quote": "We conduct experiments on three benchmarks under 1-shot setting: Gsm8k (Cobbe et al., 2021), XSum (Narayan et al., 2018) and Humaneval (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-bench",
+        "evidence": {
+          "quote": "And we also evaluate EESD on the MT-bench (Zheng et al., 2023b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SlimPajama",
+        "evidence": {
+          "quote": "We randomly extract 100,000 samples from the SlimPajama (Soboleva et al., 2023) to train LLaMA-2-70B, LLaMA-2-13B and CodeLLaMA-2-13B.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "And use the ShareGPT2 2https://huggingface.co/datasets/Aeala/ShareGPT_Vicuna _unfiltered dataset to train LLaMA-2-70B-chat and Vicuna- 13B (Zheng et al., 2023a).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Mathematical reasoning (Gsm8k)",
+        "evidence": {
+          "quote": "We conduct experiments on three benchmarks under 1-shot setting: Gsm8k (Cobbe et al., 2021), XSum (Narayan et al., 2018) and Humaneval (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Code generation (Humaneval)",
+        "evidence": {
+          "quote": "EESD can yield 2.45× times speedup on CodeLLaMA-2-13B for coding task",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup relative to auto-regressive decoding",
+        "evidence": {
+          "quote": "Speedup signifies the acceleration effect in comparison with the auto-regression method.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "EESD achieves up to 2.13× and 1.80× faster speeds on LLaMA-2-70B on Gsm8k and XSum with Beta-TS.",
+        "evidence": {
+          "quote": "For instance, EESD achieves up to 2.13× and 1.80× times faster speeds on llama-2-70b model with just 1.12B parameters being trained.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EESD achieves 2.45× speedup on CodeLLaMA-2-13B on Humaneval.",
+        "evidence": {
+          "quote": "First, we observe that EESD can yield 2.45× times speedup on CodeLLaMA-2-13B for coding task, suggesting",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The model predicting draft-token consistency has a large number of parameters, which is not friendly for training and deployment.",
+        "evidence": {
+          "quote": "However, this model has a large number of parameters, which is not very friendly for training and deployment.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The function of the first-N layers and how they affect final outputs has not been thoroughly studied.",
+        "evidence": {
+          "quote": "First, while we have given an empirical suggestion for the setting of N value in the First-N layers, we have not thoroughly studied the function of these first layers and how they affect the final outputs.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Investigate the function of the first layers and how they affect final outputs to choose the optimal N.",
+        "evidence": {
+          "quote": "We believe that a more detailed investigation of this is helpful for choosing the optimal N value.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Refine the structure of the consistency prediction model to improve efficiency.",
+        "evidence": {
+          "quote": "Therefore, we plan to refine the model's structure to improve its efficiency in future work.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2406.03853",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 95.0,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "first_n_layers",
+        "type": "transformer_layers",
+        "params": [
+          {
+            "key": "role",
+            "value": "frozen shared layers used by both target and draft model"
+          },
+          {
+            "key": "count",
+            "value": "first-3 layers for 13B models, first-5 layers for 70B models"
+          }
+        ]
+      },
+      {
+        "id": "early_exit_layer",
+        "type": "transformer_layer",
+        "params": [
+          {
+            "key": "role",
+            "value": "trainable single transformer layer added after first-N layers, initialized from last layer of LLM"
+          }
+        ]
+      },
+      {
+        "id": "draft_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "trainable prediction head W initialized from LLM output head"
+          },
+          {
+            "key": "norm",
+            "value": "RMSNorm for LLaMA, trainable"
+          }
+        ]
+      },
+      {
+        "id": "last_m_layers",
+        "type": "transformer_layers",
+        "params": [
+          {
+            "key": "role",
+            "value": "target model verification path, remaining layers of LLM"
+          }
+        ]
+      },
+      {
+        "id": "ts_control",
+        "type": "control",
+        "params": [
+          {
+            "key": "role",
+            "value": "Thompson Sampling controller with Beta and calibrated Gaussian posterior deciding draft length"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-70B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "first_n_layers"
+      },
+      {
+        "src": "first_n_layers",
+        "dst": "early_exit_layer"
+      },
+      {
+        "src": "early_exit_layer",
+        "dst": "draft_head"
+      },
+      {
+        "src": "draft_head",
+        "dst": "ts_control"
+      },
+      {
+        "src": "first_n_layers",
+        "dst": "last_m_layers"
+      },
+      {
+        "src": "last_m_layers",
+        "dst": "ts_control"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.03853",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

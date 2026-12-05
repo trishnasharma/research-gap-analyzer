@@ -18,7 +18,8 @@ from app.schemas import ArchitectureGraph, CoverageCell, GapCard, PaperRecord
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "fixtures" / "demo_dashboard.json"
-RUNS_DIR = ROOT / "data" / "runs"
+RUNS_DIR = ROOT / "data" / "runs"          # local runs (gitignored)
+RESULTS_DIR = ROOT / "results"             # exported runs kept in git (app/export_results.py)
 
 
 @dataclass
@@ -57,12 +58,16 @@ def load_demo(path: Path = DEMO) -> RunData:
                    info=d.get("info", {}))
 
 
-def list_runs(runs_dir: Path = RUNS_DIR) -> list[Path]:
-    """Run folders that finished at least once (have summary.json), newest first."""
-    if not runs_dir.exists():
-        return []
-    runs = [p for p in runs_dir.iterdir() if (p / "summary.json").exists()]
-    return sorted(runs, key=lambda p: (p / "summary.json").stat().st_mtime, reverse=True)
+def list_runs(runs_dir: Optional[Path] = None) -> list[Path]:
+    """Run folders that finished at least once (have summary.json), newest first. By default both local
+    runs (data/runs) and exported runs kept in git (results/); a local run hides an export of the same name."""
+    found: dict[str, Path] = {}
+    for d in [runs_dir] if runs_dir else [RUNS_DIR, RESULTS_DIR]:
+        if d.exists():
+            for p in d.iterdir():
+                if (p / "summary.json").exists():
+                    found.setdefault(p.name, p)
+    return sorted(found.values(), key=lambda p: (p / "summary.json").stat().st_mtime, reverse=True)
 
 
 OTHER_TOPIC = "_other"        # runs_by_topic key for runs whose topic isn't in app.topics.TOPICS
@@ -75,7 +80,7 @@ def _summary(run_dir: Path) -> dict:
         return {}
 
 
-def runs_by_topic(runs_dir: Path = RUNS_DIR) -> dict[str, list[Path]]:
+def runs_by_topic(runs_dir: Optional[Path] = None) -> dict[str, list[Path]]:
     """Finished run folders grouped by topic slug (via find_topic on summary.json "topic"), newest
     first by summary "finished". Runs with an unknown or missing topic go under OTHER_TOPIC.
     Reads summary.json only, so it's cheap enough for every page load."""

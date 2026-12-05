@@ -1,0 +1,265 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "Cascade Speculative Drafting (CS Drafting)",
+        "evidence": {
+          "quote": "To further improve LLM inference, we introduce Cascade Speculative Drafting (CS Drafting), a speculative execution algorithm that incorporates two types of cascades.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Vertical Cascade",
+        "evidence": {
+          "quote": "The Vertical Cascade eliminates autoregressive generation from neural models, while the Horizontal Cascade optimizes time allocation in drafting for improved efficiency.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Horizontal Cascade",
+        "evidence": {
+          "quote": "The Vertical Cascade eliminates autoregressive generation from neural models, while the Horizontal Cascade optimizes time allocation in drafting for improved efficiency.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Max-Gram (MaG) algorithm",
+        "evidence": {
+          "quote": "In light of this observation, we designed the Max-Gram (MaG) algorithm.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree attention",
+        "evidence": {
+          "quote": "To verify this, we also leverage tree attention, as used in Medusa [3], and compare its performance with Medusa.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lenience",
+        "evidence": {
+          "quote": "Additionally, we incorporate lenience, a hyperparameter that loosens the review process by the target model, allowing for faster speed at the trade-off of potentially differing results from the target model [14].",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Standardized walltime improvement (SWI)",
+        "evidence": {
+          "quote": "Standardized walltime improvement (SWI) assumes each forward run of a model takes a constant amount of time which can be recorded data of previous work [14] or heuristics such as the total number of the parameters of a model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "GSM8K [7] is a dataset comprising 8,500 high-quality, linguistically diverse, grade-school math word problems.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MMLU",
+        "evidence": {
+          "quote": "MMLU [10], or Massive Multitask Language Understanding, is a benchmark for testing how well large language models grasp knowledge.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multi-step grade-school math reasoning",
+        "evidence": {
+          "quote": "It focuses on multi-step reasoning with problems that are typically solvable using basic arithmetic in 2 to 8 steps.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Massive multitask knowledge testing",
+        "evidence": {
+          "quote": "It encompasses 57 diverse subjects, ranging from elementary science to advanced law.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Standardized walltime improvement (SWI)",
+        "evidence": {
+          "quote": "We use both our proposed standardized walltime improvement and walltime for evaluation",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Walltime (tokens per second)",
+        "evidence": {
+          "quote": "In our experiment, walltime is measured in the form of the number of tokens generated per second on our GPU.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "CS Drafting with BASE, SMALL, MAG achieves speedup (MS) 3.88 on GSM8K and 4.88 on MMLU for FLAN-T5",
+        "evidence": {
+          "quote": "CS Drafting BASE, SMALL, MAG 3.88 8 13 1 3 MMLU Autoregressive - 1 - - - - MMLU S Decoding BASE 3.97 13 - - - MMLU S Decoding SMALL 4.12 19 - - - MMLU CS Drafting BASE, MAG 4.56 13 - - - MMLU CS Drafting SMALL, MAG 4.39 14 - - - MMLU CS Drafting BASE, SMALL, MAG 4.88 5 19 1 5",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On Vicuna-7B, CS Drafting achieves 56.72 tokens/s on GSM8K and 55.60 on MMLU versus 44.31 and 43.65 for speculative decoding",
+        "evidence": {
+          "quote": "S Decoding 44.31 43.65 CS Drafting 56.72 55.60 Medusa 61.87 56.19 CS Drafting + Tree Attention 63.81 63.37",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CS Drafting exceeds Medusa when combined with tree attention",
+        "evidence": {
+          "quote": "Moreover, CS Drafting exceeds Medusa when combined with tree attention [15, 3].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Results may differ on systems with different hardware configurations",
+        "evidence": {
+          "quote": "However, it is possible, though unlikely, that the outcome might differ on a system with different hardware configurations.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Exploration of more advanced combinations of CS Drafting with other efficient speculative decoding designs",
+        "evidence": {
+          "quote": "We leave the exploration of more advanced combinations as future work.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2312.11462",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "target_llm",
+        "params": [
+          {
+            "key": "name",
+            "value": "FLAN-T5-XXL"
+          }
+        ]
+      },
+      {
+        "id": "draft_model_base",
+        "type": "draft_llm",
+        "params": [
+          {
+            "key": "name",
+            "value": "FLAN-T5-BASE"
+          }
+        ]
+      },
+      {
+        "id": "draft_model_small",
+        "type": "draft_llm",
+        "params": [
+          {
+            "key": "name",
+            "value": "FLAN-T5-SMALL"
+          }
+        ]
+      },
+      {
+        "id": "max_gram",
+        "type": "statistical_draft",
+        "params": [
+          {
+            "key": "name",
+            "value": "Max-Gram (MaG) with bigram fallback"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "FLAN-T5-XXL"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "max_gram",
+        "dst": "draft_model_small"
+      },
+      {
+        "src": "draft_model_small",
+        "dst": "draft_model_base"
+      },
+      {
+        "src": "draft_model_base",
+        "dst": "target_model"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2312.11462",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

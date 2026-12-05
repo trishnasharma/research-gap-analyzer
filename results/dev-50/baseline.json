@@ -1,0 +1,13 @@
+{
+  "output": [
+    "Most KV cache eviction methods are evaluated mainly on perplexity or short-text or narrow long-context benchmarks, with little standardized evaluation of multi-turn, shared-context, and long-generation scenarios.",
+    "Token-eviction methods irreversibly discard information, and recallable or retrieval-based alternatives remain underexplored relative to permanent eviction.",
+    "Layer-wise and head-wise budget allocation is studied separately and rarely jointly with token importance, quantization, and low-rank compression.",
+    "Combinations of orthogonal compression families (eviction, quantization, low-rank, cross-layer sharing) are seldom evaluated together for compounding effects and failure modes.",
+    "Sub-4-bit and especially 1-bit KV quantization remain accuracy-limited, and theory on which error metric matters for attention output is still incomplete.",
+    "Most evaluations rely on a limited set of Llama, Mistral, and OPT models, with little analysis of MoE, state-space hybrids, reasoning models, or multimodal models.",
+    "System-level costs such as CPU-GPU transfer, eviction overhead, and kernel fusion are often reported only sparsely, making real serving gains hard to assess.",
+    "Safety, faithfulness, and hallucination effects of KV compression are under-measured beyond a few case studies.",
+    "Attention-score-based importance estimates are biased toward recency and sink tokens, and principled alternatives that handle temporal shifts in token importance are not well established."
+  ]
+}

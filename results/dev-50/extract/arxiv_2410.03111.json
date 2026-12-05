@@ -1,0 +1,286 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache be compressed at the weight level via progressive low-rank approximation of KV weight matrices without retraining pre-trained LLMs?",
+      "evidence": {
+        "quote": "We propose a low-rank approximation of KV weight matrices, allowing for plugin integration with existing transformer-based LLMs without model retraining.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "LORC (low-rank approximation of KV weight matrices with progressive compression)",
+        "evidence": {
+          "quote": "In conclusion, we proposed LORC, a novel approach to KV cache compression that capitalizes on the inherent low-rank properties of weight matrices.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "BoolQ",
+        "evidence": {
+          "quote": "BoolQ (Clark et al., 2019) for reading comprehension, XSum (Narayan et al., 2018) for text summarization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "BoolQ (Clark et al., 2019) for reading comprehension, XSum (Narayan et al., 2018) for text summarization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OpenBookQA",
+        "evidence": {
+          "quote": "Openbook QA (Mihaylov et al., 2018) for commonsense reasoning, and GSM8K (Cobbe et al., 2021) for mathematical reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "Openbook QA (Mihaylov et al., 2018) for commonsense reasoning, and GSM8K (Cobbe et al., 2021) for mathematical reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "reading comprehension",
+        "evidence": {
+          "quote": "BoolQ (Clark et al., 2019) for reading comprehension, XSum (Narayan et al., 2018) for text summarization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "text summarization",
+        "evidence": {
+          "quote": "BoolQ (Clark et al., 2019) for reading comprehension, XSum (Narayan et al., 2018) for text summarization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "commonsense reasoning",
+        "evidence": {
+          "quote": "Openbook QA (Mihaylov et al., 2018) for commonsense reasoning, and GSM8K (Cobbe et al., 2021) for mathematical reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "mathematical reasoning",
+        "evidence": {
+          "quote": "Openbook QA (Mihaylov et al., 2018) for commonsense reasoning, and GSM8K (Cobbe et al., 2021) for mathematical reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "ROUGE score",
+        "evidence": {
+          "quote": "We use ROUGE score (Lin, 2004) as the evaluation metric for XSum and accuracy for the other tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "accuracy",
+        "evidence": {
+          "quote": "We use ROUGE score (Lin, 2004) as the evaluation metric for XSum and accuracy for the other tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Performance degradation is nearly negligible with a 60% compression ratio on most datasets.",
+        "evidence": {
+          "quote": "Compared to the full-cache model, LORC achieves on-par performance with a significant compression ratio, and the performance degradation is still nearly negligible with a 60% compression ratio on most datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average performance drop of 0.22% to 0.92% with 55%-60% compression across models.",
+        "evidence": {
+          "quote": "By controlling the performance drop averaged on the four tasks less than 1%, we can achieve a considerable compression ratio from 55%-60%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Layer-wise approximation assumes bounded norms and the Lipschitz nonlinearity model is a simplification; actual error propagation in LLaMA may deviate from the bound.",
+        "evidence": {
+          "quote": "It is important to note that the nonlinearities characterized by the Lipschitz constant Lϕ represent a simplification.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "low_rank"
+      ],
+      "granularity": [
+        "layer",
+        "channel"
+      ],
+      "training_free": true,
+      "compression_ratio": "55%-60% memory reduction; 60% compression ratio on most datasets",
+      "base_models": [
+        {
+          "value": "LLaMA-2-13B",
+          "evidence": {
+            "quote": "We conduct experiments using two attention mechanisms, Multi-Head Attention (MHA) (Vaswani et al., 2017) and Graph Query Attention (GQA) (Ainslie et al., 2023), across three models: LLaMA- 2-13B, LLaMA-3-Instruct-8B, and LLaMA-3-Instruct-70B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-3-Instruct-8B",
+          "evidence": {
+            "quote": "We conduct experiments using two attention mechanisms, Multi-Head Attention (MHA) (Vaswani et al., 2017) and Graph Query Attention (GQA) (Ainslie et al., 2023), across three models: LLaMA- 2-13B, LLaMA-3-Instruct-8B, and LLaMA-3-Instruct-70B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-3-Instruct-70B",
+          "evidence": {
+            "quote": "We conduct experiments using two attention mechanisms, Multi-Head Attention (MHA) (Vaswani et al., 2017) and Graph Query Attention (GQA) (Ainslie et al., 2023), across three models: LLaMA- 2-13B, LLaMA-3-Instruct-8B, and LLaMA-3-Instruct-70B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 2048,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2410.03111",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "mechanism",
+            "value": "MHA or GQA"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "compressed_key_value_dim",
+            "value": "dc"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-3-Instruct-8B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "n_layers"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": {
+      "family": "low-rank weight decomposition (SVD of key/value weight matrices)",
+      "granularity": "per-layer, adaptive dimension",
+      "budget": "55%-60% compression ratio",
+      "phase": "weight-level, applied before inference (no training)"
+    },
+    "reported_kv_memory_gb": 4.8,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.03111",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

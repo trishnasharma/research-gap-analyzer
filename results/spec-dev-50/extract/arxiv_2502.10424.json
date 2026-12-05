@@ -1,0 +1,326 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a self-speculative decoding framework using a hierarchical 4-bit quantized KV cache and 4-bit weights accelerate long-context LLM inference while maintaining high acceptance rates?",
+      "evidence": {
+        "quote": "To address these challenges, we propose a novel self-speculative decoding framework, QuantSpec, where the draft model shares the architecture of the target model but employs a hierarchical 4-bit quantized KV cache and 4-bit quantized weights for acceleration.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "QuantSpec",
+        "evidence": {
+          "quote": "we propose a novel self-speculative decoding framework, QuantSpec, where the draft model shares the architecture of the target model but employs a hierarchical 4-bit quantized KV cache and 4-bit quantized weights for acceleration.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hierarchical KV cache",
+        "evidence": {
+          "quote": "We propose a 4-bit hierarchical KV cache wherein we strategically structure each tensor's representation such that the draft and target models are able to dynamically reconstruct their KV cache without any on-the-fly quantization overhead.",
+          "section": "Hierarchical KV Cache"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Double full-precision cache buffer",
+        "evidence": {
+          "quote": "we propose maintaining a double fullprecision buffer of size 2G, where G is the quantization group size.",
+          "section": "KV Cache with Double Full Precision Buffer"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "PG-19",
+        "evidence": {
+          "quote": "For benchmarking decoding speedup, we use PG-19 (Rae et al., 2019), (a language modeling benchmark) and two long context summarization datasets, namely ∞BENCH Sum (Zhang et al., 2024b; Yen et al., 2024) and Multi-LexSum (Shen et al., 2022; Yen et al., 2024).",
+          "section": "Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "∞BENCH Sum",
+        "evidence": {
+          "quote": "For benchmarking decoding speedup, we use PG-19 (Rae et al., 2019), (a language modeling benchmark) and two long context summarization datasets, namely ∞BENCH Sum (Zhang et al., 2024b; Yen et al., 2024) and Multi-LexSum (Shen et al., 2022; Yen et al., 2024).",
+          "section": "Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-LexSum",
+        "evidence": {
+          "quote": "For benchmarking decoding speedup, we use PG-19 (Rae et al., 2019), (a language modeling benchmark) and two long context summarization datasets, namely ∞BENCH Sum (Zhang et al., 2024b; Yen et al., 2024) and Multi-LexSum (Shen et al., 2022; Yen et al., 2024).",
+          "section": "Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WikiText-2",
+        "evidence": {
+          "quote": "we conduct a perplexity analysis for Llama-2-7B on the WikiText-2 (Merity et al., 2016) and C4 (Raffel et al., 2020) datasets in Table 2",
+          "section": "Hierarchical KV Cache"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "we conduct a perplexity analysis for Llama-2-7B on the WikiText-2 (Merity et al., 2016) and C4 (Raffel et al., 2020) datasets in Table 2",
+          "section": "Hierarchical KV Cache"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context inference acceleration (decoding speedup) with speculative decoding",
+        "evidence": {
+          "quote": "To address these challenges, we propose a novel self-speculative decoding framework, QuantSpec, where the draft model shares the architecture of the target model but employs a hierarchical 4-bit quantized KV cache and 4-bit quantized weights for acceleration.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context summarization",
+        "evidence": {
+          "quote": "two long context summarization datasets, namely ∞BENCH Sum (Zhang et al., 2024b; Yen et al., 2024) and Multi-LexSum (Shen et al., 2022; Yen et al., 2024).",
+          "section": "Setup"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Acceptance rate",
+        "evidence": {
+          "quote": "Acceptance rate of each method is shown for the respective optimal γ.",
+          "section": "Table 3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Peak GPU memory",
+        "evidence": {
+          "quote": "Peak GPU Memory (GB) ↓ Speedup (× AR) ↑",
+          "section": "Table 3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup relative to autoregressive decoding",
+        "evidence": {
+          "quote": "Speedup ratio is compared with autoregressive generation of the target model (AR).",
+          "section": "Table 3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "Perplexity evaluations of Llama-2-7B with FP16, INT8 with group size = 128, residual length = 256 on different datasets.",
+          "section": "Hierarchical KV Cache"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "QuantSpec achieves up to ~2.49x speedup over autoregressive decoding at 128k context on Multi-LexSum.",
+        "evidence": {
+          "quote": "For longer context lengths (e.g. 128k), our speedups are even greater, up to ∼2.49×, all while using lower GPU memory than the baselines.",
+          "section": "Speedup Evaluation"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Custom INT4 attention kernel is ~2.88x faster than FP16 FlashAttention at 128k context.",
+        "evidence": {
+          "quote": "For a context length of 128k, our INT4 attention kernel is ∼2.88× faster than the standard FlashAttention kernel.",
+          "section": "5.2.1 KERNEL SPEEDUPS"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "QuantSpec maintains acceptance rates above 90% in the reported experiments.",
+        "evidence": {
+          "quote": "QuantSpec maintains high acceptance rates (>90%) and reliably provides consistent endto-end speedups upto ∼2.5×",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Combining QuantSpec with sparse KV methods for additional speedup is left for future work, implying the current method does not include that combination.",
+        "evidence": {
+          "quote": "Note that our method can be combined with sparse KV methods (Sun et al., 2024; Anonymous, 2025) QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache for additional speedup, which we leave for future work.",
+          "section": "Related Work"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combine QuantSpec with sparse KV cache methods for additional speedup.",
+        "evidence": {
+          "quote": "Note that our method can be combined with sparse KV methods (Sun et al., 2024; Anonymous, 2025) QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache for additional speedup, which we leave for future work.",
+          "section": "Related Work"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2502.10424",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "target",
+        "params": [
+          {
+            "key": "weight_precision",
+            "value": "FP16"
+          },
+          {
+            "key": "kv_cache_precision",
+            "value": "INT8 (upper and lower INT4 reconstructed)"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "draft",
+        "params": [
+          {
+            "key": "weight_precision",
+            "value": "INT4"
+          },
+          {
+            "key": "kv_cache_precision",
+            "value": "upper INT4 only"
+          },
+          {
+            "key": "architecture",
+            "value": "shares architecture with target model"
+          }
+        ]
+      },
+      {
+        "id": "hierarchical_kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "upper_4bit",
+            "value": "asymmetric round-to-nearest, values in [0,15]"
+          },
+          {
+            "key": "lower_4bit",
+            "value": "symmetric round-to-nearest quantization of error, values in [-8,7]"
+          },
+          {
+            "key": "quantization_group_size",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "full_precision_buffer",
+        "type": "buffer",
+        "params": [
+          {
+            "key": "size",
+            "value": "2G, two halves CF1 and CF2"
+          },
+          {
+            "key": "residual_length",
+            "value": "256"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "method",
+            "value": "target model verifies drafted tokens using upper and lower 4-bit KV cache"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B-32K-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:togethercomputer/Llama-2-7B-32K-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "hierarchical_kv_cache"
+      },
+      {
+        "src": "target_model",
+        "dst": "hierarchical_kv_cache"
+      },
+      {
+        "src": "full_precision_buffer",
+        "dst": "hierarchical_kv_cache"
+      },
+      {
+        "src": "draft_model",
+        "dst": "verification"
+      },
+      {
+        "src": "target_model",
+        "dst": "verification"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7B-32K-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 32768
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2502.10424",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

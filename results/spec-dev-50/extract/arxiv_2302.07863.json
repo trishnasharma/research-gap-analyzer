@@ -1,0 +1,260 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "Big Little Decoder (BiLD)",
+        "evidence": {
+          "quote": "To address this, we propose Big Little Decoder (BiLD), a framework that can improve inference efficiency and latency for a wide range of text generation applications.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "fallback policy",
+        "evidence": {
+          "quote": "To coordinate the small and large models, BiLD introduces two simple yet effective policies: (1) the fallback policy that determines when to hand control over to the large model; and (2) the rollback policy that determines when the large model needs to correct the small model’s inaccurate predictions.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "rollback policy",
+        "evidence": {
+          "quote": "To coordinate the small and large models, BiLD introduces two simple yet effective policies: (1) the fallback policy that determines when to hand control over to the large model; and (2) the rollback policy that determines when the large model needs to correct the small model’s inaccurate predictions.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "model prediction alignment",
+        "evidence": {
+          "quote": "We introduce a simple yet effective technique for aligning the predictions of the small model with those of the large model.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "IWSLT 2017 De-En",
+        "evidence": {
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WMT 2014 De-En",
+        "evidence": {
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSUM",
+        "evidence": {
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/DailyMail",
+        "evidence": {
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "machine translation",
+        "evidence": {
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "summarization",
+        "evidence": {
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "BLEU",
+        "evidence": {
+          "quote": "We report BLEU for machine translation and ROUGE-L for summarization as performance metrics.",
+          "section": "Figure 4 caption (Main Results)"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ROUGE-L",
+        "evidence": {
+          "quote": "We report BLEU for machine translation and ROUGE-L for summarization as performance metrics.",
+          "section": "Figure 4 caption (Main Results)"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "On an NVIDIA T4 GPU, BiLD achieves up to 1.85× speedup without generation quality degradation and 2.12× allowing ~1 point degradation.",
+        "evidence": {
+          "quote": "Compared to the full autoregressive execution, BiLD achieved a speedup of up to 1.85× without generation quality degradation and 2.12× allowing ∼1 point degradation on an NVIDIA T4 GPU (Section 4.2).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Unaligned BiLD achieves an average speedup of 1.50× across all benchmarks without degradation; aligned BiLD achieves up to 1.85× speedup.",
+        "evidence": {
+          "quote": "When coupled with the normally fine-tuned baseline small models, BiLD achieves an average speedup of 1.50× across all benchmarks, with up to 1.71× speedup on CNN/DailyMail without any degradation in text generation quality (2nd row).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On the IWSLT benchmark, speculative sampling achieves a BLEU score of 39.93 with a 1.28× speedup, while BiLD (unaligned) achieves a 0.61 higher BLEU score with similar speedup.",
+        "evidence": {
+          "quote": "On the IWSLT benchmark, speculative sampling achieves a BLEU score of 39.93 with a 1.28× speedup, while BiLD (unaligned) achieves a 0.61 higher BLEU score with similar speedup, or a 0.21× more latency gain with a similar BLEU score.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Rollback may incur additional latency due to the need for duplicated computation for the reverted tokens.",
+        "evidence": {
+          "quote": "Rollback may incur additional latency due to the need for duplicated computation for the reverted tokens.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lowering the fallback rates beyond a certain point can actually hurt both the latency and generation quality.",
+        "evidence": {
+          "quote": "However, we observed that lowering the fallback rates beyond a certain point can actually hurt both the latency and generation quality.",
+          "section": "Appendix: Impact of Fallback and Rollback on Performance"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2302.07863",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "small_model",
+        "type": "decoder_lm",
+        "params": [
+          {
+            "key": "role",
+            "value": "small model (draft/fallback model), autoregressively generates tokens"
+          }
+        ]
+      },
+      {
+        "id": "large_model",
+        "type": "decoder_lm",
+        "params": [
+          {
+            "key": "role",
+            "value": "large model, verifies small model tokens and generates fallback tokens"
+          }
+        ]
+      },
+      {
+        "id": "fallback_policy",
+        "type": "policy",
+        "params": [
+          {
+            "key": "rule",
+            "value": "fall back to large model when max small-model probability < alpha_FB"
+          }
+        ]
+      },
+      {
+        "id": "rollback_policy",
+        "type": "policy",
+        "params": [
+          {
+            "key": "rule",
+            "value": "roll back small-model predictions when cross-entropy distance between small and large model distributions exceeds alpha_RB"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "T5-Large"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "small_model",
+        "dst": "fallback_policy"
+      },
+      {
+        "src": "fallback_policy",
+        "dst": "large_model"
+      },
+      {
+        "src": "large_model",
+        "dst": "rollback_policy"
+      },
+      {
+        "src": "rollback_policy",
+        "dst": "small_model"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2302.07863",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

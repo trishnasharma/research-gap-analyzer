@@ -1,0 +1,290 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache compression be made recallable and accurate by recalling tokens at the granularity of semantic clusters rather than textual pages?",
+      "evidence": {
+        "quote": "To achieve efficient and accurate recallable KV cache compression, we introduce ClusterKV, which recalls tokens at the granularity of semantic clusters.",
+        "section": "Abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "ClusterKV",
+        "evidence": {
+          "quote": "we introduce ClusterKV, which recalls tokens at the granularity of semantic clusters.",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench (2WikiMQA, TriviaQA, HotpotQA, MultiFieldQA, MuSiQue, NarrativeQA, Qasper, GovReport)",
+        "evidence": {
+          "quote": "we conduct experiments on eight datasets from LongBench [1], including 2WikiMQA, TriviaQA, HotpotQA, MultiFieldQA, MuSiQue, NarrativeQA, Qasper and GovReport.",
+          "section": "Evaluation A. Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PG19",
+        "evidence": {
+          "quote": "Additionally, we evaluate ClusterKV on the PG19 dataset for the language modeling task [22].",
+          "section": "Evaluation A. Experimental Setup"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [],
+    "metrics": [
+      {
+        "value": "F1 score and ROUGE-L on LongBench; perplexity; recall rate of important tokens",
+        "evidence": {
+          "quote": "ROUGE-L is used as the score metric for GovReport and F1 score is used for other tasks.",
+          "section": "Evaluation B. Model Accuracy"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "ClusterKV achieves up to 2x speedup in latency and 2.5x improvement in decoding throughput at 32k context",
+        "evidence": {
+          "quote": "For P = 32k and D = 1024, the speedup in latency is 2× with a budget of 1024 tokens, respectively.",
+          "section": "Evaluation C. Inference Efficiency"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ClusterKV achieves average score 48.34 at budget 1024 versus 49.01 for full KV on LongBench subset",
+        "evidence": {
+          "quote": "Method Budget 1024 2048 Quest 35.63 40.83 43.23 45.59 InfiniGen 43.69 45.04 45.13 45.14 ClusterKV (ours) 46.69 48.02 48.34 48.7 Full KV 49.01",
+          "section": "Evaluation B. Model Accuracy"
+        },
+        "confidence": "low"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The clustering overhead is higher than page representation cost, computed as O(niCLd) versus O(Ld) for Quest.",
+        "evidence": {
+          "quote": "For clustering, the computational cost is O(niCLd) where ni is the number of iterations until convergence and C is the number of clusters, which is higher than the cost of obtaining page representations, such as per-channel maximal key vectors in Quest [15], which is O(Ld).",
+          "section": "III. D. Efficiency Concerns"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "InfiniGen is implemented based on FlexGen and exclusively supports OPT models, making it hard to adapt to other models.",
+        "evidence": {
+          "quote": "InfiniGen is implemented based on FlexGen [23], which exclusively supports OPT [24] models with a 2k context window from scratch and is hard to adapt to other models, so we compare ClusterKV with InfiniGen using OPT-6.7B, as shown in Fig. 13a.",
+          "section": "Evaluation C. Inference Efficiency"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "offloading"
+      ],
+      "granularity": [
+        "block"
+      ],
+      "training_free": null,
+      "compression_ratio": "1k to 2k KV cache budget for 32k context",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B",
+          "evidence": {
+            "quote": "As both Quest and InfiniGen only support efficient inference for Llama-architecture models, we use Llama-3.1-8B for evaluation of inference performance.",
+            "section": "Evaluation A. Experimental Setup"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "GLM4-9B-Chat",
+          "evidence": {
+            "quote": "We use the state-of-the-art long-context GLM4-9B-Chat model for evaluation of model accuracy [7], which supports a context window of up to 128k tokens.",
+            "section": "Evaluation A. Experimental Setup"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "OPT-6.7B",
+          "evidence": {
+            "quote": "so we compare ClusterKV with InfiniGen using OPT-6.7B, as shown in Fig. 13a.",
+            "section": "Evaluation C. Inference Efficiency"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2412.03213",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 92.3,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "rope",
+        "type": "positional_encoding",
+        "params": [
+          {
+            "key": "method",
+            "value": "RoPE"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "location",
+            "value": "CPU memory with GPU-side cache of selected KV"
+          }
+        ]
+      },
+      {
+        "id": "semantic_clustering",
+        "type": "kv_plugin",
+        "params": [
+          {
+            "key": "distance",
+            "value": "cosine similarity over key vectors"
+          },
+          {
+            "key": "algorithm",
+            "value": "K-means"
+          }
+        ]
+      },
+      {
+        "id": "cluster_selection",
+        "type": "kv_plugin",
+        "params": [
+          {
+            "key": "score",
+            "value": "inner product between query and centroids"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "budget",
+            "value": "1k-2k tokens"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "GLM4-9B-Chat"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:zai-org/glm-4-9b-chat"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "qkv_proj",
+        "dst": "rope"
+      },
+      {
+        "src": "rope",
+        "dst": "semantic_clustering"
+      },
+      {
+        "src": "semantic_clustering",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "cluster_selection"
+      },
+      {
+        "src": "cluster_selection",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      }
+    ],
+    "base_model": {
+      "name": "GLM4-9B-Chat",
+      "n_layers": 40,
+      "n_heads": 32,
+      "n_kv_heads": 2,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 128000
+    },
+    "kv_plugin": {
+      "family": "recallable KV cache compression (semantic cluster selection)",
+      "granularity": "semantic clusters of tokens (K-means on key vectors)",
+      "budget": "1k to 2k tokens",
+      "phase": "prefill clustering; selection and cluster-level caching during decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "rope",
+      "semantic_clustering",
+      "kv_cache",
+      "cluster_selection",
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2412.03213",
+    "kv_memory_check": {
+      "context_len": 128000,
+      "full_cache_gb": 5.243,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

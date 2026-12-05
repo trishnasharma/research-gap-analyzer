@@ -1,0 +1,406 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a constant-sized low-rank cache combined with eviction-based sparse KV cache policies recover performance lost from pruning KV pairs?",
+      "evidence": {
+        "quote": "To alleviate this issue, we propose LESS, a simple integration of a (nearly free) constant sized cache with eviction-based cache methods, such that all tokens can be queried at later decoding steps.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "LESS",
+        "evidence": {
+          "quote": "We propose LESS, a general method to synthesize low-rank caches with any eviction-based sparse KV cache policy, C, to close the performance gap from full KV caching while being efficient.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O",
+        "evidence": {
+          "quote": "We explore three sparse policies: H2O [ZSZ+23], Λ-masking from the infinite generation literature [HWX+23, XTC+23], and TOVA [OHAS24].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Λ-masking",
+        "evidence": {
+          "quote": "For Λ-masking, the cache consists of the first 4 and most recent tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TOVA",
+        "evidence": {
+          "quote": "We explore three sparse policies: H2O [ZSZ+23], Λ-masking from the infinite generation literature [HWX+23, XTC+23], and TOVA [OHAS24].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O+Performer",
+        "evidence": {
+          "quote": "To illustrate why a learned kernel is necessary, we also evaluate H2O with Performer kernels [CLD+20] based on random Fourier features [RR07], which we denote as H2O+Performer.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WikiText",
+        "evidence": {
+          "quote": "Table 2 shows Llama 2 7B performance on WikiText [MXBS16] and PG-19 [RPJ+19, GBB+20] using H2O.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PG-19",
+        "evidence": {
+          "quote": "Table 2 shows Llama 2 7B performance on WikiText [MXBS16] and PG-19 [RPJ+19, GBB+20] using H2O.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MuTual",
+        "evidence": {
+          "quote": "Table 3: Llama 2 7B performance on WikiText (word perplexity), MuTual (16-shot R@1), and BoolQ (10-shot accuracy) with 5% Λ-masking as the primary underlying sparse policy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BoolQ",
+        "evidence": {
+          "quote": "Table 3: Llama 2 7B performance on WikiText (word perplexity), MuTual (16-shot R@1), and BoolQ (10-shot accuracy) with 5% Λ-masking as the primary underlying sparse policy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/DailyMail",
+        "evidence": {
+          "quote": "In Tables 4 and 5, we see LESS achieves better ROUGE [Lin04] scores than purely H2O on the CNN/DailyMail Table 4: Llama 2 13B and Falcon 7B generation quality comparison on CNN/DailyMail and XSum",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MultiNews",
+        "evidence": {
+          "quote": "[HKG+15,SLM17], MultiNews [FLS+19], and XSum [NCL18] datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "[HKG+15,SLM17], MultiNews [FLS+19], and XSum [NCL18] datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "First, we sampled 512 sequences for Llama 2 models [TMS+23] and 1024 sequences for Falcon [AAA+23] from the C4 training set [RSR+19].",
+          "section": "method"
+        },
+        "confidence": "low"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Language modeling",
+        "evidence": {
+          "quote": "We start with validating our method trained at different sparsity levels on some language modeling and classification tasks at different sparsity levels using Language Modeling Evaluation Harness [GTA+23].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Classification",
+        "evidence": {
+          "quote": "In Section 4.1, LESS achieves the closest performance to the full cache in language modeling and classification tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Summarization",
+        "evidence": {
+          "quote": "Now, we move on to generation, specifically summarization, to test the ability to generate longer and coherent sequences by synthesizing numerous tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Word perplexity",
+        "evidence": {
+          "quote": "Table 2 shows Llama 2 7B performance on WikiText [MXBS16] and PG-19 [RPJ+19, GBB+20] using H2O.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "ROUGE-1/2/L",
+        "evidence": {
+          "quote": "Values are in the format [Rouge-1/2/L].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hellinger distance",
+        "evidence": {
+          "quote": "Numerically, we measure the similarity of each row in the attention matrix with corresponding rows produced by H2O and LESS with the Hellinger distance",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency and throughput",
+        "evidence": {
+          "quote": "Following Sheng et al. [SZY+23], we benchmark the generation throughput and latency of LESS on an NVIDIA A100 80G GPU using FP16 precision.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "LESS reduces the latency by 1.1 −1.3× compared to the full cache, and gives a 1.7× improvement on generation throughput for Llama 2 7B.",
+        "evidence": {
+          "quote": "With the same batch size, LESS reduces the latency by 1.1 −1.3× compared to the full cache, though slightly slower than H2O.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LESS reduces Rouge-1 degradation by 10% H2O in Falcon 7B on CNN/DailyMail by 41.4%.",
+        "evidence": {
+          "quote": "For example, LESS reduces Rouge-1 degredation by 10% H2O in Falcon 7B on CNN/DailyMail by 41.4%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "A rank-4 approximation virtually recovers the original performance.",
+        "evidence": {
+          "quote": "A rank-4 approximation virtually recovers the original performance.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Even with LESS, all methods are still quite far from the full cache performance.",
+        "evidence": {
+          "quote": "However, all methods are still quite far from the full cache performance.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LESS closes the gap from full caching but cannot match the performance completely.",
+        "evidence": {
+          "quote": "Similar to the case with H2O, LESS closes the gap from full caching but cannot match the performance completely.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LESS is slightly slower than H2O in latency.",
+        "evidence": {
+          "quote": "With the same batch size, LESS reduces the latency by 1.1 −1.3× compared to the full cache, though slightly slower than H2O.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Avenues of future work include improving kernel design and investigating the residual of LESS.",
+        "evidence": {
+          "quote": "There are many exciting avenues of work that can enhance LESS or build upon it, such as improving kernel design and investigating the residual of LESS.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "low_rank",
+        "sliding_window_sink"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": false,
+      "compression_ratio": "2%, 5%, 10% of max context length",
+      "base_models": [
+        {
+          "value": "Llama 2 7B",
+          "evidence": {
+            "quote": "Table 2 shows Llama 2 7B performance on WikiText [MXBS16] and PG-19 [RPJ+19, GBB+20] using H2O.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama 2 13B",
+          "evidence": {
+            "quote": "Table 4: Llama 2 13B and Falcon 7B generation quality comparison on CNN/DailyMail and XSum",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Falcon 7B",
+          "evidence": {
+            "quote": "Table 4: Llama 2 13B and Falcon 7B generation quality comparison on CNN/DailyMail and XSum",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 4096,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2402.09398",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "sparse_policy",
+            "value": "H2O"
+          },
+          {
+            "key": "kv_cache",
+            "value": "sparse KV cache"
+          }
+        ]
+      },
+      {
+        "id": "lowrank_state",
+        "type": "kv_cache_plugin",
+        "params": [
+          {
+            "key": "kernel_size_R",
+            "value": "8"
+          },
+          {
+            "key": "kernels",
+            "value": "phi and psi learned MLPs"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama 2 7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "lowrank_state",
+        "dst": "attention"
+      }
+    ],
+    "base_model": {
+      "name": "Llama 2 7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "eviction-based sparse KV cache plus low-rank state",
+      "granularity": "token-level",
+      "budget": "2%/5%/10% of max context (e.g. 80/204/408 tokens for Llama 2)",
+      "phase": "generation (decoding) steps; prompting uses regular attention"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.09398",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.02,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

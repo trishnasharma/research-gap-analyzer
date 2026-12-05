@@ -1,0 +1,441 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "Palu",
+        "evidence": {
+          "quote": "This paper presents a hidden dimension compression approach called Palu, a KV-Cache compression framework that utilizes low-rank projection to reduce inference-time LLM memory usage.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "group-head low-rank decomposition (G-LRD)",
+        "evidence": {
+          "quote": "To balance the trade-off between accuracy and reconstruction cost, we propose group-head lowrank decomposition (G-LRD).",
+          "section": "3.2.3 GROUP-HEAD LOW-RANK DECOMPOSITION"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "multi-head low-rank decomposition (M-LRD)",
+        "evidence": {
+          "quote": "We name the per-head decomposition scheme in Sec. 3.1.1 as multi-head low-rank decomposition (M-LRD).",
+          "section": "3.2.1 MULTI-HEAD LOW-RANK DECOMPOSITION"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "joint-head low-rank decomposition (J-LRD)",
+        "evidence": {
+          "quote": "We call this scheme joint-head low-rank decomposition (J-LRD).",
+          "section": "3.2.2 JOINT-HEAD LOW-RANK DECOMPOSITION"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fisher information-based automatic rank allocation",
+        "evidence": {
+          "quote": "Assuming that the compression sensitivity is proportional to Fisher information, we determine the rank for each weight matrix by computing the ratio of its Fisher information to the total Fisher information across all decomposition targets.",
+          "section": "3.3 AUTOMATIC RANK ALLOCATION"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WikiText-2",
+        "evidence": {
+          "quote": "For accuracy evaluation, we measure perplexity on the WikiText-2 (Merity et al., 2016) and C4 (Raffel et al., 2020) datasets and use LM-Evaluation-Harness (Gao et al., 2023) to measure zero-shot accuracy on six common sense tasks.",
+          "section": "4.1 EXPERIMENTS SETUP"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "For accuracy evaluation, we measure perplexity on the WikiText-2 (Merity et al., 2016) and C4 (Raffel et al., 2020) datasets and use LM-Evaluation-Harness (Gao et al., 2023) to measure zero-shot accuracy on six common sense tasks.",
+          "section": "4.1 EXPERIMENTS SETUP"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We also evaluate long context accuracy on 16 tasks in LongBench (Bai et al., 2023).",
+          "section": "4.1 EXPERIMENTS SETUP"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Zero-shot commonsense reasoning",
+        "evidence": {
+          "quote": "use LM-Evaluation-Harness (Gao et al., 2023) to measure zero-shot accuracy on six common sense tasks.",
+          "section": "4.1 EXPERIMENTS SETUP"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context understanding",
+        "evidence": {
+          "quote": "To access Palu’s ability for long-context scenarios, we evaluate baseline, KIVI and Palu’s accuracy on LongBench (Bai et al., 2023).",
+          "section": "4.4 EVALUATION ON LONG CONTEXT DATASETS"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "For accuracy evaluation, we measure perplexity on the WikiText-2 (Merity et al., 2016) and C4 (Raffel et al., 2020) datasets",
+          "section": "4.1 EXPERIMENTS SETUP"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Zero-shot accuracy",
+        "evidence": {
+          "quote": "use LM-Evaluation-Harness (Gao et al., 2023) to measure zero-shot accuracy on six common sense tasks.",
+          "section": "4.1 EXPERIMENTS SETUP"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency and speedup",
+        "evidence": {
+          "quote": "In this section, we provide latency and speedup evaluation, using Llama-2-7B as the base model.",
+          "section": "4.5 LATENCY EVALUATION"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Palu compresses KV-Cache by 50% while maintaining strong accuracy and delivering up to 1.89× speedup on the RoPE-based attention module.",
+        "evidence": {
+          "quote": "Extensive experiments with popular LLMs show that Palu compresses KV-Cache by 50%, while maintaining strong accuracy and delivering up to 1.89× speedup on the RoPE-based attention module.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "At 2-bit quantization, Palu reduces perplexity by 1.19 relative to KVQuant on Llama-2-7B.",
+        "evidence": {
+          "quote": "Notably, at 2-bit quantization, Palu decisively outperforms the state-of-the-art KVQuant method, reducing perplexity by 1.19 and 0.54, while further slashing memory usage by 30% and 50%.",
+          "section": "4.3 RESULTS OF QUANTIZATION INTEGRATION"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "At 64K input length, Palu achieves a 2.20× speedup over the FP16 baseline for non-RoPE attention at 50% compression.",
+        "evidence": {
+          "quote": "At a 64K sequence length with a 50% compression rate, Palu achieves a 2.20× speedup over the FP16 baseline.",
+          "section": "4.5.1 SPEEDUPS OF ATTENTION MODULE AND END-TO-END DECODING."
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Palu at 50% low-rank compression is relatively difficult to fully preserve accuracy on long-context LongBench tasks.",
+        "evidence": {
+          "quote": "As Table 3 indicates, we find that at a 50% low-rank compression level, Palu is relatively difficult to fully preserve accuracy.",
+          "section": "4.4 EVALUATION ON LONG CONTEXT DATASETS"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup decreases for sequence lengths beyond 16K due to rising reconstruction costs, shifting the online reconstruction from memory- to compute-bound.",
+        "evidence": {
+          "quote": "We also observe that speedup decreases for sequence lengths beyond 16K due to rising reconstruction costs, shifting the online reconstruction from memory- to compute-bound.",
+          "section": "4.5.2 KERNEL FOR ROPE-BASED ATTENTION SCORE"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "M-LRD fails to maintain low perplexity at 50% compression rate.",
+        "evidence": {
+          "quote": "As Table 1 shows, for the Llama-2-7B model, Palu’s M-LRD method fails to maintain a low perplexity at a 50% compression rate.",
+          "section": "4.2 RESULTS WITH DIFFERENT DECOMPOSITION GRANULARITY"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Quantizing the decomposed weight matrices further and leveraging low-precision hardware (e.g., INT4 Tensor Cores) for online reconstruction.",
+        "evidence": {
+          "quote": "A potential optimization is to quantize the decomposed weight matrices further and leverage high-throughput, low-precision hardware (e.g., INT4 Tensor Cores) for online reconstruction, which we leave for future work.",
+          "section": "4.5.2 KERNEL FOR ROPE-BASED ATTENTION SCORE"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "low_rank",
+        "quantization"
+      ],
+      "granularity": [
+        "channel"
+      ],
+      "training_free": true,
+      "compression_ratio": "50% low-rank compression; 2-bit and 3-bit quantization combined",
+      "base_models": [
+        {
+          "value": "Llama-2-7B",
+          "evidence": {
+            "quote": "We evaluate Palu on four LLM families, Llama-2 (Touvron et al., 2023), Llama-3 (Dubey et al., 2024), Mistral (Jiang et al., 2023) and LongChat (Li et al., 2023).",
+            "section": "4.1 EXPERIMENTS SETUP"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B",
+          "evidence": {
+            "quote": "Here we evaluate on Mistral-7B and LongChat-7B models, which have up to 32K context length.",
+            "section": "4.4 EVALUATION ON LONG CONTEXT DATASETS"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongChat-7B",
+          "evidence": {
+            "quote": "Here we evaluate on Mistral-7B and LongChat-7B models, which have up to 32K context length.",
+            "section": "4.4 EVALUATION ON LONG CONTEXT DATASETS"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 65536,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.21118",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "norm_attn",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "q_proj",
+        "type": "projection",
+        "params": [
+          {
+            "key": "role",
+            "value": "query projection W_q, not compressed"
+          }
+        ]
+      },
+      {
+        "id": "k_latent_proj",
+        "type": "low_rank_projection",
+        "params": [
+          {
+            "key": "role",
+            "value": "key down-projection A_g (G-LRD, group size 4), produces latent h_g = xU_g"
+          }
+        ]
+      },
+      {
+        "id": "v_latent_proj",
+        "type": "low_rank_projection",
+        "params": [
+          {
+            "key": "role",
+            "value": "value down-projection A_v, produces latent cached for values"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "low-rank latent key and value states, optionally quantized (3-bit or 2-bit per-token asymmetric)"
+          }
+        ]
+      },
+      {
+        "id": "k_reconstruct",
+        "type": "reconstruction",
+        "params": [
+          {
+            "key": "role",
+            "value": "online reconstruction of keys from latent with B_k, followed by RoPE, fused in Triton kernel"
+          }
+        ]
+      },
+      {
+        "id": "rope",
+        "type": "positional_embedding",
+        "params": [
+          {
+            "key": "type",
+            "value": "RoPE"
+          }
+        ]
+      },
+      {
+        "id": "attention_score",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "query times reconstructed keys"
+          }
+        ]
+      },
+      {
+        "id": "value_fused_output",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "B_v fused into W_o offline, value latent multiplied directly with fused output projection"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "norm_attn"
+      },
+      {
+        "src": "norm_attn",
+        "dst": "q_proj"
+      },
+      {
+        "src": "norm_attn",
+        "dst": "k_latent_proj"
+      },
+      {
+        "src": "norm_attn",
+        "dst": "v_latent_proj"
+      },
+      {
+        "src": "k_latent_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "v_latent_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "k_reconstruct"
+      },
+      {
+        "src": "k_reconstruct",
+        "dst": "rope"
+      },
+      {
+        "src": "rope",
+        "dst": "attention_score"
+      },
+      {
+        "src": "q_proj",
+        "dst": "attention_score"
+      },
+      {
+        "src": "attention_score",
+        "dst": "value_fused_output"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "value_fused_output"
+      },
+      {
+        "src": "value_fused_output",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "low-rank projection (SVD-based key/value decomposition) with optional low-bit quantization",
+      "granularity": "group-head (G-LRD, group size 4 heads)",
+      "budget": "50% low-rank compression rate (also 30%); 3-bit or 2-bit quantization of latent cache",
+      "phase": "offline decomposition of K/V projections; online key reconstruction during decoding; value B_v fused into W_o offline"
+    },
+    "reported_kv_memory_gb": 32.0,
+    "repeated_block": [
+      "norm_attn",
+      "q_proj",
+      "k_latent_proj",
+      "v_latent_proj",
+      "kv_cache",
+      "k_reconstruct",
+      "rope",
+      "attention_score",
+      "value_fused_output",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.21118",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

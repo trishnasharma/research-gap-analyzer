@@ -85,7 +85,7 @@ else:
         st.info(f"No run yet for **{topic.name}**. Start one with "
                 f"`python -m app.orchestrator --topic \"{topic.name}\"`, then press **Reload runs**.")
         st.stop()
-    data = load_run(RUNS_DIR / choice)
+    data = load_run(next(r for r in runs if r.name == choice))
     note = " (latest)" if topic_runs and choice == topic_runs[0].name else ""
     st.caption(f"Research Gap Analyzer · run `{data.label}`{note} · {data.info.get('topic') or ''}"
                f" · finished {landing.fmt_date(data.info.get('finished'))}")

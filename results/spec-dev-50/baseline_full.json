@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "baseline-v1",
+  "n_papers": 50,
+  "gaps": [
+    {
+      "claim": "Most speculative decoding evaluations report speedups on a narrow set of benchmarks (MT-Bench, CNN/DM, Spec-Bench, code) and single hardware setups, leaving generalization across languages, long-form reasoning, and multimodal tasks under-tested.",
+      "why": "Reported speedups are highly task-dependent (e.g., acceptance rates vary from easy subtasks to hard reasoning), so headline numbers may not transfer to deployment workloads."
+    },
+    {
+      "claim": "There is no unified theoretical model that jointly predicts acceptance rate, draft cost, and verifier batch cost to choose draft length or tree shape a priori for a given hardware and model pair.",
+      "why": "Papers such as DISCO, DySpec, OPT-Tree, and Sequoia each optimize structure heuristically or via runtime search, indicating the missing principled predictive framework."
+    },
+    {
+      "claim": "Work on serving under high concurrency (continuous batching, mixed request loads, SLO constraints) is sparse compared with single-sequence latency studies.",
+      "why": "Methods like SpecInfer, DSpark, and SuffixDecoding touch batching, but most benchmarks measure batch size one, while production throughput depends on verification waste across many requests."
+    },
+    {
+      "claim": "Acceptance-rate criteria for lossless verification are still strict; relaxed or semantic acceptance schemes (typical acceptance, judge-based verification, RSD) trade off exact distribution preservation with speed, but their quality impact is rarely characterized systematically.",
+      "why": "Without standard metrics for quality degradation under non-exact verification, it is hard to compare these methods or certify when they are safe to deploy."
+    },
+    {
+      "claim": "Training-free and self-speculative methods (LayerSkip, SWIFT, Token Recycling, Ouroboros, QuantSpec) are compared mainly against each other and against trained heads, with little analysis of when layer skipping or recycled tokens fail on distribution shift.",
+      "why": "Their acceptance depends on query statistics, yet no study quantifies robustness across domain shifts or long-context regimes beyond a few benchmarks."
+    },
+    {
+      "claim": "Drafter training-data design (on-policy vs off-policy data, distillation divergence choice, data scaling for draft heads) lacks a consistent empirical understanding across architectures.",
+      "why": "EAGLE-3 notes scaling data gives limited gains for feature prediction, and DistillSpec shows alignment choices matter, but no cross-method study isolates which training factors drive acceptance."
+    },
+    {
+      "claim": "Speculative decoding for multimodal and vision-language models is underexplored, with only a few methods (ViSpec, SPECVLM, LLaVA draft studies) and mostly on modest or task-specific setups.",
+      "why": "Image tokens dominate the prefill and KV cost, so existing text-only drafter designs do not transfer directly and the optimal drafter design for VLMs is unresolved."
+    },
+    {
+      "claim": "Extension of speculative decoding to diffusion language models and non-autoregressive generators is only beginning, with unclear interaction between parallel denoising and draft verification.",
+      "why": "Papers such as APD, SSD, DiffuSpec, and DDTree show gains but treat diffusion drafting ad hoc, with no unified framework for when diffusion drafts beat autoregressive drafts."
+    },
+    {
+      "claim": "Energy, memory, and cost efficiency are rarely reported alongside latency and throughput, even though speculative methods add drafter compute and KV cache overhead.",
+      "why": "Speedup per token can mask higher total FLOPs or memory use, which matters for edge and cost-constrained deployment such as the device-edge setting in DSSD."
+    },
+    {
+      "claim": "Edge and device-cloud collaborative speculative decoding lacks rigorous treatment of network latency, bandwidth variability, and privacy trade-offs.",
+      "why": "DSSD and offloading methods like SpecExec evaluate under specific link assumptions, leaving adaptation to variable connectivity and privacy-preserving partitioning largely unstudied."
+    },
+    {
+      "claim": "Reproducibility and fair comparison are hampered by inconsistent baselines, hardware, temperature settings, and inference frameworks across papers.",
+      "why": "Reported speedups range widely across papers for similar models (e.g., EAGLE variants) because differences in backend, sampling temperature, and tree budgets confound comparisons."
+    }
+  ],
+  "input_tokens": 22853,
+  "output_tokens": 1482,
+  "cost_usd": null,
+  "latency_ms": 9608
+}

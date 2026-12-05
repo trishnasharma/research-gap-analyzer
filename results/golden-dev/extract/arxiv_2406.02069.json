@@ -1,0 +1,320 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "PyramidKV",
+        "evidence": {
+          "quote": "Motivated by these insights, we developed PyramidKV, a novel and effective KV cache compression method.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SnapKV",
+        "evidence": {
+          "quote": "Following SnapKV (Li et al., 2024), the selection of the remaining tokens is then guided by the attention scores derived from these instruction tokens—tokens receiving higher attention scores are deemed more relevant to the generation process and are thus their KV states are prioritized for retention in the GPU cache.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "StreamingLLM",
+        "evidence": {
+          "quote": "We compare PyramidKV with three baselines, all of which keep the same KV cache size across different layers, with different strategies for KV cache selection.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O",
+        "evidence": {
+          "quote": "Heavy Hitter Oracle (H2O) (Zhang et al., 2024) is a KV cache compression policy that dynamically retains a balance of recent and Heavy Hitter (H2) tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We use LongBench (Bai et al., 2023) to assess the performance of PyramidKV on tasks involving long-context inputs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle In A Haystack",
+        "evidence": {
+          "quote": "We conduct the \"Fact Retrieval Across Context Lengths\" (Needle In A Haystack) experiment (Liu et al., 2023a; Fu et al., 2024), which is a dataset designed to test whether a model can find key information in long input sequences, to evaluate the in-context retrieval capabilities of LLMs when utilizing various KV cache compression methods.",
+          "section": "discussion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multi-document question answering",
+        "evidence": {
+          "quote": "We first investigate how information flow is aggregated via attention mechanisms across different layers in multi-document question answering (QA), a classic task involving long contexts.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context processing / KV cache compression for LLM inference",
+        "evidence": {
+          "quote": "In this study, we investigate whether attention-based information flow inside large language models (LLMs) is aggregated through noticeable patterns for long context processing.",
+          "section": "abstract"
+        },
+        "confidence": "low"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "F1, Rouge-L, Accuracy, Edit Similarity (per LongBench task)",
+        "evidence": {
+          "quote": "For all these tasks, we adhered to the standard metrics recommended by LongBench (Bai et al., 2023) (i.e., F1 for QA, Rouge-L for summarization, Acc. for synthetic and Edit Sim. for code generation.)",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "PyramidKV matches the performance of models with a full KV cache while retaining only 12% of the KV cache",
+        "evidence": {
+          "quote": "Our experimental evaluations, utilizing the LongBench benchmark, show that PyramidKV matches the performance of models with a full KV cache while retaining only 12% of the KV cache, thus significantly reducing memory usage.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to 20.5 absolute accuracy improvement on TREC dataset in the 0.7% KV cache setting",
+        "evidence": {
+          "quote": "achieving up to a 20.5 absolute accuracy improvement on TREC dataset.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Retaining 128 KV cache entries enables LLaMA-3-70B to achieve 100.0 Acc. on Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "notably, retaining just 128 KV cache entries enables the LLAMA-3-70B model to achieve 100.0 Acc. performance.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Experiments were limited to three base models, so robustness could be enhanced by testing a broader array of model families.",
+        "evidence": {
+          "quote": "Our experiments were limited to three base models: LLAMA-3-8B-Instruct, LLAMA-3-70B- Instruct and Mistral-7B-Instruct.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Research was conducted exclusively in English, with no investigation of transfer to other languages.",
+        "evidence": {
+          "quote": "Additionally, our research was conducted exclusively in English, with no investigations into how these findings might be transferred to other languages.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The authors have not observed decoding collapse in some tasks, which remains a topic for future work.",
+        "evidence": {
+          "quote": "This remains a new topic for future work to explore.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Dynamically modifying per-layer KV cache retention based on real-time analysis of attention matrices.",
+        "evidence": {
+          "quote": "For instance, the retention of KV cache for each layer could be dynamically modified based on real-time analysis of the attention matrices, ensuring that the compression strategy is consistently aligned with the changing attention dynamics within LLMs.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Adjusting KV cache retention per head as well as per layer.",
+        "evidence": {
+          "quote": "Our investigation on PyramidKV highlights considerable opportunities for optimizing KV cache compression by adjusting the number of KV caches retained according to the distinct attention patterns of each layer (or even for each head).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Applications of KV cache to in-context learning, enabling more shots within memory limits.",
+        "evidence": {
+          "quote": "This approach could potentially enable the use of more shots within constrained memory limits.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token",
+        "layer"
+      ],
+      "training_free": null,
+      "compression_ratio": "12% of KV cache for full-cache-matching performance; 0.7% in memory-efficient setting",
+      "base_models": [
+        {
+          "value": "LLaMa-3-8B-Instruct",
+          "evidence": {
+            "quote": "We conducted comprehensive experiments on LongBench (Bai et al., 2023) using 17 datasets across various tasks and domains with three backbone models (LLaMa-3-8B-Instruct, LLaMa-3-70B-Instruct and Mistral-7B (Jiang et al., 2023)).",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMa-3-70B-Instruct",
+          "evidence": {
+            "quote": "Backbone LLMs We compare PyramidKV against baselines using state-of-the-art open-sourced LLMs, namely LLaMa-3-8B-Instruct, Mistral-7B-Instruct (Jiang et al., 2023) and LLaMa-3-70B-Instruct.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct",
+          "evidence": {
+            "quote": "Backbone LLMs We compare PyramidKV against baselines using state-of-the-art open-sourced LLMs, namely LLaMa-3-8B-Instruct, Mistral-7B-Instruct (Jiang et al., 2023) and LLaMa-3-70B-Instruct.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 131072,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2406.02069",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_cache_selection",
+            "value": "per-head top-k by attention from last alpha=8 instruction tokens"
+          },
+          {
+            "key": "budget_allocation",
+            "value": "pyramidal across layers, beta=20"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "layout",
+            "value": "per-layer, per-head retained K and V"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMa-3-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-3-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embed",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMa-3-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction/selection (attention-score based)",
+      "granularity": "per attention head, with per-layer pyramidal budget",
+      "budget": "64 or 2048 tokens average per layer",
+      "phase": "prefill"
+    },
+    "reported_kv_memory_gb": 1.712,
+    "repeated_block": [
+      "attn",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.02069",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

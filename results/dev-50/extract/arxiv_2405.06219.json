@@ -1,0 +1,298 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache be quantized to extremely low bitwidth (2-bit keys, 1.5-bit values) with minimal accuracy loss for long-context LLM inference?",
+      "evidence": {
+        "quote": "This paper introduces SKVQ (Sliding-window KV cache Quantization), a strategy designed to address the challenge of extremely low bitwidth KV cache quantization.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SKVQ (Sliding-window KV cache Quantization)",
+        "evidence": {
+          "quote": "This paper introduces SKVQ (Sliding-window KV cache Quantization), a strategy designed to address the challenge of extremely low bitwidth KV cache quantization.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Clipped dynamic quantization with channel reorder",
+        "evidence": {
+          "quote": "To alleviate this problem, we propose the clipped dynamic quantization with channel reorder.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sliding window quantization strategy with attention sink filter rules",
+        "evidence": {
+          "quote": "We propose a sliding window quantization strategy. This mechanism preserves a small portion of the most recently generated KV cache from being quantized.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We use LongBench (Bai et al., 2023) to evaluate on various datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "We also tested SKVQ on Needle-in-a-Haystack (Kamradt, 2023), which is a popular test-bed for whether models can actually utilize long context length.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "wikitext2",
+        "evidence": {
+          "quote": "Finally, to provide a clearer picture of the effects of the SKVQ components and to compare with previous methods, we also measure the perplexity on wikitext2 (Merity et al., 2016) in Section 4.3.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context understanding and generation (LongBench tasks such as QA, summarization, few-shot, code completion)",
+        "evidence": {
+          "quote": "We evaluate SKVQ mainly on long sequence tasks, as this is the scenario for which KV cache quantization is most suitable.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-haystack retrieval",
+        "evidence": {
+          "quote": "It requires the model to recite the information in a given sentence, which is placed anywhere in a long document.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "F1 score, ROUGE score, classification score, similarity score (LongBench)",
+        "evidence": {
+          "quote": "MultiFieldQA-zh (F1 score) is a Single-Document QA task; 2WikiMultihopQA is a Multi-Document QA task; GovReport (ROUGE score) is a Summarization task",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Perplexity on wikitext2",
+        "evidence": {
+          "quote": "Perplexity is Llama-2-13b test on Wikitext-2 with sequence length 4096.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "SKVQ enables 2-bit key and 1.5-bit value KV cache with almost no accuracy drop; for all models tested, the accuracy drop of SKVQ is less than 5%",
+        "evidence": {
+          "quote": "For all models tested, the accuracy drop of SKVQ is less than 5%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-haystack: KIVI 244.5 vs SKVQ 272.2 (FP16 268.5)",
+        "evidence": {
+          "quote": "As shown in Figure 5, in key cache 2bits, value cache 2bits, group size 128 setting, KIVI got 244.5, while our SKVQ achieved 272.2 even with 2 bits key cache and 1.5 bits value cache in group size 128.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ablation: window-128 adds 10.18 points over RTN on LongBench",
+        "evidence": {
+          "quote": "+ Window-128 45.73 (10.18↑)",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Finer-grained groups increase computation overhead for quantization/dequantization and storage overhead for quantization parameters.",
+        "evidence": {
+          "quote": "While finer-grained group brings better accuracy, it increases the computation overhead for quantization/dequantization and storage overhead for quantization parameters, which is noted as average bits.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Heavy-hitter filter was not implemented because attention scores are hard to obtain with FlashAttention.",
+        "evidence": {
+          "quote": "When using FlashAttention (Dao, 2023), directly obtaining attention scores is challenging, making implementation in existing inference frameworks problematic.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Further optimize the filter rules and the kernel implementation.",
+        "evidence": {
+          "quote": "In the future, we will further optimize the filter rules and the kernel implementation.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Superior methods for identifying important KV caches may emerge and be integrated via the filter interface.",
+        "evidence": {
+          "quote": "We anticipate that superior methods for identifying important KV caches may emerge.",
+          "section": "method"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization",
+        "sliding_window_sink"
+      ],
+      "granularity": [
+        "channel",
+        "block",
+        "token"
+      ],
+      "training_free": null,
+      "compression_ratio": "Key 2-bit, Value 1.5-bit",
+      "base_models": [
+        {
+          "value": "Llama2-7b-chat",
+          "evidence": {
+            "quote": "Llama2-7b-chat, Llama2-13b-chat, Llama2-7b-80k (Fu et al., 2024), Vicuna-v1.5-7b-16k (Chiang et al., 2023), LongChat-v1.5-32k (Li et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "We also evaluate models of Mistral family which are recently very popular: Mistral-7bv0.1(Jiang et al., 2023), Mistral-7b-instruct-v0.2.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2405.06219",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_cache",
+            "value": "quantized (clipped dynamic per-token, channel reorder, group quantization) with sliding window full-precision tail and attention sinks"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama2-7b-chat"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/llama-2-7b-chat"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama2-7b-chat",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "per-token with channel reorder groups (group size 128)",
+      "budget": "2-bit key, 1.5-2 bit value",
+      "phase": "both prefill and decode (sliding window of 128 full-precision recent tokens, first 5 sink tokens kept full precision)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "embedding",
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2405.06219",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.125,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

@@ -5,7 +5,7 @@ from app import orchestrator
 from app.schemas import CoverageCell
 from tests.test_orchestrator import _ctx
 from ui.run_data import evidence_for, list_runs, load_demo, load_run, matrix_title, total_cost
-from ui.views.overview import order_columns, top_rows, with_total
+from ui.views.overview import order_columns, top_cols, top_rows, with_total
 
 
 def test_dummy_data_loads_and_says_so():
@@ -58,3 +58,5 @@ def test_top_rows_keeps_the_most_used_methods():
                                 ("C", "y", ["p1", "p2"])]]
     assert top_rows(cells, limit=2) == ["B", "C"]
     assert top_rows(cells) == ["B", "C", "A"]
+    assert top_cols(cells, limit=1) == ["y"] and top_cols(cells) == ["y", "x"]     # y: 3 papers, x: 2
+

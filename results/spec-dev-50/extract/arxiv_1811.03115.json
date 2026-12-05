@@ -1,0 +1,316 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can blockwise parallel decoding reduce the number of decoding iterations of autoregressive sequence models while preserving output quality relative to greedy decoding?",
+      "evidence": {
+        "quote": "To overcome this limitation, we propose a novel blockwise parallel decoding scheme in which we make predictions for multiple time steps in parallel then back off to the longest preﬁx validated by a scoring model.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Blockwise parallel decoding",
+        "evidence": {
+          "quote": "We propose the following blockwise parallel decoding algorithm (illustrated in Figure 1), which is guaranteed to produce the same prediction ˆy that would be found under greedy decoding but uses as few as m/k steps.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combined scoring and proposal model",
+        "evidence": {
+          "quote": "As it turns out, we can further reduce the number of model invocations from 2m/k to m/k + 1 if we assume a combined scoring and proposal model, in which case the nth veriﬁcation substep can be merged with the (n + 1)st prediction substep.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Top-k approximate selection",
+        "evidence": {
+          "quote": "Rather than requiring that a prediction exactly matches the scoring model’s prediction, we can instead ask that it lie within the top k items.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Distance-based selection",
+        "evidence": {
+          "quote": "In problems where the output space admits a natural distance metric d, we can replace the exact match against the highest-scoring element with an approximate match",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Knowledge distillation (sequence-level)",
+        "evidence": {
+          "quote": "We posit that sequence-level distillation could be especially useful for blockwise parallel decoding, as it tends to result in a training set with greater predictability due to consistent mode breaking from the teacher model.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WMT 2014 English-German translation dataset",
+        "evidence": {
+          "quote": "For our machine translation experiments, we use the WMT 2014 English-German translation dataset.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CelebA",
+        "evidence": {
+          "quote": "For our super-resolution experiments, we use the training and development data from the CelebA dataset (Liu et al., 2015).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Machine translation (English-German)",
+        "evidence": {
+          "quote": "We verify our approach empirically through a series of experiments using state-of-the-art self-attention models for machine translation and image super-resolution",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Image super-resolution (8x8 to 32x32 on CelebA)",
+        "evidence": {
+          "quote": "Our task is to generate a 32 × 32 pixel output image from an 8 × 8 pixel input.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "BLEU score",
+        "evidence": {
+          "quote": "We measure the BLEU score and the mean accepted block size ˆk on the development set under a variety of settings.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean accepted block size",
+        "evidence": {
+          "quote": "We measure the mean accepted block size on the development set for each model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Wall-clock speedup",
+        "evidence": {
+          "quote": "Another metric of interest is actual wall-clock speedup relative to greedy decoding, which takes into account the additional overhead required for blockwise parallel prediction.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Human preference rate (Mechanical Turk)",
+        "evidence": {
+          "quote": "we also ran a human evaluation in which workers on Mechanical Turk were shown pairs of decoder outputs",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Iteration reductions of up to 2x with no loss in quality, or up to 7x with slight performance decrease",
+        "evidence": {
+          "quote": "achieving iteration reductions of up to 2x over a baseline greedy decoder with no loss in quality, or up to 7x in exchange for a slight decrease in performance.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Wall-clock speedup of up to 4x over standard greedy decoding",
+        "evidence": {
+          "quote": "In terms of wall-clock time, our fastest models exhibit real-time speedups of up to 4x over standard greedy decoding.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Translation wall-clock speedup peaks at 3.3x (k=8, mean accepted block size 4.7); super-resolution reaches 4.0x (k=6)",
+        "evidence": {
+          "quote": "For translation, the wall-clock speedup peaks at 3.3x, corresponding to the setting with k = 8 and mean accepted block size 4.7.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean accepted block size of 6.79 for super-resolution at k=10, approximately 7x reduction in decoding iterations",
+        "evidence": {
+          "quote": "For the largest block size of 10, the mean accepted block size reaches an impressive 6.79, indicating a nearly 7x reduction in decoding iterations.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On newstest2014, the k=10 model is within 0.29 BLEU of the original Transformer; k=8 reaches 27.88 BLEU with 3.31x wall-clock speedup",
+        "evidence": {
+          "quote": "We achieve a BLEU score within 0.29 of the original Transformer with a real-time speedup over our baseline exceeding 3x.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Using a minimum block size of k = 2 or k = 3 leads to much larger BLEU drops with only minor block size gains, suggesting a hard lower bound is less effective",
+        "evidence": {
+          "quote": "experiments using a minimum block size of k = 2 or k = 3 as described in Section 5.3 exhibit much larger drops in BLEU score with only minor improvements in mean accepted block size",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fine-tuning the base model yields larger block sizes but degrades BLEU for larger k, and the performance drop is more severe without distillation",
+        "evidence": {
+          "quote": "Next, comparing the results in the ﬁrst two columns to their counterparts with parameter ﬁne tuning in the last two columns, we see large increases in mean block size, albeit at the expense of some performance for larger k.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Exact-match decoding with frozen base parameters barely allows speedup for super-resolution",
+        "evidence": {
+          "quote": "We ﬁnd that exact-match decoding for the models trained with frozen base parameters is perhaps overly stringent, barely allowing for any speedup for even the largest block size.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Larger block sizes continue to improve iteration count but decline in wall-clock improvement due to higher computational cost",
+        "evidence": {
+          "quote": "In both cases, larger block sizes k continue to improve in terms of iteration count, but start to decline in terms of wall-clock improvement due to their higher computational cost.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Investigate combinations of blockwise parallel decoding with approaches based on sequences of discrete latent variables",
+        "evidence": {
+          "quote": "In future work we plan to investigate combinations of this technique with potentially orthogonal approaches such as those based on sequences of discrete latent variables (Kaiser et al., 2018).",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:1811.03115",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 96.0,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "decoder_stack",
+        "type": "attention",
+        "params": [
+          {
+            "key": "architecture",
+            "value": "Transformer decoder"
+          }
+        ]
+      },
+      {
+        "id": "hidden_layer",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "description",
+            "value": "added feedforward layer with hidden size k x d_hidden and output size k x d_model, residual connections"
+          }
+        ]
+      },
+      {
+        "id": "output_projection",
+        "type": "head",
+        "params": [
+          {
+            "key": "description",
+            "value": "original vocabulary projection applied to each of k outputs"
+          }
+        ]
+      },
+      {
+        "id": "proposal_heads",
+        "type": "head",
+        "params": [
+          {
+            "key": "description",
+            "value": "k output positions p1..pk, p1 is base model prediction, p2..pk are proposals"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Transformer (transformer_base)"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "decoder_stack"
+      },
+      {
+        "src": "decoder_stack",
+        "dst": "hidden_layer"
+      },
+      {
+        "src": "hidden_layer",
+        "dst": "output_projection"
+      },
+      {
+        "src": "output_projection",
+        "dst": "proposal_heads"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:1811.03115",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

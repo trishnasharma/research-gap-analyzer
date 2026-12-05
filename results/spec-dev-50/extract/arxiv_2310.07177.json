@@ -1,0 +1,290 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative decoding's token acceptance rate be improved by continuously updating the draft model on observed user query data via knowledge distillation?",
+      "evidence": {
+        "quote": "The main idea is to continuously update the (multiple) draft model(s) on observed user query data.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Online speculative decoding (OSD)",
+        "evidence": {
+          "quote": "We introduce online speculative decoding to address this challenge.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Knowledge distillation for speculative decoding with forward KL, reverse KL, and JSD distance measures",
+        "evidence": {
+          "quote": "We then use the popular forward KL and reverse KL (RKL), as well as their mixture (i.e., the JSD divergence) to instantiate D",
+          "section": "Method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Draft model customization and routing by query domain (language and topic)",
+        "evidence": {
+          "quote": "Draft Model Customization and Routing Queries can be categorized according to various characteristics.",
+          "section": "Method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OSD applied to Medusa",
+        "evidence": {
+          "quote": "Next, we demonstrate the application of OSD to Medusa.",
+          "section": "OSD and Medusa"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Spider (Text-to-SQL)",
+        "evidence": {
+          "quote": "Text-to-SQL (Spider) (Yu et al., 2018), graduate school math (Gsm8k) (Cobbe et al., 2021), Python code generation (Code-search-Python) (Husain et al., 2019), and financial question answering (Alpaca-finance) (Bharti, 2023).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Gsm8k",
+        "evidence": {
+          "quote": "graduate school math (Gsm8k) (Cobbe et al., 2021)",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code-search-Python",
+        "evidence": {
+          "quote": "Python code generation (Code-search-Python) (Husain et al., 2019)",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca-finance",
+        "evidence": {
+          "quote": "financial question answering (Alpaca-finance) (Bharti, 2023)",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LMSYS-Chat-1M (Chatbot Arena conversations)",
+        "evidence": {
+          "quote": "We evaluate OSD on real LMSYS-chat conversations (Appendix A.7) that span 4 months.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Speculative decoding acceleration of LLM inference (token acceptance rate and latency)",
+        "evidence": {
+          "quote": "Speculative decoding is a pivotal technique to accelerate the inference of large language models (LLMs) by employing a smaller draft model to predict the target model’s outputs.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Token acceptance rate (α)",
+        "evidence": {
+          "quote": "For evaluation metrics, we calculate token acceptance rates averaged over the most recent 50 requests.",
+          "section": "Online Evaluation"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency speedup",
+        "evidence": {
+          "quote": "The results indicate that our OSD can yield a speedup ranging from 1.42× to 2.17× across the four evaluated datasets.",
+          "section": "Latency Measurement"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Token acceptance rate increases by 0.1 to 0.65, bringing 1.42× to 2.17× latency reduction.",
+        "evidence": {
+          "quote": "The results show a substantial increase in the token acceptance rate by 0.1 to 0.65, bringing 1.42× to 2.17× latency reduction.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Teacher sampling outperforms other sampling methods in offline evaluation for Vicuna-7B and FLAN-T5-XL.",
+        "evidence": {
+          "quote": "For both the Vicuna-7B and FLAN-T5-XL models, the teacher sampling method outperforms others by achieving the highest acceptance rate.",
+          "section": "Offline Evaluation"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combining standard speculative decoding with OSD on Medusa yields 2.01× speedup on Spider versus 1.34× for Medusa alone.",
+        "evidence": {
+          "quote": "By fine-tuning the additional heads in Medusa on the Spider dataset, this combination achieves a 2.01× speedup, compared to the 1.34× improvement observed with Medusa alone.",
+          "section": "OSD and Medusa"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "In the current study, the replay buffer is never evicted, so the design choice of eviction/retention strategy is left open.",
+        "evidence": {
+          "quote": "In the current study, we refrain from evicting any pairs and release Q after each model update.",
+          "section": "Method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "In the beginning, OSD yields a lower token acceptance rate in comparison to the offline distilled model.",
+        "evidence": {
+          "quote": "As depicted in Figure 2, both for Vicuna-7B and FLAN-T5, in the beginning, OSD yields a lower token acceptance rate in comparison to the offline distilled model.",
+          "section": "Online Evaluation"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Measured speedup falls short of theoretical expectations due to slow sampling and kernel launch overheads in the draft model.",
+        "evidence": {
+          "quote": "However, in practical implementations, the overall execution time for the draft model is disproportionately affected by kernel launch overheads and Python-related delays, resulting in slower-than-anticipated performance.",
+          "section": "Theoretical and Measured Latency"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Determining the optimal eviction/retention strategy for the replay buffer is a subject for future exploration.",
+        "evidence": {
+          "quote": "Determining the optimal eviction/retention strategy is a subject for future exploration.",
+          "section": "Method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Identifying the optimal routing queries and number or size of customized draft models is left as future work.",
+        "evidence": {
+          "quote": "We leave it as feature work to identify the optimal routing queries and number or size of these customized draft models.",
+          "section": "Method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The optimal distance measurement or sampling method varies depending on the task and model, and finding the best combination is left to future work.",
+        "evidence": {
+          "quote": "The optimal distance measurement or sampling method varies depending on the task and model, and we leave it to future work to find the best combination.",
+          "section": "Offline Evaluation"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2310.07177",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model_vicuna_7b",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "target LLM (teacher), Vicuna-7B"
+          }
+        ]
+      },
+      {
+        "id": "draft_model_llama_160m",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "role",
+            "value": "draft LLM (student), LLaMA-160M, updated online via knowledge distillation"
+          }
+        ]
+      },
+      {
+        "id": "online_update_buffer",
+        "type": "norm",
+        "params": [
+          {
+            "key": "role",
+            "value": "replay buffer Q storing error-index target logits for periodic distillation updates"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model_llama_160m",
+        "dst": "target_model_vicuna_7b"
+      },
+      {
+        "src": "target_model_vicuna_7b",
+        "dst": "online_update_buffer"
+      },
+      {
+        "src": "online_update_buffer",
+        "dst": "draft_model_llama_160m"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2310.07177",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,325 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can the KV cache be compressed during both the prefill and generation phases of LLM inference, rather than only after it has been computed?",
+      "evidence": {
+        "quote": "In this paper, we focus on how to further compress the KV cache in the prefill phase besides the generation phase.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "PyramidInfer",
+        "evidence": {
+          "quote": "We give out our findings and then propose our method PyramidInfer inspired by these findings.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "wikitext-v2",
+        "evidence": {
+          "quote": "1) Language modeling: we measure the perplexity on wikitext-v2 (Merity et al., 2016).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MMLU",
+        "evidence": {
+          "quote": "we evaluate on MMLU (Hendrycks et al., 2021) and BBH (Srivastava et al., 2022) for language understanding, GSM8K (Cobbe et al., 2021) for mathematical reasoning, HumanEval (Chen et al., 2021) for coding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BBH",
+        "evidence": {
+          "quote": "we evaluate on MMLU (Hendrycks et al., 2021) and BBH (Srivastava et al., 2022) for language understanding, GSM8K (Cobbe et al., 2021) for mathematical reasoning, HumanEval (Chen et al., 2021) for coding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "GSM8K (Cobbe et al., 2021) for mathematical reasoning, HumanEval (Chen et al., 2021) for coding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "HumanEval (Chen et al., 2021) for coding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "3) Conversation: We evaluate on MT-Bench (Zheng et al., 2023) to see how PyramidInfer can handle multi-turn conversation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LEval",
+        "evidence": {
+          "quote": "evaluate on long text summarization of the LEval (An et al., 2023) to see if PyramidInfer can maintain the quality while accepting longer input.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Language modeling (perplexity)",
+        "evidence": {
+          "quote": "1) Language modeling: we measure the perplexity on wikitext-v2 (Merity et al., 2016).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Language understanding, mathematical reasoning, coding",
+        "evidence": {
+          "quote": "we evaluate on MMLU (Hendrycks et al., 2021) and BBH (Srivastava et al., 2022) for language understanding, GSM8K (Cobbe et al., 2021) for mathematical reasoning, HumanEval (Chen et al., 2021) for coding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-turn conversation",
+        "evidence": {
+          "quote": "3) Conversation: We evaluate on MT-Bench (Zheng et al., 2023) to see how PyramidInfer can handle multi-turn conversation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long text summarization",
+        "evidence": {
+          "quote": "evaluate on long text summarization of the LEval (An et al., 2023) to see if PyramidInfer can maintain the quality while accepting longer input.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "1) Language modeling: we measure the perplexity on wikitext-v2 (Merity et al., 2016).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Throughput (token/s)",
+        "evidence": {
+          "quote": "Thr.: throughput (token/s)",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "KV cache GPU memory usage",
+        "evidence": {
+          "quote": "KV mem.: GPU memory usage (GB) of the KV cache.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "PyramidInfer achieves 2.24x throughput over full cache Accelerate on LLaMA 2-13B with 54.6% less KV cache GPU memory",
+        "evidence": {
+          "quote": "For LLaMA 2-13B, PyramidInfer showcases 2.24x throughput than full cache using Accelerate with 54.6% less GPU memory in the KV cache.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PyramidInfer enables 2.8x throughput over Accelerate and 2.1x over H2O in maximum-batch-size test",
+        "evidence": {
+          "quote": "PyramidInfer enables more than 2x batch size than others and has higher throughput than full cache methods Accelerate and Deepspeed by 2.8x and 1.7x, KV cache compression method H2O by 2.1x.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "PyramidInfer has to bring in additional computation so that it has limited speedup with a small batch size",
+        "evidence": {
+          "quote": "Despite the effective strategy to reduce the keys and values to be computed by selecting the PvCs, PyramidInfer has to bring in additional computation so that it has limited speedup with a small batch size, as discussed in Appendix A.1.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PyramidInfer is not a method to compress the KV cache losslessly in the prefill stage",
+        "evidence": {
+          "quote": "PyramidInfer is not a method to compress the KV cache losslessly in the prefill stage and more effective methods can be explored in future works.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "More effective methods for compressing the KV cache in the prefill stage can be explored",
+        "evidence": {
+          "quote": "PyramidInfer is not a method to compress the KV cache losslessly in the prefill stage and more effective methods can be explored in future works.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token",
+        "layer"
+      ],
+      "training_free": null,
+      "compression_ratio": "60% under ablation setting; 54.6% KV cache memory reduction on LLaMA 2-13B",
+      "base_models": [
+        {
+          "value": "LLaMA 2-13B",
+          "evidence": {
+            "quote": "To explore these deficiencies, we find that the number of crucial keys and values that influence future generations decreases layer by layer",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA 2-7B",
+          "evidence": {
+            "quote": "Figure 9: Comparison between PyramidInfer and full cache baseline with different batch sizes on the LLaMA 2-7B model with input length of 512+256.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2405.12532",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_cache",
+            "value": "pivotal context (PvC) selected per layer by top-p ensemble attention weights from recent window"
+          },
+          {
+            "key": "recent_window",
+            "value": "recent sequence Sr with recent ratio 40%"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA 2-13B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:NousResearch/Llama-2-13b-hf"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "n_layers"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA 2-13B",
+      "n_layers": 40,
+      "n_heads": 40,
+      "n_kv_heads": 40,
+      "head_dim": 128,
+      "hidden_size": 5120,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "token eviction / pruning",
+      "granularity": "per-token, layer-wise",
+      "budget": "60% compression ratio (KV cache reduced to 45.4% of full in efficiency test)",
+      "phase": "both prefill and generation"
+    },
+    "reported_kv_memory_gb": 11.0,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": 40,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2405.12532",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 3.355,
+      "fraction_kept": 0.6,
+      "expected_gb": 2.013,
+      "reported_gb": 11.0,
+      "rel_error": 0.817,
+      "status": "mismatch"
+    }
+  },
+  "notes": []
+}

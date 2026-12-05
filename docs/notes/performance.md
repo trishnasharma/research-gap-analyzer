@@ -1,0 +1,136 @@
+# Performance of the Research Gap Analyzer (2026-12-05)
+
+How long each stage takes, what it costs, and how good the output is, measured on the real runs from
+2026-12-05. Every number below is read from a run folder in `results/` (exported from `data/runs/`):
+`summary.json` (stage times), `usage.jsonl` (one line per LLM call: tokens, latency, cost) and
+`evals.json` (quality metrics). Re-score a run with `python -m evals.run_folder_eval results/<run>`.
+
+| Run | Topic | Papers | What it is |
+|---|---|---|---|
+| `spec-dev-50` | Speculative decoding | 50 | One clean end-to-end run: the reference for timing |
+| `dev-50` | KV cache compression | 50 | First full run plus three partial reruns while fixing gap cards (all calls counted) |
+| `golden-dev` | KV cache compression | 8 | The 8 hand-labeled papers, used for extraction F1 |
+
+Setup for all runs: `--tier dev`: Haiku 5.5 for every stage except the judge (Sonnet 5.5); 4 papers in
+parallel (`--concurrency 4`); PDFs parsed with PyMuPDF; network gap search off.
+
+## Headline numbers
+
+| | KV cache (`dev-50`) | Speculative decoding (`spec-dev-50`) |
+|---|---|---|
+| Papers in / records out | 50 / 50 | 50 / 50 |
+| Wall time, end to end | not measured in one piece (4 invocations) | **6.9 min** |
+| LLM calls | 286 | 233 |
+| Tokens in / out | 3.34M / 0.28M | 2.93M / 0.22M |
+| Total cost | **$0.58** | **$0.45** |
+| Cost per paper | $0.0115 | $0.0091 |
+| Quotes found in the paper | 99.8% | 99.5% |
+| Gap cards (judge: supported / partly / unsupported) | 15 (6 / 9 / 0) | 15 (9 / 6 / 0) |
+| Single-prompt baseline | 9 gaps, no quotes, not judged | 11 gaps, no quotes, not judged |
+
+`dev-50` costs more because its gap-card and judge stages ran three times while we fixed them
+(`docs/notes/gap-cards.md`). `spec-dev-50` shows the cost of one clean pass.
+
+## Where the time goes (one clean run: `spec-dev-50`)
+
+| Stage | Wall time | Share | LLM calls | Median call | Slowest 5% | What runs |
+|---|---|---|---|---|---|---|
+| parse | 0.1 s | 0% | 0 | | | read the parsed papers |
+| schema | 19.4 s | 5% | 1 | 19.4 s | | schema agent proposes the comparison axes from 50 abstracts |
+| extract | 157.2 s | 38% | 100 | 8.4 s (text), 3.0 s (architecture) | 10.5 s / 5.6 s | two passes per paper: facts with quotes, architecture |
+| verify | 30.9 s | 7% | 50 | 2.0 s | 3.0 s | second model rechecks datasets; quote check in code |
+| facets | 96.5 s | 23% | 50 | 3.2 s | 6.3 s | per-paper values for each axis, with quotes |
+| normalize | 0.2 s | 0% | 0 | | | synonyms and spelling variants (code) |
+| compare | 0.5 s | 0% | 0 | | | coverage matrices (code): 16,665 cells |
+| gap_check | skipped | | | | | network search for gap evidence (off by default) |
+| synthesize | 63.5 s | 15% | 16 | 3.2 s | 4.4 s | candidate ranking (code), limitation grouping and gap cards (LLM) |
+| judge | 35.7 s | 9% | 15 | 2.1 s | 3.3 s | Sonnet rates each card against its quotes |
+| baseline | 9.6 s | 2% | 1 | 9.6 s | | one-prompt comparison |
+| **Total** | **413.5 s (6.9 min)** | | **233** | | | |
+
+Observations:
+- **Per-paper LLM stages are 68% of the time** (extract, verify, facets). They run 4 papers at a time:
+  in extract, 592 s of call time fit into 157 s of wall time (3.8 of 4 workers busy), in verify 3.4.
+  Facets only reach 1.9, and synthesize and judge run their calls one after another (call time ≈ wall
+  time). Running those calls in parallel too would save about 1.5 minutes per run.
+- **Everything that is pure code is under a second** (parse, normalize, compare), even with 16,665
+  matrix cells. The pipeline's cost is entirely the LLM calls.
+- **Throughput:** about 8 seconds of wall time per paper end to end, so 50 papers in 7 minutes.
+
+## Where the money goes
+
+| Stage | KV cache (`dev-50`) | Share | Speculative decoding (`spec-dev-50`) | Share |
+|---|---|---|---|---|
+| extract (text) | $0.196 | 34% | $0.167 | 37% |
+| extract (architecture) | $0.080 | 14% | $0.073 | 16% |
+| facets | $0.089 | 15% | $0.082 | 18% |
+| verify | $0.067 | 12% | $0.065 | 14% |
+| judge (Sonnet) | $0.110 (31 calls, 2 runs) | 19% | $0.051 (15 calls) | 11% |
+| synthesize | $0.029 (54 calls, 3 runs) | 5% | $0.009 (16 calls) | 2% |
+| schema + baseline | $0.007 | 1% | $0.008 | 2% |
+| **Total** | **$0.577** | | **$0.453** | |
+
+- **Input tokens dominate:** 2.93M in vs 0.22M out for `spec-dev-50`. Each paper's text (about 21k
+  tokens for speculative decoding, 26k for KV cache) is sent to three passes (text, architecture,
+  facets) plus a shorter verify call: about 59k input tokens per paper in total.
+- **The stronger model is used only where it matters.** Sonnet judges 15 cards for $0.05; running the
+  per-paper passes on Sonnet instead of Haiku would cost several times more for the bulk of the tokens.
+
+## Optimizations and their measured effect
+
+| Optimization | Effect measured |
+|---|---|
+| Model tiers: Haiku for bulk extraction, Sonnet only for the judge | Whole 50-paper run $0.45–0.58. The judge is 11–19% of the cost for 6–11% of the calls. |
+| Per-paper caching with `--redo` cascades | Reruns pay only for the stages that changed: the gap-card fix reran normalize onward for $0.06, and the final card + judge rerun cost $0.065, against $0.45 for the first full run. |
+| Structured outputs (JSON schema) on every call | 50/50 papers extracted with no failed or malformed answers in both runs (`extract: done 50, failed 0`). |
+| Quotes checked in code against the paper text | 99.5–99.8% of extracted items keep a quote found in the paper; the rest (5 items in `spec-dev-50`) are dropped, not shown. |
+| Second-model verifier on datasets | Dropped 1–2 unsupported datasets per run, but F1 was the same with and without it (0.47 → 0.47 on the labeled papers), so it is a safety check rather than a score booster. |
+| Paraphrase-aware scoring | Same extractions scored 0.26 with exact wording and **0.47** when paraphrases count (`dev-50`). The judge model pairs predicted and gold items; answers are cached, so re-scoring is free. |
+| Hugging Face config lookup for base models | Complete layer and head numbers for 47/50 KV papers (most papers don't state them). Where a paper does state numbers, they match the HF config in 4/4 (KV) and 4/5 (speculative decoding) checks. |
+| Gap-card fixes (ranking, prompt, grouping limitations by meaning) | 1 card → 15 on the same data, with 0 judged unsupported (`docs/notes/gap-cards.md`). |
+| Topic-generic pipeline | A second topic ran end to end without code changes beyond the topic entry, for $0.45. |
+
+## Quality metrics
+
+**Extraction vs the hand-labeled answer key** (8 KV papers, `dev-50`; speculative decoding has no
+labeled papers yet):
+
+| Field | F1, exact wording | F1, paraphrases count |
+|---|---|---|
+| research question | 0.00 | 0.86 |
+| limitations | 0.07 | 0.77 |
+| future work | 0.00 | 0.61 |
+| results | 0.09 | 0.59 |
+| tasks | 0.07 | 0.48 |
+| datasets | 0.46 | 0.46 |
+| methods | 0.33 | 0.33 |
+| metrics | 0.27 | 0.27 |
+| **all fields** | **0.26** | **0.47** |
+
+Datasets, methods and metrics are short names, so paraphrase matching does not apply to them; their
+F1 is limited by naming differences against the answer key and by papers that mention many baselines.
+
+**Other quality numbers:**
+
+| Metric | KV cache | Speculative decoding |
+|---|---|---|
+| Base model identified (vs answer key) | 4 / 8 | no answer key |
+| Base-model config complete (paper + Hugging Face) | 47 / 50 | 31 / 50 |
+| Axis (facet) coverage: share of papers with a value | 92–100% on 5 axes | 90–98% on 5 axes |
+| Facet values dropped by checks (quote not found) | 2 | 16 |
+| Extracted items dropped (quote not found) | 2 | 5 |
+| Gap cards judged supported / partly / unsupported | 6 / 9 / 0 | 9 / 6 / 0 |
+
+Fewer speculative decoding papers get a complete base model because many describe a draft and a target
+model pair; the architecture pass expects one base model.
+
+## Known limits and next optimizations
+
+- **Wall time for `dev-50` as one piece is not recorded:** each invocation overwrites the stage times
+  in `summary.json`. `usage.jsonl` keeps every call, so costs and call latencies are complete.
+- **Run synthesize and judge calls in parallel:** about 1.5 min saved per run (they are sequential now).
+- **Send each paper's text once:** three passes each read the full paper. Prompt caching or merging the
+  facet pass into the text pass could cut most of the 59k input tokens per paper. Not measured yet.
+- **Speculative decoding has no answer key,** so its extraction F1 is unknown; labeling 5–8 papers would
+  give it one.
+- **PDF download and parsing** (A's ingest) are not timed by the pipeline; they ran once per corpus.

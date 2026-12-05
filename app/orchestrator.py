@@ -339,23 +339,37 @@ def stage_verify(ctx: RunContext, paper: ParsedPaper, extracted: ExtractedPaper,
                                 "dropped": v.dropped + dropped, "flags": flags})
 
 
+METHOD_SUFFIX = r"(decoding|method|algorithm|framework|approach)"
+
+
+def spelling_key(value: str, field: str = "") -> str:
+    """Comparable form of a name: letters and digits only, a bracketed part dropped ("Speculative decoding
+    (SD)", "Lookahead (Lade)"), and for methods a generic last word ("Lookahead Decoding" -> "lookahead")."""
+    import re
+    base = re.sub(r"\s*\([^)]*\)", "", value).strip() or value
+    k = re.sub(r"[^a-z0-9]+", "", base.lower())
+    if field == "methods":
+        short = re.sub(METHOD_SUFFIX + "$", "", k)
+        k = short if len(short) >= 3 else k
+    return k or value
+
+
 def unify_spellings(records: list[PaperRecord], fields=("methods", "datasets", "tasks", "metrics")) -> list[PaperRecord]:
     """Names the synonym table doesn't know stay as each paper wrote them, so "GSM8K" and "GSM8k" were two
-    matrix rows. Across the corpus, spellings with the same letters and digits become the most common one
-    (ties: the first in alphabetical order). Duplicates inside a record are merged."""
-    import re
+    matrix rows. Across the corpus, spellings with the same `spelling_key` become one name: the most common
+    spelling, preferring one that is not all capitals (ties: alphabetical). Duplicates inside a record are merged."""
     from collections import Counter
-    key = lambda v: re.sub(r"[^a-z0-9]+", "", v.lower())
+    shouting = lambda v: v.isupper() and " " in v
     out = [r.model_copy(deep=True) for r in records]
     for f in fields:
         counts = Counter(it.value for r in out for it in getattr(r, f))
         best: dict[str, str] = {}
-        for value, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])):
-            best.setdefault(key(value) or value, value)
+        for value, n in sorted(counts.items(), key=lambda x: (shouting(x[0]), -x[1], x[0])):
+            best.setdefault(spelling_key(value, f), value)
         for r in out:
             seen = {}
             for it in getattr(r, f):
-                it.value = best.get(key(it.value) or it.value, it.value)
+                it.value = best.get(spelling_key(it.value, f), it.value)
                 seen.setdefault(it.value, it)
             setattr(r, f, list(seen.values()))
     return out

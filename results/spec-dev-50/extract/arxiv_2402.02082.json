@@ -1,0 +1,321 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Whether a draft model that reuses the target model's KV cache (GLIDE) and a confidence-aware proposal expansion (CAPE) can further speed up speculative decoding of frozen LLMs",
+      "evidence": {
+        "quote": "In this study, we introduce GLIDE and CAPE, two low-hassle modifications to vanilla speculative decoding to further improve the decoding speed of a frozen LLM.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "GLIDE (Glimpse Draft Model)",
+        "evidence": {
+          "quote": "We metaphorically describe this cross-attention as \"catching a glimpse\" and name our model GLIDE, an acronym for Glimpse Draft Model.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CAPE (Confidence-aware Proposal Expansion)",
+        "evidence": {
+          "quote": "This observed correlation motivates us to design a Confidence-aware Proposal Expansion (CAPE) method that dynamically determines the number of additional candidate tokens to include in an expanded proposal sequence.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GLIDE+BeamSearch",
+        "evidence": {
+          "quote": "(3) GLIDE+BeamSearch, where we set the beam size equal to 4.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "SlimPajama-6B",
+        "evidence": {
+          "quote": "We first train our draft model on the pre-training dataset SlimPajama-6B (Soboleva et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "We then finetune the draft model on a supervised-finetuning (SFT) dataset (ShareGPT (GPT3.5 & 4, 2023) in our case) to further improve the model performance.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "Following Liu et al. (2023), we evaluate our GLIDE method across four different datasets: GSM8K (Cobbe et al., 2021) (math reasoning), Finance-Alpaca (Bharti, 2023) (QA for finance), Spider (Yu et al., 2018) (text-to-SQL), and Code-Search-Python (Husain et al., 2020) (Python code generation).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Finance-Alpaca",
+        "evidence": {
+          "quote": "Following Liu et al. (2023), we evaluate our GLIDE method across four different datasets: GSM8K (Cobbe et al., 2021) (math reasoning), Finance-Alpaca (Bharti, 2023) (QA for finance), Spider (Yu et al., 2018) (text-to-SQL), and Code-Search-Python (Husain et al., 2020) (Python code generation).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Spider",
+        "evidence": {
+          "quote": "Following Liu et al. (2023), we evaluate our GLIDE method across four different datasets: GSM8K (Cobbe et al., 2021) (math reasoning), Finance-Alpaca (Bharti, 2023) (QA for finance), Spider (Yu et al., 2018) (text-to-SQL), and Code-Search-Python (Husain et al., 2020) (Python code generation).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code-Search-Python",
+        "evidence": {
+          "quote": "Following Liu et al. (2023), we evaluate our GLIDE method across four different datasets: GSM8K (Cobbe et al., 2021) (math reasoning), Finance-Alpaca (Bharti, 2023) (QA for finance), Spider (Yu et al., 2018) (text-to-SQL), and Code-Search-Python (Husain et al., 2020) (Python code generation).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "and use the well-known benchmark dataset MT-Bench (Zheng et al., 2023) for the evaluation of CAPE.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Speculative decoding for accelerating LLM inference (decoding speed)",
+        "evidence": {
+          "quote": "Speculative decoding is a relatively new decoding framework that leverages small and efficient draft models to reduce the latency of LLMs.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Acceptance rate",
+        "evidence": {
+          "quote": "A widely-used metric for SD is acceptance rate α (Leviathan et al., 2023), which is the expected probability of the target model accepting a token proposed by the draft model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Expected speedup E(Spd.)",
+        "evidence": {
+          "quote": "Given proposal length γ, acceptance rate α, and cost coefficient c, Leviathan et al. (2023) derived the following formula for the expected improvement factor in total walltime, or expected speedup.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Walltime speedup",
+        "evidence": {
+          "quote": "Here, the walltime speedup is defined to be the ratio between the walltime of applying the speculative decoding method under evaluation and the walltime of standard decoding using only the target model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "GLIDE accelerates Vicuna models up to 2.17x and up to 2.61x with CAPE based on walltime.",
+        "evidence": {
+          "quote": "Additional evaluation using walltime reveals that GLIDE can accelerate Vicuna models up to 2.17x and further extend the improvement to 2.61x with CAPE.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GLIDE acceptance rate improvement over Vanilla Drafter ranges between 5.4 and 23.5 percentage points.",
+        "evidence": {
+          "quote": "We can see that the improvement of acceptance rate ranges between 5.4 and 23.5 percentage points, and in most settings the improvement is over 10 percentage points.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GLIDE+CAPE outperforms all baselines in walltime speedup on MT-Bench.",
+        "evidence": {
+          "quote": "(1) GLIDE+CAPE clearly outperforms all the baselines with a substantial margin.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The model is not a plug-and-play algorithm because the draft model relies on reusing the KV cache of the LLM, requiring retraining for each new LLM.",
+        "evidence": {
+          "quote": "The most notable issue is that our model is not a plug-and-play algorithm.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The main training expense lies in forwarding the target model to get the KV cache.",
+        "evidence": {
+          "quote": "As discussed in the section limitations, the main training expense lies in forwarding the target model to get the KV cache.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Beam search-based expansion is more expensive and GLIDE+BeamSearch is slower than GLIDE.",
+        "evidence": {
+          "quote": "This shows that simply employing beam search to generate multiple proposal sequences is not guaranteed to work.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Explore batch serving of GLIDE and its effectiveness in processing extremely long contexts.",
+        "evidence": {
+          "quote": "As future work, we will explore the 1https://github.com/ggerganov/llama.cpp/ issues/3137 batch serving of GLIDE and its effectiveness in processing extremely long contexts.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2402.02082",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_self_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "model",
+            "value": "GLIDE draft model M_D"
+          }
+        ]
+      },
+      {
+        "id": "draft_cross_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "attends_to",
+            "value": "target model KV cache from last verification (top layers)"
+          },
+          {
+            "key": "mask",
+            "value": "block-wise attention mask during training"
+          }
+        ]
+      },
+      {
+        "id": "draft_ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "cape_expansion",
+        "type": "head",
+        "params": [
+          {
+            "key": "mechanism",
+            "value": "CAPE confidence-aware proposal expansion, expansion set size S(p) in {7,5,3,1}"
+          }
+        ]
+      },
+      {
+        "id": "target_verification",
+        "type": "head",
+        "params": [
+          {
+            "key": "mechanism",
+            "value": "parallel verification with CAPE causal mask over linearized expanded proposal"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "draft_self_attention"
+      },
+      {
+        "src": "draft_self_attention",
+        "dst": "draft_cross_attention"
+      },
+      {
+        "src": "draft_cross_attention",
+        "dst": "draft_ffn"
+      },
+      {
+        "src": "draft_ffn",
+        "dst": "cape_expansion"
+      },
+      {
+        "src": "cape_expansion",
+        "dst": "target_verification"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "draft_self_attention",
+      "draft_cross_attention",
+      "draft_ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.02082",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

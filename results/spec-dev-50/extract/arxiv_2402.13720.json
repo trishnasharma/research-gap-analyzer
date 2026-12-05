@@ -1,0 +1,301 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "Ouroboros",
+        "evidence": {
+          "quote": "To achieve this, we introduce Ouroboros, which can generate draft phrases to parallelize the drafting process and meanwhile lengthen drafts in a training-free manner.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "speculative decoding",
+        "evidence": {
+          "quote": "Given a target LLM, speculative decoding selects a much smaller LLM as the draft model to generate multiple tokens as a draft.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "lookahead decoding",
+        "evidence": {
+          "quote": "The experimental results demonstrate that Ouroboros is completely lossless on task performance and can achieve significant inference acceleration without additional model fine-tuning.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "For code generation, we evaluate Ouroboros on HumanEval (Chen et al., 2021) and the validation set of MBPP (Austin et al., 2021).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "For code generation, we evaluate Ouroboros on HumanEval (Chen et al., 2021) and the validation set of MBPP (Austin et al., 2021).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For arithmetic reasoning, document summarization and machine translation, we evaluate our method on GSM8K (Cobbe et al., 2021), CNN/DM (See et al., 2017; Hermann et al., 2015) and WMT16 (Bojar et al., 2016), respectively.",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/DM",
+        "evidence": {
+          "quote": "For arithmetic reasoning, document summarization and machine translation, we evaluate our method on GSM8K (Cobbe et al., 2021), CNN/DM (See et al., 2017; Hermann et al., 2015) and WMT16 (Bojar et al., 2016), respectively.",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WMT16",
+        "evidence": {
+          "quote": "For arithmetic reasoning, document summarization and machine translation, we evaluate our method on GSM8K (Cobbe et al., 2021), CNN/DM (See et al., 2017; Hermann et al., 2015) and WMT16 (Bojar et al., 2016), respectively.",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "code generation",
+        "evidence": {
+          "quote": "For code generation, we evaluate Ouroboros on HumanEval (Chen et al., 2021) and the validation set of MBPP (Austin et al., 2021).",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "arithmetic reasoning",
+        "evidence": {
+          "quote": "For arithmetic reasoning, document summarization and machine translation, we evaluate our method on GSM8K (Cobbe et al., 2021), CNN/DM (See et al., 2017; Hermann et al., 2015) and WMT16 (Bojar et al., 2016), respectively.",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "document summarization",
+        "evidence": {
+          "quote": "For arithmetic reasoning, document summarization and machine translation, we evaluate our method on GSM8K (Cobbe et al., 2021), CNN/DM (See et al., 2017; Hermann et al., 2015) and WMT16 (Bojar et al., 2016), respectively.",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "machine translation",
+        "evidence": {
+          "quote": "For arithmetic reasoning, document summarization and machine translation, we evaluate our method on GSM8K (Cobbe et al., 2021), CNN/DM (See et al., 2017; Hermann et al., 2015) and WMT16 (Bojar et al., 2016), respectively.",
+          "section": "Experimental Settings"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Block Efficiency",
+        "evidence": {
+          "quote": "Define Block Efficiency η as η = # Generated tokens # Target model calls",
+          "section": "Appendix C"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Ouroboros achieves speedups of up to 2.8× over speculative decoding and 3.9× over vanilla decoding",
+        "evidence": {
+          "quote": "The experimental results on various typical text generation tasks show that Ouroboros can achieve speedups of up to 2.8× over speculative decoding and 3.9× over vanilla decoding, without fine-tuning draft and target models.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ouroboros achieves 1.9× speedup over lookahead decoding",
+        "evidence": {
+          "quote": "Compared with the recent competitive decoding methods, Ouroboros achieves speedups of up to 1.9× over lookahead decoding, up to 2.8× over speculative decoding, and up to 3.9× over naive autoregressive decoding.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ouroboros outperforms Eagle-style training-based method speed only in the sense of 24.23 vs 24.96 average token/s comparison, with Eagle slightly faster on average",
+        "evidence": {
+          "quote": "The results in Table 5 show that, although Eagle trains a much smaller draft model with 1 7 of our scale to draft, it can only achieve the speed slightly faster than our trainingfree method.",
+          "section": "Comparing with Training-based Methods"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Only decoder-only model structure was focused on in the experiments",
+        "evidence": {
+          "quote": "We only focus on decoder-only model structure in the experiment.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Only the single query scenario is considered; batched inference is out of scope",
+        "evidence": {
+          "quote": "We only focus on the single query scenario.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Method currently focuses on training-free scenarios; training could yield higher acceleration",
+        "evidence": {
+          "quote": "Our method currently focuses on optimization in training-free scenarios.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "A training-based version of Ouroboros towards extreme acceleration",
+        "evidence": {
+          "quote": "And the training-based version of Ouroboros towards extreme acceleration will be our next work.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Find a better balance between drafting speed and accuracy when combined with training",
+        "evidence": {
+          "quote": "We believe that our method can find a better balance between drafting speed and accuracy when combined with training, which will be our future work.",
+          "section": "Comparing with Training-based Methods"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2402.13720",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 95.5,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "name",
+            "value": "Yi-base-6B"
+          },
+          {
+            "key": "drafting",
+            "value": "phrase-by-phrase parallel drafting"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "name",
+            "value": "Yi-base-34B"
+          },
+          {
+            "key": "verification",
+            "value": "single forward with customized attention mask over K lengthened drafts"
+          }
+        ]
+      },
+      {
+        "id": "phrase_pool",
+        "type": "phrase_store",
+        "params": [
+          {
+            "key": "sources",
+            "value": "phrases generated from verification results and reused from history contexts"
+          }
+        ]
+      },
+      {
+        "id": "verification_masking",
+        "type": "verification",
+        "params": [
+          {
+            "key": "mechanism",
+            "value": "Transformer attention masking verifying multiple lengthened drafts in one forward"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Yi-base-34B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "phrase_pool",
+        "dst": "draft_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "verification_masking"
+      },
+      {
+        "src": "verification_masking",
+        "dst": "target_model"
+      },
+      {
+        "src": "target_model",
+        "dst": "phrase_pool"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.13720",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

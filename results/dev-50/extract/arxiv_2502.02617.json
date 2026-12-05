@@ -1,0 +1,268 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "PolarQuant",
+        "evidence": {
+          "quote": "This work introduces PolarQuant, a novel quantization method employing random preconditioning and polar transformation.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PolarQuant-R",
+        "evidence": {
+          "quote": "Specifically, we run our algorithm with and without the preconditioning and refer to them as PolarQuant-R and PolarQuant, respectively.",
+          "section": "Needle-In-A-Haystack"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We run various KV cache compression algorithms for LongBench datasets [5], which encompasses diverse long-text scenarios including single/multi-document question-answering (SQA/MQA), summarization (Sum), few-shot learning (Few), synthetic tasks (Syn), and code completion (Code).",
+          "section": "End-to-end Generation on LongBench"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-In-A-Haystack",
+        "evidence": {
+          "quote": "Next we evaluate our method for the “Needle-In-A-Haystack” test [19].",
+          "section": "Needle-In-A-Haystack"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Needle-in-a-haystack retrieval",
+        "evidence": {
+          "quote": "It asks the model to retrieve the information in a given sentence where the sentence (the “needle”) is placed in an arbitrary location of a long document (the “haystack”).",
+          "section": "Needle-In-A-Haystack"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context question answering, summarization, few-shot learning, synthetic tasks and code completion",
+        "evidence": {
+          "quote": "We run various KV cache compression algorithms for LongBench datasets [5], which encompasses diverse long-text scenarios including single/multi-document question-answering (SQA/MQA), summarization (Sum), few-shot learning (Few), synthetic tasks (Syn), and code completion (Code).",
+          "section": "End-to-end Generation on LongBench"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Recall score",
+        "evidence": {
+          "quote": "The evaluation is based on the recall score by comparing the hidden sentence.",
+          "section": "Needle-In-A-Haystack"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "PolarQuant compresses the KV cache by over ×4.2 while achieving the best quality scores compared to the state-of-the-art methods.",
+        "evidence": {
+          "quote": "The long-context evaluation demonstrates that PolarQuant compresses the KV cache by over ×4.2 while achieving the best quality scores compared to the state-of-the-art methods.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PolarQuant-R (online) achieves an average LongBench score of 45.45 versus 45.71 for exact 16-bit and 43.38 for KIVI.",
+        "evidence": {
+          "quote": "As reported in Table 1, our methods achieve superior performance compared to other methods, i.e., the average performance scores are higher by a large margin.",
+          "section": "End-to-end Generation on LongBench"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Among quantization approaches, PolarQuant algorithms achieve 14% faster generation time than KIVI while maintaining superior performance.",
+        "evidence": {
+          "quote": "Among quantization approaches, our PolarQuant algorithms achieve 14% faster generation time than the KIVI while maintaining superior performance.",
+          "section": "Runtime Analysis"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Online codebook construction adds clustering computation during every prefill stage.",
+        "evidence": {
+          "quote": "While online approach requires additional clustering computation during every prefill stage, this onetime cost is offset by improved performance compared to the offline approach.",
+          "section": "Practical Implementation"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Offline codebook construction for faster prefill results in a modest performance trade-off.",
+        "evidence": {
+          "quote": "To achieve faster prefill times, we recommend using offline codebook construction, as it significantly reduces runtime by eliminating the need for clustering, though this results in a modest performance trade-off.",
+          "section": "Runtime Analysis"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Even better codebook construction approaches are left for future research.",
+        "evidence": {
+          "quote": "We leave even better codebook construction approaches for future research.",
+          "section": "Runtime Analysis"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Potential applications in LLM weight quantization and general vector similarity search problems.",
+        "evidence": {
+          "quote": "The principles underlying our method extend beyond KV cache compression, offering potential applications in LLM weight quantization and general vector similarity search problems.",
+          "section": "conclusion"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "channel"
+      ],
+      "training_free": true,
+      "compression_ratio": "3-bit angle quantization; compresses KV cache by over x4.2",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B-Instruct",
+          "evidence": {
+            "quote": "For b = 3, we can save the memory space 4.008 times.",
+            "section": "KV Cache Quantization with PolarQuant"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 104000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2502.02617",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "kv_cache",
+        "type": "cache",
+        "params": [
+          {
+            "key": "precision_of_new_tokens",
+            "value": "16 bits"
+          }
+        ]
+      },
+      {
+        "id": "polarquant",
+        "type": "kv_plugin",
+        "params": [
+          {
+            "key": "method",
+            "value": "recursive polar transform with random preconditioning"
+          },
+          {
+            "key": "bits",
+            "value": "4 bits first level, 2 bits remaining 3 levels"
+          },
+          {
+            "key": "levels",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "head_dim"
+          },
+          {
+            "key": "from_config",
+            "value": "hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "kv_cache",
+        "dst": "polarquant"
+      },
+      {
+        "src": "polarquant",
+        "dst": "attention"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "per embedding vector (polar angles of keys and values)",
+      "budget": "3.875 bits per coordinate (4/2/2/2 bits per level)",
+      "phase": "prefill KV cache quantized; generated tokens kept in full precision"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2502.02617",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": 0.2421875,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

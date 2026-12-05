@@ -1,0 +1,366 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "KVQuant",
+        "evidence": {
+          "quote": "Our work, KVQuant, facilitates low precision KV cache quantization by incorporating several novel methods: (i) Per-Channel Key Quantization, where we adjust the dimension along which we quantize the Key activations to better match the distribution;",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Per-Channel Key Quantization",
+        "evidence": {
+          "quote": "To inform our approach, we first performed a detailed analysis to understand the KV cache distributions.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Pre-RoPE Key Quantization",
+        "evidence": {
+          "quote": "(ii) Pre-RoPE Key Quantization, where we quantize Key activations before the rotary positional embedding to mitigate its impact on quantization;",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "nuqX (Non-Uniform KV Cache Quantization)",
+        "evidence": {
+          "quote": "We therefore facilitate efficient online non-uniform KV cache quantization by deriving a per-tensor non-uniform datatype offline on calibration data, which is then rescaled per-channel or per-token to accurately represent the key and value distributions.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Per-Vector Dense-and-Sparse Quantization",
+        "evidence": {
+          "quote": "(iv) Per-Vector Dense-and-Sparse Quantization, where we isolate outliers separately for each vector to minimize skews in quantization ranges.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Attention Sink-Aware Quantization",
+        "evidence": {
+          "quote": "By keeping only the first token in fp16, we can attain perplexity benefits, particularly for 2-bit quantization.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Wikitext-2",
+        "evidence": {
+          "quote": "By applying our method to the LLaMA, Llama-2, Llama-3, and Mistral models, we achieve < 0.1 perplexity degradation with 3-bit quantization on both Wikitext-2 and C4, outperforming existing approaches.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4 [36, 37, 1, 16, 27, 31].",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "LongBench contains a suite of long-context length evaluation benchmarks including QA tasks, summarization, and few-shot learning [3].",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RULER",
+        "evidence": {
+          "quote": "Finally in Table 4, we provide evaluation of KVQuant and KIVI on the RULER benchmark suite [15] using LLaMA-2-7B-32K.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Passkey retrieval",
+        "evidence": {
+          "quote": "We used the passkey evaluation framework from [45] (which is based on the methodology from [28]) to evaluate retrieval performance.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context language modeling (perplexity)",
+        "evidence": {
+          "quote": "Figure 3: Perplexity results for the LLaMA-2-7B-32K model [5] as well as the Llama-2-70B-32K LongLoRA model [6] on the Wikitext-2 dataset, evaluated using different sequence lengths.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Passkey retrieval",
+        "evidence": {
+          "quote": "Passkey retrieval involves evaluating the model’s capacity to locate specific information in long texts [19], and this can be used to effectively measure the maximum distance over which a token can attend during the inference stage.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "Perplexity has been measured using teacher forcing with the output logits of all input tokens.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Success rate for passkey retrieval",
+        "evidence": {
+          "quote": "The values reported are the success rate for retrieving the passkey, computed over 50 samples.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "3-bit KVQuant achieves under 0.1 perplexity degradation relative to fp16 on Wikitext-2 across models",
+        "evidence": {
+          "quote": "3-bit quantization with under 0.1 perplexity degradation, and 2-bit quantization with under 0.5 perplexity degradation on Wikitext-2, relative to the fp16 baseline, across all models (while attaining 3.7×, 4.8×, and 6.9× memory savings, respectively).",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to ~1.7× kernel speedup over fp16 matrix-vector multiplication for LLaMA-7B",
+        "evidence": {
+          "quote": "We develop custom CUDA kernels for KVQuant, showing that we can achieve up to ∼1.7× speedups, compared to baseline fp16 matrix-vector multiplications, for the LLaMA-7B model.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "3-bit KVQuant achieves 14% better score against KIVI on RULER with similar average bit-width",
+        "evidence": {
+          "quote": "As can be seen in the table, 3-bit KVQuant achieves 14% better score against KIVI with a similar average bit-width.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Training long context length models with greater than 100K context length requires significant work, which is orthogonal to this work",
+        "evidence": {
+          "quote": "While our work enables accurate long-context length inference by reducing the memory requirements, there is significant work required for training long context length models with greater than 100K context length.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency benchmarking focuses on memory-bandwidth bound generation rather than prompt processing",
+        "evidence": {
+          "quote": "Additionally, our latency benchmarking results currently focus on memory-bandwidth bound generation rather than prompt processing (where we need to compress multiple Keys and Values at once).",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Inefficiencies in memory allocation for updating the sparse matrix in the end-to-end implementation",
+        "evidence": {
+          "quote": "Finally, in the current end-to-end implementation, there are inefficiencies in how memory allocation is handled for updating the sparse matrix (where the data corresponding to the previous tokens have to be copied when concatenating them with the data from the new token).",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Optimize sparse memory allocation by doing blocked allocation to avoid overheads from reallocating memory",
+        "evidence": {
+          "quote": "In future work, we plan to optimize this by doing blocked allocation to avoid overheads from reallocating memory.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "channel",
+        "token"
+      ],
+      "training_free": null,
+      "compression_ratio": "3-bit (4.8x) and 2-bit (6.9x) KV cache quantization with 1% dense-and-sparse outliers",
+      "base_models": [
+        {
+          "value": "LLaMA-7B",
+          "evidence": {
+            "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4",
+            "section": "results"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-2-7B-32K",
+          "evidence": {
+            "quote": "We evaluated long context length performance using the LLaMA-2-7B- 32K model (uptrained for long sequence lengths using positional interpolation [5]) as well as the Llama-2-70B-32K LongLoRA model [6].",
+            "section": "results"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B",
+          "evidence": {
+            "quote": "We used the LLaMA-7B/13B/30B/65B, Llama-2-7B/13B/70B, Llama-3-8B/70B, and Mistral-7B models to evaluate our methodology by measuring perplexity on both Wikitext-2 and C4",
+            "section": "results"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2401.18079",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "rope",
+            "value": "pre-RoPE keys quantized, RoPE applied on-the-fly after dequantization"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "key_quant",
+            "value": "per-channel nuqX non-uniform, pre-RoPE, 1% dense-and-sparse outliers"
+          },
+          {
+            "key": "value_quant",
+            "value": "per-token nuqX non-uniform, dense-and-sparse outliers"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:LLaMA-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "per-channel for Keys, per-token for Values",
+      "budget": "3-bit (also 2-bit, 4-bit)",
+      "phase": "online during inference, with offline calibration for Key scaling factors and nuqX datatype"
+    },
+    "reported_kv_memory_gb": 16.0,
+    "repeated_block": [
+      "norm",
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2401.18079",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,685 @@
+{
+  "run": "spec-dev-50",
+  "tier": "dev",
+  "results": [
+    {
+      "metric": "Extraction F1, paraphrase-aware (0 labeled paper(s))",
+      "ours": "—",
+      "baseline": "—"
+    },
+    {
+      "metric": "Extraction F1, strict wording (0 labeled paper(s))",
+      "ours": "—",
+      "baseline": "—"
+    },
+    {
+      "metric": "F1 without → with verifier",
+      "ours": "—",
+      "baseline": "—"
+    },
+    {
+      "metric": "Base model identified (vs golden, 0 labeled)",
+      "ours": "—",
+      "baseline": "—"
+    },
+    {
+      "metric": "Base-model config complete (paper + Hugging Face)",
+      "ours": "31 / 50",
+      "baseline": "—"
+    },
+    {
+      "metric": "Numbers stated in the paper vs HF configs (5 checked)",
+      "ours": "80%",
+      "baseline": "—"
+    },
+    {
+      "metric": "Quotes found in the paper",
+      "ours": "99.5%",
+      "baseline": "no quotes"
+    },
+    {
+      "metric": "Datasets dropped / flagged by the second model",
+      "ours": "2 / 0",
+      "baseline": "—"
+    },
+    {
+      "metric": "Gap cards: judge supported / partly / unsupported",
+      "ours": "9 / 6 / 0",
+      "baseline": "not judged"
+    },
+    {
+      "metric": "Gaps produced",
+      "ours": "15",
+      "baseline": "11"
+    },
+    {
+      "metric": "Cost per paper (every call in the run folder, reruns included)",
+      "ours": "$0.0091",
+      "baseline": "—"
+    },
+    {
+      "metric": "Run time, last invocation (sum of stages; cached stages take ~0 s)",
+      "ours": "6.9 min",
+      "baseline": "—"
+    }
+  ],
+  "detail": {
+    "f1_without_verifier": null,
+    "f1_with_verifier": null,
+    "f1_paraphrase_without_verifier": null,
+    "f1_paraphrase_with_verifier": null,
+    "semantic_matching": {
+      "calls": 0,
+      "cost_usd": 0.0
+    },
+    "base_model_identification": {
+      "identified": 0,
+      "judged": 0,
+      "complete": 31,
+      "graphs": 50,
+      "per_paper": [
+        {
+          "paper_id": "arxiv:1811.03115",
+          "predicted": "Transformer (transformer_base)",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2211.17192",
+          "predicted": "T5-XXL (11B)",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2302.01318",
+          "predicted": "Chinchilla 70B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2302.07863",
+          "predicted": "T5-Large",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2305.09781",
+          "predicted": "LLaMA-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:LLaMA-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "predicted": "LLaMA-2-13B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:NousResearch/Llama-2-13b-hf",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2310.07177",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2310.08461",
+          "predicted": "T5-XL (3B)",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2310.15141",
+          "predicted": "PALM-2-Bison",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2311.08252",
+          "predicted": "CodeLlama-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:codellama/CodeLlama-7b-hf",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2312.11462",
+          "predicted": "FLAN-T5-XXL",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2401.06706",
+          "predicted": "LLaMA-13B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2401.10774",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2401.15077",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.02057",
+          "predicted": "LLaMA-2-Chat-7B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2402.02082",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.05109",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.11131",
+          "predicted": "OpenLlama-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:openlm-research/open_llama_7b",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.12374",
+          "predicted": "Llama2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.13720",
+          "predicted": "Yi-base-34B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2403.09919",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2404.08856",
+          "predicted": "LLaVA-7B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2404.16710",
+          "predicted": "Llama2 7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2404.18911",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2405.04304",
+          "predicted": "Starcoder-15B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2406.02532",
+          "predicted": "Llama-2-Chat-70B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2406.03853",
+          "predicted": "LLaMA-2-70B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2406.16858",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2406.17276",
+          "predicted": "LLaMA-2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2408.08696",
+          "predicted": "Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:lmsys/vicuna-7b-v1.5",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2408.11850",
+          "predicted": "Llama 2 7B&70B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2410.06916",
+          "predicted": "LLaMA-2-13B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:NousResearch/Llama-2-13b-hf",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2410.11744",
+          "predicted": "Llama2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2411.00841",
+          "predicted": "Not specified in the method section",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2411.04975",
+          "predicted": "Llama-3.1-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2501.19309",
+          "predicted": "Llama-3.1-405B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:nvidia/Llama-3.1-405B-Instruct-NVFP4",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2501.19324",
+          "predicted": "Qwen2.5-Math-7B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:Qwen/Qwen2.5-Math-7B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2502.10424",
+          "predicted": "Llama-2-7B-32K-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:togethercomputer/Llama-2-7B-32K-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2503.01840",
+          "predicted": "LLaMA-Instruct 3.1 8B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2504.08850",
+          "predicted": "Llama2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2504.18583",
+          "predicted": "LLaMA3.1-8B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "predicted": "Dream 7B Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2507.12000",
+          "predicted": "OPT-13B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:facebook/opt-13b",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2508.16201",
+          "predicted": "LLaVA-OneVision-72B",
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2509.15235",
+          "predicted": "LLaVA-v1.6-Vicuna-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:liuhaotian/llava-v1.6-vicuna-7b",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2510.02358",
+          "predicted": "Qwen2.5-32B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:Qwen/Qwen2.5-32B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2510.04147",
+          "predicted": "LLaDA-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:GSAI-ML/LLaDA-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2604.12989",
+          "predicted": "Qwen3-4B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:Qwen/Qwen3-4B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2605.29707",
+          "predicted": "Qwen3-8B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:Qwen/Qwen3-8B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2607.05147",
+          "predicted": "Qwen3-4B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:Qwen/Qwen3-4B",
+          "complete": true
+        }
+      ]
+    },
+    "architecture": {
+      "accuracy": 0.8,
+      "checked": 5,
+      "per_paper": [
+        {
+          "paper_id": "arxiv:2305.09781",
+          "model": "LLaMA-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "model": "huggingface:NousResearch/Llama-2-13b-hf",
+          "checked": 1,
+          "mismatches": [
+            "n_layers: 80 vs 40"
+          ]
+        },
+        {
+          "paper_id": "arxiv:2310.07177",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2311.08252",
+          "model": "huggingface:codellama/CodeLlama-7b-hf",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2401.10774",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2401.15077",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2402.02082",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2402.05109",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2402.11131",
+          "model": "huggingface:openlm-research/open_llama_7b",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2402.12374",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2403.09919",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2404.16710",
+          "model": "Llama-2-7B",
+          "checked": 1,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2404.18911",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2406.16858",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2406.17276",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2408.08696",
+          "model": "huggingface:lmsys/vicuna-7b-v1.5",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2410.06916",
+          "model": "huggingface:NousResearch/Llama-2-13b-hf",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2410.11744",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2411.04975",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2501.19309",
+          "model": "huggingface:nvidia/Llama-3.1-405B-Instruct-NVFP4",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2501.19324",
+          "model": "huggingface:Qwen/Qwen2.5-Math-7B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2502.10424",
+          "model": "huggingface:togethercomputer/Llama-2-7B-32K-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2504.08850",
+          "model": "Llama-2-7B",
+          "checked": 3,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2504.18583",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2507.12000",
+          "model": "huggingface:facebook/opt-13b",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2509.15235",
+          "model": "huggingface:liuhaotian/llava-v1.6-vicuna-7b",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2510.02358",
+          "model": "huggingface:Qwen/Qwen2.5-32B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2510.04147",
+          "model": "huggingface:GSAI-ML/LLaDA-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2604.12989",
+          "model": "huggingface:Qwen/Qwen3-4B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2605.29707",
+          "model": "huggingface:Qwen/Qwen3-8B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2607.05147",
+          "model": "huggingface:Qwen/Qwen3-4B",
+          "checked": 0,
+          "mismatches": []
+        }
+      ],
+      "no_config": []
+    },
+    "judge_verdicts": {
+      "supported": 9,
+      "partly": 6,
+      "unsupported": 0
+    },
+    "human": {}
+  }
+}

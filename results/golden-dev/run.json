@@ -1,0 +1,11 @@
+{
+  "tier": "dev",
+  "models": {
+    "extract": "claude-haiku-5-5",
+    "verify": "claude-haiku-5-5",
+    "schema": "claude-haiku-5-5",
+    "synthesize": "claude-haiku-5-5",
+    "judge": "claude-sonnet-5-5"
+  },
+  "topic": "KV cache compression"
+}

@@ -1,0 +1,303 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can diffusion LLMs act as their own drafter and verifier via self-speculative decoding to accelerate inference losslessly?",
+      "evidence": {
+        "quote": "To address this problem, we propose Self Speculative Decoding (SSD), a lossless inference acceleration method that leverages the dLLM itself as both speculative decoding drafter and verifier without auxiliary modules.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Self Speculative Decoding (SSD)",
+        "evidence": {
+          "quote": "We propose Self Speculative Decoding (SSD), an acceleration framework that enables dLLMs to act as their own draft models through hierarchical verification.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hierarchical verification tree with greedy strategy",
+        "evidence": {
+          "quote": "We adopt a greedy strategy that builds a linear chain where each node has at most one child, verifying candidates in priority order with exactly N + 1 nodes for draft length N.",
+          "section": "methodology"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Greedy mix-order verification tree",
+        "evidence": {
+          "quote": "To address this, we augment the greedy strategy's N + 1 nodes with additional verification nodes: each non-leaf node can verify its grandchild when out-of-order occurs, as illustrated in Figure 4(b), yielding 2N −1 total nodes.",
+          "section": "discussion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dual-cache mechanism from Fast-dLLM (baseline cache)",
+        "evidence": {
+          "quote": "For cache management, we employ the dual-cache mechanism from Fast-dllm (Wu et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Mathematical reasoning",
+        "evidence": {
+          "quote": "covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code generation",
+        "evidence": {
+          "quote": "covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Throughput in tokens per second (TPS)",
+        "evidence": {
+          "quote": "The primary evaluation metric is throughput, defined as the number of valid tokens generated per second (TPS), which directly reflects the efficiency of dLLMs under different decoding strategies.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Step reduction ratio (Step↓)",
+        "evidence": {
+          "quote": "We evaluate models in terms of throughput speedup (TPS) and step reduction ratio (Step↓), where higher values indicate improved inference efficiency.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "SSD achieves up to 3.46× speedup while keeping output identical to stepwise decoding on LLaDA and Dream.",
+        "evidence": {
+          "quote": "Our experiments demonstrate that SSD achieves up to 3.46× speedup while keeping the output identical to stepwise decoding on open source models such as LLaDA and Dream.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dream-Instruct achieves a 3.46× mean speedup (from 6.37 to 22.07 TPS) and a 77.4% reduction in decoding steps with a draft length of 5.",
+        "evidence": {
+          "quote": "The performance gains are most pronounced for Dream-Instruct, which achieves a 3.46× mean speedup (from 6.37 to 22.07 TPS) and a 77.4% reduction in decoding steps with a draft length of 5.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mix-order strategy achieves 2.5%-3.1% additional step reduction but requires 50%-67% larger verification batches, so greedy strategy is retained.",
+        "evidence": {
+          "quote": "Table 3 shows that while mix-order strategy achieves 2.5%-3.1% additional step reduction, it requires 50%-67% larger verification batches (e.g., from 5 to 8 nodes for draft length 4). This modest improvement does not justify the increased batch size, so we Preprint. still adopt the greedy strategy for best SSD acceleration.",
+          "section": "discussion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Acceptance is limited because the greedy strategy selects only the top-1 confidence token per position, implying an inherent acceptance rate limit for self-draft.",
+        "evidence": {
+          "quote": "Our greedy strategy selects only the top-1 confidence token for each position in the draft. This implies an inherent acceptance rate limit for self-draft.",
+          "section": "discussion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Out-of-order generation is the most common failure case for the greedy strategy.",
+        "evidence": {
+          "quote": "Through case studies, we found out-of-order generation is the most common failure case for the greedy strategy.",
+          "section": "discussion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup is reduced for longer prompts because prefill computation increasingly dominates runtime.",
+        "evidence": {
+          "quote": "while its advantage becomes less dramatic as prompt length grows and prefill computation increasingly dominates runtime.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Exploring adaptive verification trees.",
+        "evidence": {
+          "quote": "Future work includes exploring adaptive verification trees and extending the self-speculative principle to other non-AR generation paradigms.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Extending the self-speculative principle to other non-AR generation paradigms.",
+        "evidence": {
+          "quote": "Future work includes exploring adaptive verification trees and extending the self-speculative principle to other non-AR generation paradigms.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2510.04147",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "attention_type",
+            "value": "bidirectional"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "self_draft",
+        "type": "draft",
+        "params": [
+          {
+            "key": "description",
+            "value": "single forward pass drafting tokens and confidence scores for all remaining masked positions"
+          }
+        ]
+      },
+      {
+        "id": "hierarchical_verification_tree",
+        "type": "verification",
+        "params": [
+          {
+            "key": "structure",
+            "value": "linear chain with N+1 nodes"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaDA-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:GSAI-ML/LLaDA-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "head",
+        "dst": "self_draft"
+      },
+      {
+        "src": "self_draft",
+        "dst": "hierarchical_verification_tree"
+      }
+    ],
+    "base_model": {
+      "name": "LLaDA-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2510.04147",
+    "kv_memory_check": null
+  },
+  "notes": []
+}
