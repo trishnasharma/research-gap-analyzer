@@ -3,14 +3,14 @@
     "title": "Model Tells You What to Discard: Adaptive KV Cache Compression for LLMs",
     "arxiv": "2310.01801",
     "assigned_to": "Person A",
-    "annotator": "AI-assisted draft for Person A",
+    "annotator": "Person C (AI-assisted draft, reviewed by hand)",
     "date": "2026-12-05",
     "paper_version": "arXiv v4",
     "role": "HELD OUT: never look at pipeline output for this paper while tuning prompts",
-    "status": "draft",
+    "status": "reviewed",
     "notes": [
       "Llama 1-7B selected as latency benchmark; quality experiments also use 13B, 30B, 65B and instruction-tuned variants. H2O and Scissorhands are explicitly represented by the same Frequency+Local baseline. LIMA and Open Assistant are fine-tuning data, not evaluation datasets.",
-      "Architecture dimensions are standard base-model configuration values; HF config files were not supplied or independently checked. Human review required before scoring."
+      "Architecture base-model numbers (layers, heads, KV heads, hidden size) match evals/hf_configs.json. Reviewed by hand by Person C on 2026-12-05; the architecture block keeps needs_review (not scored)."
     ]
   },
   "paper_id": "arxiv:2310.01801",
@@ -298,7 +298,7 @@
         "params": [
           {
             "key": "model",
-            "value": "Llama 1-7B"
+            "value": "LLaMA-7B"
           },
           {
             "key": "hidden_size",

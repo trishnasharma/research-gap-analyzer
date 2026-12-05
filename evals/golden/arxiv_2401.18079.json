@@ -3,14 +3,14 @@
     "title": "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization",
     "arxiv": "2401.18079",
     "assigned_to": "Person A",
-    "annotator": "AI-assisted draft for Person A",
+    "annotator": "Person C (AI-assisted draft, reviewed by hand)",
     "date": "2026-12-05",
     "paper_version": "arXiv v6",
     "role": "HELD OUT: never look at pipeline output for this paper while tuning prompts",
-    "status": "draft",
+    "status": "reviewed",
     "notes": [
       "LLaMA-7B selected (Table 1 and kernel experiments); also LLaMA-13B/30B/65B, Llama-2, Llama-3, Mistral and long-context variants. LongBench reports per-subtask results; RULER is a synthetic suite with task types rather than separate named source datasets. Context capacity claims are memory estimates, not accuracy evaluations at 10M tokens.",
-      "Architecture dimensions are standard base-model configuration values; HF config files were not supplied or independently checked. Human review required before scoring."
+      "Architecture base-model numbers (layers, heads, KV heads, hidden size) match evals/hf_configs.json. Reviewed by hand by Person C on 2026-12-05; the architecture block keeps needs_review (not scored)."
     ]
   },
   "paper_id": "arxiv:2401.18079",
