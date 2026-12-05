@@ -28,7 +28,7 @@ def paper(pid="p:1", text=TEXT):
 
 # ---- schema / fixtures ----
 def test_schema_version_and_fixtures_have_kv():
-    assert SCHEMA_VERSION == "1.0"
+    assert SCHEMA_VERSION == "1.1"          # 1.0 = B kv profile; 1.1 = topic facets + Item.confidence
     assert all(r.kv for r in fixtures.records())
     assert all(g.base_model and g.kv_plugin for g in fixtures.arch_graphs())
 

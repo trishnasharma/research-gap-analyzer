@@ -12,8 +12,7 @@ The LLM only proposes. Code then checks every proposal against the input (`valid
 With --schema-samples N the agent is asked N times and only facets proposed in most samples are
 kept (`consensus`), which replaces a human sanity check of the schema.
 
-The types below follow docs/schema-change-proposal.md. Until B approves that proposal they live
-here, not in app/schemas.py.
+The facet types (FacetSpec, FacetValue, TopicSchema) live in app/schemas.py (schema 1.1).
 """
 from __future__ import annotations
 
@@ -23,6 +22,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field
 
 from app.providers.base import LLMProvider
+from app.schemas import FacetSpec, FacetValue, TopicSchema  # noqa: F401 (re-exported)
 
 RESERVED = {"research_question", "methods", "datasets", "tasks", "metrics", "results",
             "limitations", "future_work", "paper_id", "abstract_only"}
@@ -30,34 +30,10 @@ MAX_FACETS = 8
 MAX_ABSTRACT_CHARS = 1500
 
 
-class FacetValue(BaseModel):
-    value: str = Field(description="short canonical value, e.g. 'eviction'")
-    paper_ids: list[str] = Field(description="ids of papers whose abstract shows this value")
-
-
-class FacetSpec(BaseModel):
-    name: str = Field(description="snake_case, e.g. 'technique_family'")
-    description: str = Field(description="one sentence: what this facet records for a paper")
-    value_type: Literal["category", "number", "text"]
-    unit: Optional[str] = Field(default=None, description="for numbers, e.g. 'tokens'")
-    multi: bool = Field(default=True, description="can one paper have several values")
-    allowed_values: list[FacetValue] = Field(default=[], description="for categories: 2-10 values")
-    paper_ids: list[str] = Field(description="ids of papers whose abstract informs this facet")
-
-
 class ProposedSchema(BaseModel):
     """What the LLM returns."""
     facets: list[FacetSpec]
     notes: str = Field(default="", description="anything the extractor should know")
-
-
-class TopicSchema(BaseModel):
-    """Validated output of stage 2."""
-    topic: str
-    facets: list[FacetSpec]
-    n_papers: int
-    samples: int = 1
-    validation_notes: list[str] = []
 
 
 SYSTEM = """You design the comparison schema for a literature analysis.

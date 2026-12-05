@@ -30,6 +30,7 @@ def test_second_opinion_drops_cited_only_and_flags_unclear():
     assert [d.value for d in record.datasets] == ["LongBench", "Needle-in-a-Haystack"]
     assert dropped[0]["value"] == "PG-19" and "cited_only (related work)" in dropped[0]["reason"]
     assert [f["value"] for f in flags] == ["Needle-in-a-Haystack"]
+    assert [d.confidence for d in record.datasets] == ["high", "low"]
     assert provider.calls[0]["effort"] == "low"
     prompt = build_prompt(PAPER, RECORD.datasets)
     assert "[1] PG-19 (section related_work)" in prompt and "## experiments" in prompt

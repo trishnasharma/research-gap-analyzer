@@ -1,6 +1,6 @@
 # Schema change proposal: topic facets
 
-*Proposed 2026-12-03 by Person C. Needs B's approval (B owns `app/schemas.py`). Not applied yet.*
+*Proposed 2026-12-03 by Person C. **Approved and applied 2026-12-05** (schema 1.1, branch `integration`). The applied types are richer than the sketch below: `FacetSpec` has `value_type`, `unit` and `allowed_values` as `FacetValue`s with supporting paper ids, and `PaperFacets` keeps a `dropped` log. See `app/schemas.py`.*
 
 ## Why
 
@@ -33,6 +33,6 @@ two models disagree. It has a default, so existing fixtures stay valid.
 
 ## If approved
 
-- Bump `SCHEMA_VERSION` to `0.2`.
+- Bump `SCHEMA_VERSION` (done: 1.0 → 1.1, since B's work had already moved it to 1.0).
 - Add `fixtures/topic_schema_kv.json` and `fixtures/paper_facets_kv.json` (the 6 KV papers).
 - Add loaders in `app/fixtures.py` and a test in `tests/test_schemas.py`.

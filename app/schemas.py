@@ -9,7 +9,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"   # 1.1: topic facets + Item.confidence (docs/schema-change-proposal.md)
 
 
 # ---------- Ingest (Person A) ----------
@@ -42,6 +42,42 @@ class Evidence(BaseModel):
 class Item(BaseModel):
     value: str
     evidence: Evidence
+    confidence: Literal["high", "low"] = Field(
+        default="high", description="'low' when the verifier's second model was unsure")
+
+
+# ---------- Topic facets (Person C: schema agent + facet extraction) ----------
+
+class FacetValue(BaseModel):
+    value: str = Field(description="short canonical value, e.g. 'eviction'")
+    paper_ids: list[str] = Field(description="ids of papers whose abstract shows this value")
+
+
+class FacetSpec(BaseModel):
+    """One comparison axis for a topic, proposed by the schema agent."""
+    name: str = Field(description="snake_case, e.g. 'technique_family'")
+    description: str = Field(description="one sentence: what this facet records for a paper")
+    value_type: Literal["category", "number", "text"]
+    unit: Optional[str] = Field(default=None, description="for numbers, e.g. 'tokens'")
+    multi: bool = Field(default=True, description="can one paper have several values")
+    allowed_values: list[FacetValue] = Field(default=[], description="for categories: 2-10 values")
+    paper_ids: list[str] = Field(description="ids of papers whose abstract informs this facet")
+
+
+class TopicSchema(BaseModel):
+    """Validated output of the schema agent: the topic's comparison axes."""
+    topic: str
+    facets: list[FacetSpec]
+    n_papers: int
+    samples: int = 1
+    validation_notes: list[str] = []
+
+
+class PaperFacets(BaseModel):
+    """Checked facet values for one paper."""
+    paper_id: str
+    facets: dict[str, list[Item]] = {}
+    dropped: list[dict] = []          # {"facet", "value", "quote", "reason"}
 
 
 class KVMethodProfile(BaseModel):

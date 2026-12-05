@@ -8,7 +8,7 @@ paper's experiment text and answers: used / cited_only / unclear.
 
 Policy (no human step):
 - cited_only -> the dataset is dropped from the record, with the model's reason logged
-- unclear    -> kept, listed in `flags` (shown as low confidence)
+- unclear    -> kept with Item.confidence = "low", and listed in `flags`
 - no verdict -> kept, unflagged (the model skipped it; the quote check already passed)
 """
 from __future__ import annotations
@@ -78,5 +78,6 @@ def check_datasets(paper: ParsedPaper, record: PaperRecord, provider: LLMProvide
             continue
         if v and v.verdict == "unclear":
             flags.append(entry)
+            d = d.model_copy(update={"confidence": "low"})
         kept.append(d)
     return record.model_copy(update={"datasets": kept}), dropped, flags

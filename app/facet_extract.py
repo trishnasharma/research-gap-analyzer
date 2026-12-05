@@ -14,7 +14,7 @@ The LLM only proposes. Code then keeps what the paper and the schema support (`c
   section is corrected to the one the quote was found in
 Everything dropped is listed with a reason, so a run shows what the checks removed.
 
-Types follow docs/schema-change-proposal.md (PaperFacets). Until B approves it they live here.
+PaperFacets lives in app/schemas.py (schema 1.1).
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ from pydantic import BaseModel, Field
 
 from app.extract.quote_check import is_grounded, quote_score
 from app.providers.base import LLMProvider
-from app.schema_agent import FacetSpec, TopicSchema, _snake
-from app.schemas import Evidence, Item, ParsedPaper
+from app.schema_agent import _snake
+from app.schemas import Evidence, FacetSpec, Item, PaperFacets, ParsedPaper, TopicSchema
 
 # Sections worth reading for facets, in this order. Related work and appendices describe other
 # papers or repeat numbers, and cost tokens; they are read only if nothing else was parsed.
@@ -45,13 +45,6 @@ class FacetAnswer(BaseModel):
 class FacetExtraction(BaseModel):
     """What the LLM returns for one paper."""
     facets: list[FacetAnswer]
-
-
-class PaperFacets(BaseModel):
-    """Checked facet values for one paper (docs/schema-change-proposal.md)."""
-    paper_id: str
-    facets: dict[str, list[Item]] = {}
-    dropped: list[dict] = []          # {"facet", "value", "quote", "reason"}
 
 
 SYSTEM = """You fill in a comparison table for one research paper.
