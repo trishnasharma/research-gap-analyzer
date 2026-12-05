@@ -17,7 +17,7 @@ The facet types (FacetSpec, FacetValue, TopicSchema) live in app/schemas.py (sch
 from __future__ import annotations
 
 import re
-from typing import Literal, Optional
+from typing import Literal, Optional, Sequence
 
 from pydantic import BaseModel, Field
 
@@ -57,8 +57,14 @@ def _snake(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def build_prompt(topic: str, abstracts: dict[str, str], max_chars: int = MAX_ABSTRACT_CHARS) -> str:
+def build_prompt(topic: str, abstracts: dict[str, str], max_chars: int = MAX_ABSTRACT_CHARS,
+                 seed_axes: Sequence[str] = ()) -> str:
     parts = [f"Topic: {topic}", f"Papers: {len(abstracts)}", ""]
+    if seed_axes:
+        parts[2:2] = ["Suggested starting axes (a hint only: keep, rename, split, merge or drop them, and add "
+                      "others, according to what the abstracts support):",
+                      *[f"- {a}" for a in seed_axes]]
+        parts.append("")
     for pid in sorted(abstracts):
         text = " ".join(abstracts[pid].split())[:max_chars]
         parts.append(f"[{pid}]\n{text}\n")
@@ -158,12 +164,15 @@ def consensus(samples: list[list[FacetSpec]], min_votes: Optional[int] = None) -
 
 
 def propose_schema(topic: str, abstracts: dict[str, str], provider: LLMProvider,
-                   samples: int = 1, min_votes: Optional[int] = None) -> TopicSchema:
-    """Ask the provider `samples` times, validate each answer, keep the consensus."""
+                   samples: int = 1, min_votes: Optional[int] = None,
+                   seed_axes: Sequence[str] = ()) -> TopicSchema:
+    """Ask the provider `samples` times, validate each answer, keep the consensus.
+    seed_axes (e.g. app.topics.Topic.seed_axes) are shown as suggested starting axes; the agent may change
+    them, and its facets go through the same checks either way."""
     if not abstracts:
         raise ValueError("no abstracts to build a schema from")
     ids = set(abstracts)
-    prompt = build_prompt(topic, abstracts)
+    prompt = build_prompt(topic, abstracts, seed_axes=seed_axes)
     validated, notes = [], []
     for i in range(samples):
         proposed, _usage = provider.extract(SYSTEM, prompt, ProposedSchema)

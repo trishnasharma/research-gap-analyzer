@@ -1,6 +1,7 @@
 """Pass 2: method section + experiment setup + architecture figure -> ArchitectureGraph.
 
-Output = base model config + the KV plug-in (family, granularity, budget, phase), plus kv_memory_check().
+Output = base model config + (KV-profile topics) the KV plug-in (family, granularity, budget, phase) and
+kv_memory_check(); other topics get where the method attaches to the base model in nodes/edges.
 Owner: Person B. See docs/WORKFLOW.md.
 """
 import re
@@ -13,8 +14,9 @@ from app.extract import hf_config
 from app.providers.base import LLMProvider
 from app.schemas import (ArchEdge, ArchitectureGraph, ArchNode, ArchParam, BaseModelConfig,
                          KVPlugin, ParsedPaper)
+from app.topics import TOPICS, Topic
 
-SYSTEM = (
+_BASE_MODEL = (
     "From the paper's method section, experiment setup and (if given) architecture figure, extract:\n"
     "- base_model: the main base LLM the method is applied to (the one in the main results; if several, the "
     "first one the experiments report). Give its full name with the size as the paper writes it (e.g. "
@@ -22,11 +24,29 @@ SYSTEM = (
     "paper gives a Hugging Face id or link. Fill a number (n_layers, n_heads, n_kv_heads, head_dim, hidden_size, "
     "max_context) ONLY if the paper itself states it; leave the others null. They are filled in afterwards "
     "from the model's Hugging Face config, and we record which numbers came from the paper.\n"
+)
+_KV_PARTS = (
     "- kv_plugin: where/how the method compresses the KV cache (family, granularity, budget, phase).\n"
     "- reported_kv_memory_gb: KV-cache memory the paper reports for its method (GB), if any.\n"
     "- nodes/edges: the attention block and where the KV cache and the plug-in attach; repeated_block, "
     "num_layers, pos_encoding if stated. Do not invent components."
 )
+_GENERIC_PARTS = (
+    "- nodes/edges: the base model's blocks and where the paper's method attaches to them (for example extra "
+    "draft heads on the last hidden state, a separate draft model, a verification step, an added module); "
+    "repeated_block, num_layers, pos_encoding if stated. Do not invent components.\n"
+    "- kv_plugin and reported_kv_memory_gb: leave them null."
+)
+
+
+def system_prompt(topic: Optional[Topic] = None) -> str:
+    """Base model + HF lookup for every topic; the KV plug-in parts only for topics with a KV profile
+    (the KV-cache topic gets the original prompt word for word)."""
+    topic = topic or TOPICS["kv-cache"]
+    return _BASE_MODEL + (_KV_PARTS if topic.kv_profile else _GENERIC_PARTS)
+
+
+SYSTEM = system_prompt()   # the KV-cache prompt (kept for callers that import it)
 
 NUMBERS = ("n_layers", "n_heads", "n_kv_heads", "head_dim", "hidden_size", "max_context")
 
@@ -101,15 +121,19 @@ def _section(paper: ParsedPaper, *names: str) -> str:
 
 def run(paper: ParsedPaper, provider: LLMProvider, figure_png: Optional[bytes] = None, *,
         context_len: Optional[int] = None, effort: str = "medium",
-        out_dir: Optional[Path] = Path("data/graphs"), lookup: Optional[Lookup] = None) -> ArchitectureGraph:
+        out_dir: Optional[Path] = Path("data/graphs"), lookup: Optional[Lookup] = None,
+        topic: Optional[Topic] = None) -> ArchitectureGraph:
     """Send the figure as an image block plus the method text; returns the graph with the base model's
     numbers completed from its HF config (lookup; default: repo reference + cache, no network) and
-    kv_memory_check filled."""
+    kv_memory_check filled (KV-profile topics only; default topic: KV cache)."""
+    topic = topic or TOPICS["kv-cache"]
     method = _section(paper, "method", "approach", "full_text")
     setup = _section(paper, "experiment", "setup", "implementation")
     user = f"Paper id: {paper.paper_id}\n\nMETHOD:\n{method[:40000]}\n\nEXPERIMENT SETUP:\n{setup[:20000]}"
-    answer, _usage = provider.extract(SYSTEM, user, ArchitectureAnswer, effort=effort,
+    answer, _usage = provider.extract(system_prompt(topic), user, ArchitectureAnswer, effort=effort,
                                       images=[figure_png] if figure_png else None)
+    if not topic.kv_profile:                   # told to leave them null; never keep KV numbers for other topics
+        answer = answer.model_copy(update={"kv_plugin": None, "reported_kv_memory_gb": None})
     lookup = lookup or (lambda name, repo: hf_config.lookup(name, repo))
     base, prov = complete_base_model(answer.base_model, lookup)
     data = answer.model_dump(exclude={"base_model"})
@@ -118,7 +142,7 @@ def run(paper: ParsedPaper, provider: LLMProvider, figure_png: Optional[bytes] =
             + [_provenance_node(prov).model_dump()]
     graph = ArchitectureGraph(paper_id=paper.paper_id, base_model=base, **data)
     ctx = context_len or (graph.base_model.max_context if graph.base_model else None)
-    if graph.base_model and ctx:
+    if graph.base_model and ctx and topic.kv_profile:
         graph.kv_memory_check = kv_memory_check(graph, ctx)
     if out_dir is not None:
         out_dir.mkdir(parents=True, exist_ok=True)

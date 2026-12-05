@@ -78,8 +78,15 @@ def build(records: list[PaperRecord], canon: Optional[Canon] = None) -> list[Cov
     return build_matrix(records, _datasets, canon)
 
 
+KV_COLUMNS = {"technique_x_context", "technique_x_base_model"}   # read paper.kv (KV-cache topic only)
+
+
 def build_all(records: list[PaperRecord], canon: Optional[Canon] = None) -> dict[str, list[CoverageCell]]:
-    return {name: build_matrix(records, fn, canon) for name, fn in COLUMNS.items()}
+    """Every matrix in COLUMNS. The ones built from paper.kv are left out when no record has a kv profile
+    (topics other than KV cache), instead of being returned as empty matrices."""
+    has_kv = any(r.kv for r in records)
+    return {name: build_matrix(records, fn, canon) for name, fn in COLUMNS.items()
+            if has_kv or name not in KV_COLUMNS}
 
 
 def meaningful_empty_cells(cells: list[CoverageCell], min_row_papers: int = 2, min_col_papers: int = 2

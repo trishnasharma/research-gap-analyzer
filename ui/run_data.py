@@ -65,6 +65,40 @@ def list_runs(runs_dir: Path = RUNS_DIR) -> list[Path]:
     return sorted(runs, key=lambda p: (p / "summary.json").stat().st_mtime, reverse=True)
 
 
+OTHER_TOPIC = "_other"        # runs_by_topic key for runs whose topic isn't in app.topics.TOPICS
+
+
+def _summary(run_dir: Path) -> dict:
+    try:
+        return json.loads((run_dir / "summary.json").read_text(encoding="utf-8")) or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def runs_by_topic(runs_dir: Path = RUNS_DIR) -> dict[str, list[Path]]:
+    """Finished run folders grouped by topic slug (via find_topic on summary.json "topic"), newest
+    first by summary "finished". Runs with an unknown or missing topic go under OTHER_TOPIC.
+    Reads summary.json only, so it's cheap enough for every page load."""
+    from app.topics import find_topic
+
+    groups: dict[str, list[tuple[str, float, Path]]] = {}
+    for p in list_runs(runs_dir):
+        s = _summary(p)
+        t = find_topic(s.get("topic"))
+        key = (s.get("finished") or "", (p / "summary.json").stat().st_mtime, p)
+        groups.setdefault(t.slug if t else OTHER_TOPIC, []).append(key)
+    return {slug: [p for *_, p in sorted(rows, reverse=True)] for slug, rows in groups.items()}
+
+
+def run_card(run_dir: Path) -> dict:
+    """Headline numbers for a topic card: papers, gap_cards, cost_usd (run log total), finished."""
+    s = _summary(run_dir)
+    costs = _stage_costs(run_dir)
+    cost = round(sum(costs.values()), 4) if costs else (s.get("usage") or {}).get("cost_usd")
+    return {"run": run_dir.name, "papers": s.get("papers_in"), "gap_cards": s.get("gap_cards"),
+            "cost_usd": cost, "finished": s.get("finished")}
+
+
 def _read(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
