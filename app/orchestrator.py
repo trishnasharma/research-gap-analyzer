@@ -545,6 +545,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"error: {e}")
         return 2
     print_summary(summary)
+    try:                                       # free: scores the run against the golden set for the dashboard
+        from evals.run_folder_eval import evaluate_run
+        evaluate_run(run_dir)
+        print(f"Eval: {run_dir / 'evals.json'} (python -m evals.run_folder_eval {run_dir} to print it)")
+    except Exception as e:                     # an eval problem must never fail a finished run
+        print(f"Eval skipped: {type(e).__name__}: {e}")
     return 0
 
 
