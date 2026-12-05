@@ -231,7 +231,11 @@ def generate(records: list[PaperRecord], cells: list[CoverageCell], provider: LL
         stated = candidates_from_limitations_llm(records, provider)
     except (NotImplementedError, LookupError):        # offline replay provider: lexical grouping
         stated = candidates_from_limitations(records)
-    cands = (candidates_from_cells(cells, records) + stated + candidates_from_architecture(records, graphs or []))
+    # Interleave the three kinds (cell, stated limitation, architecture) so max_cards isn't filled by cell
+    # candidates alone; each list is already ranked best first.
+    lists = [candidates_from_cells(cells, records), stated, candidates_from_architecture(records, graphs or [])]
+    cands = [c for group in zip(*[lst + [None] * (max(map(len, lists)) - len(lst)) for lst in lists])
+             for c in group if c is not None]
     known = _known_quotes(records)
     cards: list[GapCard] = []
     for cand in cands:

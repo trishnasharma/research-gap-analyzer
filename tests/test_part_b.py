@@ -313,3 +313,18 @@ def test_limitations_grouped_by_meaning_need_two_papers():
         gap_cards.LimitationGroup(label="one paper only", item_ids=[0])])
     cands = gap_cards.candidates_from_limitations_llm(recs, MockProvider(lambda s, u, sch: groups))
     assert len(cands) == 1 and cands[0]["type"] == "stated" and len(cands[0]["evidence"]) == 2
+
+
+def test_generate_mixes_candidate_kinds():
+    recs, cells = fixtures.records(), coverage.build(fixtures.records())
+    seen = []
+
+    def answer(s, u, sch):
+        if sch is gap_cards.LimitationGroups:
+            items = [(r.paper_id, i) for r in recs for i in r.limitations + r.future_work]
+            other = next(n for n, (p, _) in enumerate(items) if p != items[0][0])
+            return gap_cards.LimitationGroups(groups=[gap_cards.LimitationGroup(label="x", item_ids=[0, other])])
+        seen.append(u.split(":")[0])
+        return gap_cards.GapDraft(claim="c", feasibility="f", evidence_idx=[0])
+    gap_cards.generate(recs, cells, MockProvider(answer), max_cards=2)
+    assert seen[:2] == ["Candidate (structural)", "Candidate (stated)"]

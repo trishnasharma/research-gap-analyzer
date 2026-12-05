@@ -58,3 +58,10 @@ synonym table is unchanged.
   and a prompt that conflicted with the candidate type.
 - Lesson: offline fixture tests can't catch prompt problems. The first real run on the full corpus
   found them within one pass, for $0.45.
+
+## After the fixes
+
+The rerun on `dev-50` (normalize and later stages only, $0.06) gave **15 cards**, up from 1. The judge
+rated 6 supported, 9 partly supported and 0 unsupported. All 15 were of the "no paper evaluates X on Y"
+kind, because card generation stopped at 15 before the shared-limitation and architecture candidates
+got a turn. The three kinds are now interleaved (best of each first), so the cards are a mix.
