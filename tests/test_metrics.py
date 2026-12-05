@@ -145,3 +145,10 @@ def test_placeholders_are_not_scored():
     assert H2O in labeled and len(everything) == 8
     assert all(not run_eval.is_placeholder(g) for g in labeled.values())
     assert all(g["_meta"]["assigned_to"] == "Person A" for g in everything.values() if run_eval.is_placeholder(g))
+
+
+def test_only_reviewed_golden_files_count():
+    assert run_eval.is_placeholder({"_meta": {"status": "placeholder"}})
+    assert run_eval.is_placeholder({"_meta": {"status": "draft"}})       # AI-assisted drafts need a person first
+    assert not run_eval.is_placeholder({"_meta": {"status": "reviewed"}})
+    assert not run_eval.is_placeholder({"paper_id": "x"})                # no _meta: older format
