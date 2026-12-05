@@ -156,7 +156,7 @@ Goal: papers in → comparisons + gap cards out, no human in the loop while it r
 
 | # | When | Step | Done when |
 |---|------|------|-----------|
-| C14 | Thu 12/3 | **Golden set (8 papers, list below).** Label from the paper, before seeing model output, using `evals/LABELING_GUIDE.md`, priority fields first: datasets run in experiments, base model, max context tested, limitations. All three label **SnapKV** for agreement (kappa). | 8 files in `evals/golden/`, `python -m evals.run_eval --check-golden` passes, no `needs_review` left |
+| C14 | Thu 12/3 | **Golden set (8 papers, list below).** Label from the paper, before seeing model output, using `evals/LABELING_GUIDE.md`, priority fields first: datasets run in experiments, base model, max context tested, limitations. (Decided 12/5: one labeler per paper; no three-way agreement label on SnapKV.) | 8 files in `evals/golden/`, `python -m evals.run_eval --check-golden` passes, no `needs_review` left |
 | C15 | Thu 12/3 | **Orchestrator** `app/orchestrator.py`: runs stages ①–⑨ in order, per-paper stages in parallel (`asyncio`), saves each stage's output under `data/runs/<run_id>/`, skips work already done, logs tokens / cost / time. A `FakeProvider` replays fixtures so it runs and tests offline. | `python -m app.orchestrator --fixtures` runs end to end with no API key; test passes |
 | C16 | Thu 12/3 | **Schema change proposal** ([schema-change-proposal.md](schema-change-proposal.md)): `TopicSchema`, `PaperFacets`, `Item.confidence`. Get B's OK, then B applies it. | B approves |
 | C17 | Fri 12/4 | **Schema agent ②** `app/schema_agent.py`: abstracts of all papers → `TopicSchema`. Check it on KV cache: does it propose technique family, granularity, base model, context length, phase? | Proposed schema covers the hand-written KV fields |
@@ -171,7 +171,7 @@ Goal: papers in → comparisons + gap cards out, no human in the loop while it r
 |-------|-------|--------|-----|---------|--------|
 | H2O | 2306.14048 | eviction (token, decode) | dev | C | ✅ reviewed 12/5 |
 | StreamingLLM | 2309.17453 | attention sink + window | dev | **A** | reviewed |
-| SnapKV | 2404.14469 | eviction (prefill) | dev, **labeled by all three** for agreement | **A** (B, C label it too) | reviewed |
+| SnapKV | 2404.14469 | eviction (prefill) | dev | **A** | reviewed |
 | PyramidKV | 2406.02069 | eviction, layer-wise budget | dev | C | reviewed |
 | KIVI | 2402.02750 | quantization (2-bit) | dev | **A** | reviewed |
 | MiniCache | 2405.14366 | merging across layers | dev | **A** | reviewed |
