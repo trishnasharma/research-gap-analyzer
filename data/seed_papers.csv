@@ -1,0 +1,51 @@
+arxiv_id,group,family,published,cited_by_survey,version_seen,title
+2305.17118,seed,eviction,2023-05-26,True,2305.17118v2,Scissorhands: Exploiting the Persistence of Importance Hypothesis for LLM KV Cache Compression at Test Time
+2306.14048,seed,eviction,2023-06-24,True,2306.14048v3,H$_2$O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models
+2309.17453,seed,eviction,2023-09-29,True,2309.17453v4,Efficient Streaming Language Models with Attention Sinks
+2310.01801,seed,eviction,2023-10-03,True,2310.01801v4,Model Tells You What to Discard: Adaptive KV Cache Compression for LLMs
+2401.18079,seed,quantization,2024-01-31,True,2401.18079v6,KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization
+2402.02750,seed,quantization,2024-02-05,True,2402.02750v2,KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+2402.09398,seed,eviction,2024-02-14,True,2402.09398v2,Get More with LESS: Synthesizing Recurrence with KV Cache Compression for Efficient LLM Inference
+2402.12065,seed,quantization,2024-02-19,True,2402.12065v2,WKVQuant: Quantizing Weight and Key/Value Cache for Large Language Models Gains More
+2402.18096,seed,quantization,2024-02-28,True,2402.18096v1,No Token Left Behind: Reliable KV Cache Compression via Importance-Aware Mixed Precision Quantization
+2403.04643,seed,quantization,2024-03-07,True,2403.04643v2,QAQ: Quality Adaptive Quantization for LLM KV Cache
+2403.05527,seed,quantization,2024-03-08,True,2403.05527v4,GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM
+2403.09054,seed,eviction,2024-03-14,True,2403.09054v2,Keyformer: KV Cache Reduction through Key Tokens Selection for Efficient Generative Inference
+2404.14469,seed,eviction,2024-04-22,True,2404.14469v2,SnapKV: LLM Knows What You are Looking for Before Generation
+2405.06219,seed,quantization,2024-05-10,True,2405.06219v3,SKVQ: Sliding-window Key and Value Cache Quantization for Large Language Models
+2405.12532,seed,eviction,2024-05-21,True,2405.12532v2,PyramidInfer: Pyramid KV Cache Compression for High-throughput LLM Inference
+2405.14366,seed,merging,2024-05-23,True,2405.14366v2,MiniCache: KV Cache Compression in Depth Dimension for Large Language Models
+2405.14256,seed,quantization,2024-05-23,True,2405.14256v1,ZipCache: Accurate and Efficient KV Cache Quantization with Salient Token Identification
+2406.02069,seed,eviction,2024-06-04,True,2406.02069v4,PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling
+2406.07056,seed,low-rank,2024-06-11,True,2406.07056v1,Effectively Compress KV Heads for LLM
+2406.11430,seed,eviction,2024-06-17,True,2406.11430v4,A Simple and Effective $L_2$ Norm-Based Strategy for KV Cache Compression
+2406.13035,seed,eviction,2024-06-18,True,2406.13035v3,D2O: Dynamic Discriminative Operations for Efficient Long-Context Inference of Large Language Models
+2407.12820,seed,quantization,2024-07-01,True,2407.12820v2,PQCache: Product Quantization-based KVCache for Long Context LLM Inference
+2407.01527,seed,benchmark,2024-07-01,True,2407.01527v2,"KV Cache Compression, But What Must We Give in Return? A Comprehensive Benchmark of Long Context Capable Approaches"
+2407.08454,seed,merging,2024-07-11,True,2407.08454v2,Model Tells You Where to Merge: Adaptive KV Cache Merging for LLMs on Long-Context Tasks
+2407.11550,seed,eviction,2024-07-16,True,2407.11550v5,Ada-KV: Optimizing KV Cache Eviction by Adaptive Budget Allocation for Efficient LLM Inference
+2407.15891,seed,eviction,2024-07-22,True,2407.15891v1,RazorAttention: Efficient KV Cache Compression Through Retrieval Heads
+2407.21118,seed,low-rank,2024-07-30,True,2407.21118v2,Palu: Compressing KV-Cache with Low-Rank Projection
+2408.03675,seed,eviction,2024-08-07,True,2408.03675v2,NACL: A General and Effective KV Cache Eviction Framework for LLMs at Inference Time
+2408.05646,seed,low-rank,2024-08-10,True,2408.05646v2,Eigen Attention: Attention in Low-Rank Space for KV Cache Compression
+2410.03111,seed,low-rank,2024-10-04,True,2410.03111v1,LoRC: Low-Rank Compression for LLMs KV Cache with a Progressive Compression Strategy
+2410.10819,seed,eviction,2024-10-14,True,2410.10819v1,DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads
+2410.14731,seed,low-rank,2024-10-16,True,2410.14731v2,MatryoshkaKV: Adaptive KV Compression via Trainable Orthogonal Projection
+2410.13212,seed,quantization,2024-10-17,True,2410.13212v1,AsymKV: Enabling 1-Bit Quantization of KV Cache with Layer-Wise Asymmetric Quantization Configurations
+2410.18517,seed,merging,2024-10-24,True,2410.18517v1,KVSharer: Efficient Inference via Layer-Wise Dissimilar KV Cache Sharing
+2410.19258,seed,eviction,2024-10-25,True,2410.19258v4,Not All Heads Matter: A Head-Level KV Cache Compression Method with Integrated Retrieval and Reasoning
+2410.23079,seed,eviction,2024-10-30,True,2410.23079v1,BUZZ: Beehive-structured Sparse KV Cache with Segmented Heavy Hitters for Efficient LLM Inference
+2411.18077,seed,quantization,2024-11-27,True,2411.18077v3,MiniKV: Pushing the Limits of LLM Inference via 2-Bit Layer-Discriminative KV Cache
+2412.03213,seed,eviction,2024-12-04,True,2412.03213v2,ClusterKV: Manipulating LLM KV Cache in Semantic Space for Recallable Compression
+2412.10319,seed,benchmark,2024-12-13,True,2412.10319v2,SCBench: A KV Cache-Centric Analysis of Long-Context Methods
+2412.14838,seed,eviction,2024-12-19,True,2412.14838v4,DynamicKV: Task-Aware Adaptive KV Cache Compression for Long Context LLMs
+2501.04987,newer,eviction,2025-01-09,False,2501.04987v3,TreeKV: Smooth Key-Value Cache Compression with Tree Structures
+2502.00299,newer,eviction,2025-02-01,False,2502.00299v5,ChunkKV: Semantic-Preserving KV Cache Compression for Efficient Long-Context LLM Inference
+2502.02617,newer,quantization,2025-02-04,False,2502.02617v1,PolarQuant: Quantizing KV Caches with Polar Transformation
+2502.14051,newer,eviction,2025-02-19,False,2502.14051v3,RocketKV: Accelerating Long-Context LLM Inference via Two-Stage KV Cache Compression
+2503.01586,newer,low-rank,2025-03-03,False,2503.01586v1,EliteKV: Scalable KV Cache Compression via RoPE Frequency Selection and Joint Low-Rank Projection
+2503.10714,newer,merging,2025-03-13,True,2503.10714v3,ZSMerge: Zero-Shot KV Cache Compression for Memory-Efficient Long-Context LLMs
+2503.12491,newer,eviction,2025-03-16,True,2503.12491v2,CAKE: Cascading and Adaptive KV Cache Eviction with Layer Preferences
+2610.03027,newer,quantization,2026-10-02,False,2610.03027v1,Tailoring the Quantization Space for 1-Bit KV Cache Compression
+2610.17966,newer,low-rank,2026-10-13,False,2610.17966v1,BELT : BEhavior-Aligned Low-Rank KV Cache Compression with Learned Top-k Rank Allocation
+2611.24969,newer,eviction,2026-11-16,False,2611.24969v1,Global Importance Estimation for KV Cache Eviction
