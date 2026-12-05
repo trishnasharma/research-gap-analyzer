@@ -3,35 +3,433 @@
     "title": "SnapKV: LLM Knows What You are Looking for Before Generation",
     "arxiv": "2404.14469",
     "assigned_to": "Person A",
-    "annotator": "",
-    "date": "",
-    "paper_version": "",
+    "annotator": "Person A (drafted by Claude, reviewed by hand)",
+    "date": "2026-12-05",
+    "paper_version": "not checked",
     "role": "labeled by all three (inter-annotator agreement)",
-    "status": "placeholder",
+    "status": "reviewed",
     "notes": [
-      "Placeholder: not used for scoring until status is 'reviewed'. Follow evals/LABELING_GUIDE.md and use evals/golden/arxiv_2306.14048.json as the worked example.",
-      "Pre-filled: only the proposed method (SnapKV), marked needs_review. Fill every field from the paper, paste verbatim quotes with canonical section names, remove needs_review on confirmed items, then set status to 'reviewed' and fill annotator/date/paper_version.",
-      "Check with: python -m evals.run_eval --check-golden"
+      "Drafted by Claude from the parsed paper text (every quote machine-checked with quote_check), then reviewed by Person A against the PDF on 2026-12-05.",
+      "Base models in the experiments: LWM-Text-Chat-1M, LongChat-7b-v1.5-32k, Mistral-7B-Instruct-v0.2, Mixtral-8x7B-Instruct-v0.1, Command-R (35B). Longest context tested: 380K tokens (Needle-in-a-Haystack on LWM-Text-Chat-1M).",
+      "LongBench is labeled as the suite: Table 1 reports the 16 sub-datasets, but their names are not in the parsed text (table header lost).",
+      "architecture: base model is Mistral-7B-Instruct-v0.2 (one of the four LongBench models and the ablation model; the others are in the note above). Model numbers come from evals/hf_configs.json, not from the paper. The kv_method values are Claude's reading of the paper. needs_review is set.",
+      "Adjudication by Person A (2026-12-05): QMSum, Openreview, SPACE and Ultrachat are kept (the analysis figures report results on them); the Cohere internal benchmark is kept (Table 3); NarrativeQA was removed (named only, no result shown)."
     ]
   },
   "paper_id": "arxiv:2404.14469",
   "abstract_only": false,
-  "research_question": null,
+  "research_question": {
+    "value": "How can the KV cache of long prompts be compressed, without fine-tuning, while keeping generation quality comparable to the full cache?",
+    "evidence": {
+      "quote": "To address this problem, this paper introduces SnapKV, an innovative and fine-tuning-free approach that efficiently minimizes KV cache size while still delivering comparable performance in real-world applications.",
+      "section": "abstract"
+    }
+  },
   "methods": [
     {
       "value": "SnapKV",
       "evidence": {
-        "quote": "",
-        "section": "method"
-      },
-      "needs_review": true
+        "quote": "Drawing on this insight, SnapKV automatically compresses KV caches by selecting clustered important KV positions for each attention head.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "H2O",
+      "evidence": {
+        "quote": "We compare SnapKV and H2O on the LongBench dataset to further demonstrate the performance of SnapKV.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Full KV cache (All KV)",
+      "evidence": {
+        "quote": "SnapKV shows comparable accuracy with full KV caching method while achieving improved decoding speed and memory efficiency.",
+        "section": "introduction"
+      }
+    },
+    {
+      "value": "Medusa",
+      "evidence": {
+        "quote": "which achieved a 1.3x speedup for sequences with 10k length compared to Medusa and a 2.2x speedup compared to the native decoding",
+        "section": "experiments"
+      }
     }
   ],
-  "datasets": [],
-  "tasks": [],
-  "metrics": [],
-  "results": [],
-  "limitations": [],
+  "datasets": [
+    {
+      "value": "LongBench",
+      "evidence": {
+        "quote": "We assess model performances using the LongBench [17] dataset.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Needle-in-a-Haystack",
+      "evidence": {
+        "quote": "To rigorously evaluate SnapKV’s capabilities, we extended the document length to 380k tokens which is the longest content that can be processed by a single A100-80GB GPU.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "LongEval-Lines",
+      "evidence": {
+        "quote": "Our evaluation utilizes the modified LongEval-Lines benchmark [19], incorporating randomly generated pairs and averaged scores.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "bioasq",
+      "evidence": {
+        "quote": "The dataset used in this phase is based on the bioasq dataset [21] with RAG-style formulation from Cohere [25].",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "HotpotQA",
+      "evidence": {
+        "quote": "We employed a modified version of the HotpotQA dataset [22] and leveraged Wikipedia as the document source.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "QASPER",
+      "evidence": {
+        "quote": "The experiments utilized a subset of the QASPER [37], with a fixed prompt instructing the LLM to summarize the paper.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Cohere internal RAG citation benchmark",
+      "evidence": {
+        "quote": "We evaluate on an internal benchmarks from Cohere.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "QMSum",
+      "evidence": {
+        "quote": "we analyze its hit rate on multiple long documents QA datasets including QMSum [12], a query-based multi-domain meeting summarization; Openreview [13], a collection of papers from openreview.net; SPACE [14], an extractive opinion summarization in quantized transformer spaces.",
+        "section": "method"
+      }
+    },
+    {
+      "value": "Openreview",
+      "evidence": {
+        "quote": "we analyze its hit rate on multiple long documents QA datasets including QMSum [12], a query-based multi-domain meeting summarization; Openreview [13], a collection of papers from openreview.net; SPACE [14], an extractive opinion summarization in quantized transformer spaces.",
+        "section": "method"
+      }
+    },
+    {
+      "value": "SPACE",
+      "evidence": {
+        "quote": "we analyze its hit rate on multiple long documents QA datasets including QMSum [12], a query-based multi-domain meeting summarization; Openreview [13], a collection of papers from openreview.net; SPACE [14], an extractive opinion summarization in quantized transformer spaces.",
+        "section": "method"
+      }
+    },
+    {
+      "value": "Ultrachat",
+      "evidence": {
+        "quote": "Our analysis utilizes samples from Ultrachat [11], a multi-turns, high-quality instruction dataset consisting of 1.4 million dialogues.",
+        "section": "method"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "needle retrieval",
+      "evidence": {
+        "quote": "The Needle-in-a-Haystack test [18] challenges the model to accurately retrieve information from a specific sentence (\"needle\") concealed within an extensive document (the \"haystack\"), with the sentence placed at a random location.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "single-document QA",
+      "evidence": {
+        "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets, spanning single and multi-document QA, summarization, few-shot learning, synthetic tasks, and code completion.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "multi-document QA",
+      "evidence": {
+        "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets, spanning single and multi-document QA, summarization, few-shot learning, synthetic tasks, and code completion.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "summarization",
+      "evidence": {
+        "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets, spanning single and multi-document QA, summarization, few-shot learning, synthetic tasks, and code completion.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "few-shot learning",
+      "evidence": {
+        "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets, spanning single and multi-document QA, summarization, few-shot learning, synthetic tasks, and code completion.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "code completion",
+      "evidence": {
+        "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets, spanning single and multi-document QA, summarization, few-shot learning, synthetic tasks, and code completion.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "retrieval-augmented generation",
+      "evidence": {
+        "quote": "We evaluated SnapKV’s impact on RAG tasks with sequence lengths up to approximately 40,000 tokens.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "decoding latency (ms/token)",
+      "evidence": {
+        "quote": "The x-axis denotes the input sequence length; the y-axis indicates decoding latency (ms/token).",
+        "section": "figure"
+      }
+    },
+    {
+      "value": "F1 score",
+      "evidence": {
+        "quote": "We measured the model’s performance by calculating the F1-score when the model successfully retrieved the ground truth documents.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "accuracy",
+      "evidence": {
+        "quote": "we define the accuracy of the model to be the proportion of the ground-truth answer phrase appearing in model’s response",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "KV cache compression rate",
+      "evidence": {
+        "quote": "Thus, using 1024, SnapKV achieves an average compression rate of 92%, and using 4096, it reaches 68%, all with negligible drops in accuracy.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "generation speed (ms/token)",
+      "evidence": {
+        "quote": "Comparison of generation speed (ms/token).",
+        "section": "figure"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "3.6x faster generation and 8.2x better memory efficiency than the baseline at 16K-token inputs",
+      "evidence": {
+        "quote": "Specifically, SnapKV achieves a consistent decoding speed with a 3.6x increase in generation speed and an 8.2x enhancement in memory efficiency compared to the baseline when processing inputs of 16K tokens.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "processes up to 380K context tokens on one A100-80GB GPU with a negligible accuracy drop on Needle-in-a-Haystack",
+      "evidence": {
+        "quote": "Moreover, SnapKV can process up to 380K context tokens on a single A100-80GB GPU using HuggingFace implementation with minor changes, exhibiting only a negligible accuracy drop in the Needle-in-a-Haystack test.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "on LongBench, 92% average compression with a 1024-token prompt KV cache (68% with 4096), negligible accuracy drop",
+      "evidence": {
+        "quote": "Thus, using 1024, SnapKV achieves an average compression rate of 92%, and using 4096, it reaches 68%, all with negligible drops in accuracy.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "SnapKV with 1024 prompt KV caches beats H2O with 4096 on 11 of 16 LongBench datasets (Mistral-7B-Instruct-v0.2)",
+      "evidence": {
+        "quote": "Even with 1024 prompt KV caches, SnapKV on Mistral-7B-Instruct-v0.2 achieves better performance than H2O with 4096 caches on 11 out of 16 benchmarks.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "no degradation on Command-R Needle-in-a-Haystack at 128k length with 32x KV cache compression",
+      "evidence": {
+        "quote": "As seen in Table 2, applying SnapKV to Command-R shows no degradation in performance, even with a 128k sequence length resulting in 32x compression of KV cache.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "with Medusa parallel decoding: 1.3x speedup over Medusa and 2.2x over native decoding at 10k length",
+      "evidence": {
+        "quote": "which achieved a 1.3x speedup for sequences with 10k length compared to Medusa and a 2.2x speedup compared to the native decoding",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "cannot extend the long-context ability of a model that is itself weak on long contexts",
+      "evidence": {
+        "quote": "This limitation implies that SnapKV cannot extend a model’s long context capability if the model inherently struggles with long contexts or exhibits poor performance.",
+        "section": "conclusion"
+      }
+    },
+    {
+      "value": "does not compress the prompt (prefill) stage, so it does not help when the system cannot process the full prompt",
+      "evidence": {
+        "quote": "Additionally, SnapKV’s design does not cover the processing of the prompt inference, which limits its effectiveness in scenarios where the system cannot handle prompts of extensive length.",
+        "section": "conclusion"
+      }
+    }
+  ],
   "future_work": [],
-  "architecture": null
+  "architecture": {
+    "paper_id": "arxiv:2404.14469",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Mistral-7B-Instruct-v0.2"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "GQA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "8"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "fp16"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "SnapKV"
+          },
+          {
+            "key": "family",
+            "value": "eviction"
+          },
+          {
+            "key": "granularity",
+            "value": "token (selected per attention head)"
+          },
+          {
+            "key": "rule",
+            "value": "keep the prompt KV positions that the observation window at the end of the prompt attends to most, pooled so neighbouring positions are kept as clusters, plus the observation window itself"
+          },
+          {
+            "key": "budget",
+            "value": "1024 / 2048 / 4096 prompt KV positions"
+          },
+          {
+            "key": "phase",
+            "value": "prefill"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
+    ],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
 }
