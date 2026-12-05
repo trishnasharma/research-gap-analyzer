@@ -170,11 +170,11 @@ Goal: papers in → comparisons + gap cards out, no human in the loop while it r
 | Paper | arXiv | Family | Use | Labeler | Status |
 |-------|-------|--------|-----|---------|--------|
 | H2O | 2306.14048 | eviction (token, decode) | dev | C | ✅ reviewed 12/5 |
-| StreamingLLM | 2309.17453 | attention sink + window | dev | **A** | placeholder |
-| SnapKV | 2404.14469 | eviction (prefill) | dev, **labeled by all three** for agreement | **A** (B, C label it too) | placeholder |
+| StreamingLLM | 2309.17453 | attention sink + window | dev | **A** | reviewed |
+| SnapKV | 2404.14469 | eviction (prefill) | dev, **labeled by all three** for agreement | **A** (B, C label it too) | reviewed |
 | PyramidKV | 2406.02069 | eviction, layer-wise budget | dev | C | reviewed |
-| KIVI | 2402.02750 | quantization (2-bit) | dev | **A** | placeholder |
-| MiniCache | 2405.14366 | merging across layers | dev | **A** | placeholder |
+| KIVI | 2402.02750 | quantization (2-bit) | dev | **A** | reviewed |
+| MiniCache | 2405.14366 | merging across layers | dev | **A** | reviewed |
 | FastGen | 2310.01801 | adaptive / per-head policy | **held out** (never used for prompt tuning) | C | reviewed |
 | KVQuant | 2401.18079 | quantization | **held out** | C | reviewed |
 
