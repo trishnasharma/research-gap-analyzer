@@ -41,12 +41,15 @@ def _view_3d(graphs: list[ArchitectureGraph], key: str) -> None:
 
 
 def render(graphs: list[ArchitectureGraph] | None = None) -> None:
+    sample = not graphs
     graphs = graphs or fixtures.arch_graphs_kv()
     labels = {f"{_method_name(g)} ({_model_name(g)})": g for g in graphs}
 
     st.caption(
-        "Sample graphs are hand-drawn approximations for building the view. "
-        "Real graphs will come from the extraction pipeline (Person B)."
+        "Sample graphs drawn by hand to preview the view (fixtures/)." if sample else
+        f"{len(graphs)} graphs extracted from the papers by the architecture pass. Layer and head numbers come "
+        "from the paper, or from the base model's Hugging Face config when the paper doesn't state them "
+        "(the base_model node says which)."
     )
     mode = st.radio("View", ["Single paper", "Compare two papers"], horizontal=True)
 

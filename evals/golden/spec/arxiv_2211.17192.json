@@ -1,0 +1,214 @@
+{
+  "_meta": {
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "arxiv": "2211.17192",
+    "assigned_to": "TBD (speculative decoding)",
+    "annotator": "Person C (AI-assisted draft, from paper text; not reviewed)",
+    "date": "2026-12-06",
+    "paper_version": "not checked",
+    "role": "HELD OUT: never look at pipeline output for this paper",
+    "status": "draft",
+    "notes": [
+      "Drafted by Claude (Person C's session) from the parsed paper text only, without looking at any pipeline output for this paper; every quote machine-checked against data/topics/spec-decoding/parsed with quote_check. NOT reviewed against the PDF yet.",
+      "Speculative decoding topic: the KV-specific architecture fields (kv_cache, kv_method) do not apply. The architecture block only names the main target model; layer and head numbers are left for the reviewer (Hugging Face config.json).",
+      "Target models: T5-XXL (11B) for the timed experiments; acceptance (alpha) is also measured for a 97M GPT-like model on lm1b and LaMDA 137B (drafts LaMDA 8B/2B/100M). Approximation models: T5-small/base/large, unigram and bigram models.",
+      "The parsed text writes the summarization dataset as 'CCN/DM' (a typo in the paper for CNN/DM); quotes keep the paper's spelling, the value is normalized.",
+      "The paper's Discussion is parsed into the 'method' section, so limitations and future work quote 'method'.",
+      "architecture: a separate smaller approximation model (T5-small/base/large) proposes tokens; the unchanged target model verifies them in parallel."
+    ]
+  },
+  "paper_id": "arxiv:2211.17192",
+  "abstract_only": false,
+  "research_question": {
+    "value": "How can exact samples be drawn from a large autoregressive model faster, by computing several tokens in parallel without changing the outputs?",
+    "evidence": {
+      "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+      "section": "abstract"
+    }
+  },
+  "methods": [
+    {
+      "value": "Speculative decoding",
+      "evidence": {
+        "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "T5X",
+      "evidence": {
+        "quote": "We implement our method and compare actual walltimes for T5-XXL to those of the robust T5X implementation",
+        "section": "introduction"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "value": "WMT EnDe",
+      "evidence": {
+        "quote": "English to German translation ﬁne tuned on WMT EnDe",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "CNN/DM",
+      "evidence": {
+        "quote": "Text summarization ﬁne tuned on CCN/DM",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "lm1b",
+      "evidence": {
+        "quote": "We test a decoder-only Transformer model on unconditional language generation, trained on lm1b",
+        "section": "experiments"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "English to German translation",
+      "evidence": {
+        "quote": "English to German translation ﬁne tuned on WMT EnDe",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Text summarization",
+      "evidence": {
+        "quote": "Text summarization ﬁne tuned on CCN/DM",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Unconditional language generation",
+      "evidence": {
+        "quote": "We test a decoder-only Transformer model on unconditional language generation, trained on lm1b",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Dialog",
+      "evidence": {
+        "quote": "We tested a decoder only LaMDA model on a dialog task",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Walltime speedup",
+      "evidence": {
+        "quote": "We measure walltime improvements with a batch size of 1 on a single TPU-v4 for both argmax sampling (temp=0) and standard sampling (temp=1).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Acceptance rate (alpha)",
+      "evidence": {
+        "quote": "While we only implemented our method for T5, we measured α values for various tasks, sampling methods, target models Mp, and approximation models Mq.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "2X-3X acceleration on T5-XXL vs the T5X implementation, with identical outputs",
+      "evidence": {
+        "quote": "We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Translation (EnDe): 2.6X speedup at temp=1 and 3.4X at temp=0",
+      "evidence": {
+        "quote": "We observe speedups of 2.6X (temp=1) and 3.4X (temp=0) on the translation task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Summarization (CNN/DM): 2.3X speedup at temp=1 and 3.1X at temp=0",
+      "evidence": {
+        "quote": "slightly lower speedups of 2.3X (temp=1) and 3.1X (temp=0) for the summarization task",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "T5-small gives the highest speedup of the tested approximation models",
+      "evidence": {
+        "quote": "We see that T5-small (77M), with a good balance of c and α, provides the highest speedup out of the tested approximation models.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Acceptance and walltime improvement are higher for argmax sampling (temp=0)",
+      "evidence": {
+        "quote": "Interestingly, α and walltime improvement are higher for argmax sampling (temp=0).",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "Latency improves through extra concurrency at the cost of more arithmetic; not helpful where no extra compute is available",
+      "evidence": {
+        "quote": "Thus, our method is not helpful for conﬁgurations where additional computation resources are not available.",
+        "section": "method"
+      }
+    },
+    {
+      "value": "Assumes enough compute resources to support the increased concurrency",
+      "evidence": {
+        "quote": "assume that we have enough compute resources to support the increased concurrency",
+        "section": "results"
+      }
+    },
+    {
+      "value": "Walltime only measured for T5",
+      "evidence": {
+        "quote": "While we only implemented our method for T5",
+        "section": "experiments"
+      }
+    }
+  ],
+  "future_work": [
+    {
+      "value": "Investigate compatibility of speculative decoding with beam search",
+      "evidence": {
+        "quote": "further investigating the compatibility of speculative decoding with beam search",
+        "section": "method"
+      }
+    },
+    {
+      "value": "Explore a hierarchical version where the approximation model is itself accelerated by a faster model",
+      "evidence": {
+        "quote": "It could also be interesting to explore a hierarchical version of the algorithm, where the approximation model is itself accelerated by an even faster model",
+        "section": "method"
+      }
+    },
+    {
+      "value": "Vary the approximation model and the number of guesses (gamma) during inference",
+      "evidence": {
+        "quote": "In this work we ﬁxed the approximation model and the number of guesses γ throughout inference, but varying them during inference could yield additional improvements",
+        "section": "method"
+      }
+    }
+  ],
+  "architecture": {
+    "paper_id": "arxiv:2211.17192",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "T5-XXL"
+          }
+        ]
+      }
+    ],
+    "edges": []
+  }
+}

@@ -106,7 +106,7 @@ with tab_arch:
     else:
         st.caption("No architecture graphs for this run yet.")
 with tab_gaps:
-    gap_cards.render(data.cards)
+    gap_cards.render(data.cards, data.judge_report)
 with tab_res:
     overview.results_panel(data)
 with tab_log:

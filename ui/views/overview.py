@@ -25,11 +25,16 @@ def _fmt(v, pattern="{}", missing="—"):
     return missing if v is None else pattern.format(v)
 
 
+def pct(v) -> str:
+    """99.5 -> "99.5%", 100.0 -> "100%": one decimal so 99.5% is not shown as 100%."""
+    return "—" if v is None else ("100%" if v >= 100 else f"{v:.1f}%")
+
+
 def kpi_row(data: RunData) -> None:
     k = data.kpis
     cols = st.columns(4)
     cols[0].metric("papers", _fmt(k.get("papers")))
-    cols[1].metric("quotes grounded", _fmt(k.get("grounded_pct"), "{:.0f}%"))
+    cols[1].metric("quotes grounded", pct(k.get("grounded_pct")))
     cols[2].metric("gap cards", _fmt(k.get("gap_cards")))
     cols[3].metric("run cost", _fmt(k.get("cost_usd"), "${:.2f}"), help="Total of the cost column in the Run log tab")
 

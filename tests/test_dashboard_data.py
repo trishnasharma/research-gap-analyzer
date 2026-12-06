@@ -60,3 +60,17 @@ def test_top_rows_keeps_the_most_used_methods():
     assert top_rows(cells) == ["B", "C", "A"]
     assert top_cols(cells, limit=1) == ["y"] and top_cols(cells) == ["y", "x"]     # y: 3 papers, x: 2
 
+
+
+def test_grounding_percent_keeps_one_decimal():
+    from ui.views.overview import pct
+    assert (pct(99.5), pct(100.0), pct(None)) == ("99.5%", "100%", "—")
+
+
+def test_verdict_counts_marks_unjudged_cards():
+    from ui.views.gap_cards import verdict_counts
+    d = load_demo()
+    judge = {r["gap_id"]: r for r in d.judge_report}
+    counts = verdict_counts(d.cards, judge)
+    assert sum(counts.values()) == len(d.cards)
+    assert verdict_counts(d.cards, {}) == {"not judged": len(d.cards)}
