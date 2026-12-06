@@ -2,20 +2,20 @@
   "run_dir": "C:\\WSL\\Columbia\\gap-analyzer\\data\\runs\\spec-dev-50",
   "topic": "Speculative decoding",
   "topic_slug": "spec-decoding",
-  "started": "2026-12-05T18:21:43",
-  "finished": "2026-12-05T18:28:36",
+  "started": "2026-12-05T19:04:59",
+  "finished": "2026-12-05T19:06:40",
   "papers_in": 50,
   "records_out": 50,
-  "cells": 16665,
-  "empty_cells": 15846,
+  "cells": 15345,
+  "empty_cells": 14536,
   "gap_cards": 15,
   "matrices": {
-    "technique_x_dataset": 16665,
-    "technique_x_draft_source": 825,
-    "technique_x_verification_structure": 495,
-    "technique_x_training_requirement": 495,
-    "technique_x_distribution_guarantee": 330,
-    "technique_x_deployment_setting": 495
+    "technique_x_dataset": 15345,
+    "technique_x_draft_source": 775,
+    "technique_x_verification_structure": 465,
+    "technique_x_training_requirement": 465,
+    "technique_x_distribution_guarantee": 310,
+    "technique_x_deployment_setting": 465
   },
   "verifier_flags": 0,
   "baseline_gaps": 11,
@@ -39,35 +39,34 @@
   "stages": {
     "parse": {
       "status": "ok",
-      "done": 50,
-      "cached": 0,
+      "done": 0,
+      "cached": 50,
       "failed": 0,
-      "seconds": 0.1
+      "seconds": 0.05
     },
     "schema": {
-      "status": "ok",
-      "seconds": 19.43
+      "status": "cached"
     },
     "extract": {
       "status": "ok",
-      "done": 50,
-      "cached": 0,
+      "done": 0,
+      "cached": 50,
       "failed": 0,
-      "seconds": 157.17
+      "seconds": 0.03
     },
     "verify": {
       "status": "ok",
-      "done": 50,
-      "cached": 0,
+      "done": 0,
+      "cached": 50,
       "failed": 0,
-      "seconds": 30.88
+      "seconds": 0.03
     },
     "facets": {
       "status": "ok",
-      "done": 50,
-      "cached": 0,
+      "done": 0,
+      "cached": 50,
       "failed": 0,
-      "seconds": 96.53
+      "seconds": 0.03
     },
     "normalize": {
       "status": "ok",
@@ -75,7 +74,7 @@
     },
     "compare": {
       "status": "ok",
-      "seconds": 0.52
+      "seconds": 0.26
     },
     "gap_check": {
       "status": "skipped",
@@ -83,15 +82,14 @@
     },
     "synthesize": {
       "status": "ok",
-      "seconds": 63.46
+      "seconds": 64.94
     },
     "judge": {
       "status": "ok",
-      "seconds": 35.68
+      "seconds": 35.16
     },
     "baseline": {
-      "status": "ok",
-      "seconds": 9.62
+      "status": "cached"
     }
   },
   "tier": "dev",
@@ -103,9 +101,9 @@
     "judge": "claude-sonnet-5-5"
   },
   "usage": {
-    "calls": 233,
-    "input_tokens": 2928189,
-    "output_tokens": 224138,
-    "cost_usd": 0.453
+    "calls": 31,
+    "input_tokens": 47283,
+    "output_tokens": 13599,
+    "cost_usd": 0.0638
   }
 }

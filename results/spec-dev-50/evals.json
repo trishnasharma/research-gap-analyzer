@@ -54,12 +54,12 @@
     },
     {
       "metric": "Cost per paper (every call in the run folder, reruns included)",
-      "ours": "$0.0091",
+      "ours": "$0.0103",
       "baseline": "—"
     },
     {
       "metric": "Run time, last invocation (sum of stages; cached stages take ~0 s)",
-      "ours": "6.9 min",
+      "ours": "1.7 min",
       "baseline": "—"
     }
   ],

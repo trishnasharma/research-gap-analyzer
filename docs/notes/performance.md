@@ -7,8 +7,8 @@ How long each stage takes, what it costs, and how good the output is, measured o
 
 | Run | Topic | Papers | What it is |
 |---|---|---|---|
-| `spec-dev-50` | Speculative decoding | 50 | One clean end-to-end run: the reference for timing |
-| `dev-50` | KV cache compression | 50 | First full run plus three partial reruns while fixing gap cards (all calls counted) |
+| `spec-dev-50` | Speculative decoding | 50 | One clean end-to-end run (the reference for timing and per-stage cost), then one rerun of normalize onward after the name merge |
+| `dev-50` | KV cache compression | 50 | First full run plus four partial reruns (gap-card fixes, name merge); all calls counted |
 | `golden-dev` | KV cache compression | 8 | The 8 hand-labeled papers, used for extraction F1 |
 
 Setup for all runs: `--tier dev`: Haiku 5.5 for every stage except the judge (Sonnet 5.5); 4 papers in
@@ -20,16 +20,17 @@ parallel (`--concurrency 4`); PDFs parsed with PyMuPDF; network gap search off.
 |---|---|---|
 | Papers in / records out | 50 / 50 | 50 / 50 |
 | Wall time, end to end | not measured in one piece (4 invocations) | **6.9 min** |
-| LLM calls | 286 | 233 |
-| Tokens in / out | 3.34M / 0.28M | 2.93M / 0.22M |
-| Total cost | **$0.58** | **$0.45** |
-| Cost per paper | $0.0115 | $0.0091 |
+| LLM calls | 322 (all reruns) | 233 first pass (264 with the rerun) |
+| Tokens in / out | 3.39M / 0.29M (all reruns) | 2.93M / 0.22M first pass |
+| Total cost | **$0.64** (all reruns) | **$0.45** first pass ($0.52 with the rerun) |
+| Cost per paper | $0.0128 (all reruns) | $0.0091 first pass |
 | Quotes found in the paper | 99.8% | 99.5% |
-| Gap cards (judge: supported / partly / unsupported) | 15 (6 / 9 / 0) | 15 (9 / 6 / 0) |
+| Gap cards (judge: supported / partly / unsupported) | 15 (7 / 8 / 0) | 15 (9 / 6 / 0) |
 | Single-prompt baseline | 9 gaps, no quotes, not judged | 11 gaps, no quotes, not judged |
 
-`dev-50` costs more because its gap-card and judge stages ran three times while we fixed them
-(`docs/notes/gap-cards.md`). `spec-dev-50` shows the cost of one clean pass.
+`dev-50` costs more because its gap-card and judge stages ran four times: three while we fixed them
+(`docs/notes/gap-cards.md`) and once after the method-name merge. `spec-dev-50`'s first pass is the
+cost of one clean run; its name-merge rerun added $0.064.
 
 ## Where the time goes (one clean run: `spec-dev-50`)
 
@@ -59,16 +60,16 @@ Observations:
 
 ## Where the money goes
 
-| Stage | KV cache (`dev-50`) | Share | Speculative decoding (`spec-dev-50`) | Share |
+| Stage | KV cache (`dev-50`, all reruns) | Share | Speculative decoding (`spec-dev-50`, first pass) | Share |
 |---|---|---|---|---|
-| extract (text) | $0.196 | 34% | $0.167 | 37% |
-| extract (architecture) | $0.080 | 14% | $0.073 | 16% |
-| facets | $0.089 | 15% | $0.082 | 18% |
-| verify | $0.067 | 12% | $0.065 | 14% |
-| judge (Sonnet) | $0.110 (31 calls, 2 runs) | 19% | $0.051 (15 calls) | 11% |
-| synthesize | $0.029 (54 calls, 3 runs) | 5% | $0.009 (16 calls) | 2% |
+| extract (text) | $0.196 | 31% | $0.167 | 37% |
+| extract (architecture) | $0.080 | 12% | $0.073 | 16% |
+| facets | $0.089 | 14% | $0.082 | 18% |
+| verify | $0.067 | 11% | $0.065 | 14% |
+| judge (Sonnet) | $0.163 (46 calls, 3 runs) | 25% | $0.051 (15 calls) | 11% |
+| synthesize | $0.040 (75 calls, 4 runs) | 6% | $0.009 (16 calls) | 2% |
 | schema + baseline | $0.007 | 1% | $0.008 | 2% |
-| **Total** | **$0.577** | | **$0.453** | |
+| **Total** | **$0.641** | | **$0.453** | |
 
 - **Input tokens dominate:** 2.93M in vs 0.22M out for `spec-dev-50`. Each paper's text (about 21k
   tokens for speculative decoding, 26k for KV cache) is sent to three passes (text, architecture,
@@ -80,14 +81,15 @@ Observations:
 
 | Optimization | Effect measured |
 |---|---|
-| Model tiers: Haiku for bulk extraction, Sonnet only for the judge | Whole 50-paper run $0.45–0.58. The judge is 11–19% of the cost for 6–11% of the calls. |
-| Per-paper caching with `--redo` cascades | Reruns pay only for the stages that changed: the gap-card fix reran normalize onward for $0.06, and the final card + judge rerun cost $0.065, against $0.45 for the first full run. |
+| Model tiers: Haiku for bulk extraction, Sonnet only for the judge | One clean 50-paper run: $0.45. There the judge is 11% of the cost for 6% of the calls. |
+| Per-paper caching with `--redo` cascades | Reruns pay only for the stages that changed: the gap-card fix reran normalize onward for $0.06, the final card + judge rerun cost $0.065, and the method-name merge reran normalize onward on both topics for $0.064 each, against $0.45 for a full run. |
 | Structured outputs (JSON schema) on every call | 50/50 papers extracted with no failed or malformed answers in both runs (`extract: done 50, failed 0`). |
 | Quotes checked in code against the paper text | 99.5–99.8% of extracted items keep a quote found in the paper; the rest (5 items in `spec-dev-50`) are dropped, not shown. |
 | Second-model verifier on datasets | Dropped 1–2 unsupported datasets per run, but F1 was the same with and without it (0.47 → 0.47 on the labeled papers), so it is a safety check rather than a score booster. |
 | Paraphrase-aware scoring | Same extractions scored 0.26 with exact wording and **0.47** when paraphrases count (`dev-50`). The judge model pairs predicted and gold items; answers are cached, so re-scoring is free. |
 | Hugging Face config lookup for base models | Complete layer and head numbers for 47/50 KV papers (most papers don't state them). Where a paper does state numbers, they match the HF config in 4/4 (KV) and 4/5 (speculative decoding) checks. |
 | Gap-card fixes (ranking, prompt, grouping limitations by meaning) | 1 card → 15 on the same data, with 0 judged unsupported (`docs/notes/gap-cards.md`). |
+| Merging spelling variants (`unify_spellings`) | Speculative decoding: 165 → 155 method names ("LOOKAHEAD DECODING", "Lookahead (Lade)" → "Lookahead"), 101 → 99 benchmarks; KV: 96 → 93 benchmarks. Fewer split rows in the coverage map. |
 | Topic-generic pipeline | A second topic ran end to end without code changes beyond the topic entry, for $0.45. |
 
 ## Quality metrics
@@ -119,7 +121,7 @@ F1 is limited by naming differences against the answer key and by papers that me
 | Axis (facet) coverage: share of papers with a value | 92–100% on 5 axes | 90–98% on 5 axes |
 | Facet values dropped by checks (quote not found) | 2 | 16 |
 | Extracted items dropped (quote not found) | 2 | 5 |
-| Gap cards judged supported / partly / unsupported | 6 / 9 / 0 | 9 / 6 / 0 |
+| Gap cards judged supported / partly / unsupported | 7 / 8 / 0 | 9 / 6 / 0 |
 
 Fewer speculative decoding papers get a complete base model because many describe a draft and a target
 model pair; the architecture pass expects one base model.

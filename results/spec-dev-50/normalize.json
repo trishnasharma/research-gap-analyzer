@@ -71,7 +71,7 @@
       ],
       "tasks": [
         {
-          "value": "Machine translation (English-German)",
+          "value": "machine translation",
           "evidence": {
             "quote": "We verify our approach empirically through a series of experiments using state-of-the-art self-attention models for machine translation and image super-resolution",
             "section": "abstract"
@@ -449,7 +449,7 @@
           "confidence": "high"
         },
         {
-          "value": "Code generation (HumanEval)",
+          "value": "Code generation",
           "evidence": {
             "quote": "This is a code generation task involves the generation of 16,400 samples with a maximum sequence length of 512.",
             "section": "experiments"
@@ -1018,7 +1018,7 @@
           "confidence": "high"
         },
         {
-          "value": "Speedup (average inference time per token)",
+          "value": "Speedup",
           "evidence": {
             "quote": "‘Speedup’ represents the acceleration of average inference time per token compared to the ‘Autoregressive’ baseline on the same setting.",
             "section": "experiments"
@@ -1158,7 +1158,7 @@
       ],
       "datasets": [
         {
-          "value": "Spider (Text-to-SQL)",
+          "value": "Spider",
           "evidence": {
             "quote": "Text-to-SQL (Spider) (Yu et al., 2018), graduate school math (Gsm8k) (Cobbe et al., 2021), Python code generation (Code-search-Python) (Husain et al., 2019), and financial question answering (Alpaca-finance) (Bharti, 2023).",
             "section": "Experiments"
@@ -1200,7 +1200,7 @@
       ],
       "tasks": [
         {
-          "value": "Speculative decoding acceleration of LLM inference (token acceptance rate and latency)",
+          "value": "Speculative decoding acceleration of LLM inference",
           "evidence": {
             "quote": "Speculative decoding is a pivotal technique to accelerate the inference of large language models (LLMs) by employing a smaller draft model to predict the target model’s outputs.",
             "section": "abstract"
@@ -1555,7 +1555,7 @@
           "confidence": "high"
         },
         {
-          "value": "Speculative decoding (token-level maximal coupling baseline)",
+          "value": "Speculative Decoding",
           "evidence": {
             "quote": "In speculative decoding, this is achieved via recursively applying a token-level maximal coupling algorithm, which is provided in Algorithm 1.",
             "section": "Previous works and speculative decoding"
@@ -1585,7 +1585,7 @@
       ],
       "metrics": [
         {
-          "value": "Block efficiency (average decoded tokens per serial call to the large model)",
+          "value": "Block efficiency (τ)",
           "evidence": {
             "quote": "Block efficiency :=Total number of decoded tokens Number of serial calls to Mb .",
             "section": "Experiments"
@@ -1727,7 +1727,7 @@
       ],
       "tasks": [
         {
-          "value": "Code generation (HumanEval)",
+          "value": "Code generation",
           "evidence": {
             "quote": "The goal for the models is to generate code solutions using provided docstrings as prompts.",
             "section": "experiments"
@@ -2613,7 +2613,7 @@
       },
       "methods": [
         {
-          "value": "LOOKAHEAD DECODING",
+          "value": "Lookahead",
           "evidence": {
             "quote": "In nutshell, LOOKAHEAD DECODING consists of a lookahead branch that generates n-grams and a verification branch that verifies n-grams, both executing in a single step.",
             "section": "introduction"
@@ -3036,7 +3036,7 @@
           "confidence": "high"
         },
         {
-          "value": "Medusa decoding",
+          "value": "MEDUSA",
           "evidence": {
             "quote": "Medusa decoding (Cai et al., 2024) is a particular configuration of the techniques listed above.",
             "section": "related_work"
@@ -3228,7 +3228,7 @@
       },
       "methods": [
         {
-          "value": "Medusa (baseline)",
+          "value": "MEDUSA",
           "evidence": {
             "quote": "We compare our method with the standard draft-target speculative decoding ((Leviathan et al., 2023)) and single-model speculative decoding framework, Medusa (Cai et al., 2023).",
             "section": "Experiments"
@@ -3588,7 +3588,7 @@
           "confidence": "high"
         },
         {
-          "value": "LOOKAHEAD DECODING",
+          "value": "Lookahead",
           "evidence": {
             "quote": "The experimental results demonstrate that Ouroboros is completely lossless on task performance and can achieve significant inference acceleration without additional model fine-tuning.",
             "section": "introduction"
@@ -3999,7 +3999,7 @@
           "confidence": "high"
         },
         {
-          "value": "ScienceQA (SQA)",
+          "value": "ScienceQA",
           "evidence": {
             "quote": "3) Science QA (SQA) with chain-ofthought (CoT) reasoning [14].",
             "section": "experiments"
@@ -4927,7 +4927,7 @@
       ],
       "tasks": [
         {
-          "value": "Mathematical reasoning (Gsm8k)",
+          "value": "Mathematical reasoning",
           "evidence": {
             "quote": "We conduct experiments on three benchmarks under 1-shot setting: Gsm8k (Cobbe et al., 2021), XSum (Narayan et al., 2018) and Humaneval (Chen et al., 2021).",
             "section": "experiments"
@@ -4935,7 +4935,7 @@
           "confidence": "low"
         },
         {
-          "value": "Code generation (HumanEval)",
+          "value": "Code generation",
           "evidence": {
             "quote": "EESD can yield 2.45× times speedup on CodeLLaMA-2-13B for coding task",
             "section": "experiments"
@@ -5419,7 +5419,7 @@
           "confidence": "high"
         },
         {
-          "value": "Medusa-1 (training-based speculative decoding baseline)",
+          "value": "MEDUSA-1",
           "evidence": {
             "quote": "Medusa adds multiple additional LM heads in the final layer to predict draft tokens. We 1The largest model of Code Llama is 34B, for consistency and convenience in our comparisons, we refer to it as 33B. #Para Method SpecBench MBPP MT Trans Sum QA Math RAG MAT Ts/s Speed MAT Ts/s Speed 7B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 54.30 1.00 1.00 56.15 1.00 Lade 1.42 1.12 1.21 1.21 1.52 1.13 1.64 69.03 1.27 1.66 79.16 1.41 PLD 1.53 0.98 2.36 1.10 1.50 1.74 1.75 83.30 1.53 1.39 66.65 1.19 REST 1.37 1.05 1.12 1.42 1.06 1.30 1.84 66.29 1.22 2.08 87.08 1.55 Medusa 1.90 1.57 1.48 1.58 1.87 1.45 2.31 89.41 1.65 - - - TR 2.17 1.90 1.94 1.95 2.40 1.78 2.70 110.06 2.03 2.93 131.20 2.34 13B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 39.41 1.00 1.00 41.31 1.00 Lade 1.29 1.06 1.16 1.12 1.48 1.09 1.63 47.50 1.21 1.73 56.87 1.38 PLD 1.45 1.01 2.10 1.02 1.55 1.65 1.67 57.01 1.45 1.48 52.20 1.26 REST 1.51 1.14 1.31 1.50 1.17 1.50 1.82 53.34 1.35 2.05 70.13 1.70 Medusa 1.94 1.66 1.57 1.62 1.98 1.53 2.39 67.92 1.72 - - - TR 1.98 1.77 1.89 1.75 2.21 1.73 2.72 74.57 1.89 3.08 93.42 2.26 33B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 18.44 1.00 1.00 19.44 1.00 Lade 1.32 1.09 1.20 1.17 1.55 1.14 1.61 23.03 1.25 1.70 29.22 1.50 PLD 1.43 1.06 1.94 1.08 1.55 1.41 1.55 25.89 1.40 1.41 25.89 1.33 REST 1.63 1.27 1.42 1.61 1.29 1.57 1.81 26.99 1.46 2.10 36.85 1.90 Medusa 1.98 1.75 1.63 1.68 2.09 1.61 2.32 33.11 1.80 - - - TR 1.95 1.75 1.92 1.77 2.24 1.78 2.63 35.16 1.91 3.05 45.43 2.34 Table 1: Performance of different methods on SpecBench (Vicuna) and on MBPP (Code Llama) across all parameter sizes. Speed is the displayed metric for categories of SpecBench. MBPP results exclude Medusa as it lacks a Code Llama variant. Medusa involves training while others are training-free. Bold represents the highest performance. focus on losses Medusa-1 since Medusa-2 is lossy.",
             "section": "experiments"
@@ -5427,7 +5427,7 @@
           "confidence": "high"
         },
         {
-          "value": "Lookahead (Lade)",
+          "value": "Lookahead",
           "evidence": {
             "quote": "Lookahead (Lade) constructs an n-gram retrieval library through additional n-gram generation during decoding, consuming significant computational resources.",
             "section": "experiments"
@@ -5505,7 +5505,7 @@
           "confidence": "high"
         },
         {
-          "value": "Tokens per Second (Ts/s)",
+          "value": "Tokens per second",
           "evidence": {
             "quote": "Tokens per Second (Ts/s) measures the number of tokens processed per second;",
             "section": "experiments"
@@ -6524,7 +6524,7 @@
           "confidence": "high"
         },
         {
-          "value": "Standard speculative decoding (standard SD verification)",
+          "value": "Standard Speculative Decoding (Std.-SD)",
           "evidence": {
             "quote": "In standard SD, the target model accepts a candidate token if it assigns the same or higher probability given the context, otherwise a biased coin is flipped.",
             "section": "introduction"
@@ -6732,7 +6732,7 @@
           "confidence": "high"
         },
         {
-          "value": "Speculative decoding (SD)",
+          "value": "Speculative Decoding",
           "evidence": {
             "quote": "We also include speculative decoding with a number of speculative tokens as 7, a method designed to accelerate inference (Leviathan et al., 2023).",
             "section": "experiments"
@@ -7758,7 +7758,7 @@
       ],
       "tasks": [
         {
-          "value": "Mathematical reasoning (grade school math)",
+          "value": "Mathematical reasoning",
           "evidence": {
             "quote": "Both models have demonstrated impressive capabilities on math, science, and reasoning benchmarks.",
             "section": "experiments"
@@ -7766,7 +7766,7 @@
           "confidence": "low"
         },
         {
-          "value": "Code generation (HumanEval)",
+          "value": "Code generation",
           "evidence": {
             "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5].",
             "section": "experiments"
@@ -7792,7 +7792,7 @@
           "confidence": "high"
         },
         {
-          "value": "Throughput (tokens per second)",
+          "value": "Throughput (TPS)",
           "evidence": {
             "quote": "the throughput measured by number of tokens generated divided by generation time.",
             "section": "experiments"
@@ -7911,7 +7911,7 @@
       ],
       "metrics": [
         {
-          "value": "Speedup ratio (throughput relative to conventional LLM inference)",
+          "value": "Speedup ratio",
           "evidence": {
             "quote": "Our main evaluation metric is the Speedup ratio, which quantifies how much the throughput improves when using the existing DSD or proposed DSSD method compared to conventional LLM inference.",
             "section": "experiments"
@@ -8008,7 +8008,7 @@
           "confidence": "high"
         },
         {
-          "value": "Self-Speculative Decoding (Self-SD)",
+          "value": "Self-speculative decoding",
           "evidence": {
             "quote": "(ii) Self-Speculative Decoding (Self-SD): using the model with original parameters and pruned KV cache as draft model.",
             "section": "experiments"
@@ -8518,7 +8518,7 @@
           "confidence": "high"
         },
         {
-          "value": "Speedup (end-to-end throughput relative to AR-greedy baseline)",
+          "value": "Speedup",
           "evidence": {
             "quote": "and (ii) Speedup, defined as end-to-end throughput relative to the AR-greedy baseline on the same target model and hardware.",
             "section": "experiments"
@@ -8624,7 +8624,7 @@
       },
       "methods": [
         {
-          "value": "Self Speculative Decoding (SSD)",
+          "value": "Self-speculative decoding",
           "evidence": {
             "quote": "We propose Self Speculative Decoding (SSD), an acceleration framework that enables dLLMs to act as their own draft models through hierarchical verification.",
             "section": "introduction"

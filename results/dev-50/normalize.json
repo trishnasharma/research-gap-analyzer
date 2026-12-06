@@ -314,7 +314,7 @@
       ],
       "metrics": [
         {
-          "value": "Generation throughput (token/s)",
+          "value": "Generation throughput",
           "evidence": {
             "quote": "The evaluation metric is generation throughput, which is the number of generated tokens / (prompt time + decoding time).",
             "section": "Setup"
@@ -477,7 +477,7 @@
       ],
       "datasets": [
         {
-          "value": "PG-19 (concatenated test set of 100 books)",
+          "value": "PG-19",
           "evidence": {
             "quote": "We firstly evaluate StreamingLLM’s language modeling perplexity using the concatenated PG19 (Rae et al., 2020) test set, which contains 100 long books.",
             "section": "EXPERIMENTS"
@@ -545,7 +545,7 @@
           "confidence": "high"
         },
         {
-          "value": "Exact match accuracy",
+          "value": "Exact Match (EM) Accuracy",
           "evidence": {
             "quote": "assess model completions at each answer position using an exact match criterion.",
             "section": "EXPERIMENTS"
@@ -792,7 +792,7 @@
           "confidence": "high"
         },
         {
-          "value": "F1 score (GSM8k, NQ, TQA)",
+          "value": "F1 score",
           "evidence": {
             "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
             "section": "EXPERIMENT 5.1"
@@ -1035,7 +1035,7 @@
           "confidence": "high"
         },
         {
-          "value": "Latency (microseconds)",
+          "value": "Latency",
           "evidence": {
             "quote": "Table 6: Average latency (in microseconds) for the Key and Value nuq4-1% kernels, benchmarked on an A6000 GPU for the LLaMA-2-7B-32K model across different sequence lengths (l).",
             "section": "results"
@@ -3303,7 +3303,7 @@
       ],
       "tasks": [
         {
-          "value": "Language modeling (perplexity)",
+          "value": "Language modeling",
           "evidence": {
             "quote": "1) Language modeling: we measure the perplexity on wikitext-v2 (Merity et al., 2016).",
             "section": "experiments"
@@ -3521,7 +3521,7 @@
           "confidence": "high"
         },
         {
-          "value": "code generation",
+          "value": "Code generation (HumanEval)",
           "evidence": {
             "quote": "In this section, we assess the performance of code generation across various KV cache compression methods, as summarized in Table B.",
             "section": "appendix"
@@ -3764,7 +3764,7 @@
           "confidence": "high"
         },
         {
-          "value": "Throughput",
+          "value": "Throughput (token/s)",
           "evidence": {
             "quote": "In terms of throughput, MiniCache outperforms the FP16 baseline by approximately 5×.",
             "section": "Experiments"
@@ -4632,7 +4632,7 @@
           "confidence": "high"
         },
         {
-          "value": "Throughput (tokens/s)",
+          "value": "Throughput (token/s)",
           "evidence": {
             "quote": "Throughput: tokens /s",
             "section": "experiments"
@@ -6253,7 +6253,7 @@
       ],
       "metrics": [
         {
-          "value": "Perplexity (PPL)",
+          "value": "Perplexity",
           "evidence": {
             "quote": "In particular, we report perplexity (PPL) on Wikitext and C4 datasets and accuracy (Acc) on various zero-shot benchmarks at three KV cache compression ratios: 0.8x, 0.7x, and 0.6x.",
             "section": "Experiments"
@@ -6450,7 +6450,7 @@
           "confidence": "high"
         },
         {
-          "value": "text summarization",
+          "value": "Text summarization (XSum)",
           "evidence": {
             "quote": "BoolQ (Clark et al., 2019) for reading comprehension, XSum (Narayan et al., 2018) for text summarization.",
             "section": "experiments"
@@ -6466,7 +6466,7 @@
           "confidence": "high"
         },
         {
-          "value": "mathematical reasoning",
+          "value": "Mathematical reasoning (GSM-Infinite-8k)",
           "evidence": {
             "quote": "Openbook QA (Mihaylov et al., 2018) for commonsense reasoning, and GSM8K (Cobbe et al., 2021) for mathematical reasoning.",
             "section": "experiments"
@@ -6878,7 +6878,7 @@
           "confidence": "low"
         },
         {
-          "value": "OpenbookQA (OBQA)",
+          "value": "OpenBookQA",
           "evidence": {
             "quote": "We design a two-stage training strategy to make Matryoshka training strategy compatible with LoRA (Hu et al., 2021) fine-tuning.",
             "section": "experiments"
@@ -7045,7 +7045,7 @@
           "confidence": "high"
         },
         {
-          "value": "Wikipedia (PPL evaluation)",
+          "value": "Wikipedia",
           "evidence": {
             "quote": "All experiments related to the PPL evaluation are conducted on a Wikipedia dataset consisting of 200 sentences, where the token length of each sentence is set to 2048.",
             "section": "4.3 SETTINGS"
@@ -7073,7 +7073,7 @@
       ],
       "metrics": [
         {
-          "value": "Perplexity (PPL)",
+          "value": "Perplexity",
           "evidence": {
             "quote": "Two evaluation modes are employed: perplexity (PPL) and generation (GEN) 2.",
             "section": "4.2 BENCHMARKS"
@@ -8378,7 +8378,7 @@
       ],
       "tasks": [
         {
-          "value": "Long-context understanding (single- and multi-document QA, summarization, few-shot learning, synthetic tasks, code completion)",
+          "value": "Long-context understanding",
           "evidence": {
             "quote": "Efficient KV cache management in LLMs is crucial for long-context tasks like RAG and summarization.",
             "section": "abstract"
@@ -8788,7 +8788,7 @@
       ],
       "tasks": [
         {
-          "value": "Long-context understanding (LongBench)",
+          "value": "Long-context understanding",
           "evidence": {
             "quote": "LongBench is a meticulously designed benchmark suite that tests the capabilities of language models in handling extended documents and complex information sequences.",
             "section": "Long-Context Benchmark"
@@ -10071,7 +10071,7 @@
       ],
       "metrics": [
         {
-          "value": "accuracy (greedy decoding and sampled reasoning)",
+          "value": "Accuracy",
           "evidence": {
             "quote": "All results use greedy decoding.",
             "section": "experiments"
@@ -10481,7 +10481,7 @@
       ],
       "metrics": [
         {
-          "value": "Accuracy (LongBench F1/ROUGE/accuracy averages)",
+          "value": "Accuracy",
           "evidence": {
             "quote": "We report the average of sixteen tasks from LongBench benchmarks over five compression ratios and three models.",
             "section": "experiments"

@@ -2,13 +2,9 @@
   "output": [
     {
       "gap_id": "gap-02",
-      "claim": "Several papers in this corpus (arxiv:1811.03115, 2311.08252, 2312.11462, 2406.02532, 2408.11850, 2410.06916) state as future work that their own acceleration method still needs to be combined with other orthogonal speedup methods, such as discrete latent variables, Lookahead Decoding, or other accelerated inference methods, and this combination is left unexplored.",
+      "claim": "Several papers in this corpus state that combining their acceleration method with other acceleration methods is left for future work, so the shared open problem is how to compose orthogonal inference-acceleration techniques.",
       "gap_type": "stated",
       "evidence": [
-        {
-          "paper_id": "arxiv:1811.03115",
-          "quote": "In future work we plan to investigate combinations of this technique with potentially orthogonal approaches such as those based on sequences of discrete latent variables (Kaiser et al., 2018)."
-        },
         {
           "paper_id": "arxiv:2311.08252",
           "quote": "This combination can enhance the generation speed of the small LM. We leave this for future work."
@@ -28,11 +24,15 @@
         {
           "paper_id": "arxiv:2410.06916",
           "quote": "Its approach is orthogonal to Lookahead Decoding, and combining the two could further amplify their collective efficiency."
+        },
+        {
+          "paper_id": "arxiv:2502.10424",
+          "quote": "Note that our method can be combined with sparse KV methods (Sun et al., 2024; Anonymous, 2025) QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache for additional speedup, which we leave for future work."
         }
       ],
       "contradicting_paper_ids": [],
       "confidence": 0.8,
-      "feasibility": "The supplied evidence does not state benchmark, code, or model availability or compute requirements, so feasibility cannot be assessed from these quotes.",
+      "feasibility": "Feasibility depends on the specific combination; the evidence does not report benchmark, code, model availability, or compute requirements for combining these methods.",
       "cells": [],
       "verification": "stated",
       "model": "claude-haiku-5-5",
@@ -40,16 +40,16 @@
     },
     {
       "gap_id": "gap-04",
-      "claim": "Several papers in this corpus note that speculative decoding speedups shrink as batch size grows, and batched decoding is left as future work or only studied at batch size 1.",
+      "claim": "In this corpus, several papers report that their acceleration gains shrink as batch size grows, or they restrict evaluation to batch size 1 or single queries, leaving batched decoding as an open problem.",
       "gap_type": "stated",
       "evidence": [
         {
-          "paper_id": "arxiv:2305.09781",
-          "quote": "Note that SpecInfer’s performance improvement over existing systems reduces as the batch size (i.e., number of concurrent requests) increases."
-        },
-        {
           "paper_id": "arxiv:2309.08168",
           "quote": "In addition, we can refer to FlashAttention (Dao, 2023) and vLLM (Kwon et al., 2023) and similar works to further adapt our technique for batched decoding."
+        },
+        {
+          "paper_id": "arxiv:2402.13720",
+          "quote": "We only focus on the single query scenario."
         },
         {
           "paper_id": "arxiv:2401.10774",
@@ -70,7 +70,7 @@
       ],
       "contradicting_paper_ids": [],
       "confidence": 0.8,
-      "feasibility": "The evidence does not report benchmark, code, model availability, or compute requirements, so feasibility cannot be assessed from these quotes.",
+      "feasibility": "The supplied evidence does not state benchmark, code, or model availability or compute requirements.",
       "cells": [],
       "verification": "stated",
       "model": "claude-haiku-5-5",
@@ -78,33 +78,29 @@
     },
     {
       "gap_id": "gap-06",
-      "claim": "In this corpus, several papers (arxiv:1811.03115, 2310.07177, 2310.15141, 2403.09919, 2406.17276) report that measured wall-clock speedup of speculative or block-parallel decoding falls short of theoretical or iteration-count gains, attributing this to overheads such as higher per-step cost for larger blocks, kernel-launch and Python delays in the draft model, and the cost of drafting deeper trees.",
+      "claim": "Several papers in this corpus point to more or better draft-model training data or distillation as a route to further speedups, and present this as future work rather than a completed result.",
       "gap_type": "stated",
       "evidence": [
         {
-          "paper_id": "arxiv:1811.03115",
-          "quote": "In both cases, larger block sizes k continue to improve in terms of iteration count, but start to decline in terms of wall-clock improvement due to their higher computational cost."
-        },
-        {
-          "paper_id": "arxiv:2310.07177",
-          "quote": "However, in practical implementations, the overall execution time for the draft model is disproportionately affected by kernel launch overheads and Python-related delays, resulting in slower-than-anticipated performance."
-        },
-        {
-          "paper_id": "arxiv:2310.15141",
-          "quote": "As seen from the table, the actual wall clock speedup is smaller than the theoretical speedup of block efficiency, which is consistent with what we expected."
-        },
-        {
           "paper_id": "arxiv:2403.09919",
-          "quote": "There’s a gap between Tokens/Second and speedup, which is anticipated and arises from the overhead associated with the speculative decoding process."
+          "quote": "such as enhancing draft model training through more advanced distillation techniques"
         },
         {
-          "paper_id": "arxiv:2406.17276",
-          "quote": "Since OPT-Trees are usually deeper than binary trees and EAGLE trees, they incur more overhead when drafting."
+          "paper_id": "arxiv:2406.16858",
+          "quote": "This suggests the potential benefits of expanding the draft model's training data."
+        },
+        {
+          "paper_id": "arxiv:2503.01840",
+          "quote": "We expect larger data size would lead to further improved speedup ratio."
+        },
+        {
+          "paper_id": "arxiv:2402.05109",
+          "quote": "An important area for further work is to investigate whether the speedup on these tasks can be improved from increasing the amount of summarization and RAG data seen during training, or whether the reduced performance from speculative decoding is inherent to the task."
         }
       ],
       "contradicting_paper_ids": [],
       "confidence": 0.8,
-      "feasibility": "The evidence excerpts do not state benchmarks, code, model availability, or compute requirements, so feasibility cannot be assessed from these quotes.",
+      "feasibility": "The evidence does not state the availability of benchmarks, code, or models, nor the compute required for expanded draft-model training.",
       "cells": [],
       "verification": "stated",
       "model": "claude-haiku-5-5",
@@ -112,25 +108,29 @@
     },
     {
       "gap_id": "gap-08",
-      "claim": "Several papers in this corpus state that measured speedups or throughput depend on the hardware platform, leaving it open how reported gains transfer across different hardware, memory bandwidth, and kernel implementations.",
+      "claim": "Several papers in this corpus (4) state that their results, speedups, or optimal settings may depend on the hardware platform, so how well these findings transfer across hardware is an open problem.",
       "gap_type": "stated",
       "evidence": [
+        {
+          "paper_id": "arxiv:2312.11462",
+          "quote": "However, it is possible, though unlikely, that the outcome might differ on a system with different hardware configurations."
+        },
         {
           "paper_id": "arxiv:2406.17276",
           "quote": "Different hardware resources and environments will affect the throughput speed reported in the experiments in this article."
         },
         {
-          "paper_id": "arxiv:2604.12989",
-          "quote": "Note that the optimal budget can shift across hardware platforms and implementations."
-        },
-        {
           "paper_id": "arxiv:2605.29707",
           "quote": "Moreover, the practical speedup can vary across hardware platforms due to differences in memory bandwidth, compute capability, and kernel efficiency."
+        },
+        {
+          "paper_id": "arxiv:2604.12989",
+          "quote": "Note that the optimal budget can shift across hardware platforms and implementations."
         }
       ],
       "contradicting_paper_ids": [],
-      "confidence": 0.75,
-      "feasibility": "Feasibility is not stated in the supplied evidence; reproducing the gap would require re-running the reported speed measurements on several hardware platforms, and the benchmarks, code, and models are not described here.",
+      "confidence": 0.8,
+      "feasibility": "The supplied quotes do not state benchmark, code, model availability, or compute requirements.",
       "cells": [],
       "verification": "stated",
       "model": "claude-haiku-5-5",
@@ -138,37 +138,7 @@
     },
     {
       "gap_id": "gap-10",
-      "claim": "In this corpus, several papers (arxiv:2311.08252, arxiv:2404.08856, arxiv:2406.17276) note that sampling-based decoding (nucleus sampling or temperature variation) reduces the speedup of speculative decoding relative to greedy decoding, and they leave this as an open problem.",
-      "gap_type": "stated",
-      "evidence": [
-        {
-          "paper_id": "arxiv:2311.08252",
-          "quote": "Note that the speedup of nucleus sampling is not as good as that of greedy sampling."
-        },
-        {
-          "paper_id": "arxiv:2404.08856",
-          "quote": "We leave it as future work to explore sampling-based decoding (varying temperature, varying top-p, top-k) in the context of SPD for MLLMs."
-        },
-        {
-          "paper_id": "arxiv:2404.08856",
-          "quote": "We leave it as future work to explore sampling-based decoding (varying temperature, varying top-p, top-k) in the context of SPD for MLLMs."
-        },
-        {
-          "paper_id": "arxiv:2406.17276",
-          "quote": "Since the draft tree greedily samples tokens with higher probability, the positive correlation between E(A) and A will be weakened in the decoding of random sampling."
-        }
-      ],
-      "contradicting_paper_ids": [],
-      "confidence": 0.75,
-      "feasibility": "The supplied evidence does not report benchmarks, code, model availability, or compute requirements for these papers, so feasibility cannot be assessed from it.",
-      "cells": [],
-      "verification": "stated",
-      "model": "claude-haiku-5-5",
-      "prompt_version": "gapcard-v2"
-    },
-    {
-      "gap_id": "gap-12",
-      "claim": "In this corpus, three papers (arXiv:2305.09781, arXiv:2408.08696, arXiv:2510.04147) state that dynamic or adaptive draft-tree expansion or structure is an open problem they leave for future work.",
+      "claim": "Four distinct papers in this corpus (arxiv 2305.09781, 2408.08696, 2401.15077, 2510.04147) state that token tree construction for speculative decoding is left open: one calls dynamic tree expansion an open research problem, others use a static or intuition-based tree and suggest a dynamic or tuned tree could help, and one lists adaptive verification trees as future work.",
       "gap_type": "stated",
       "evidence": [
         {
@@ -180,8 +150,12 @@
           "quote": "In constructing the draft tree, we use a static tree structure. However, a dynamic tree could be employed instead."
         },
         {
-          "paper_id": "arxiv:2408.08696",
-          "quote": "This highlights the remarkable effectiveness and efficiency of TR and shows potential for further improvement when combine TR with dynamic trees."
+          "paper_id": "arxiv:2401.15077",
+          "quote": "The choice of the tree structure, as depicted in Figure 9, was not rigorously optimized but rather based on intuition: branches of higher-probability tokens should be deeper and wider."
+        },
+        {
+          "paper_id": "arxiv:2401.15077",
+          "quote": "Tuning the draft structure could potentially lead to improved performance."
         },
         {
           "paper_id": "arxiv:2510.04147",
@@ -189,8 +163,60 @@
         }
       ],
       "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "The evidence does not state whether benchmarks, code, or models are available, nor the compute required; the open problem is only described in the cited quotes.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-12",
+      "claim": "Several speculative decoding papers in this corpus (arxiv:2309.08168, 2401.15077, 2504.08850) report that their draft model or added predictors increase memory use compared with the original or vanilla model, so the memory overhead of the draft model or tree is a shared open limitation.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "it incurs additional memory overhead since the draft model no longer shares the same parameters with the original model."
+        },
+        {
+          "paper_id": "arxiv:2401.15077",
+          "quote": "Compared to vanilla autoregressive decoding, EA- GLE requires slightly more CUDA memory."
+        },
+        {
+          "paper_id": "arxiv:2504.08850",
+          "quote": "Due to the draft language model and predictors, the memory usage of SpecEE is initially higher than original model."
+        }
+      ],
+      "contradicting_paper_ids": [],
       "confidence": 0.75,
-      "feasibility": "The supplied evidence does not state the availability of benchmarks, code, or models, or the compute requirements.",
+      "feasibility": "The supplied evidence does not state benchmark, code, or model availability or the compute required, so these cannot be assessed from the quotes.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-14",
+      "claim": "Several papers in this corpus report or leave open that speculative decoding speedups weaken under sampling-based decoding (higher temperature, top-p, top-k), and this regime is either unevaluated or shows reduced speedup relative to greedy decoding.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2404.08856",
+          "quote": "We leave it as future work to explore sampling-based decoding (varying temperature, varying top-p, top-k) in the context of SPD for MLLMs."
+        },
+        {
+          "paper_id": "arxiv:2406.17276",
+          "quote": "Since the draft tree greedily samples tokens with higher probability, the positive correlation between E(A) and A will be weakened in the decoding of random sampling."
+        },
+        {
+          "paper_id": "arxiv:2311.08252",
+          "quote": "Note that the speedup of nucleus sampling is not as good as that of greedy sampling."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.75,
+      "feasibility": "The supplied evidence gives no information on benchmark, code, model availability, or compute requirements, so feasibility cannot be assessed from it.",
       "cells": [],
       "verification": "stated",
       "model": "claude-haiku-5-5",
@@ -198,77 +224,7 @@
     },
     {
       "gap_id": "gap-01",
-      "claim": "In this corpus, no paper evaluates tree attention on HumanEval: tree attention is used in some papers (e.g., for sharing generated-token caches among candidates), while HumanEval appears in others, but none reports the two together.",
-      "gap_type": "structural",
-      "evidence": [
-        {
-          "paper_id": "arxiv:2305.09781",
-          "quote": "To this end, we introduce tree attention, which generalizes the attention mechanism [48] from sequence to tree structure."
-        },
-        {
-          "paper_id": "arxiv:2401.06706",
-          "quote": "Here we employ Tree Attention (Miao et al., 2023; Cai et al., 2023) to mitigate the communication overhead resulting from replicated caches, which enables multiple candidates to share the caches of generated tokens."
-        },
-        {
-          "paper_id": "arxiv:2506.00413",
-          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
-        },
-        {
-          "paper_id": "arxiv:2309.08168",
-          "quote": "The datasets include CNN/Daily Mail (CNN/DM), Extreme Summarization (XSum), and HumanEval."
-        }
-      ],
-      "contradicting_paper_ids": [],
-      "confidence": 0.6,
-      "feasibility": "The quoted evidence does not state the availability of HumanEval, code, or models, nor the compute required, so feasibility cannot be assessed from it.",
-      "cells": [
-        [
-          "Tree attention",
-          "HumanEval"
-        ]
-      ],
-      "verification": "unverified",
-      "model": "claude-haiku-5-5",
-      "prompt_version": "gapcard-v2"
-    },
-    {
-      "gap_id": "gap-03",
-      "claim": "In this corpus, no paper evaluates tree attention on CNN/DailyMail: tree attention appears in papers that generalize attention to tree structures and share generated-token caches across candidates, while CNN/DailyMail appears only in summarization work (BiLD and a paper using CNN/DM alongside XSum and HumanEval) that does not use tree attention.",
-      "gap_type": "structural",
-      "evidence": [
-        {
-          "paper_id": "arxiv:2305.09781",
-          "quote": "To this end, we introduce tree attention, which generalizes the attention mechanism [48] from sequence to tree structure."
-        },
-        {
-          "paper_id": "arxiv:2401.06706",
-          "quote": "Here we employ Tree Attention (Miao et al., 2023; Cai et al., 2023) to mitigate the communication overhead resulting from replicated caches, which enables multiple candidates to share the caches of generated tokens."
-        },
-        {
-          "paper_id": "arxiv:2309.08168",
-          "quote": "The datasets include CNN/Daily Mail (CNN/DM), Extreme Summarization (XSum), and HumanEval."
-        },
-        {
-          "paper_id": "arxiv:2302.07863",
-          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail."
-        }
-      ],
-      "contradicting_paper_ids": [],
-      "confidence": 0.6,
-      "feasibility": "The evidence does not state code, model, or compute availability for either tree attention or CNN/DailyMail experiments, so feasibility cannot be assessed from these quotes.",
-      "cells": [
-        [
-          "Tree attention",
-          "CNN/DailyMail"
-        ]
-      ],
-      "verification": "unverified",
-      "model": "claude-haiku-5-5",
-      "prompt_version": "gapcard-v2"
-    },
-    {
-      "gap_id": "gap-05",
-      "claim": "In this corpus, no paper evaluates Speculative Decoding on MT-Bench, even though speculative decoding appears in some papers and MT-Bench in others, so its speed and output behaviour on multi-turn dialogue is not reported here.",
+      "claim": "In this corpus, no paper evaluates Speculative Decoding on MT-Bench, although speculative decoding is presented as a way to sample autoregressive models faster without changing outputs and MT-Bench is used to evaluate dialogue.",
       "gap_type": "structural",
       "evidence": [
         {
@@ -290,7 +246,7 @@
       ],
       "contradicting_paper_ids": [],
       "confidence": 0.6,
-      "feasibility": "The quotes do not show whether MT-Bench, code, or models are available or what compute a run would need; MT-Bench is cited as a published benchmark (Zheng et al., 2023) in one quote.",
+      "feasibility": "The supplied quotes do not state whether MT-Bench, code, or models are publicly available or what compute would be required.",
       "cells": [
         [
           "Speculative Decoding",
@@ -302,87 +258,17 @@
       "prompt_version": "gapcard-v2"
     },
     {
-      "gap_id": "gap-07",
-      "claim": "In this corpus, no paper evaluates self-speculative decoding on GSM8K, even though two papers present self-speculative decoding methods and GSM8K appears in 23 papers, so its inference acceleration on GSM8K-style math reasoning is not reported here.",
-      "gap_type": "structural",
-      "evidence": [
-        {
-          "paper_id": "arxiv:2309.08168",
-          "quote": "In this paper, we present self-speculative decoding, a novel approach to accelerate the inference of LLMs."
-        },
-        {
-          "paper_id": "arxiv:2404.16710",
-          "quote": "Third, we present a novel self-speculative decoding solution where we exit at early layers and verify and correct with remaining layers of the model."
-        },
-        {
-          "paper_id": "arxiv:2506.00413",
-          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
-        },
-        {
-          "paper_id": "arxiv:2605.29707",
-          "quote": "For math reasoning, we evaluate on GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), and AIME25 (Mathematical Association of America, 2025); for code generation, we use HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and LiveCodeBench (Jain et al., 2024); for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023)."
-        }
-      ],
-      "contradicting_paper_ids": [],
-      "confidence": 0.6,
-      "feasibility": "The evidence does not state code or model availability for the self-speculative papers; GSM8K is available through the LM Evaluation Harness standard implementation as noted in [2], and compute requirements are not given in the evidence.",
-      "cells": [
-        [
-          "Self-speculative decoding",
-          "GSM8K"
-        ]
-      ],
-      "verification": "unverified",
-      "model": "claude-haiku-5-5",
-      "prompt_version": "gapcard-v2"
-    },
-    {
-      "gap_id": "gap-09",
-      "claim": "In this corpus, no paper evaluates SpecInfer on GSM8K, although SpecInfer is used as a baseline in one paper and GSM8K appears in two others, so tree-based speculative inference has not been reported on this math benchmark here.",
+      "gap_id": "gap-03",
+      "claim": "In this corpus, no paper evaluates tree attention on HumanEval; the tree attention papers (e.g., arxiv:2401.06706, which uses it to share generated-token caches across candidates) and the HumanEval papers (arxiv:2506.00413, arxiv:2309.08168) do not overlap, so code generation is untested for this method here.",
       "gap_type": "structural",
       "evidence": [
         {
           "paper_id": "arxiv:2305.09781",
-          "quote": "This paper introduces SpecInfer, a system that accelerates generative large language model (LLM) serving with treebased speculative inference and verification."
+          "quote": "To this end, we introduce tree attention, which generalizes the attention mechanism [48] from sequence to tree structure."
         },
         {
-          "paper_id": "arxiv:2406.02532",
-          "quote": "Therefore, as our baseline, we choose the SpecInfer algorithm that shares the large token budget across multiple stems in a tree."
-        },
-        {
-          "paper_id": "arxiv:2506.00413",
-          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
-        },
-        {
-          "paper_id": "arxiv:2605.29707",
-          "quote": "For math reasoning, we evaluate on GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), and AIME25 (Mathematical Association of America, 2025); for code generation, we use HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and LiveCodeBench (Jain et al., 2024); for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023)."
-        }
-      ],
-      "contradicting_paper_ids": [],
-      "confidence": 0.6,
-      "feasibility": "The evidence cites GSM8K as a standard benchmark (via LM Evaluation Harness in one paper) but does not state SpecInfer code availability, model requirements, or compute cost, so feasibility cannot be confirmed from these quotes.",
-      "cells": [
-        [
-          "SpecInfer",
-          "GSM8K"
-        ]
-      ],
-      "verification": "unverified",
-      "model": "claude-haiku-5-5",
-      "prompt_version": "gapcard-v2"
-    },
-    {
-      "gap_id": "gap-11",
-      "claim": "In this corpus, no paper evaluates SpecInfer on HumanEval: SpecInfer appears as the system introduced in one paper and as a baseline in another, while HumanEval is used in other papers for code evaluation.",
-      "gap_type": "structural",
-      "evidence": [
-        {
-          "paper_id": "arxiv:2305.09781",
-          "quote": "This paper introduces SpecInfer, a system that accelerates generative large language model (LLM) serving with treebased speculative inference and verification."
-        },
-        {
-          "paper_id": "arxiv:2406.02532",
-          "quote": "Therefore, as our baseline, we choose the SpecInfer algorithm that shares the large token budget across multiple stems in a tree."
+          "paper_id": "arxiv:2401.06706",
+          "quote": "Here we employ Tree Attention (Miao et al., 2023; Cai et al., 2023) to mitigate the communication overhead resulting from replicated caches, which enables multiple candidates to share the caches of generated tokens."
         },
         {
           "paper_id": "arxiv:2506.00413",
@@ -395,10 +281,10 @@
       ],
       "contradicting_paper_ids": [],
       "confidence": 0.6,
-      "feasibility": "The quotes do not state whether SpecInfer code, the HumanEval benchmark, or any models are publicly available, nor the compute required, so feasibility cannot be assessed from this evidence.",
+      "feasibility": "The evidence states HumanEval is run via the LM Evaluation Harness standard implementation, but it does not report code, model availability, or compute requirements for tree attention.",
       "cells": [
         [
-          "SpecInfer",
+          "Tree attention",
           "HumanEval"
         ]
       ],
@@ -407,14 +293,185 @@
       "prompt_version": "gapcard-v2"
     },
     {
-      "gap_id": "gap-13",
-      "claim": "In this corpus, no paper evaluates Speculative Decoding on Alpaca: the speculative decoding papers (e.g., Leviathan et al. style sampling and Chen et al. 2023) and the Alpaca-evaluating papers do not overlap in the evidence provided.",
+      "gap_id": "gap-05",
+      "claim": "In this corpus, no paper evaluates tree attention on CNN/DailyMail, even though tree attention is used in some papers (it generalizes attention to tree structures and is used to share generated-token caches across candidates) and CNN/DailyMail is used as a summarization benchmark in others.",
       "gap_type": "structural",
       "evidence": [
         {
-          "paper_id": "arxiv:2411.00841",
-          "quote": "Specifically, Speculative Decoding Chen et al. [2023a], Leviathan et al. [2023] designs btp˜xtq :“ mint1, qtp˜xtq ptp˜xtqu and distribution Ptp¨q :“ rqt ´ pts`p¨q (see Algorithm 1 and Figure 1)."
+          "paper_id": "arxiv:2305.09781",
+          "quote": "To this end, we introduce tree attention, which generalizes the attention mechanism [48] from sequence to tree structure."
         },
+        {
+          "paper_id": "arxiv:2401.06706",
+          "quote": "Here we employ Tree Attention (Miao et al., 2023; Cai et al., 2023) to mitigate the communication overhead resulting from replicated caches, which enables multiple candidates to share the caches of generated tokens."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "The datasets include CNN/Daily Mail (CNN/DM), Extreme Summarization (XSum), and HumanEval."
+        },
+        {
+          "paper_id": "arxiv:2302.07863",
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The evidence does not state whether code, models, or the CNN/DailyMail data are available or what compute an experiment would need, though CNN/DailyMail is named as a dataset in several corpus papers.",
+      "cells": [
+        [
+          "Tree attention",
+          "CNN/DailyMail"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-09",
+      "claim": "In this corpus, no paper evaluates self-speculative decoding on Alpaca; the quotes show self-speculative decoding is proposed to accelerate LLM inference, and Alpaca is used for dialogue and instruction-following evaluation in other papers.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "In this paper, we present self-speculative decoding, a novel approach to accelerate the inference of LLMs."
+        },
+        {
+          "paper_id": "arxiv:2510.04147",
+          "quote": "We propose Self Speculative Decoding (SSD), an acceleration framework that enables dLLMs to act as their own draft models through hierarchical verification."
+        },
+        {
+          "paper_id": "arxiv:2605.29707",
+          "quote": "for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023)."
+        },
+        {
+          "paper_id": "arxiv:2604.12989",
+          "quote": "general instruction and dialogue tasks such as MT-Bench [23] and Alpaca [24]"
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The evidence does not report the availability of Alpaca, code, or models for self-speculative decoding, nor any compute requirements, so feasibility cannot be assessed from these quotes.",
+      "cells": [
+        [
+          "Self-speculative decoding",
+          "Alpaca"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-11",
+      "claim": "In this corpus, no paper evaluates MEDUSA-1 on GSM8K: MEDUSA-1 is fine-tuned on a frozen backbone LLM and is evaluated on SpecBench and MBPP, while GSM8K appears in other papers' benchmark lists without Medusa.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2401.10774",
+          "quote": "MEDUSA-1: MEDUSA is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration."
+        },
+        {
+          "paper_id": "arxiv:2408.08696",
+          "quote": "Medusa adds multiple additional LM heads in the final layer to predict draft tokens. We 1The largest model of Code Llama is 34B, for consistency and convenience in our comparisons, we refer to it as 33B. #Para Method SpecBench MBPP MT Trans Sum QA Math RAG MAT Ts/s Speed MAT Ts/s Speed 7B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 54.30 1.00 1.00 56.15 1.00 Lade 1.42 1.12 1.21 1.21 1.52 1.13 1.64 69.03 1.27 1.66 79.16 1.41 PLD 1.53 0.98 2.36 1.10 1.50 1.74 1.75 83.30 1.53 1.39 66.65 1.19 REST 1.37 1.05 1.12 1.42 1.06 1.30 1.84 66.29 1.22 2.08 87.08 1.55 Medusa 1.90 1.57 1.48 1.58 1.87 1.45 2.31 89.41 1.65 - - - TR 2.17 1.90 1.94 1.95 2.40 1.78 2.70 110.06 2.03 2.93 131.20 2.34 13B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 39.41 1.00 1.00 41.31 1.00 Lade 1.29 1.06 1.16 1.12 1.48 1.09 1.63 47.50 1.21 1.73 56.87 1.38 PLD 1.45 1.01 2.10 1.02 1.55 1.65 1.67 57.01 1.45 1.48 52.20 1.26 REST 1.51 1.14 1.31 1.50 1.17 1.50 1.82 53.34 1.35 2.05 70.13 1.70 Medusa 1.94 1.66 1.57 1.62 1.98 1.53 2.39 67.92 1.72 - - - TR 1.98 1.77 1.89 1.75 2.21 1.73 2.72 74.57 1.89 3.08 93.42 2.26 33B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 18.44 1.00 1.00 19.44 1.00 Lade 1.32 1.09 1.20 1.17 1.55 1.14 1.61 23.03 1.25 1.70 29.22 1.50 PLD 1.43 1.06 1.94 1.08 1.55 1.41 1.55 25.89 1.40 1.41 25.89 1.33 REST 1.63 1.27 1.42 1.61 1.29 1.57 1.81 26.99 1.46 2.10 36.85 1.90 Medusa 1.98 1.75 1.63 1.68 2.09 1.61 2.32 33.11 1.80 - - - TR 1.95 1.75 1.92 1.77 2.24 1.78 2.63 35.16 1.91 3.05 45.43 2.34 Table 1: Performance of different methods on SpecBench (Vicuna) and on MBPP (Code Llama) across all parameter sizes. Speed is the displayed metric for categories of SpecBench. MBPP results exclude Medusa as it lacks a Code Llama variant. Medusa involves training while others are training-free. Bold represents the highest performance. focus on losses Medusa-1 since Medusa-2 is lossy."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2605.29707",
+          "quote": "For math reasoning, we evaluate on GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), and AIME25 (Mathematical Association of America, 2025); for code generation, we use HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and LiveCodeBench (Jain et al., 2024); for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023)."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The quotes do not state whether MEDUSA-1 weights, GSM8K code, or compute requirements are available; GSM8K is run through the LM Evaluation Harness standard implementation in one paper, but no other availability or compute details are given.",
+      "cells": [
+        [
+          "MEDUSA-1",
+          "GSM8K"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-13",
+      "claim": "In this corpus, no paper evaluates SpecInfer on GSM8K: SpecInfer appears in papers that introduce it or use it as a baseline ([0], [1]), while GSM8K appears in papers that evaluate other methods ([2], [3]).",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2305.09781",
+          "quote": "This paper introduces SpecInfer, a system that accelerates generative large language model (LLM) serving with treebased speculative inference and verification."
+        },
+        {
+          "paper_id": "arxiv:2406.02532",
+          "quote": "Therefore, as our baseline, we choose the SpecInfer algorithm that shares the large token budget across multiple stems in a tree."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2605.29707",
+          "quote": "For math reasoning, we evaluate on GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), and AIME25 (Mathematical Association of America, 2025); for code generation, we use HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and LiveCodeBench (Jain et al., 2024); for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023)."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "GSM8K is a standard public benchmark named in the evidence, but the supplied quotes do not state SpecInfer code availability or the compute needed to run it.",
+      "cells": [
+        [
+          "SpecInfer",
+          "GSM8K"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-15",
+      "claim": "In this corpus, no paper evaluates MEDUSA-1 on HumanEval, although HumanEval is used in other papers and MEDUSA-1 is a frozen-backbone fine-tuning method for lossless inference acceleration; the one code evaluation of Medusa here (MBPP) excludes it because it lacks a Code Llama variant.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2401.10774",
+          "quote": "MEDUSA-1: MEDUSA is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration."
+        },
+        {
+          "paper_id": "arxiv:2408.08696",
+          "quote": "Medusa adds multiple additional LM heads in the final layer to predict draft tokens. We 1The largest model of Code Llama is 34B, for consistency and convenience in our comparisons, we refer to it as 33B. #Para Method SpecBench MBPP MT Trans Sum QA Math RAG MAT Ts/s Speed MAT Ts/s Speed 7B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 54.30 1.00 1.00 56.15 1.00 Lade 1.42 1.12 1.21 1.21 1.52 1.13 1.64 69.03 1.27 1.66 79.16 1.41 PLD 1.53 0.98 2.36 1.10 1.50 1.74 1.75 83.30 1.53 1.39 66.65 1.19 REST 1.37 1.05 1.12 1.42 1.06 1.30 1.84 66.29 1.22 2.08 87.08 1.55 Medusa 1.90 1.57 1.48 1.58 1.87 1.45 2.31 89.41 1.65 - - - TR 2.17 1.90 1.94 1.95 2.40 1.78 2.70 110.06 2.03 2.93 131.20 2.34 13B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 39.41 1.00 1.00 41.31 1.00 Lade 1.29 1.06 1.16 1.12 1.48 1.09 1.63 47.50 1.21 1.73 56.87 1.38 PLD 1.45 1.01 2.10 1.02 1.55 1.65 1.67 57.01 1.45 1.48 52.20 1.26 REST 1.51 1.14 1.31 1.50 1.17 1.50 1.82 53.34 1.35 2.05 70.13 1.70 Medusa 1.94 1.66 1.57 1.62 1.98 1.53 2.39 67.92 1.72 - - - TR 1.98 1.77 1.89 1.75 2.21 1.73 2.72 74.57 1.89 3.08 93.42 2.26 33B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 18.44 1.00 1.00 19.44 1.00 Lade 1.32 1.09 1.20 1.17 1.55 1.14 1.61 23.03 1.25 1.70 29.22 1.50 PLD 1.43 1.06 1.94 1.08 1.55 1.41 1.55 25.89 1.40 1.41 25.89 1.33 REST 1.63 1.27 1.42 1.61 1.29 1.57 1.81 26.99 1.46 2.10 36.85 1.90 Medusa 1.98 1.75 1.63 1.68 2.09 1.61 2.32 33.11 1.80 - - - TR 1.95 1.75 1.92 1.77 2.24 1.78 2.63 35.16 1.91 3.05 45.43 2.34 Table 1: Performance of different methods on SpecBench (Vicuna) and on MBPP (Code Llama) across all parameter sizes. Speed is the displayed metric for categories of SpecBench. MBPP results exclude Medusa as it lacks a Code Llama variant. Medusa involves training while others are training-free. Bold represents the highest performance. focus on losses Medusa-1 since Medusa-2 is lossy."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "The datasets include CNN/Daily Mail (CNN/DM), Extreme Summarization (XSum), and HumanEval."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The evidence does not state whether HumanEval, MEDUSA-1 code, or model weights are available, nor the compute required, so feasibility cannot be judged from these quotes.",
+      "cells": [
+        [
+          "MEDUSA-1",
+          "HumanEval"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-07",
+      "claim": "In this corpus, no paper evaluates Speculative Decoding on Alpaca, although speculative decoding is introduced as a sampling method that is faster without changing outputs and Alpaca is used for instruction and dialogue evaluation in other papers.",
+      "gap_type": "structural",
+      "evidence": [
         {
           "paper_id": "arxiv:2211.17192",
           "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel."
@@ -429,64 +486,11 @@
         }
       ],
       "contradicting_paper_ids": [],
-      "confidence": 0.6,
-      "feasibility": "The evidence does not report code, model, or compute availability for either Speculative Decoding or Alpaca, so feasibility of a Speculative Decoding evaluation on Alpaca cannot be assessed from these quotes.",
+      "confidence": 0.55,
+      "feasibility": "The supplied quotes do not state the availability of code, models, or the Alpaca benchmark, nor the compute required, so feasibility cannot be assessed from this evidence.",
       "cells": [
         [
           "Speculative Decoding",
-          "Alpaca"
-        ]
-      ],
-      "verification": "unverified",
-      "model": "claude-haiku-5-5",
-      "prompt_version": "gapcard-v2"
-    },
-    {
-      "gap_id": "gap-14",
-      "claim": "Several papers in this corpus state that the draft length or threshold is fixed during inference, and they leave adaptive adjustment of it as an open problem.",
-      "gap_type": "stated",
-      "evidence": [
-        {
-          "paper_id": "arxiv:2211.17192",
-          "quote": "In this work we ﬁxed the approximation model and the number of guesses γ throughout inference, but varying them during inference could yield additional improvements (Section 3.5)."
-        },
-        {
-          "paper_id": "arxiv:2410.11744",
-          "quote": "To maximize the potential of DYSPEC's greedy expansion method, we need to develop mechanisms for dynamically adjusting the threshold or create an alternative algorithm that eliminates the draft model inference overhead while preserving the token-by-token expansion mechanism."
-        }
-      ],
-      "contradicting_paper_ids": [],
-      "confidence": 0.6,
-      "feasibility": "The quotes do not report the availability of benchmarks, code, or models, or the compute required, so feasibility cannot be assessed from this evidence.",
-      "cells": [],
-      "verification": "stated",
-      "model": "claude-haiku-5-5",
-      "prompt_version": "gapcard-v2"
-    },
-    {
-      "gap_id": "gap-15",
-      "claim": "In this corpus, no paper evaluates Lookahead Decoding on Alpaca, even though Alpaca is used in other papers for instruction and dialogue evaluation, so its acceleration on that benchmark is not reported here.",
-      "gap_type": "structural",
-      "evidence": [
-        {
-          "paper_id": "arxiv:2402.02057",
-          "quote": "In nutshell, LOOKAHEAD DECODING consists of a lookahead branch that generates n-grams and a verification branch that verifies n-grams, both executing in a single step."
-        },
-        {
-          "paper_id": "arxiv:2605.29707",
-          "quote": "for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023)."
-        },
-        {
-          "paper_id": "arxiv:2604.12989",
-          "quote": "general instruction and dialogue tasks such as MT-Bench [23] and Alpaca [24]"
-        }
-      ],
-      "contradicting_paper_ids": [],
-      "confidence": 0.55,
-      "feasibility": "The evidence does not state Alpaca's availability, code or model availability, or compute requirements, so feasibility cannot be assessed from these quotes.",
-      "cells": [
-        [
-          "LOOKAHEAD DECODING",
           "Alpaca"
         ]
       ],

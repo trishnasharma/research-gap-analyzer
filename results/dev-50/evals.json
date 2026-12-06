@@ -44,7 +44,7 @@
     },
     {
       "metric": "Gap cards: judge supported / partly / unsupported",
-      "ours": "6 / 9 / 0",
+      "ours": "7 / 8 / 0",
       "baseline": "not judged"
     },
     {
@@ -54,12 +54,12 @@
     },
     {
       "metric": "Cost per paper (every call in the run folder, reruns included)",
-      "ours": "$0.0115",
+      "ours": "$0.0128",
       "baseline": "—"
     },
     {
       "metric": "Run time, last invocation (sum of stages; cached stages take ~0 s)",
-      "ours": "2.2 min",
+      "ours": "2.1 min",
       "baseline": "—"
     }
   ],
@@ -814,8 +814,8 @@
       "no_config": []
     },
     "judge_verdicts": {
-      "supported": 6,
-      "partly": 9,
+      "supported": 7,
+      "partly": 8,
       "unsupported": 0
     },
     "human": {}
