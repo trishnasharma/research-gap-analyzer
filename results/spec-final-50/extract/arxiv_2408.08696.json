@@ -1,0 +1,334 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can candidate tokens generated and normally discarded during decoding be recycled as draft tokens to achieve training-free, low-storage, lossless speculative decoding acceleration?",
+      "evidence": {
+        "quote": "Observing that candidate tokens generated during the decoding process are likely to reoccur in future sequences, we propose Token Recycling.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Token Recycling (TR)",
+        "evidence": {
+          "quote": "It stores candidate tokens in an adjacency matrix and employs a breadth-first-search (BFS)-like algorithm to construct a draft tree, which is then validated through tree attention.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lookahead (Lade)",
+        "evidence": {
+          "quote": "Lookahead (Lade) constructs an n-gram retrieval library through additional n-gram generation during decoding, consuming significant computational resources.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PLD",
+        "evidence": {
+          "quote": "PLD treats previous content as the retrieval library, which is constrained and cannot introduce new tokens or new token combinations.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "REST",
+        "evidence": {
+          "quote": "REST builds the retrieval library from existing training datasets, requiring large storage and considerable retrieval time.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Medusa",
+        "evidence": {
+          "quote": "Medusa adds multiple additional LM heads in the final layer to predict draft tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Eagle1/Eagle2",
+        "evidence": {
+          "quote": "Eagle2 improves upon Eagle1 by incorporating dynamic trees into the draft tree construction process.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "SpecBench",
+        "evidence": {
+          "quote": "We conduct experiments on SpecBench (Xia et al., 2024) and MBPP (Austin et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "MBPP is a widely used dataset in code generation, which has a growing demand for efficient generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "To investigate the impact of tree size, specifically its depth and breadth, experiments are conducted on MT-Bench using Vicuna-7B.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AlpacaEval",
+        "evidence": {
+          "quote": "Fixed selects 100 queries from AlpacaEval (Li et al., 2023) (unrelated to the test set), executes them, and stores the resulting matrix.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "General LLM inference acceleration (multi-turn conversation, translation, summarization, QA, math reasoning, RAG)",
+        "evidence": {
+          "quote": "SpecBench is a comprehensive benchmark encompassing diverse scenarios including Multi-turn Conversation (MT), Translation (Trans), Summarization (Sum), Question Answering (QA), Mathematical Reasoning (Math), and Retrieval- Augmented Generation (RAG).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code generation",
+        "evidence": {
+          "quote": "MBPP is a widely used dataset in code generation, which has a growing demand for efficient generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean Accepted Token (MAT)",
+        "evidence": {
+          "quote": "Mean Accepted Token (MAT) (Xia et al., 2024) represents the average number of tokens confirmed in a single decoding step;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tokens per second",
+        "evidence": {
+          "quote": "Tokens per Second (Ts/s) measures the number of tokens processed per second;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup ratio",
+        "evidence": {
+          "quote": "Speedup ratio compares the performance relative to HuggingFace’s implementation of AR decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "TR achieves over 2x speedup on 7B SpecBench, ~30% above train-free baselines and ~25% above Medusa",
+        "evidence": {
+          "quote": "On SpecBench, it achieves more than a 2x speedup on the 7B model, nearly 30% higher than the previous train-free methods.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "About 2.3x speedup on MBPP across model scales",
+        "evidence": {
+          "quote": "TR provides approximately 2.3x speedup across all model scales, achieving the SOTA performance.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Updating candidates of rejected tokens improves MAT significantly",
+        "evidence": {
+          "quote": "As shown in Table 4, including candidates of rejected tokens significantly improves the MAT.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Uses a static draft tree rather than a dynamic one",
+        "evidence": {
+          "quote": "In constructing the draft tree, we use a static tree structure.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Slight performance degradation at higher sampling temperatures since only top-k candidates are stored",
+        "evidence": {
+          "quote": "However, as the temperature increases to 0.5 and 1, a slight performance degradation is observed.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Employ dynamic trees to better adapt to each decoding step",
+        "evidence": {
+          "quote": "However, a dynamic tree could be employed instead.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2408.08696",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 95.7,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "llm",
+        "type": "llm",
+        "params": [
+          {
+            "key": "role",
+            "value": "base LLM (Vicuna for SpecBench, Code Llama for MBPP), unchanged, no training"
+          }
+        ]
+      },
+      {
+        "id": "adj_matrix",
+        "type": "adjacency_matrix",
+        "params": [
+          {
+            "key": "shape",
+            "value": "|V| x k"
+          },
+          {
+            "key": "k",
+            "value": "8"
+          },
+          {
+            "key": "init",
+            "value": "hot start from existing matrix"
+          },
+          {
+            "key": "storage",
+            "value": "<2MB"
+          }
+        ]
+      },
+      {
+        "id": "draft_tree_retrieval",
+        "type": "draft_tree_retrieval",
+        "params": [
+          {
+            "key": "algorithm",
+            "value": "BFS-like"
+          },
+          {
+            "key": "tree",
+            "value": "static, imbalanced"
+          }
+        ]
+      },
+      {
+        "id": "tree_attention",
+        "type": "tree_attention_verification",
+        "params": [
+          {
+            "key": "role",
+            "value": "verify merged draft sequences, select longest correct sequence"
+          }
+        ]
+      },
+      {
+        "id": "matrix_update",
+        "type": "matrix_update",
+        "params": [
+          {
+            "key": "rule",
+            "value": "M[x_i] = argtopk(p_{i+1}) overwrite, parallel"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "adj_matrix",
+        "dst": "draft_tree_retrieval"
+      },
+      {
+        "src": "draft_tree_retrieval",
+        "dst": "tree_attention"
+      },
+      {
+        "src": "tree_attention",
+        "dst": "llm"
+      },
+      {
+        "src": "llm",
+        "dst": "matrix_update"
+      },
+      {
+        "src": "matrix_update",
+        "dst": "adj_matrix"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2408.08696",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

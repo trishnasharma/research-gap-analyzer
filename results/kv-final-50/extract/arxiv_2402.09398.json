@@ -1,0 +1,455 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a constant-sized low-rank cache combined with eviction-based KV cache policies retain information from all discarded tokens and close the performance gap to full caching?",
+      "evidence": {
+        "quote": "To alleviate this issue, we propose LESS, a simple integration of a (nearly free) constant sized cache with eviction-based cache methods, such that all tokens can be queried at later decoding steps.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "LESS (Low-rank Embedding Sidekick with Sparse policy)",
+        "evidence": {
+          "quote": "We propose LESS (Low-rank Embedding Sidekick with Sparse policy) to learn the residual between the original attention output and the attention output approximated by a sparse policy.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O",
+        "evidence": {
+          "quote": "For instance, one of our baselines, H2O [ZSZ+23], continuously accumulates attention probabilities at each generation step to identify a set of heavy-hitting tokens to be cached together with the most recent tokens.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Λ-masking",
+        "evidence": {
+          "quote": "For Λ-masking, the cache consists of the first 4 and most recent tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TOVA",
+        "evidence": {
+          "quote": "We explore three sparse policies: H2O [ZSZ+23], Λ-masking from the infinite generation literature [HWX+23, XTC+23], and TOVA [OHAS24].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WikiText",
+        "evidence": {
+          "quote": "Table 2 shows Llama 2 7B performance on WikiText [MXBS16] and PG-19 [RPJ+19, GBB+20] using H2O.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PG-19",
+        "evidence": {
+          "quote": "Table 2 shows Llama 2 7B performance on WikiText [MXBS16] and PG-19 [RPJ+19, GBB+20] using H2O.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/DailyMail",
+        "evidence": {
+          "quote": "In Tables 4 and 5, we see LESS achieves better ROUGE [Lin04] scores than purely H2O on the CNN/DailyMail Table 4: Llama 2 13B and Falcon 7B generation quality comparison on CNN/DailyMail and XSum with 408 sparse tokens (10% and 20% of the context lengths of Llama 2 and Falcon, respectively) with H2O as the primary underlying sparse policy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "Table 5: Llama 2 7B performance on MultiNews (1-shot), CNN/DailyNews (5 shot), and XSum (5-shot) with 5% and 10% H2O as the primary underlying test sparse policies.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MultiNews",
+        "evidence": {
+          "quote": "Table 5: Llama 2 7B performance on MultiNews (1-shot), CNN/DailyNews (5 shot), and XSum (5-shot) with 5% and 10% H2O as the primary underlying test sparse policies.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MuTual",
+        "evidence": {
+          "quote": "Table 3: Llama 2 7B performance on WikiText (word perplexity), MuTual (16-shot R@1), and BoolQ (10-shot accuracy) with 5% Λ-masking as the primary underlying sparse policy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BoolQ",
+        "evidence": {
+          "quote": "Table 3: Llama 2 7B performance on WikiText (word perplexity), MuTual (16-shot R@1), and BoolQ (10-shot accuracy) with 5% Λ-masking as the primary underlying sparse policy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Language modeling and classification",
+        "evidence": {
+          "quote": "In Section 4.1, LESS achieves the closest performance to the full cache in language modeling and classification tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Summarization",
+        "evidence": {
+          "quote": "Section 4.2 shows similar gains in summarization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Word perplexity",
+        "evidence": {
+          "quote": "Table 2: Llama 2 7B WikiText and PG-19 word perplexities with H2O as the primary underlying sparse policy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ROUGE",
+        "evidence": {
+          "quote": "In Tables 4 and 5, we see LESS achieves better ROUGE [Lin04] scores than purely H2O on the CNN/DailyMail Table 4: Llama 2 13B and Falcon 7B generation quality comparison on CNN/DailyMail and XSum with 408 sparse tokens (10% and 20% of the context lengths of Llama 2 and Falcon, respectively) with H2O as the primary underlying sparse policy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency and throughput",
+        "evidence": {
+          "quote": "Following Sheng et al. [SZY+23], we benchmark the generation throughput and latency of LESS on an NVIDIA A100 80G GPU using FP16 precision.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hellinger distance",
+        "evidence": {
+          "quote": "In Figure 6, we see that our method more accurately replicates the original attention probability distributions as measured by the Hellinger distance.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "LESS cuts word perplexity degradation by over 20% vs H2O alone with 2% H2O on Llama 2 7B",
+        "evidence": {
+          "quote": "For example, evaluated with 2% H2O in Llama 2 7B, LESS reduces the word perplexities on WikiText and PG-19 by over 20% from H2O alone, relative to the full cache performance.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Reduces Rouge-1 degradation by 41.4% for Falcon 7B on CNN/DailyMail",
+        "evidence": {
+          "quote": "For example, LESS reduces Rouge-1 degredation by 10% H2O in Falcon 7B on CNN/DailyMail by 41.4%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency reduced 1.1-1.3x and throughput up 1.7x versus full cache",
+        "evidence": {
+          "quote": "With the same batch size, LESS reduces the latency by 1.1 −1.3× compared to the full cache, though slightly slower than H2O.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "LESS does not fully match full cache performance on language modeling and classification",
+        "evidence": {
+          "quote": "Similar to the case with H2O, LESS closes the gap from full caching but cannot match the performance completely.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Improve kernel design and investigate the residual of LESS",
+        "evidence": {
+          "quote": "There are many exciting avenues of work that can enhance LESS or build upon it, such as improving kernel design and investigating the residual of LESS.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "low_rank"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": false,
+      "compression_ratio": "2%-10% of max context length cached by sparse policy plus constant low-rank state equal to 4 extra KV pairs",
+      "base_models": [
+        {
+          "value": "Llama 2 7B",
+          "evidence": {
+            "quote": "Table 2 shows Llama 2 7B performance on WikiText [MXBS16] and PG-19 [RPJ+19, GBB+20] using H2O.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama 2 13B",
+          "evidence": {
+            "quote": "For example, using LESS with Llama 2 13B adds fewer than 2% of the total number of parameters.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Falcon 7B",
+          "evidence": {
+            "quote": "For instance, LESS recovers more than 40% of the Rouge-1 degradation caused by a sparse policy on the CNN/DailyMail dataset [HKG+15,SLM17] with Falcon 7B.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 10000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2402.09398",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "projection",
+        "params": [
+          {
+            "key": "outputs",
+            "value": "q_t, k_t, v_t"
+          }
+        ]
+      },
+      {
+        "id": "sparse_kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "policy",
+            "value": "H2O / Lambda-masking / TOVA"
+          },
+          {
+            "key": "contents",
+            "value": "K_C,t, V_C,t"
+          }
+        ]
+      },
+      {
+        "id": "phi",
+        "type": "kernel",
+        "params": [
+          {
+            "key": "form",
+            "value": "|σ(σ(qW1)W2)|"
+          },
+          {
+            "key": "hidden_dim",
+            "value": "512"
+          },
+          {
+            "key": "rank_R",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "id": "psi",
+        "type": "kernel",
+        "params": [
+          {
+            "key": "form",
+            "value": "|σ(σ(kW1)W2)W3|"
+          },
+          {
+            "key": "hidden_dim",
+            "value": "512"
+          },
+          {
+            "key": "rank_R",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "id": "low_rank_state",
+        "type": "low_rank_cache",
+        "params": [
+          {
+            "key": "H",
+            "value": "R x D"
+          },
+          {
+            "key": "z",
+            "value": "1 x R"
+          },
+          {
+            "key": "update",
+            "value": "sum over evicted KV of psi(k)^T v and psi(k)"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "combination",
+            "value": "sparse softmax attention mixed with low-rank kernel attention, Eq. 3"
+          }
+        ]
+      },
+      {
+        "id": "output_proj",
+        "type": "projection",
+        "params": []
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama 2 7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "sparse_kv_cache"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "phi"
+      },
+      {
+        "src": "sparse_kv_cache",
+        "dst": "psi"
+      },
+      {
+        "src": "psi",
+        "dst": "low_rank_state"
+      },
+      {
+        "src": "phi",
+        "dst": "attention"
+      },
+      {
+        "src": "low_rank_state",
+        "dst": "attention"
+      },
+      {
+        "src": "sparse_kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "output_proj"
+      },
+      {
+        "src": "output_proj",
+        "dst": "ffn"
+      }
+    ],
+    "base_model": {
+      "name": "Llama 2 7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "eviction-based sparse KV cache plus low-rank state (kernel)",
+      "granularity": "token-level eviction; constant-size low-rank state per layer",
+      "budget": "2%/5%/10% of max context (e.g. 80/204/408 tokens for Llama 2) plus about 4 tokens of low-rank state (R=8)",
+      "phase": "decoding (also applied in prompting during language modeling evaluation)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "sparse_kv_cache",
+      "phi",
+      "psi",
+      "low_rank_state",
+      "attention",
+      "output_proj",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.09398",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.02,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

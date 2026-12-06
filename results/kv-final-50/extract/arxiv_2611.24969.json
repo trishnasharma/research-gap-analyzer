@@ -1,0 +1,407 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV eviction be framed as global, multi-hop token importance estimation via Personalized PageRank over attention-induced graphs, in a training-free way?",
+      "evidence": {
+        "quote": "This motivates viewing KV eviction as global influence estimation.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "PRKV (landmark-augmented node transition PPR eviction)",
+        "evidence": {
+          "quote": "To this end, we propose PRKV, a training-free KV eviction framework that estimates global token importance with Personalized PageRank (PPR).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PRKV-GLB (global co-attention transition)",
+        "evidence": {
+          "quote": "PRKV-GLB instead propagates over a global co-attention graph, aggregating weak evidence across the prefix and producing smoother, globally consistent scores (cf. Appendix E).",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "For long-context evaluation, we use sixteen English tasks from LongBench [Bai et al., 2024] and thirteen tasks from RULER [Hsieh et al., 2024], and additionally benchmark NIAH [Liu et al., 2024d, Kamradt, 2023] for sparse eviction.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RULER",
+        "evidence": {
+          "quote": "For long-context evaluation, we use sixteen English tasks from LongBench [Bai et al., 2024] and thirteen tasks from RULER [Hsieh et al., 2024], and additionally benchmark NIAH [Liu et al., 2024d, Kamradt, 2023] for sparse eviction.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "NIAH",
+        "evidence": {
+          "quote": "Specifically, LongBench experiments are conducted on all three model families, RULER experiments on Qwen3-8B and Gemma-3-12B, and NIAH experiments on Llama-3.1-8B.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AIME25",
+        "evidence": {
+          "quote": "We evaluate PRKV on DeepSeek-R1-Distill-Qwen-7B [Guo et al., 2025] using AIME25 [OpenCompass, 2025] and MATH-500 [Lightman et al., 2024], which require long chainof-thought decoding and impose large KV memory demands.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH-500",
+        "evidence": {
+          "quote": "We evaluate PRKV on DeepSeek-R1-Distill-Qwen-7B [Guo et al., 2025] using AIME25 [OpenCompass, 2025] and MATH-500 [Lightman et al., 2024], which require long chainof-thought decoding and impose large KV memory demands.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "long-context understanding, chain-of-thought reasoning, and sparse-evidence retrieval",
+        "evidence": {
+          "quote": "We evaluate PRKV on multiple instruction-tuned LLM families across benchmarks covering longcontext understanding (RULER, LongBench), chain-of-thought reasoning (AIME25, MATH-500), and sparse-evidence retrieval (Needle-in-a-Haystack, NIAH).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "exact accuracy (correct / total) for decoding tasks",
+        "evidence": {
+          "quote": "We report exact accuracy (correct / total) and include StreamingLLM [Xiao et al., 2024] and KNorm [Devoto et al., 2024] as strong decoding baselines.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "peak memory, TTFT, decode throughput",
+        "evidence": {
+          "quote": "To distinguish the cost of compression from its effect on subsequent decoding, we additionally measure time to first token (TTFT) and decode throughput.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "PRKV variants have a favorable accuracy-memory trade-off against strong eviction baselines with low overhead",
+        "evidence": {
+          "quote": "Across moderate to aggressive compression budgets, PRKV variants achieve a favorable accuracy–memory trade-off against strong eviction baselines, while reducing peak KV memory with low end-to-end overhead.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "At RULER-16K, 50% compression, TTFT increases are small and decode throughput is higher than Full KV",
+        "evidence": {
+          "quote": "On RULER-16K with Llama-3.1-8B-Instruct at 50% compression ratio, PRKV and PRKV-GLB increase TTFT by 2.4% and 6.3%, respectively, relative to Full KV.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Relies on observed attention; quality depends on fidelity of the transition operator",
+        "evidence": {
+          "quote": "Although multi-hop propagation reduces sensitivity to transient local attention, its quality depends on the fidelity of the constructed transition operator.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Additional computation for importance propagation",
+        "evidence": {
+          "quote": "Second, while PRKV is training-free and model-agnostic, it introduces additional computation for importance propagation and score updates, whose overhead depends on eviction frequency and implementation efficiency.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "More efficient kernel-level implementations and optimization for frameworks such as vLLM",
+        "evidence": {
+          "quote": "For future work, we plan to develop more efficient kernel-level implementations and further optimize PRKV for practical inference frameworks such as vLLM.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "10% to 90% compression",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B",
+          "evidence": {
+            "quote": "We evaluate PRKV on three instruction-tuned LLMs: Llama-3.1-8B [Dubey et al., 2024], Qwen3-8B [Yang et al., 2025], and Gemma-3-12B [Team et al., 2025], with the evaluated model set varying by benchmark.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Qwen3-8B",
+          "evidence": {
+            "quote": "We evaluate PRKV on three instruction-tuned LLMs: Llama-3.1-8B [Dubey et al., 2024], Qwen3-8B [Yang et al., 2025], and Gemma-3-12B [Team et al., 2025], with the evaluated model set varying by benchmark.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Gemma-3-12B",
+          "evidence": {
+            "quote": "We evaluate PRKV on three instruction-tuned LLMs: Llama-3.1-8B [Dubey et al., 2024], Qwen3-8B [Yang et al., 2025], and Gemma-3-12B [Team et al., 2025], with the evaluated model set varying by benchmark.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "DeepSeek-R1-Distill-Qwen-7B",
+          "evidence": {
+            "quote": "We evaluate PRKV on DeepSeek-R1-Distill-Qwen-7B [Guo et al., 2025] using AIME25 [OpenCompass, 2025] and MATH-500 [Lightman et al., 2024], which require long chainof-thought decoding and impose large KV memory demands.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 128000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2611.24969",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "observed",
+            "value": "last W query positions attention (window attention)"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "budget",
+            "value": "fixed-size, target compression ratio"
+          }
+        ]
+      },
+      {
+        "id": "transition_operator",
+        "type": "prkv_transition",
+        "params": [
+          {
+            "key": "PRKV",
+            "value": "landmark-augmented node transition (landmarks + recent window)"
+          },
+          {
+            "key": "PRKV-GLB",
+            "value": "global key-key co-attention transition Q=D^-1 A^T A"
+          }
+        ]
+      },
+      {
+        "id": "personalization",
+        "type": "prkv_personalization",
+        "params": [
+          {
+            "key": "f",
+            "value": "0.25"
+          },
+          {
+            "key": "b",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "ppr",
+        "type": "prkv_ppr_iteration",
+        "params": [
+          {
+            "key": "alpha",
+            "value": "0.85"
+          },
+          {
+            "key": "form",
+            "value": "r(k+1)=alpha r(k)Q+(1-alpha)u"
+          }
+        ]
+      },
+      {
+        "id": "value_scaling",
+        "type": "prkv_value_norm_scaling",
+        "params": [
+          {
+            "key": "score",
+            "value": "(pi+eps)*||v_i||2"
+          }
+        ]
+      },
+      {
+        "id": "topk_evict",
+        "type": "eviction",
+        "params": [
+          {
+            "key": "n_sink",
+            "value": "4"
+          },
+          {
+            "key": "sinks",
+            "value": "score +inf"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "tokens",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "transition_operator"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "transition_operator"
+      },
+      {
+        "src": "transition_operator",
+        "dst": "ppr"
+      },
+      {
+        "src": "personalization",
+        "dst": "ppr"
+      },
+      {
+        "src": "ppr",
+        "dst": "value_scaling"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "value_scaling"
+      },
+      {
+        "src": "value_scaling",
+        "dst": "topk_evict"
+      },
+      {
+        "src": "topk_evict",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "eviction (token importance via Personalized PageRank on attention graph)",
+      "granularity": "token-level",
+      "budget": "compression ratios 10%-90%; decoding budgets x1-x16 smaller than max generation length",
+      "phase": "prefill and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "kv_cache",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2611.24969",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": 0.1,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

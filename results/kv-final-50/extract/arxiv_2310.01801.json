@@ -1,0 +1,339 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache memory be reduced without fine-tuning by profiling attention heads and adaptively choosing a compression policy per head, while preserving generation quality?",
+      "evidence": {
+        "quote": "Therefore, it becomes a crucial task to reduce the memory footprint of KV cache without costly retraining or fine-tuning.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "FastGen",
+        "evidence": {
+          "quote": "Based on the recognized structure, we propose FastGen, which constructs the KV cache in an adaptive manner: evicting long-range contexts on attention heads emphasizing local contexts, discarding non-special tokens on attention heads centered on special tokens, and only employing the standard KV cache for attention heads that broadly attend to all tokens.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hybrid compression policies (special, punctuation, frequency, locality)",
+        "evidence": {
+          "quote": "Since the total number of hybrid policies is hugh, in our study we use a greedy method to construct a small set of hybrid-policies as follows C = {Cspecial, Cspecial+punct., Cspecial+punct.+frequent, Cspecial+punct.+frequent+local, Cfull}, (2) where the sum of two compression strategies is to compute the union of their compressed KV cache, and Cfull refers to full KV cache without compression.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8k",
+        "evidence": {
+          "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017) to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017) to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "NQ",
+        "evidence": {
+          "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017) to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TQA",
+        "evidence": {
+          "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017) to evaluate models’ abilities on different domains (code, math, question answering and reading comprehension).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AlpacaEval",
+        "evidence": {
+          "quote": "We evaluate the instruction finetuned LLaMa model on the instruction tuning benchmark AlpacaEval (Li et al., 2023), which consists of 805 question prompts from diverse domains.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Code, math, question answering and reading comprehension generation; instruction following",
+        "evidence": {
+          "quote": "We use standard generation tasks to evaluate Llama 1 and our fine-tuned Llama 1 models.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "F1 (GSM8k, NQ, TQA), Pass@1 (HumanEval)",
+        "evidence": {
+          "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GPT4-judged win rate over full cache",
+        "evidence": {
+          "quote": "We then calculate the win rate of FastGen over Full Cache.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "End-to-end latency",
+        "evidence": {
+          "quote": "In the experiment, we record the total duration in seconds, measured from the start of prompt encoding, until the end of generation as the end-to-end latency.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "FastGen with 50% cache compressed surpasses fixed methods with 15% compressed on 30B",
+        "evidence": {
+          "quote": "For 30B models, FastGen (50% cache compressed) surpasses all non-adaptive KV compression methods (15% cache compressed) .",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "About 40% memory reduction on 65B at win rate over 45%",
+        "evidence": {
+          "quote": "Taking a win rate over 45% as little-to-no quality regression, FastGen can achieve ∼40% memory reduction in Llama 1-65B, ∼30% in Llama 1-30B, ∼20% in Llama 1-13B and Llama 1-7B.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to 55.0% latency reduction over HF",
+        "evidence": {
+          "quote": "In the best cases, we can achieve up to 55.0% latency reduction over HF with FastGen at a generation length of 16k.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Profiling overhead up to 0.35% of generation time",
+        "evidence": {
+          "quote": "We can observe that the profiling time only accounts for a very small percentage of the total generation duration, up to 0.35% in our tested cases.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Grouped-query attention models not used; only multi-head attention",
+        "evidence": {
+          "quote": "Instead, we use the original multi-head attention architecture in this study and leave the integration of grouped-query attention to future work.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combine FastGen with quantization, distillation and other efficient attention architectures like GQA",
+        "evidence": {
+          "quote": "Areas for future explorations include combining FastGen with other model compression techniques, such as quantization and distillation, and other efficient attention architectures, such as grouped-query attention.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Improve the sparsity kernel",
+        "evidence": {
+          "quote": "We leave this unique research and engineering challenge to future works.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "head",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "up to ~40% memory reduction on Llama 1-65B (win rate >45%)",
+      "base_models": [
+        {
+          "value": "Llama 1 (7B-65B) and fine-tuned variants",
+          "evidence": {
+            "quote": "We conduct experiments with both Llama 1 (Touvron et al., 2023a) and its fine-tuned variants, with model sizes ranging from 7B to 65B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 16384,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2310.01801",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "attention_type",
+            "value": "multi-head attention"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": []
+      },
+      {
+        "id": "fastgen_profiling",
+        "type": "fastgen_profiling",
+        "params": [
+          {
+            "key": "recover_threshold_T",
+            "value": "0.91-0.98"
+          },
+          {
+            "key": "phase",
+            "value": "prompt encoding"
+          }
+        ]
+      },
+      {
+        "id": "fastgen_policy",
+        "type": "fastgen_adaptive_compression",
+        "params": [
+          {
+            "key": "policies",
+            "value": "special, punct, frequent, local, full"
+          },
+          {
+            "key": "r_l",
+            "value": "0.3"
+          },
+          {
+            "key": "r_f",
+            "value": "0.3"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama 1-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "head_dim"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "fastgen_profiling"
+      },
+      {
+        "src": "fastgen_profiling",
+        "dst": "fastgen_policy"
+      },
+      {
+        "src": "fastgen_policy",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": {
+      "family": "adaptive eviction/selection (per-head hybrid policy: special tokens, punctuation, frequency heavy-hitter, locality)",
+      "granularity": "per attention head",
+      "budget": "adaptive via recovery ratio T; about 30-50% of KV cache pruned",
+      "phase": "profiling during prompt encoding, compression during token generation"
+    },
+    "reported_kv_memory_gb": 1.9,
+    "repeated_block": [
+      "attention",
+      "kv_cache",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2310.01801",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

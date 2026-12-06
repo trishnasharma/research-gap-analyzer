@@ -1,0 +1,439 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can vector quantization of the KV cache be made accurate in the 1-bit-per-channel regime by tailoring the VQ target space?",
+      "evidence": {
+        "quote": "Yet preserving model quality as the rate approaches 1 bit per channel remains challenging.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "TaSQ (Tailored Space Vector Quantization)",
+        "evidence": {
+          "quote": "Motivated by this, we introduce TaSQ (Tailored Space Vector Quantization), an LLM KV Cache VQ method that tailors the quantization space for accurate ultra-low-bit compression.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Covariance-aware channel grouping",
+        "evidence": {
+          "quote": "This motivates covariance-aware channel grouping, which we introduce in Section 4.3.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Baselines: CQ, NSNQuant, NovaKV",
+        "evidence": {
+          "quote": "We compare TaSQ with the pre-RoPE VQ baseline CQ and the post-RoPE VQ baselines NSNQuant and NovaKV.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K, MATH500, MBPP, HumanEval, BBH, MMLU",
+        "evidence": {
+          "quote": "We evaluate general performance on GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024), MBPP (Austin et al., 2021), HumanEval (Chen et al., 2021), BBH (Suzgun et al., 2023) and MMLU (Hendrycks et al., 2020) with greedy decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AIME 2024, AIME 2025, LiveCodeBench v6, SciBench",
+        "evidence": {
+          "quote": "Reasoning performance is evaluated on AIME 2024, AIME 2025, LiveCodeBench v6 (Jain et al., 2024), and SciBench (Wang et al., 2023) with thinking enabled and three sampling seeds; we report mean and standard deviation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RULER needle-in-a-haystack",
+        "evidence": {
+          "quote": "Long-context retrieval is evaluated with RULER (Hsieh et al., 2024) needle-in-a-haystack at 4k, 8k, 16k, 32k, and 64k using 200 examples and three seeds per setting.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WikiText-2",
+        "evidence": {
+          "quote": "We report WikiText-2 perplexity at sequence length 2,048.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "General evaluation, long-CoT reasoning, and long-context retrieval",
+        "evidence": {
+          "quote": "Across general, longchain-of-thought reasoning, and long-context retrieval benchmarks, TaSQ consistently outperforms existing low-bit KV cache VQ baselines while preserving reasoning stability.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy/benchmark scores, perplexity, throughput, batch size",
+        "evidence": {
+          "quote": "This raises peak throughput from 220.8 to 412.6 tokens/s, a 1.87× improvement.",
+          "section": "results"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "1.87× peak throughput and larger KV pool/batch vs BF16",
+        "evidence": {
+          "quote": "Compared with BF16, it expands the KV cache pool from 235,257 to 2,935,184 tokens and increases the maximum batch size from 6 to 84.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Grouping contributes most in ablation",
+        "evidence": {
+          "quote": "The results in Table 4 show that while all components improve quantization quality, removing grouping results in the largest increase in perplexity, suggesting that grouping makes the largest contribution among the three components.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "VQ encode adds TTFT overhead",
+        "evidence": {
+          "quote": "Figure 4(b) shows that VQ encode overhead increases time-to-first-token (TTFT) by 10% to 14% for 8k to 32k prompts, but this one-time prefill cost is amortized over long generations.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Value path is not tailored; only keys get the tailored space",
+        "evidence": {
+          "quote": "We therefore focus on keys and leave the design of a VQ space tailored to values to future work.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hierarchical grouping is not globally optimal",
+        "evidence": {
+          "quote": "Since earlier merges constrain the choices available in subsequent rounds, the hierarchical procedure does not guarantee a globally optimal final partition.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Design a VQ space tailored to values",
+        "evidence": {
+          "quote": "We leave tailoring the quantization space for values to future work.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "channel",
+        "head"
+      ],
+      "training_free": false,
+      "compression_ratio": "~1.25-1.27 bits per element (1-bit regime)",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We evaluate Llama-3.1-8B-Instruct (Grattafiori et al., 2024), Qwen3-4B, Qwen3-4B- Thinking-2507 (Yang et al., 2025), Deepseek-R1-Distill-Llama-8B (Guo et al., 2025) and Phi-4reasoning-plus (Abdin et al., 2025).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Qwen3-4B",
+          "evidence": {
+            "quote": "We evaluate Llama-3.1-8B-Instruct (Grattafiori et al., 2024), Qwen3-4B, Qwen3-4B- Thinking-2507 (Yang et al., 2025), Deepseek-R1-Distill-Llama-8B (Guo et al., 2025) and Phi-4reasoning-plus (Abdin et al., 2025).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Phi-4-reasoning-plus",
+          "evidence": {
+            "quote": "We evaluate Llama-3.1-8B-Instruct (Grattafiori et al., 2024), Qwen3-4B, Qwen3-4B- Thinking-2507 (Yang et al., 2025), Deepseek-R1-Distill-Llama-8B (Guo et al., 2025) and Phi-4reasoning-plus (Abdin et al., 2025).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 65536,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2610.03027",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "wq",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_Q permuted: PhWQ,h"
+          }
+        ]
+      },
+      {
+        "id": "wk",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_K absorbed with weighting W^{1/2} and permutation P"
+          }
+        ]
+      },
+      {
+        "id": "wv",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_V"
+          }
+        ]
+      },
+      {
+        "id": "rope_q",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "RoPE on query (permuted pair layout)"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "op",
+            "value": "cross-head shared-scale normalization, FP16 scale s_p"
+          }
+        ]
+      },
+      {
+        "id": "vq_k",
+        "type": "kv_quant",
+        "params": [
+          {
+            "key": "op",
+            "value": "VQ on pre-RoPE keys, per layer/KV head/channel group codebook, Fisher-weighted k-means"
+          },
+          {
+            "key": "centroids",
+            "value": "1024"
+          }
+        ]
+      },
+      {
+        "id": "k_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "codebook indices + shared token scale"
+          }
+        ]
+      },
+      {
+        "id": "dec_k",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "codeword lookup, scale restore, on-the-fly RoPE"
+          }
+        ]
+      },
+      {
+        "id": "vq_v",
+        "type": "kv_quant",
+        "params": [
+          {
+            "key": "op",
+            "value": "standard VQ with contiguous channel groups"
+          }
+        ]
+      },
+      {
+        "id": "v_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "value VQ indices"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "fused query-key dot product and softmax attention"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "n_kv_heads,n_layers"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "x",
+        "dst": "wq"
+      },
+      {
+        "src": "x",
+        "dst": "wk"
+      },
+      {
+        "src": "x",
+        "dst": "wv"
+      },
+      {
+        "src": "wq",
+        "dst": "rope_q"
+      },
+      {
+        "src": "wk",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "vq_k"
+      },
+      {
+        "src": "vq_k",
+        "dst": "k_cache"
+      },
+      {
+        "src": "k_cache",
+        "dst": "dec_k"
+      },
+      {
+        "src": "wv",
+        "dst": "vq_v"
+      },
+      {
+        "src": "vq_v",
+        "dst": "v_cache"
+      },
+      {
+        "src": "rope_q",
+        "dst": "attn"
+      },
+      {
+        "src": "dec_k",
+        "dst": "attn"
+      },
+      {
+        "src": "v_cache",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "out"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "vector quantization (pre-RoPE key VQ with tailored target space)",
+      "granularity": "per layer, per KV head, per channel group (codebook of 1024 centroids for keys; contiguous groups for values)",
+      "budget": "~1.266 bits keys / 1.25 bits values",
+      "phase": "calibration offline; encode at inference with on-the-fly RoPE reconstruction during attention"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "wq",
+      "wk",
+      "wv",
+      "rope_q",
+      "norm",
+      "vq_k",
+      "k_cache",
+      "dec_k",
+      "vq_v",
+      "v_cache",
+      "attn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2610.03027",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": 0.079125,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

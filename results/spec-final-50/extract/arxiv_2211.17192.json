@@ -1,0 +1,304 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can sampling from large autoregressive models be accelerated without changing the output distribution, by computing several tokens in parallel via speculative execution with a faster approximation model?",
+      "evidence": {
+        "quote": "In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Speculative decoding",
+        "evidence": {
+          "quote": "A decoding mechanism we call speculative decoding that can accelerate decoding from autoregressive models, without any change to the model architectures, training regimes and output distributions.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speculative sampling",
+        "evidence": {
+          "quote": "With a novel sampling method, speculative sampling, we maximize the probability of these speculative tasks to Fast Inference from Transformers via Speculative Decoding Figure 1.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lenience parameter",
+        "evidence": {
+          "quote": "We could include a lenience parameter l ∈[0, 1] and multiply q(x) by l before comparing with p(x) in Algorithm 1.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WMT EnDe",
+        "evidence": {
+          "quote": "(1) English to German translation ﬁne tuned on WMT EnDe, and (2) Text summarization ﬁne tuned on CCN/DM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/DM",
+        "evidence": {
+          "quote": "(1) English to German translation ﬁne tuned on WMT EnDe, and (2) Text summarization ﬁne tuned on CCN/DM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "lm1b",
+        "evidence": {
+          "quote": "We test a decoder-only Transformer model on unconditional language generation, trained on lm1b (Chelba et al., 2013).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "English to German translation",
+        "evidence": {
+          "quote": "(1) English to German translation ﬁne tuned on WMT EnDe, and (2) Text summarization ﬁne tuned on CCN/DM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Text summarization",
+        "evidence": {
+          "quote": "(1) English to German translation ﬁne tuned on WMT EnDe, and (2) Text summarization ﬁne tuned on CCN/DM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Unconditional language generation",
+        "evidence": {
+          "quote": "We test a decoder-only Transformer model on unconditional language generation, trained on lm1b (Chelba et al., 2013).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dialog",
+        "evidence": {
+          "quote": "We tested a decoder only LaMDA model on a dialog task (Thoppilan et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Walltime speedup",
+        "evidence": {
+          "quote": "We measure walltime improvements with a batch size of 1 on a single TPU-v4 for both argmax sampling (temp=0) and standard sampling (temp=1).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Acceptance rate α",
+        "evidence": {
+          "quote": "E(β) is then a natural measure of how well Mq approximates Mp.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Number of arithmetic operations",
+        "evidence": {
+          "quote": "Table 1 and Figure 4 illustrate the trade-off between inference speed and the total number of arithmetic operations for various values of α and γ, assuming c = ˆc = 0.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "2.6X-3.4X speedup on translation and 2.3X-3.1X on summarization with T5-small as approximation model",
+        "evidence": {
+          "quote": "We observe speedups of 2.6X (temp=1) and 3.4X (temp=0) on the translation task and slightly lower speedups of 2.3X (temp=1) and 3.1X (temp=0) for the summarization task.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Bigram approximation gives 1.25X speedup on EnDe",
+        "evidence": {
+          "quote": "For example, for the English-German translation task, with Mp being T5-XXL 11B and Mq being a trivial bigram model, we get α ≈0.2 which leads to an inference speed improvement factor of 1.25X with γ = 3.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Increases arithmetic operations; not helpful when extra compute is unavailable",
+        "evidence": {
+          "quote": "One limitation of speculative execution in general, and of speculative decoding in particular, is that latency is improved through increased concurrency at the cost of an increased number of arithmetic operations.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tested only in text modality",
+        "evidence": {
+          "quote": "We tested speculative decoding only in the text modality, but it might work well in other domains (e.g. images) which would be interesting to experiment with.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Investigate compatibility with beam search",
+        "evidence": {
+          "quote": "There are several directions for follow up research, importantly, further investigating the compatibility of speculative decoding with beam search (see Appendix A.4).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Custom approximation models and varying γ during inference",
+        "evidence": {
+          "quote": "In this work we ﬁxed the approximation model and the number of guesses γ throughout inference, but varying them during inference could yield additional improvements (Section 3.5).",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2211.17192",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model_Mq",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "efficient approximation model generating gamma guesses autoregressively"
+          },
+          {
+            "key": "examples",
+            "value": "T5-small (77M), T5-base (250M), T5-large (800M)"
+          }
+        ]
+      },
+      {
+        "id": "target_model_Mp",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "evaluates all gamma+1 prefixes in parallel"
+          },
+          {
+            "key": "size",
+            "value": "T5-XXL 11B"
+          }
+        ]
+      },
+      {
+        "id": "speculative_sampling",
+        "type": "verification",
+        "params": [
+          {
+            "key": "accept_rule",
+            "value": "keep x if q(x)<=p(x); else reject with prob 1-p(x)/q(x)"
+          },
+          {
+            "key": "resample",
+            "value": "p'(x)=norm(max(0,p(x)-q(x)))"
+          }
+        ]
+      },
+      {
+        "id": "output_tokens",
+        "type": "head",
+        "params": [
+          {
+            "key": "tokens_per_step",
+            "value": "1 to gamma+1"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "T5-XXL (11B)"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_prefix",
+        "dst": "draft_model_Mq"
+      },
+      {
+        "src": "input_prefix",
+        "dst": "target_model_Mp"
+      },
+      {
+        "src": "draft_model_Mq",
+        "dst": "target_model_Mp"
+      },
+      {
+        "src": "draft_model_Mq",
+        "dst": "speculative_sampling"
+      },
+      {
+        "src": "target_model_Mp",
+        "dst": "speculative_sampling"
+      },
+      {
+        "src": "speculative_sampling",
+        "dst": "output_tokens"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": 11000000000,
+    "paper_id": "arxiv:2211.17192",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

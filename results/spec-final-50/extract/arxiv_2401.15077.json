@@ -1,0 +1,352 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative sampling be made faster and more accurate by drafting autoregressively at the second-to-top-layer feature level while resolving feature uncertainty with a token sequence advanced by one time step?",
+      "evidence": {
+        "quote": "Based on these insights, we introduce EAGLE (Extrapolation Algorithm for Greater Language-model Efficiency), a simple yet highly efficient speculative sampling framework.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "EAGLE",
+        "evidence": {
+          "quote": "By incorporating a token sequence advanced by one time step, EAGLE effectively resolves the uncertainty, enabling precise secondto-top-layer feature prediction with minimal overhead.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree attention with multi-round speculative sampling",
+        "evidence": {
+          "quote": "EAGLE creates a tree-structured draft using tree attention, generating a draft tree with depth m and more than m tokens through m forward passes.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EAGLE + gpt-fast",
+        "evidence": {
+          "quote": "We conducted experiments combining EAGLE with gpt-fast, which employs quantization and compilation for acceleration.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-bench",
+        "evidence": {
+          "quote": "We evaluated EA- GLE across multiple tasks including multi-turn dialogue, code generation, mathematical reasoning, and instruction following, employing the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), and Alpaca (Taori et al., 2023) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We evaluated EA- GLE across multiple tasks including multi-turn dialogue, code generation, mathematical reasoning, and instruction following, employing the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), and Alpaca (Taori et al., 2023) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We evaluated EA- GLE across multiple tasks including multi-turn dialogue, code generation, mathematical reasoning, and instruction following, employing the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), and Alpaca (Taori et al., 2023) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "We evaluated EA- GLE across multiple tasks including multi-turn dialogue, code generation, mathematical reasoning, and instruction following, employing the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), and Alpaca (Taori et al., 2023) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT (training)",
+        "evidence": {
+          "quote": "EAGLE was trained on the ShareGPT dataset, utilizing 68,000 dialogue iterations with a learning rate set at 3e-5.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "multi-turn dialogue, code generation, mathematical reasoning, instruction following",
+        "evidence": {
+          "quote": "We conducted experiments across dialogue, code generation, mathematical reasoning, and instruction following tasks using the MT-bench, HumanEval, GSM8K, and Alpaca datasets, respectively.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Walltime speedup ratio",
+        "evidence": {
+          "quote": "Walltime speedup ratio: The actual test speedup ratio relative to vanilla autoregressive decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average acceptance length τ",
+        "evidence": {
+          "quote": "Average acceptance length τ: The average number of tokens accepted per forward pass of the target LLM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Acceptance rate α (n-α)",
+        "evidence": {
+          "quote": "Acceptance rate α: The ratio of accepted to generated tokens during drafting, gauges draft accuracy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "2.7x-3.5x latency speedup and doubled throughput on LLaMA2-Chat 70B",
+        "evidence": {
+          "quote": "For LLaMA2-Chat 70B, EAGLE achieved a latency speedup ratio of 2.7x-3.5x, doubled throughput, while maintaining the distribution of the generated text.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Faster than Lookahead and Medusa",
+        "evidence": {
+          "quote": "On MT-bench, EAGLE is 2.1x-3.8x faster than vanilla autoregressive decoding, 1.7x-2.1x faster than Lookahead, and 1.5x-1.6x faster than Medusa.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Only 1.5x speedup on Mixtral 8x7B Instruct",
+        "evidence": {
+          "quote": "Table 3 reveals that EAGLE achieved a 1.5x speedup with the Mixtral 8x7B Instruct model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "160.4 tokens/s with gpt-fast on RTX 3090",
+        "evidence": {
+          "quote": "As shown in Figure 4, by integrating EAGLE with gpt-fast, we increased the generation speed of LLaMA2- Chat 7B on a single RTX 3090 to 160.4 tokens/s.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Lower speedup on MoE models due to shorter acceptance length and expert weight access during verification",
+        "evidence": {
+          "quote": "This modest acceleration, compared to models like LLaMA, is due to a shorter average acceptance length and the complexity of accelerating MoE models via speculative sampling.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup decreases as batch size increases",
+        "evidence": {
+          "quote": "As demonstrated in Table 7, the speedup ratio diminishes with increasing batch size.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree structure not rigorously optimized",
+        "evidence": {
+          "quote": "The choice of the tree structure, as depicted in Figure 9, was not rigorously optimized but rather based on intuition: branches of higher-probability tokens should be deeper and wider.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Tuning the draft tree structure could improve performance",
+        "evidence": {
+          "quote": "Tuning the draft structure could potentially lead to improved performance.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2401.15077",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_llm",
+        "type": "decoder_layers",
+        "params": [
+          {
+            "key": "note",
+            "value": "target LLM transformer layers, frozen; outputs feature f (last hidden state) and verifies tree draft in one forward pass with tree attention"
+          }
+        ]
+      },
+      {
+        "id": "target_lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "note",
+            "value": "target LLM LM Head, frozen, shared with draft model"
+          }
+        ]
+      },
+      {
+        "id": "draft_fc",
+        "type": "linear",
+        "params": [
+          {
+            "key": "input_dim",
+            "value": "2x hidden_dim"
+          },
+          {
+            "key": "output_dim",
+            "value": "hidden_dim"
+          },
+          {
+            "key": "role",
+            "value": "fuses feature sequence with advanced (shifted by one step) token embedding sequence"
+          }
+        ]
+      },
+      {
+        "id": "draft_decoder_layer",
+        "type": "decoder_layer",
+        "params": [
+          {
+            "key": "count",
+            "value": "1"
+          },
+          {
+            "key": "role",
+            "value": "predicts next feature; together with FC forms the Autoregression Head (trainable)"
+          }
+        ]
+      },
+      {
+        "id": "draft_lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "note",
+            "value": "uses target LM Head to compute token distribution from predicted feature, sampled to get draft token; tree drafting"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "method",
+            "value": "tree attention with recursive speculative sampling (as SpecInfer)"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "target_embedding",
+        "dst": "target_llm"
+      },
+      {
+        "src": "target_llm",
+        "dst": "target_lm_head"
+      },
+      {
+        "src": "target_llm",
+        "dst": "draft_fc"
+      },
+      {
+        "src": "target_embedding",
+        "dst": "draft_fc"
+      },
+      {
+        "src": "draft_fc",
+        "dst": "draft_decoder_layer"
+      },
+      {
+        "src": "draft_decoder_layer",
+        "dst": "draft_lm_head"
+      },
+      {
+        "src": "draft_decoder_layer",
+        "dst": "draft_fc"
+      },
+      {
+        "src": "draft_lm_head",
+        "dst": "target_embedding"
+      },
+      {
+        "src": "draft_lm_head",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "target_llm"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": 240000000,
+    "paper_id": "arxiv:2401.15077",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,350 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a training recipe of layer dropout plus early exit loss, combined with self-speculative decoding that verifies with the remaining layers, speed up LLM inference without auxiliary modules or extra memory?",
+      "evidence": {
+        "quote": "We present LayerSkip, an end-to-end solution to speed-up inference of large language models (LLMs).",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "LayerSkip",
+        "evidence": {
+          "quote": "We present LayerSkip, an end-to-end solution to speed-up inference of large language models (LLMs).",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Layer dropout with higher rates for later layers",
+        "evidence": {
+          "quote": "However, we use higher dropout rates for later layers and lower dropout rates for earlier layers, to make the model less reliant on later layers.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Early exit loss with shared LM head",
+        "evidence": {
+          "quote": "Note that we do not add additional LM heads as proposed in other early exit papers Elbayad et al. (2020); Schuster et al. (2022), as we essentially use the same LM head for all layers.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Self-speculative decoding with KVQ cache reuse",
+        "evidence": {
+          "quote": "We term the union of the KV cache and the exit query as KVQ cache.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "CNN/DM",
+        "evidence": {
+          "quote": "We follow Zhang et al. (2023) and perform CNN/DM with 1-shot abstractive summarization, and XSUM with 0-shot.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSUM",
+        "evidence": {
+          "quote": "We follow Zhang et al. (2023) and perform CNN/DM with 1-shot abstractive summarization, and XSUM with 0-shot.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "In Table 5, we evaluate our code-finetuned Llama1 7B on HumanEval using 12 speculations, and exit at layer 6 for self speculation & early exit.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TOPv2",
+        "evidence": {
+          "quote": "We present the EM (exact match) on the fully TOPv2 test set, further we sample 1000 samples for latency experiments where we leverage 8 speculations, and generate the next 80 tokens with greedy decoding.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Abstractive summarization",
+        "evidence": {
+          "quote": "We implement our inference solution and show speedups of up to 2.16x on summarization for CNN/DM documents, 1.82x on coding, and 2.0x on TOPv2 semantic parsing task.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code generation",
+        "evidence": {
+          "quote": "We implement our inference solution and show speedups of up to 2.16x on summarization for CNN/DM documents, 1.82x on coding, and 2.0x on TOPv2 semantic parsing task.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Semantic parsing",
+        "evidence": {
+          "quote": "We implement our inference solution and show speedups of up to 2.16x on summarization for CNN/DM documents, 1.82x on coding, and 2.0x on TOPv2 semantic parsing task.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup, token acceptance rate, tokens per second, EM, ROUGE-2",
+        "evidence": {
+          "quote": "We report quality metrics, EM (exact match) and ROUGE-2 Ganesan (2018) implemented in torchmetrics Nicki Skafte Detlefsen et al. (2022), token acceptance rate for the self speculation algorithm (how often verification accepts each of the draft tokens), throughput measured as tokens per second averaged over the sampled dataset, and finally a speed up compared to autoregressive decoding.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Speedups of 1.34x to 2.16x on continual pretraining and from-scratch pretraining",
+        "evidence": {
+          "quote": "We obtain speedups between 1.34× and 2.16× depending on the model or the task.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Early exit accuracy on TOPv2 improves from 0 EM to 77% at layer 12 with a 3% last-layer regression",
+        "evidence": {
+          "quote": "However, with LayerSkip, early exit inference improves to 77% at layer 12.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "2.0x speedup on TOPv2 with high token acceptance",
+        "evidence": {
+          "quote": "With self-speculation, the model was able to achieve high token acceptance rate, (E = 6: 76.0%, E = 12: 97.2%, E = 18: 98.9%) reaching 2.0× speedup.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Faster than Draft & Verify on CNN/DM, slightly slower on XSUM",
+        "evidence": {
+          "quote": "When comparing with Draft & Verify Zhang et al. (2023) on the common model and tasks of both approaches, we are significantly faster on CNN/DM (1.81× vs. 1.5×) and slightly slower on XSUM (1.34× vs. 1.48×).",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Requires finetuning or pretraining with the recipe, unlike Draft & Verify",
+        "evidence": {
+          "quote": "Our self-speculative decoding solution requires finetuning a model or pretraining it with our recipe, while the self-speculative decoding approach propoposed in Zhang et al. (2023) does not require changing a model’s weights.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hyperparameters need tuning to avoid last-layer accuracy drop",
+        "evidence": {
+          "quote": "The introduced hyperparameters, pmax for layer dropout, escale and R for early exit, requires tuning in order to avoid a drop in last layer accuracy.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Learning rate tuning is tricky when pretraining from scratch with layer dropout",
+        "evidence": {
+          "quote": "When pretraining with layer dropout from scratch, increasing the learning rate is required to maintain accuracy, and tuning learning rate to get optimal accuracy could be tricky and time consuming.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Increase early-exit layer accuracy for better speedups",
+        "evidence": {
+          "quote": "In the future, we would like to increase the accuracy of early-exit layers in order to obtain better speedups during self-speculative decoding.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dynamic per-token exit layer",
+        "evidence": {
+          "quote": "We can also explore dynamic conditions to determine a different exit layer for each token (like Schuster et al. (2022)) and hence improve token acceptance rate of self-speculative decoding.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2404.16710",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "transformer_layers",
+        "type": "transformer_layer",
+        "params": [
+          {
+            "key": "layer_dropout",
+            "value": "rate increases exponentially from 0.0 at layer 0 to p_max at last layer"
+          }
+        ]
+      },
+      {
+        "id": "early_exit",
+        "type": "early_exit",
+        "params": [
+          {
+            "key": "exit_layer",
+            "value": "E"
+          },
+          {
+            "key": "loss",
+            "value": "early exit loss with shared LM head, scale increasing across layers"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "components",
+            "value": "final layer norm + linear layer, shared across all layers"
+          }
+        ]
+      },
+      {
+        "id": "self_draft",
+        "type": "draft",
+        "params": [
+          {
+            "key": "layers",
+            "value": "first E layers"
+          },
+          {
+            "key": "num_speculations",
+            "value": "d"
+          }
+        ]
+      },
+      {
+        "id": "self_verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "layers",
+            "value": "remaining L-E layers"
+          }
+        ]
+      },
+      {
+        "id": "kvq_cache",
+        "type": "cache",
+        "params": [
+          {
+            "key": "contents",
+            "value": "single KV cache plus exit query cache"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama2 7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "n_layers"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "transformer_layers"
+      },
+      {
+        "src": "transformer_layers",
+        "dst": "lm_head"
+      },
+      {
+        "src": "transformer_layers",
+        "dst": "early_exit"
+      },
+      {
+        "src": "early_exit",
+        "dst": "lm_head"
+      },
+      {
+        "src": "early_exit",
+        "dst": "self_draft"
+      },
+      {
+        "src": "self_draft",
+        "dst": "kvq_cache"
+      },
+      {
+        "src": "kvq_cache",
+        "dst": "self_verify"
+      },
+      {
+        "src": "self_verify",
+        "dst": "lm_head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama2 7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "transformer_layers"
+    ],
+    "num_layers": 32,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2404.16710",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

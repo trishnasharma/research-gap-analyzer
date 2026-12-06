@@ -1,0 +1,256 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How do different long context-capable approaches (KV cache quantization, token dropping, prompt compression, linear-time sequence models, hybrids) perform under different long context tasks?",
+      "evidence": {
+        "quote": "To fill this gap, we aim to answer the following question: How do different long context-capable approaches perform under different long context tasks?",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "KIVI",
+        "evidence": {
+          "quote": "For quantization, we adopt KIVI (Liu et al., 2024b), INT4 pertoken quantization in FlexGen (Sheng et al., 2023); For Token dropping, we adopt StreamingLLM (Xiao et al., 2023), H2O (Zhang et al., 2024d), and InfLLM (Xiao et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LLMLingua2",
+        "evidence": {
+          "quote": "For Prompt Compression, we adopt LLMLingua2 (Pan et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mamba, Mamba2, RWKV, RecurrentGemma",
+        "evidence": {
+          "quote": "For linear-time sequence models and their hybrids, we evaluated Mamba-2.8B (Gu and Dao, 2023), Mamba2-2.7b (Dao and Gu, 2024), Mamba-Chat- 2.8B (Mattern and Hohr, 2023), RWKV-5-World (Peng et al., 2023), and RecurrentGemma-2b/9b- Instruct (Botev et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "For categories (1)-(6), we directly adopt them from the LongBench dataset (Bai et al., 2023b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long context tasks in 7 categories: single-doc QA, multi-doc QA, summarization, few-shot learning, synthetic, code completion, needle-in-a-haystack",
+        "evidence": {
+          "quote": "We focus on 16 different long context tasks under 7 major categories, each requiring different long context handling abilities and covering key application scenarios.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "F1, ROUGE-L, Accuracy; compression ratio",
+        "evidence": {
+          "quote": "Each task has specific metrics for evaluation, such as the F1 score, ROUGE-L, and Accuracy.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Keeping prefill uncompressed is crucial for performance.",
+        "evidence": {
+          "quote": "OB ❶Keeping the prefill process uncompressed is crucial for performance maintenance.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Quantization is reliable across tasks; token dropping excels on some tasks such as coding.",
+        "evidence": {
+          "quote": "OB ❷Quantization methods can often achieve reliable performance across all task categories, yet token dropping approaches excel on some specific types of tasks (e.g., coding).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hybrid attention greatly improves linear-time models.",
+        "evidence": {
+          "quote": "OB ❸Mixing with attention can greatly improve the long context capability of linear-time sequence models.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O needle accuracy drops from 100% to 35.0% at 4x with a 64-digit passkey.",
+        "evidence": {
+          "quote": "as should we expand the passkey length to 64-digit while keeping everything else the same, H2O’s performance drops drastically (from 100% to 35.0% for 4× compression)",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Only models under 10B parameters and long-input rather than long-generation tasks.",
+        "evidence": {
+          "quote": "Specifically, we recognize that we only benchmark on models with <10B parameters2 and our tasks are more focused on long input but not long generation, with the latter also being an important, though less mature aspect of long context evaluation due to the open-ended nature of prolonged generation tasks.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Develop prefill-time compression methods compatible with FlashAttention.",
+        "evidence": {
+          "quote": "Therefore, we advocate future research on prefilltime compression methods with FA compatibility in mind.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization",
+        "eviction",
+        "other",
+        "architectural"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": null,
+      "compression_ratio": "2x-8x (KIVI-2bit 5.05x, 4-bit ~3x)",
+      "base_models": [],
+      "max_context_tested": 31500,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.01527",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 76.5,
+    "dropped_ungrounded": 4
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": []
+      },
+      {
+        "id": "kv_compression",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "methods",
+            "value": "KIVI, FlexGen, StreamingLLM, H2O, InfLLM"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-3-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "kv_compression"
+      },
+      {
+        "src": "kv_compression",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "benchmark of quantization, token dropping, prompt compression",
+      "granularity": "per-channel/per-token quantization; token-level eviction",
+      "budget": "2x-8x compression ratio (KIVI 2-bit/4-bit)",
+      "phase": "decoding (quantization, H2O); prefill for StreamingLLM, InfLLM, LLMLingua2"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.01527",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,373 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can performing attention in a low-rank space reduce KV cache memory (and attention latency) with minimal performance loss, orthogonally to other KV compression techniques?",
+      "evidence": {
+        "quote": "To address this, we propose Eigen Attention, which performs the attention operation in a low-rank space, thereby reducing the KV cache memory overhead.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Eigen Attention",
+        "evidence": {
+          "quote": "In contrast to the above-mentioned techniques, we propose Eigen Attention, a strategy to alleviate the KV cache overhead through low-rank approximation.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Layer-wise rank allotment",
+        "evidence": {
+          "quote": "To achieve this, we introduce a layer-wise threshold selection methodology based on the normalized output error of each decoder layer.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WikiText-2",
+        "evidence": {
+          "quote": "The language generation tasks include perplexity evaluation on Wikitext-2 (Merity et al., 2016) and C4 (Dodge et al., 2021) datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "The language generation tasks include perplexity evaluation on Wikitext-2 (Merity et al., 2016) and C4 (Dodge et al., 2021) datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "lm-eval-harness zero-shot tasks (PiQA, WinoGrande, Arc-e/c, HellaSwag)",
+        "evidence": {
+          "quote": "The zero-shot tasks are obtained from lm-eval-harness framework (Gao et al., 2023): PiQA (Bisk et al., 2020), Winogrande (WinoG) (Sakaguchi et al., 2021), Arceasy/challenge (Clark et al., 2018), and HellaSwag (HellaS) (Zellers et al., 2019).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "We use LoRA (Hu et al., 2022) to fine-tune these models on the Alpaca dataset (Taori et al., 2023) for 2000 steps.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Language modeling (perplexity) and zero-shot accuracy evaluation",
+        "evidence": {
+          "quote": "We conduct evaluations on both language generation and zero-shot tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "In particular, we report perplexity (PPL) on Wikitext and C4 datasets and accuracy (Acc) on various zero-shot benchmarks at three KV cache compression ratios: 0.8x, 0.7x, and 0.6x.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Zero-shot accuracy",
+        "evidence": {
+          "quote": "In particular, we report perplexity (PPL) on Wikitext and C4 datasets and accuracy (Acc) on various zero-shot benchmarks at three KV cache compression ratios: 0.8x, 0.7x, and 0.6x.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Attention latency",
+        "evidence": {
+          "quote": "Table 5: Average latency per attention layer during token generation phase.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 40% KV cache reduction and up to 60% attention latency reduction with minimal performance drop",
+        "evidence": {
+          "quote": "Extensive experiments across a range of LLMs and language tasks demonstrate that Eigen Attention reduces the KV cache memory footprint by 40% with minimal performance loss and achieves up to a 60% improvement in attention operation latency compared to the standard attention baseline.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average perplexity increases by 0.32, 0.69, 1.79 and accuracy drops 1%, 2%, 3% at 0.8x, 0.7x, 0.6x",
+        "evidence": {
+          "quote": "On average, perplexity increases by 0.32, 0.69, and 1.79 while accuracy drops by 1%, 2%, and 3% at 0.8x, 0.7x, and 0.6x KV cache compression, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combining Eigen Attention with H2O gives 0.24x KV cache with comparable accuracy",
+        "evidence": {
+          "quote": "By reducing the hidden dimension of K and V by 60% using Eigen Attention and using H2O to keep only 40% of tokens in KV cache, we are able to compress KV cache to 0.24x while achieving accuracy comparable to Eigen Attention at 0.6x and H2O at 0.4x KV cache.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Best dataset for basis generation not extensively studied",
+        "evidence": {
+          "quote": "While we demonstrate lowrank basis generation using the Wikitext dataset (Merity et al., 2016), we do not extensively study the best dataset for basis generation.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency overhead for RoPE models due to additional transformation",
+        "evidence": {
+          "quote": "We see that increasing the context length increases the latency overhead with Eigen Attention due to the presence of additional transformation to manage RoPE embedding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Integrate with serving frameworks like vLLM and find best combination of compression techniques",
+        "evidence": {
+          "quote": "We describe two key future directions for Eigen Attention: (1) integrating Eigen Attention with efficient LLM serving frameworks like vLLM (Kwon et al., 2023b), which employ additional approximation techniques (e.g., weight quantization (Lin et al., 2024)) to achieve high throughput inference, and (2) finding the best combination of various compression techniques described in Section 3 to achieve extreme KV cache compression.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "low_rank"
+      ],
+      "granularity": [
+        "channel",
+        "head",
+        "layer"
+      ],
+      "training_free": true,
+      "compression_ratio": "0.8x, 0.7x, 0.6x KV cache (up to 40% reduction)",
+      "base_models": [
+        {
+          "value": "OPT, MPT, Llama-2, Llama-3 (OPT-30b/66b, MPT-7b/30b, Llama-2-7b/13b/70b, Llama-3-8b/70b)",
+          "evidence": {
+            "quote": "We show results on: OPT-30b, OPT- 66b, MPT-7b, MPT-30b, Llama-2-7b, Llama-2- 13b, Llama-2-70b, Llama-3-8b and, Llama-3-70b.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 40960,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2408.05646",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "q_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_Q merged with U_K (RoPE models: query kept full rank)"
+          }
+        ]
+      },
+      {
+        "id": "k_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_K merged with shared/per-head U_K, rank r"
+          }
+        ]
+      },
+      {
+        "id": "v_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_V merged with U_V, rank r"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "low-rank keys (U_K^T K) and values (U_V^T V)"
+          }
+        ]
+      },
+      {
+        "id": "key_up",
+        "type": "transform",
+        "params": [
+          {
+            "key": "op",
+            "value": "(U_K)^T up-projection of cached key before RoPE (RoPE models only)"
+          }
+        ]
+      },
+      {
+        "id": "eigen_attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "Softmax(Q' K'^T / sqrt(d_h)) V' in low-rank space"
+          }
+        ]
+      },
+      {
+        "id": "o_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_O merged with U_V^T"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-30b"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:facebook/opt-30b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input",
+        "dst": "q_proj"
+      },
+      {
+        "src": "input",
+        "dst": "k_proj"
+      },
+      {
+        "src": "input",
+        "dst": "v_proj"
+      },
+      {
+        "src": "k_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "v_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "key_up"
+      },
+      {
+        "src": "key_up",
+        "dst": "eigen_attn"
+      },
+      {
+        "src": "q_proj",
+        "dst": "eigen_attn"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "eigen_attn"
+      },
+      {
+        "src": "eigen_attn",
+        "dst": "o_proj"
+      },
+      {
+        "src": "o_proj",
+        "dst": "ffn"
+      }
+    ],
+    "base_model": {
+      "name": "OPT-30b",
+      "n_layers": 48,
+      "n_heads": 56,
+      "n_kv_heads": 56,
+      "head_dim": 128,
+      "hidden_size": 7168,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "low-rank projection (SVD basis, offline calibration)",
+      "granularity": "per attention head, layer-wise rank",
+      "budget": "0.8x/0.7x/0.6x KV cache",
+      "phase": "offline calibration; applied in prefill and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "kv_cache",
+      "key_up",
+      "eigen_attn",
+      "o_proj",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "OPT learnable; MPT ALiBi; Llama RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2408.05646",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 2.819,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

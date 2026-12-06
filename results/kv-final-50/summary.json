@@ -1,0 +1,116 @@
+{
+  "run_dir": "C:\\WSL\\Columbia\\gap-analyzer\\data\\runs\\kv-final-50",
+  "topic": "KV cache compression",
+  "topic_slug": "kv-cache",
+  "started": "2026-12-06T12:45:19",
+  "finished": "2026-12-06T12:52:59",
+  "papers_in": 50,
+  "records_out": 50,
+  "cells": 9216,
+  "empty_cells": 8763,
+  "gap_cards": 15,
+  "matrices": {
+    "technique_x_dataset": 9216,
+    "technique_x_context": 640,
+    "technique_x_base_model": 11136,
+    "technique_x_compression_mechanism": 768,
+    "technique_x_compression_granularity": 640,
+    "technique_x_requires_training": 256,
+    "technique_x_combined_with_other_compression": 384,
+    "technique_x_flashattention_or_kernel_support": 256,
+    "technique_x_contribution_type": 256
+  },
+  "verifier_flags": 3,
+  "baseline_gaps": 12,
+  "facets": [
+    "compression_mechanism",
+    "compression_granularity",
+    "requires_training",
+    "combined_with_other_compression",
+    "flashattention_or_kernel_support",
+    "contribution_type"
+  ],
+  "facet_coverage": {
+    "combined_with_other_compression": 0.78,
+    "compression_granularity": 0.98,
+    "compression_mechanism": 1.0,
+    "contribution_type": 1.0,
+    "flashattention_or_kernel_support": 0.5,
+    "requires_training": 0.96
+  },
+  "facet_items_dropped": 3,
+  "grounded_pct": 99.5,
+  "items_dropped": 4,
+  "stages": {
+    "parse": {
+      "status": "ok",
+      "done": 50,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 0.14
+    },
+    "schema": {
+      "status": "ok",
+      "seconds": 15.0
+    },
+    "extract": {
+      "status": "ok",
+      "done": 50,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 221.25
+    },
+    "verify": {
+      "status": "ok",
+      "done": 50,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 25.62
+    },
+    "facets": {
+      "status": "ok",
+      "done": 50,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 57.6
+    },
+    "normalize": {
+      "status": "ok",
+      "seconds": 0.09
+    },
+    "compare": {
+      "status": "ok",
+      "seconds": 0.57
+    },
+    "gap_check": {
+      "status": "skipped",
+      "reason": "network search off (pass --search)"
+    },
+    "synthesize": {
+      "status": "ok",
+      "seconds": 56.87
+    },
+    "judge": {
+      "status": "ok",
+      "seconds": 71.86
+    },
+    "baseline": {
+      "status": "ok",
+      "seconds": 10.92
+    }
+  },
+  "tier": "final",
+  "models": {
+    "extract": "claude-sonnet-5-5",
+    "verify": "claude-haiku-5-5",
+    "schema": "claude-sonnet-5-5",
+    "synthesize": "claude-sonnet-5-5",
+    "judge": "claude-opus-5-5"
+  },
+  "usage": {
+    "calls": 232,
+    "input_tokens": 3270418,
+    "output_tokens": 204117,
+    "cost_usd": 7.4109
+  }
+}

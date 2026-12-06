@@ -1,0 +1,92 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache memory and latency be reduced for long-context LLMs by distinguishing retrieval heads, which need full attention, from streaming heads, which do not, without hurting long-context ability?",
+      "evidence": {
+        "quote": "In this paper, we identify that only a fraction of attention heads, a.k.a, Retrieval Heads, are critical for processing long contexts and require full attention across all tokens.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DuoAttention",
+        "evidence": {
+          "quote": "Based on this insight, we introduce DuoAttention, a framework that only applies a full KV cache to retrieval heads while using a light-weight, constant-length KV cache for streaming heads, which reduces both LLM's decoding and pre-filling memory and latency without compromising its long-context abilities.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [],
+    "tasks": [],
+    "metrics": [],
+    "results": [
+      {
+        "value": "Memory reduced by up to 2.55x (MHA) and 1.67x (GQA); decoding sped up by up to 2.18x and 1.50x; pre-filling accelerated by up to 1.73x and 1.63x for MHA and GQA models respectively, with minimal accuracy loss.",
+        "evidence": {
+          "quote": "Our method significantly reduces long-context inference memory by up to 2.55x for MHA and 1.67x for GQA models while speeding up decoding by up to 2.18x and 1.50x and accelerating pre-filling by up to 1.73x and 1.63x for MHA and GQA models, respectively, with minimal accuracy loss compared to full attention.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combined with quantization, DuoAttention enables Llama-3-8B decoding with 3.3 million context length on a single A100 GPU.",
+        "evidence": {
+          "quote": "Notably, combined with quantization, DuoAttention enables Llama-3-8B decoding with 3.3 million context length on a single A100 GPU.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "sliding_window_sink"
+      ],
+      "granularity": [
+        "head"
+      ],
+      "training_free": false,
+      "compression_ratio": null,
+      "base_models": [
+        {
+          "value": "Llama-3-8B",
+          "evidence": {
+            "quote": "Notably, combined with quantization, DuoAttention enables Llama-3-8B decoding with 3.3 million context length on a single A100 GPU.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 3300000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2410.10819",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [],
+    "edges": [],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.10819",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

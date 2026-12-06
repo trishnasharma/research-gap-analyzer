@@ -1,0 +1,242 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a target-independent, parallel-drafting speculative decoding method let a single draft model accelerate a whole family of target models at low adaptation and training cost?",
+      "evidence": {
+        "quote": "The goal of this paper is to break away from the target-dependent design paradigm, by deveploping a target-independent SD approach called Parallel Draft (PARD) with stronger generalization, higher inference efficiency, and lower adaptation cost.",
+        "section": "method"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "PARD (PARallel Draft)",
+        "evidence": {
+          "quote": "We propose PARD, a novel speculative decoding method featuring target-independence and parallel token prediction.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "COnditional Drop-token (COD)",
+        "evidence": {
+          "quote": "We propose a COnditional Drop-token (COD) strategy for the effient training of PARD.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH500",
+        "evidence": {
+          "quote": "We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpecBench",
+        "evidence": {
+          "quote": "We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "mathematical reasoning and code generation",
+        "evidence": {
+          "quote": "We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Tokens Per Second",
+        "evidence": {
+          "quote": "Metrics: Tokens Per Second: The number of tokens generated per second in real-world scenarios.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup",
+        "evidence": {
+          "quote": "Speedup: The acceleration ratio compared to the baseline standard auto-regressive generation method.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "PARD reaches up to 3.67x speedup on LLaMA3.1-8B, 264.88 TPS, 1.15x faster than EAGLE-3",
+        "evidence": {
+          "quote": "On the vLLM inference framework, PARD achieves up to 3.67× speedup on LLaMA3.1-8B, reaching 264.88 tokens per second, which is 1.15× faster than EAGLE-3.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "COD improves draft training efficiency by 3x",
+        "evidence": {
+          "quote": "Our experiments show that the proposed COD method improves draft model training efficiency by 3× compared with traditional masked prediction training.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PARD training is 7x more efficient than EAGLE and 10x more than EAGLE-3",
+        "evidence": {
+          "quote": "PARD achieves a training efficiency that is 7× higher than EAGLE and 10× higher than EAGLE-3.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "At large batch sizes the speedup of PARD drops to 1.33x at bs=16",
+        "evidence": {
+          "quote": "In this setting, PARD achieves speedups between 1.33× to 3.63×.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2504.18583",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "target_llm",
+        "params": [
+          {
+            "key": "role",
+            "value": "verifies draft tokens in a single forward pass; any model in the family, e.g. LLaMA3.1-8B"
+          }
+        ]
+      },
+      {
+        "id": "draft_decoder",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "base",
+            "value": "smallest model of the family, e.g. LLaMA3.2-1B or Qwen2.5-0.5B"
+          },
+          {
+            "key": "training",
+            "value": "mask-token finetune with conditional drop (COD)"
+          }
+        ]
+      },
+      {
+        "id": "draft_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "output",
+            "value": "K future tokens predicted in one forward pass"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "method",
+            "value": "speculative decoding verification by target model"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA3.1-8B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_embedding",
+        "dst": "draft_decoder"
+      },
+      {
+        "src": "draft_decoder",
+        "dst": "draft_head"
+      },
+      {
+        "src": "draft_head",
+        "dst": "target_model"
+      },
+      {
+        "src": "target_model",
+        "dst": "verification"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA3.1-8B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2504.18583",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

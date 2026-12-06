@@ -1,0 +1,344 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can retrieval from a datastore replace a draft language model to produce draft tokens for speculative decoding, speeding up LLM generation without extra training?",
+      "evidence": {
+        "quote": "In this study, rather than relying on an additional small LM, we investigate using a data corpus directly to construct the draft token sequence in speculative decoding.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "REST (Retrieval-Based Speculative Decoding)",
+        "evidence": {
+          "quote": "We develop a retrieve-based approach, called Retrieval-Based Speculative Decoding (REST) (Figure 1).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Trie-based draft token selection with tree attention verification",
+        "evidence": {
+          "quote": "We select draft tokens from the retrieved result S using a Trie.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speculative decoding with small draft LMs (baseline)",
+        "evidence": {
+          "quote": "We implement speculative decoding (Leviathan et al., 2023; Chen et al., 2023) as the baseline for comparison.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "HumanEval is a dataset that includes 164 human-written Python programming problems.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "On the other hand, MT- Bench contains 80 multi-turn questions designed to emulate real-world multi-turn dialogues.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The Stack (Python subset, datastore)",
+        "evidence": {
+          "quote": "This dataset comprises approximately 2.7M Python code samples and results in a datastore with a size of 27GB.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "UltraChat (datastore)",
+        "evidence": {
+          "quote": "This dataset consists of around 774K conversations from ChatGPT, yielding a datastore with a size of 12GB.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Python code generation",
+        "evidence": {
+          "quote": "The goal for the models is to generate code solutions using provided docstrings as prompts.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-turn dialogue generation",
+        "evidence": {
+          "quote": "On the other hand, MT- Bench contains 80 multi-turn questions designed to emulate real-world multi-turn dialogues.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean Token Time",
+        "evidence": {
+          "quote": "The first metric we use is Mean Token Time, which is the average generation time of one token for the LLM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean Generated Length",
+        "evidence": {
+          "quote": "Another metric, Mean Generated Length, is calculated as the ratio of the length of the generated tokens to the number of forward steps taken by the original LLM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup",
+        "evidence": {
+          "quote": "When benchmarked on 7B and 13B language models in a single-batch setting, REST achieves a significant speedup of 1.62× to 2.36× on code or text generation.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "REST achieves 1.62× to 2.36× speedup on 7B and 13B models for code or text generation.",
+        "evidence": {
+          "quote": "When benchmarked on 7B and 13B language models in a single-batch setting, REST achieves a significant speedup of 1.62× to 2.36× on code or text generation.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Larger datastores improve Mean Generated Length and speed.",
+        "evidence": {
+          "quote": "In Table 2, we show that as the datastore size increases, both the Mean Generated Length and Mean Token Time correspondingly improve.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Retrieval overhead is negligible (under 1 ms per token).",
+        "evidence": {
+          "quote": "Additionally, it is important to note that the average time (divided by the total number of tokens) required for retrieval (which includes the time taken to construct the Trie) is less than 1 ms.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "REST performance depends on the accuracy and completeness of the datastore.",
+        "evidence": {
+          "quote": "Despite the plug-and-play nature of REST, it is important to acknowledge that the performance of REST is directly influenced by the accuracy and completeness of the datastore.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lack of in-context abilities, e.g., retrieving personalized variable names in code.",
+        "evidence": {
+          "quote": "Lack of in-context abilities.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Does not claim to outperform speculative decoding in all circumstances; nucleus sampling gives lower speedup.",
+        "evidence": {
+          "quote": "Since speculative decoding may achieve better results with a more powerful draft LM that aligns with the LLM, we do not claim that REST can outperform speculative decoding under all circumstances.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combine REST with vanilla speculative decoding.",
+        "evidence": {
+          "quote": "We leave this for future work.",
+          "section": "method"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Explore large-scale retrieval.",
+        "evidence": {
+          "quote": "We would like to explore largescale retrieval in the next step.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Minimize datastore size without compromising performance.",
+        "evidence": {
+          "quote": "For situations where disk storage is limited, we will also explore methods of minimizing the size of the datastore without compromising performance.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2311.08252",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 95.7,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "datastore",
+        "type": "retrieval_datastore",
+        "params": [
+          {
+            "key": "construction",
+            "value": "context-continuation pairs from code/text corpus"
+          },
+          {
+            "key": "index",
+            "value": "suffix array"
+          },
+          {
+            "key": "n_max",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "id": "retriever",
+        "type": "exact_match_retrieval",
+        "params": [
+          {
+            "key": "match",
+            "value": "longest suffix of context"
+          },
+          {
+            "key": "continuation_length_m",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "trie",
+        "type": "draft_trie",
+        "params": [
+          {
+            "key": "max_draft_tokens_c",
+            "value": "64"
+          },
+          {
+            "key": "selection",
+            "value": "top-c highest-weight (frequency) nodes"
+          }
+        ]
+      },
+      {
+        "id": "llm",
+        "type": "base_llm",
+        "params": [
+          {
+            "key": "role",
+            "value": "target model, unmodified, verifies drafts"
+          }
+        ]
+      },
+      {
+        "id": "tree_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "mask",
+            "value": "tree attention mask over BFS pseudo sequence"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "acceptance",
+            "value": "accept draft tokens matching LLM sampled tokens until first mismatch"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "CodeLlama 7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:codellama/CodeLlama-7b-hf"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "datastore",
+        "dst": "retriever"
+      },
+      {
+        "src": "retriever",
+        "dst": "trie"
+      },
+      {
+        "src": "trie",
+        "dst": "llm"
+      },
+      {
+        "src": "tree_attention",
+        "dst": "llm"
+      },
+      {
+        "src": "llm",
+        "dst": "verification"
+      }
+    ],
+    "base_model": {
+      "name": "CodeLlama 7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 16384
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2311.08252",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

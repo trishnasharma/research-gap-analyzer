@@ -1,0 +1,465 @@
+{
+  "output": {
+    "topic": "Speculative decoding",
+    "facets": [
+      {
+        "name": "draft_source",
+        "description": "How draft tokens are produced.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "separate_small_model",
+            "paper_ids": [
+              "arxiv:2211.17192",
+              "arxiv:2302.01318",
+              "arxiv:2302.07863",
+              "arxiv:2305.09781",
+              "arxiv:2310.07177",
+              "arxiv:2310.08461",
+              "arxiv:2310.15141",
+              "arxiv:2312.11462",
+              "arxiv:2401.06706",
+              "arxiv:2402.02082",
+              "arxiv:2402.13720",
+              "arxiv:2404.08856",
+              "arxiv:2405.04304",
+              "arxiv:2406.02532",
+              "arxiv:2408.11850",
+              "arxiv:2411.00841",
+              "arxiv:2501.19309",
+              "arxiv:2501.19324",
+              "arxiv:2504.18583",
+              "arxiv:2507.12000"
+            ]
+          },
+          {
+            "value": "extra_heads_or_feature_drafter",
+            "paper_ids": [
+              "arxiv:2401.10774",
+              "arxiv:2401.15077",
+              "arxiv:2402.05109",
+              "arxiv:2402.11131",
+              "arxiv:2403.09919",
+              "arxiv:2406.16858",
+              "arxiv:2503.01840",
+              "arxiv:2605.29707",
+              "arxiv:2607.05147"
+            ]
+          },
+          {
+            "value": "self_draft_layer_skip_or_early_exit",
+            "paper_ids": [
+              "arxiv:2309.08168",
+              "arxiv:2404.16710",
+              "arxiv:2404.18911",
+              "arxiv:2406.03853",
+              "arxiv:2410.06916",
+              "arxiv:2502.10424",
+              "arxiv:2504.08850"
+            ]
+          },
+          {
+            "value": "retrieval_or_cache",
+            "paper_ids": [
+              "arxiv:2311.08252",
+              "arxiv:2408.08696",
+              "arxiv:2411.04975"
+            ]
+          },
+          {
+            "value": "diffusion_drafter",
+            "paper_ids": [
+              "arxiv:2510.02358",
+              "arxiv:2510.04147",
+              "arxiv:2604.12989"
+            ]
+          },
+          {
+            "value": "blockwise_parallel_prediction",
+            "paper_ids": [
+              "arxiv:1811.03115",
+              "arxiv:2402.02057"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:1811.03115",
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2302.07863",
+          "arxiv:2305.09781",
+          "arxiv:2309.08168",
+          "arxiv:2310.07177",
+          "arxiv:2310.08461",
+          "arxiv:2310.15141",
+          "arxiv:2311.08252",
+          "arxiv:2312.11462",
+          "arxiv:2401.06706",
+          "arxiv:2401.10774",
+          "arxiv:2401.15077",
+          "arxiv:2402.02057",
+          "arxiv:2402.02082",
+          "arxiv:2402.05109",
+          "arxiv:2402.11131",
+          "arxiv:2402.13720",
+          "arxiv:2403.09919",
+          "arxiv:2404.08856",
+          "arxiv:2404.16710",
+          "arxiv:2404.18911",
+          "arxiv:2405.04304",
+          "arxiv:2406.02532",
+          "arxiv:2406.03853",
+          "arxiv:2406.16858",
+          "arxiv:2408.08696",
+          "arxiv:2408.11850",
+          "arxiv:2410.06916",
+          "arxiv:2411.00841",
+          "arxiv:2411.04975",
+          "arxiv:2501.19309",
+          "arxiv:2501.19324",
+          "arxiv:2502.10424",
+          "arxiv:2503.01840",
+          "arxiv:2504.08850",
+          "arxiv:2504.18583",
+          "arxiv:2507.12000",
+          "arxiv:2510.02358",
+          "arxiv:2510.04147",
+          "arxiv:2604.12989",
+          "arxiv:2605.29707",
+          "arxiv:2607.05147"
+        ]
+      },
+      {
+        "name": "candidate_structure",
+        "description": "Shape of the draft candidates verified per round.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "single_chain",
+            "paper_ids": [
+              "arxiv:1811.03115",
+              "arxiv:2211.17192",
+              "arxiv:2302.01318",
+              "arxiv:2309.08168",
+              "arxiv:2404.18911",
+              "arxiv:2405.04304",
+              "arxiv:2408.11850"
+            ]
+          },
+          {
+            "value": "static_tree",
+            "paper_ids": [
+              "arxiv:2305.09781",
+              "arxiv:2401.10774",
+              "arxiv:2401.15077"
+            ]
+          },
+          {
+            "value": "dynamic_or_optimized_tree",
+            "paper_ids": [
+              "arxiv:2402.12374",
+              "arxiv:2403.09919",
+              "arxiv:2406.02532",
+              "arxiv:2406.16858",
+              "arxiv:2406.17276",
+              "arxiv:2408.08696",
+              "arxiv:2410.11744",
+              "arxiv:2604.12989"
+            ]
+          },
+          {
+            "value": "multi_candidate_tokens",
+            "paper_ids": [
+              "arxiv:2310.15141",
+              "arxiv:2401.06706",
+              "arxiv:2402.02082"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:1811.03115",
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2305.09781",
+          "arxiv:2309.08168",
+          "arxiv:2310.15141",
+          "arxiv:2401.06706",
+          "arxiv:2401.10774",
+          "arxiv:2401.15077",
+          "arxiv:2402.02082",
+          "arxiv:2402.12374",
+          "arxiv:2403.09919",
+          "arxiv:2404.18911",
+          "arxiv:2405.04304",
+          "arxiv:2406.02532",
+          "arxiv:2406.16858",
+          "arxiv:2406.17276",
+          "arxiv:2408.08696",
+          "arxiv:2408.11850",
+          "arxiv:2410.11744",
+          "arxiv:2604.12989"
+        ]
+      },
+      {
+        "name": "training_requirement",
+        "description": "Training needed for the drafting mechanism.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "training_free",
+            "paper_ids": [
+              "arxiv:2211.17192",
+              "arxiv:2302.01318",
+              "arxiv:2309.08168",
+              "arxiv:2311.08252",
+              "arxiv:2402.02057",
+              "arxiv:2402.13720",
+              "arxiv:2408.08696",
+              "arxiv:2410.06916",
+              "arxiv:2411.04975",
+              "arxiv:2508.16201",
+              "arxiv:2510.02358",
+              "arxiv:2510.04147"
+            ]
+          },
+          {
+            "value": "distilled_drafter",
+            "paper_ids": [
+              "arxiv:2310.07177",
+              "arxiv:2310.08461",
+              "arxiv:2403.09919"
+            ]
+          },
+          {
+            "value": "trained_heads_or_adapter",
+            "paper_ids": [
+              "arxiv:2401.10774",
+              "arxiv:2401.15077",
+              "arxiv:2402.05109",
+              "arxiv:2402.11131",
+              "arxiv:2404.18911",
+              "arxiv:2501.19309",
+              "arxiv:2503.01840",
+              "arxiv:2509.15235",
+              "arxiv:2605.29707"
+            ]
+          },
+          {
+            "value": "trained_from_scratch_drafter",
+            "paper_ids": [
+              "arxiv:2404.08856",
+              "arxiv:2504.18583"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2309.08168",
+          "arxiv:2310.07177",
+          "arxiv:2310.08461",
+          "arxiv:2311.08252",
+          "arxiv:2401.10774",
+          "arxiv:2401.15077",
+          "arxiv:2402.02057",
+          "arxiv:2402.05109",
+          "arxiv:2402.11131",
+          "arxiv:2402.13720",
+          "arxiv:2403.09919",
+          "arxiv:2404.08856",
+          "arxiv:2404.18911",
+          "arxiv:2408.08696",
+          "arxiv:2410.06916",
+          "arxiv:2411.04975",
+          "arxiv:2501.19309",
+          "arxiv:2503.01840",
+          "arxiv:2504.18583",
+          "arxiv:2508.16201",
+          "arxiv:2509.15235",
+          "arxiv:2510.02358",
+          "arxiv:2510.04147",
+          "arxiv:2605.29707"
+        ]
+      },
+      {
+        "name": "output_fidelity",
+        "description": "Whether output distribution is exactly preserved or relaxed.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "lossless",
+            "paper_ids": [
+              "arxiv:2211.17192",
+              "arxiv:2302.01318",
+              "arxiv:2305.09781",
+              "arxiv:2309.08168",
+              "arxiv:2401.15077",
+              "arxiv:2406.16858",
+              "arxiv:2410.06916",
+              "arxiv:2510.04147"
+            ]
+          },
+          {
+            "value": "lossy_or_relaxed",
+            "paper_ids": [
+              "arxiv:1811.03115",
+              "arxiv:2302.07863",
+              "arxiv:2310.08461",
+              "arxiv:2501.19309",
+              "arxiv:2501.19324"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:1811.03115",
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2302.07863",
+          "arxiv:2305.09781",
+          "arxiv:2309.08168",
+          "arxiv:2310.08461",
+          "arxiv:2401.15077",
+          "arxiv:2406.16858",
+          "arxiv:2410.06916",
+          "arxiv:2501.19309",
+          "arxiv:2501.19324",
+          "arxiv:2510.04147"
+        ]
+      },
+      {
+        "name": "draft_length_policy",
+        "description": "Whether draft length or verification is adaptive.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "fixed",
+            "paper_ids": [
+              "arxiv:2211.17192",
+              "arxiv:2302.01318"
+            ]
+          },
+          {
+            "value": "adaptive",
+            "paper_ids": [
+              "arxiv:2404.18911",
+              "arxiv:2405.04304",
+              "arxiv:2406.03853",
+              "arxiv:2408.11850",
+              "arxiv:2411.04975",
+              "arxiv:2506.00413",
+              "arxiv:2510.02358",
+              "arxiv:2607.05147"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2404.18911",
+          "arxiv:2405.04304",
+          "arxiv:2406.03853",
+          "arxiv:2408.11850",
+          "arxiv:2411.04975",
+          "arxiv:2506.00413",
+          "arxiv:2510.02358",
+          "arxiv:2607.05147"
+        ]
+      },
+      {
+        "name": "target_setting",
+        "description": "Deployment setting or model modality targeted.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "text_llm_general",
+            "paper_ids": [
+              "arxiv:2211.17192",
+              "arxiv:2401.10774",
+              "arxiv:2401.15077",
+              "arxiv:2403.09919"
+            ]
+          },
+          {
+            "value": "multimodal_vision",
+            "paper_ids": [
+              "arxiv:2404.08856",
+              "arxiv:2508.16201",
+              "arxiv:2509.15235"
+            ]
+          },
+          {
+            "value": "offloading_edge_consumer",
+            "paper_ids": [
+              "arxiv:2402.12374",
+              "arxiv:2406.02532",
+              "arxiv:2507.12000"
+            ]
+          },
+          {
+            "value": "long_context_kv",
+            "paper_ids": [
+              "arxiv:2502.10424"
+            ]
+          },
+          {
+            "value": "serving_throughput",
+            "paper_ids": [
+              "arxiv:2305.09781",
+              "arxiv:2605.29707",
+              "arxiv:2607.05147"
+            ]
+          },
+          {
+            "value": "agentic_reasoning",
+            "paper_ids": [
+              "arxiv:2411.04975",
+              "arxiv:2501.19324"
+            ]
+          },
+          {
+            "value": "diffusion_target",
+            "paper_ids": [
+              "arxiv:2506.00413",
+              "arxiv:2510.04147"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2211.17192",
+          "arxiv:2305.09781",
+          "arxiv:2401.10774",
+          "arxiv:2401.15077",
+          "arxiv:2402.12374",
+          "arxiv:2403.09919",
+          "arxiv:2404.08856",
+          "arxiv:2406.02532",
+          "arxiv:2411.04975",
+          "arxiv:2501.19324",
+          "arxiv:2502.10424",
+          "arxiv:2506.00413",
+          "arxiv:2507.12000",
+          "arxiv:2508.16201",
+          "arxiv:2509.15235",
+          "arxiv:2510.04147",
+          "arxiv:2605.29707",
+          "arxiv:2607.05147"
+        ]
+      }
+    ],
+    "n_papers": 50,
+    "samples": 1,
+    "validation_notes": []
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can KV cache size be compressed dynamically and discriminatively at layer and token levels, without fine-tuning, to reduce information loss from eviction in long-text generation?",
+      "evidence": {
+        "quote": "In this work, we introduce Dynamic Discriminative Operations (D2O), a KV cache compression method that optimizes KV cache size dynamically and discriminatively at two levels without fine-tuning, while preserving essential context.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "D2O (Dynamic Discriminative Operations)",
+        "evidence": {
+          "quote": "In this paper, we introduce Dynamic Discriminative Operations (D2O), a KV cache compression method that tackles the two fundamental issues of existing methods.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dynamic layer allocation via inverse variance softmax",
+        "evidence": {
+          "quote": "Leveraging this consistency, we propose a new dynamic allocation strategy using inverse variance softmax to adjust the KV cache size in each layer: layers with higher variance F l v are allocated a smaller cache size, while shallower layers with lower variance receive a larger cache allocation.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EMA-threshold dynamic token merging with weighted merging",
+        "evidence": {
+          "quote": "For token merging, we introduce a new strategy that utilizes a similarity threshold based on exponential moving average (EMA) to dynamically determine whether to merge discarded tokens back into the preserved KV cache through weighted merging.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "For long-context tasks, we apply LongBench (Bai et al., 2023), which is particularly suited for evaluating the effects of compressed KV cache.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PG-19",
+        "evidence": {
+          "quote": "We also validate our method’s long sequence modeling ability using PG-19 (Rae et al., 2019).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "To validate D2O’s retrieval capabilities in long contexts after compressing the KV cache, we employ the Needle In A Haystack task (Kamradt, 2023), designed to retrieve specific “needles” from extensive documents.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "InfiniteBench and RULER",
+        "evidence": {
+          "quote": "To validate the capability of D2O in handling ultra-long contexts, we also conducted additional evaluations on datasets with longer contexts, including InfiniteBench (Zhang et al., 2024a) and RULER (Hsieh et al., 2024), both featuring instances exceeding 100K tokens.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [],
+    "metrics": [
+      {
+        "value": "Exact Match accuracy, BLEU, perplexity, throughput (tokens/s)",
+        "evidence": {
+          "quote": "Figure 6 depicts the cumulative average negative log-likelihood (NLL) as a function of context length.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 3.04x throughput over full model",
+        "evidence": {
+          "quote": "For example, throughput improves from 2.34× at the 256+1024 setting to 3.04× at the 2048+8192 setting, demonstrating D2O’s efficiency in processing longer texts.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "D2O outperforms eviction baselines on Needle-in-a-Haystack with smallest drop vs full model",
+        "evidence": {
+          "quote": "D2O not only outperforms other eviction-based methods but also exhibits the smallest drop in performance accuracy when compared to the full model even without the assistance of a well-designed retriever, especially when the cache budget is 8192.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "No integration with other compression techniques such as quantization or pruning",
+        "evidence": {
+          "quote": "A key limitation is that we employ the original LLM architecture without integrating additional compression techniques such as quantization (Tao et al., 2022), pruning (Shi et al., 2023a; Shen et al., 2024; Wang et al., 2024b), and efficient attention mechanisms (Wan et al., 2023b; Wang et al., 2024a).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Merging adds computational overhead relative to H2O",
+        "evidence": {
+          "quote": "While our merging strategy incurs some computational overhead compared to H2O’s eviction-based strategy, the benefits are clear in long text generation and inference tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Integrate D2O with quantization, distillation, efficient attention; pursue extreme compression",
+        "evidence": {
+          "quote": "Future research could explore integrating D2O with additional compression methods like quantization, distillation, and efficient attention architectures.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "merging"
+      ],
+      "granularity": [
+        "token",
+        "layer"
+      ],
+      "training_free": true,
+      "compression_ratio": "20% KV cache budget (ρ=0.2); also 0.4, 0.8",
+      "base_models": [
+        {
+          "value": "Llama-2-7B/13B, Llama-3-8B, Falcon-7B, Mistral-7B",
+          "evidence": {
+            "quote": "We evaluate D2O using four models: Llama-2 (Touvron et al., 2023), Llama-3 (Meta, 2024), Falcon (Almazrouei et al., 2023), and Mistral (Jiang et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-3.1-8B-Instruct (128K)",
+          "evidence": {
+            "quote": "To ensure a fair comparison, we utilized the Llama-3.1-8B-Instruct (128K) model and benchmarked D2O against representative baselines, such as H2O (based on eviction), PyramidKV (layer-wise reduction of KV cache) and CaM (mergency of value tokens).",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 128000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2406.13035",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 94.1,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "attention_variants",
+            "value": "MHA (Llama-2, Mistral), MQA (Falcon), GQA (Llama-3)"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "per_layer_size",
+            "value": "S_l = alpha_l * S, alpha_l = softmax(-Var) * L * rho"
+          }
+        ]
+      },
+      {
+        "id": "layer_alloc",
+        "type": "kv_budget_allocator",
+        "params": [
+          {
+            "key": "metric",
+            "value": "variance of column-summed prompt attention, inverse-variance softmax"
+          }
+        ]
+      },
+      {
+        "id": "token_eviction",
+        "type": "kv_eviction",
+        "params": [
+          {
+            "key": "policy",
+            "value": "accumulated attention top-N + T sink tokens + recent window M"
+          },
+          {
+            "key": "N:M",
+            "value": "3:1"
+          }
+        ]
+      },
+      {
+        "id": "token_merging",
+        "type": "kv_merging",
+        "params": [
+          {
+            "key": "similarity",
+            "value": "cosine on keys, nearest neighbor"
+          },
+          {
+            "key": "threshold",
+            "value": "EMA threshold, beta=0.7"
+          },
+          {
+            "key": "merge",
+            "value": "similarity-weighted merging into preserved KV"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "layer_alloc",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "token_eviction"
+      },
+      {
+        "src": "token_eviction",
+        "dst": "token_merging"
+      },
+      {
+        "src": "token_merging",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction and merging",
+      "granularity": "token-level with layer-wise dynamic budget",
+      "budget": "20% of prompt length (rho=0.2)",
+      "phase": "prefill and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "kv_cache",
+      "token_eviction",
+      "token_merging",
+      "ffn",
+      "norm"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.13035",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

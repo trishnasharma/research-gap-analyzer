@@ -1,0 +1,260 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How do long-context efficient methods perform across the full KV cache lifecycle (generation, compression, retrieval, loading) in shared-context, multi-turn and multi-request scenarios, rather than single-request evaluation?",
+      "evidence": {
+        "quote": "To address this gap, we introduce SCBench, a benchmark designed to evaluate efficient long-context methods that covers the full lifecycle of KV cache in real-world scenarios, particularly for shared context and multi-round interactions where KV Cache is reused for follow-up queries.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SCBench benchmark",
+        "evidence": {
+          "quote": "We propose a new benchmark, SCBench, to evaluate long-context methods on multi-round and multi-request scenarios in two typical KV cache reuse scenarios, providing a more realistic assessment.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tri-shape sparse attention",
+        "evidence": {
+          "quote": "Tri-shape: We introduce Tri-shape, a novel training-free sparse attention method that improves first-turn accuracy (Fig. 5).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "KIVI",
+        "evidence": {
+          "quote": "In our evaluation, we use a 2 bit algorithms with group size of 32 an residual length of 32.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "InfiniteBench",
+        "evidence": {
+          "quote": "These tasks are extended from InfiniteBench (Zhang et al., 2024a), which provides high-quality, human-annotated QA tests based on fictional novels to eliminate external knowledge influence.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RepoQA",
+        "evidence": {
+          "quote": "Unlike the original RepoQA benchmark (Liu et al., 2024c), our inputs extend to 64K tokens, with target functions evenly distributed by position within the codebase.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Big-Bench Hard",
+        "evidence": {
+          "quote": "We use datasets from Big-Bench Hard (Srivastava et al., 2023) to evaluate manyshot ICL capabilities.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "String retrieval, semantic retrieval, global information, and multi-tasking in shared context",
+        "evidence": {
+          "quote": "SCBench features 12 tasks assessing four long-context abilities: string retrieval, semantic retrieval, global information processing, and multi-tasking, across two shared context modes—multi-turn and multi-request.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy, Pass@1, ROUGE",
+        "evidence": {
+          "quote": "Math.Find Ours len_array=30000 num_digits=3 metric = Accuracy",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "Sub-O(n) memory methods fail in multi-turn scenarios while sparse encoding with dense decoding performs robustly",
+        "evidence": {
+          "quote": "Sparse decoding methods (sub-O(n) memory) perform well on the first query but lose accuracy in subsequent requests.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dynamic sparse attention (MInference) generalizes better without query than static patterns",
+        "evidence": {
+          "quote": "In contrast, the dynamic sparse attention method MInference exhibited stronger generalization, likely due to its adaptive sparse patterns, particularly its diagonal connections in the attention map.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Using golden answers as context gives an in-context-learning-like setting; model-generated context yields lower accuracy (error propagation)",
+        "evidence": {
+          "quote": "However, this approach naturally provides an in-context learning environment where the model can learn from previous turns in answering later queries.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "quantization",
+        "offloading",
+        "architectural",
+        "other"
+      ],
+      "granularity": [
+        "token",
+        "layer"
+      ],
+      "training_free": null,
+      "compression_ratio": "1/32 budget for most methods; KIVI 2-bit (1/8)",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B/70B",
+          "evidence": {
+            "quote": "We selected six open-source long-context LLMs: Llama- 3.1-8B/70B (Dubey et al., 2024), Qwen2.5-72B/32B (Team, 2024), Llama-3-8B-262K (Gradient, 2024), and GLM-4-9B-1M (GLM et al., 2024), along with two gated linear models: Codestal Mamba 7B (team, 2024) and Jamba-1.5-Mini (Lieber et al., 2024).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2412.10319",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "dense or sparse (A-shape, Tri-shape, MInference) during pre-filling"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "stages",
+            "value": "generation, compression, retrieval, loading"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "KV-cache-centric benchmark framework (sparse attention, KV dropping, quantization, retrieval, loading)",
+      "granularity": "token-level / block-level",
+      "budget": "compression rate 1/32 (KIVI 1/8, LLMLingua-2 1/3)",
+      "phase": "prefilling and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2412.10319",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

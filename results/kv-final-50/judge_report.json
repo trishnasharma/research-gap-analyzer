@@ -1,0 +1,122 @@
+[
+  {
+    "gap_id": "gap-02",
+    "claim": "In this corpus, several papers on KV cache compression (LESS, RocketKV, PRKV, and others) state that their current implementations are not fully optimized and leave kernel-level and system-level optimization, such as custom CUDA kernels, FlashInfer or vLLM integration, and lower quantization overhead, as future work.",
+    "verdict": "supported",
+    "reason": "The quotes from LESS, RocketKV, PRKV and others name future work on kernel design, custom CUDA kernels, FlashInfer and vLLM integration, and reducing quantization overhead. RocketKV's quote states its implementation \"could be further improved,\" and the others frame these as further optimization, which matches the claim.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-05",
+    "claim": "In this corpus, several KV-cache compression papers (FastGen, D2O, BUZZ, MiniKV, and a training-based cache-reduction method) state as an open problem that their method has not been combined with or evaluated alongside other efficiency techniques such as quantization, distillation, pruning, or efficient attention architectures.",
+    "verdict": "partly",
+    "reason": "FastGen, D2O and BUZZ explicitly frame combining with other techniques as future work or a limitation. MiniKV only says it 'can also be combined,' and the training-based paper advises combining with quantization; neither presents this as an unaddressed open problem.",
+    "unsupported_parts": [
+      "state as an open problem (for MiniKV and the training-based method)"
+    ]
+  },
+  {
+    "gap_id": "gap-08",
+    "claim": "Across this corpus, several papers state that their KV-cache compression does not address the prefill/prompt-processing stage (or lacks FlashAttention compatibility), leaving efficient, lossless-or-near-lossless prefill-time compression as an open problem.",
+    "verdict": "supported",
+    "reason": "Quotes 0–2 show several papers stating their method does not address prompt/prefill processing or lossless prefill compression, and quote 3 calls for FlashAttention-compatible prefill-time compression, which matches the claimed open problem.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-11",
+    "claim": "In this corpus, several papers (PyramidInfer, D2O, arxiv:2503.10714, PRKV, and arxiv:2412.14838) state that KV cache compression adds extra computation overhead, which limits speedup at small batch sizes or short sequences, and that compression without added computation remains an open problem.",
+    "verdict": "partly",
+    "reason": "All five quotes back added overhead and an open problem of overhead-free compression ([4]). Only PyramidInfer [0] and arxiv:2503.10714 [2] tie the overhead to limited speedup at small batch sizes or short sequences; D2O [1] and PRKV [3] mention overhead only.",
+    "unsupported_parts": [
+      "D2O, PRKV ... state that ... limits speedup at small batch sizes or short sequences"
+    ]
+  },
+  {
+    "gap_id": "gap-14",
+    "claim": "In this corpus, several papers on KV cache methods (arxiv:2305.17118, 2406.11430, 2408.03675, 2412.14838) state that, because of limited compute, they were evaluated only on small or mid-sized models and leave validation on larger-scale models (e.g., 70B and above) as an open problem.",
+    "verdict": "partly",
+    "reason": "The quotes back resource-limited testing and future validation on larger models for most papers. However, 2406.11430 gives no compute reason, and 2305.17118's largest model, OPT-66B, is hardly small or mid-sized, nor does it frame larger models as an open problem.",
+    "unsupported_parts": [
+      "because of limited compute (for 2406.11430)",
+      "evaluated only on small or mid-sized models (for 2305.17118, which reaches OPT-66B)"
+    ]
+  },
+  {
+    "gap_id": "gap-01",
+    "claim": "In this corpus, no paper evaluates the 'Local' strategy baseline (retaining only the most recent KV cache) on LongBench, even though the baseline is used in two papers and LongBench is used in 31.",
+    "verdict": "partly",
+    "reason": "The quotes show the 'Local' recent-KV baseline in two papers and LongBench in other papers, which backs the gap's parts. However, only two quotes mention LongBench, so the count of 31 papers is not stated by any quote.",
+    "unsupported_parts": [
+      "LongBench is used in 31"
+    ]
+  },
+  {
+    "gap_id": "gap-04",
+    "claim": "In this corpus, no paper evaluates KIVI (per-channel key / per-token value cache quantization) on the Needle-in-a-Haystack benchmark, even though KIVI is used in some papers and Needle-in-a-Haystack in others.",
+    "verdict": "supported",
+    "reason": "Quote [1] establishes KIVI and its per-channel key / per-token value scheme, and quotes [2] and [3] show Needle-in-a-Haystack used in other papers. This matches the gap claim's structure. Quote [0] does not name KIVI explicitly, but it is not needed to support the claim.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-07",
+    "claim": "In this corpus, no paper evaluates H2O on RULER: H2O appears as a baseline in some papers and RULER as a benchmark in others, but no paper reports them together.",
+    "verdict": "supported",
+    "reason": "Quotes [0] and [1] show H2O used as a baseline, and quotes [2] and [3] show RULER used as a benchmark, in different papers. The gap claim adds no specifics beyond these parts.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-10",
+    "claim": "In this corpus, no paper evaluates H2O (the heavy-hitter KV cache eviction method) on WikiText-2 perplexity, even though H2O is used as a baseline in some papers and WikiText-2 perplexity is reported in others.",
+    "verdict": "supported",
+    "reason": "Quotes 0 and 1 show H2O is used as a baseline, and quotes 2 and 3 show WikiText-2 perplexity is reported. That matches the structural gap claim's parts without adding extra specifics. The description of H2O as heavy-hitter eviction is backed by quote 1.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-13",
+    "claim": "In this corpus, no paper evaluates StreamingLLM on GSM8K, even though StreamingLLM is used as a baseline or method in some papers and GSM8K is used as a benchmark in others.",
+    "verdict": "supported",
+    "reason": "Quotes show StreamingLLM used as a method/baseline [0,1] and GSM8K used as a benchmark in other papers [2,3]. The gap claim adds no specifics beyond what the quotes show.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-03",
+    "claim": "In this corpus, no paper combines architectural KV compression with the Baichuan2-13B base model, although Baichuan2-13B is used elsewhere in the corpus to demonstrate RazorAttention on ALiBi models.",
+    "verdict": "partly",
+    "reason": "Quote [0] confirms that Baichuan2-13B is used to demonstrate RazorAttention on ALiBi models. However, no quote establishes that architectural KV compression is studied in the corpus: quote [1] describes only SVD on output activations and never calls it KV compression or architectural.",
+    "unsupported_parts": [
+      "combines architectural KV compression"
+    ]
+  },
+  {
+    "gap_id": "gap-06",
+    "claim": "In this corpus, no paper combines architectural KV compression (e.g., SVD-based compression of activations) with the Cerebras-GPT base model; Cerebras-GPT appears only in a Keyformer evaluation.",
+    "verdict": "supported",
+    "reason": "Quote 0 shows SVD-based compression of activations is studied, and quote 1 shows Cerebras-GPT used in a Keyformer evaluation. The gap claim follows from these without adding unstated specifics.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-09",
+    "claim": "In this corpus, no paper combines architectural KV compression with the Command-R base model; Command-R appears only in SnapKV experiments, and the SVD-based method (SVD-a) is reported separately.",
+    "verdict": "supported",
+    "reason": "The quotes show Command-R used in SnapKV experiments and SVD-a introduced in a separate paper. The gap claim that the two are never combined fits that pattern and adds no unstated specifics.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-12",
+    "claim": "In this corpus, no paper combines architectural KV-cache compression with the base model DeepSeek-R1-Distill-Llama-8B.",
+    "verdict": "partly",
+    "reason": "Quote [1] shows DeepSeek-R1-Distill-Llama-8B is used in the corpus. Quote [0] only mentions SVD on output activations and never says KV-cache compression, so that half of the gap is not clearly established.",
+    "unsupported_parts": [
+      "architectural KV-cache compression"
+    ]
+  },
+  {
+    "gap_id": "gap-15",
+    "claim": "In this corpus, no paper combines architectural KV compression with the DeepSeek-R1-Distill-Qwen-7B base model, even though that model is used as an evaluation target for long chain-of-thought KV-memory workloads in another paper.",
+    "verdict": "partly",
+    "reason": "Quote [0] supports that DeepSeek-R1-Distill-Qwen-7B is an evaluation target for long chain-of-thought, KV-memory-heavy workloads. Quote [1] only names an SVD method on output activations; it does not clearly establish architectural KV compression as a studied topic. It is also unclear whether PRKV in [0] is itself such a method, which would contradict the gap.",
+    "unsupported_parts": [
+      "architectural KV compression"
+    ]
+  }
+]

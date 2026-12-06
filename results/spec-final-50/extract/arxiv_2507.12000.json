@@ -1,0 +1,224 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can device-edge speculative decoding reduce communication latency (uplink transmission of vocabulary distributions) while maintaining LLM inference quality?",
+      "evidence": {
+        "quote": "In this paper, we propose Distributed Split Speculative Decoding (DSSD), a novel architecture that not only preserves the SLM–LLM split but also partitions the verification phase between the device and edge.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Distributed Split Speculative Decoding (DSSD)",
+        "evidence": {
+          "quote": "Building on previous works, we offer our solution: a distributed split speculative decoding (DSSD) framework.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Distributed Speculative Decoding (DSD)",
+        "evidence": {
+          "quote": "Fig. 1 illustrates the distributed speculative decoding (DSD) framework: SLM (on device) generates γ draft tokens in an autoregressive manner.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [],
+    "tasks": [
+      {
+        "value": "Text generation from a 128-token narrative prompt, generating 128 tokens, in simulated device-edge collaborative inference",
+        "evidence": {
+          "quote": "Each experiment begins with a common 128-token narrative prompt and generates an additional 128 tokens using the top-k sampling with a temperature of 1.0 and k = 10, in order to maintain full distribution fidelity.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup ratio (throughput relative to conventional LLM inference)",
+        "evidence": {
+          "quote": "Our main evaluation metric is the Speedup ratio, which quantifies how much the throughput improves when using the existing DSD or proposed DSSD method compared to conventional LLM inference.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "DSSD achieves 1.5x-2.4x speedup in homogeneous experiments while DSD stays at 1x or lower; DSSD uploads under 50 bytes per round vs about 61,269 bytes for DSD.",
+        "evidence": {
+          "quote": "Specifically, the speed-up of the DSSD method is between 1.5× and 2.4×, while the speedup of DSD only remains at 1× or even lower.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "In heterogeneous setups, throughput gains up to 1.8x for OPT-13B and 1.4x for OPT-6.7B.",
+        "evidence": {
+          "quote": "Overall, these results demonstrate that even on an asymmetric A6000–H800 pair, speculative decoding remains effective: with proper tuning of the draft length and moderate network resources, throughput gains of up to 1.8× for OPT-13B and 1.4× for OPT-6.7B can be sustained under realistic communication conditions.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Authors describe the work as an early exploration; communication time is the main throughput bottleneck under current settings.",
+        "evidence": {
+          "quote": "This work presents an early but meaningful exploration of distributed LLM inference using speculative decoding.",
+          "section": "conclusion"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2507.12000",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "slm_draft",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-125M"
+          },
+          {
+            "key": "location",
+            "value": "device"
+          },
+          {
+            "key": "draft_length",
+            "value": "gamma"
+          }
+        ]
+      },
+      {
+        "id": "uplink",
+        "type": "transmission",
+        "params": [
+          {
+            "key": "content",
+            "value": "draft token indices and vocabulary probability distributions"
+          }
+        ]
+      },
+      {
+        "id": "llm_verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-6.7B / OPT-13B"
+          },
+          {
+            "key": "location",
+            "value": "base station"
+          },
+          {
+            "key": "operation",
+            "value": "parallel accept/reject over gamma+1 distributions"
+          }
+        ]
+      },
+      {
+        "id": "downlink",
+        "type": "transmission",
+        "params": [
+          {
+            "key": "content",
+            "value": "DSSD: distribution P_j and position j on rejection, else (gamma+1)-th token"
+          }
+        ]
+      },
+      {
+        "id": "device_resample",
+        "type": "resample",
+        "params": [
+          {
+            "key": "location",
+            "value": "device"
+          },
+          {
+            "key": "condition",
+            "value": "on rejection (DSSD only)"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-13B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:facebook/opt-13b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "slm_draft",
+        "dst": "uplink"
+      },
+      {
+        "src": "uplink",
+        "dst": "llm_verify"
+      },
+      {
+        "src": "llm_verify",
+        "dst": "downlink"
+      },
+      {
+        "src": "downlink",
+        "dst": "device_resample"
+      },
+      {
+        "src": "device_resample",
+        "dst": "slm_draft"
+      }
+    ],
+    "base_model": {
+      "name": "OPT-13B",
+      "n_layers": 40,
+      "n_heads": 40,
+      "n_kv_heads": 40,
+      "head_dim": 128,
+      "hidden_size": 5120,
+      "max_context": 2048
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2507.12000",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

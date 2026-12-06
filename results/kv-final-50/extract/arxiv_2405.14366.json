@@ -1,0 +1,362 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can the KV cache be compressed along the depth dimension by merging highly similar adjacent-layer states, reducing memory while preserving performance?",
+      "evidence": {
+        "quote": "In this paper, we present a simple yet effective approach, called MiniCache, to compress the KV cache across layers from a novel depth perspective, significantly reducing the memory footprint for LLM inference.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "MiniCache",
+        "evidence": {
+          "quote": "In this paper, we propose MiniCache, a simple yet effective cross-layer KV cache compression method aimed at advancing the inference efficiency of LLMs.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SLERP-based reparameterized cross-layer merging",
+        "evidence": {
+          "quote": "For estimating the directional component el,l−1, we follow SLERP [64], which adaptively handles the interpolation, which often resembles rotation-like transformations.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Unmergeable token retention",
+        "evidence": {
+          "quote": "To address this issue, we designed a token retention strategy to selectively retain tokens that cannot be merged based on their angular distance, defined as: d(xl, xl−1) = 1 πΩ.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We also evaluate long-sequence generation on LongBench [33].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We evaluate MiniCache by merging KV caches across all layers on GSM8K, COQA, and TruthfulQA.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "We generate synthetic workloads derived from ShareGPT, which include real input and output texts from LLM services.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "COQA",
+        "evidence": {
+          "quote": "We evaluate MiniCache by merging KV caches across all layers on GSM8K, COQA, and TruthfulQA.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TruthfulQA",
+        "evidence": {
+          "quote": "We evaluate MiniCache by merging KV caches across all layers on GSM8K, COQA, and TruthfulQA.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Question answering and generation tasks via lm-eval-harness",
+        "evidence": {
+          "quote": "We sample ten tasks from lm-eval-harness [32], including COPA [24], MathQA [25], OpenBookQA [26], PIQA [27], RTE [28], WinoGrande [29], XSUM [30], and CNN/Daily Mail [31].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-sequence generation",
+        "evidence": {
+          "quote": "We also conduct experiments to evaluate performance and quality in long-sequence generation using the LongBench dataset [33], as shown in Table 1.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Compression ratio",
+        "evidence": {
+          "quote": "When combined with KIVI-4bit KV cache quantization, our approach achieves a compression rate of 5.02×, with minimal impact on accuracy across various challenging long-context generation tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Throughput and peak memory usage",
+        "evidence": {
+          "quote": "we benchmark our method in a batch-serving scenario, comparing peak memory usage and throughput among 2-bit KIVI, 4-bit MiniCache, and an FP16 baseline.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "4-bit MiniCache on LLaMA-2-7B reaches 5.02x compression, ~5x throughput, 41% memory reduction vs FP16",
+        "evidence": {
+          "quote": "On the ShareGPT dataset, LLaMA-2-7B with 4-bit MiniCache achieves a remarkable compression ratio of up to 5.02×, enhances inference throughput by approximately 5×, and reduces the memory footprint by 41% compared to the FP16 full cache baseline, all while maintaining near-lossless performance.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Nearly zero drop on LLaMA-3-70B with 87.5% of layers merged on COQA",
+        "evidence": {
+          "quote": "For instance, based on LLaMA-3-70B, MiniCache shows nearly zero performance drop even with the KV cache in 87.5% of the layers merged on the COQA dataset.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "1.29x higher throughput than 2-bit KIVI",
+        "evidence": {
+          "quote": "Additionally, despite utilizing 4-bit quantization, MiniCache benefits from merging and sharing KV caches across adjacent layers, resulting in a 1.29× higher throughput compared to the 2-bit KIVI.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "SLERP merges only two vectors, preventing merging multiple layers simultaneously and limiting compression ratio",
+        "evidence": {
+          "quote": "SLERP is suitable only for merging two vectors and uses an interpolation approach that restricts our algorithm from merging multiple layers simultaneously and maximizing the compression ratio in further states.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Cross-multiple-layer merging, advanced merging algorithms, further memory optimization",
+        "evidence": {
+          "quote": "Future work will focus on enhancing the compression ratio by cross-multiple-layer merging, developing advanced merging algorithms such as Spherical Cubic Interpolation [75], and further optimizing memory usage for large-scale deployments in diverse application scenarios.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "merging"
+      ],
+      "granularity": [
+        "layer",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "5.02x with 4-bit quantization; 41% memory reduction",
+      "base_models": [
+        {
+          "value": "LLaMA-2-7B",
+          "evidence": {
+            "quote": "Using the LLaMA-2-7B model on a single 80GB NVIDIA A100 GPU, we benchmark our method in a batch-serving scenario, comparing peak memory usage and throughput among 2-bit KIVI, 4-bit MiniCache, and an FP16 baseline.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mixtral-8x7B",
+          "evidence": {
+            "quote": "Our experiments are based on representative model families of LLMs, including a compact LLM Phi-3-Mini [23] and an MoE LLM Mixtral-8x7B [22].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-3-70B",
+          "evidence": {
+            "quote": "Additionally, we adopt LLaMA-3 [6] 8B and 70B models to explore how our method generalizes to larger LLMs.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2405.14366",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "kv_layer_l-1",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "role",
+            "value": "KV cache of layer l-1"
+          }
+        ]
+      },
+      {
+        "id": "kv_layer_l",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "role",
+            "value": "KV cache of layer l"
+          }
+        ]
+      },
+      {
+        "id": "merge",
+        "type": "slerp_merge",
+        "params": [
+          {
+            "key": "function",
+            "value": "SLERP on direction, t=0.6"
+          },
+          {
+            "key": "start_layer",
+            "value": "S=L/2"
+          },
+          {
+            "key": "stores",
+            "value": "directional vector, l2 magnitudes, angle"
+          }
+        ]
+      },
+      {
+        "id": "retention",
+        "type": "token_retention",
+        "params": [
+          {
+            "key": "gamma",
+            "value": "0.05"
+          },
+          {
+            "key": "criterion",
+            "value": "angular distance"
+          }
+        ]
+      },
+      {
+        "id": "shared_cache",
+        "type": "kv_store",
+        "params": [
+          {
+            "key": "contents",
+            "value": "merged cache E, retained tokens R^l and R^l-1, magnitudes, indices I"
+          }
+        ]
+      },
+      {
+        "id": "restoration",
+        "type": "restoration",
+        "params": [
+          {
+            "key": "steps",
+            "value": "magnitude rescaling, retention token recovery"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "kv_layer_l-1",
+        "dst": "merge"
+      },
+      {
+        "src": "kv_layer_l",
+        "dst": "merge"
+      },
+      {
+        "src": "kv_layer_l-1",
+        "dst": "retention"
+      },
+      {
+        "src": "kv_layer_l",
+        "dst": "retention"
+      },
+      {
+        "src": "merge",
+        "dst": "shared_cache"
+      },
+      {
+        "src": "retention",
+        "dst": "shared_cache"
+      },
+      {
+        "src": "shared_cache",
+        "dst": "restoration"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "cross-layer merging",
+      "granularity": "token-wise across adjacent layers with unmergeable token retention",
+      "budget": "two layers merged into one shared cache starting from middle layer; 5.02x compression with 4-bit KIVI",
+      "phase": "decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2405.14366",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

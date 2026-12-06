@@ -1,0 +1,385 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can a training-free two-stage KV cache compression method combining permanent eviction and dynamic top-k selection accelerate long-context decoding with negligible accuracy loss at very low token budgets?",
+      "evidence": {
+        "quote": "To improve the prediction accuracy, we propose RocketKV, a two-stage KV cache compression method that combines permanent KV token eviction with dynamic KV token selection to accelerate the decode phase of LLM inference.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "RocketKV",
+        "evidence": {
+          "quote": "To address this challenge, we present RocketKV, a training-free KV cache compression strategy containing two consecutive stages.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hybrid sparse attention (HSA)",
+        "evidence": {
+          "quote": "In contrast, we propose hybrid sparse attention (HSA), which takes advantage of two-dimensional reduction, in both sequence and head dimensions together to achieve better estimation accuracy on KV token indices with top-k attention scores.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RocketKV-MT",
+        "evidence": {
+          "quote": "To mitigate this issue, we introduce a multi-turn variant of our approach called RocketKV-MT.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Adaptive compression decomposition",
+        "evidence": {
+          "quote": "To balance the compression between two stages, RocketKV introduces an adaptive compression decomposition mechanism that intelligently splits any given target compression ratio across two stages.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "For downstream tasks, we utilize LongBench (Bai et al., 2024), Needle-in-a-Haystack (Kamradt, 2023), RULER (Hsieh et al., 2024), and SCBench (Li et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "For downstream tasks, we utilize LongBench (Bai et al., 2024), Needle-in-a-Haystack (Kamradt, 2023), RULER (Hsieh et al., 2024), and SCBench (Li et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RULER",
+        "evidence": {
+          "quote": "For downstream tasks, we utilize LongBench (Bai et al., 2024), Needle-in-a-Haystack (Kamradt, 2023), RULER (Hsieh et al., 2024), and SCBench (Li et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SCBench",
+        "evidence": {
+          "quote": "For downstream tasks, we utilize LongBench (Bai et al., 2024), Needle-in-a-Haystack (Kamradt, 2023), RULER (Hsieh et al., 2024), and SCBench (Li et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context understanding, retrieval and multi-turn evaluation",
+        "evidence": {
+          "quote": "while achieving negligible accuracy loss on a variety of long-context tasks.",
+          "section": "abstract"
+        },
+        "confidence": "low"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy (average score per benchmark)",
+        "evidence": {
+          "quote": "We compare the average accuracy across all individual tasks for each benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 400x compression, 3.7x speedup, 32.6% peak memory reduction on A100 with negligible accuracy loss",
+        "evidence": {
+          "quote": "We show that RocketKV provides a compression ratio of up to 400×, end-to-end speedup of up to 3.7× as well as peak memory reduction of up to 32.6% in the decode phase on an NVIDIA A100 GPU compared to the full KV cache baseline, while achieving negligible accuracy loss on a variety of long-context tasks.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RocketKV-MT achieves accuracy comparable to Exact-TopK on SCBench",
+        "evidence": {
+          "quote": "After fixing this issue in RocketKV-MT, we can see that RocketKV-MT achieves a significant accuracy boost with comparable accuracy to Exact-TopK across all token budgets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "On SCBench multi-turn, RocketKV underperforms SparQ at high budgets and lags Exact-TopK",
+        "evidence": {
+          "quote": "While RocketKV still outperforms other methods under low token budgets, it provides lower accuracy than SparQ for token budgets of 8192 and beyond.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RocketKV-MT gives no memory storage savings",
+        "evidence": {
+          "quote": "This approach effectively eliminates the accuracy degradation caused by permanent KV token eviction in multi-turn scenarios at the cost of no memory storage savings.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Speed could be improved with customized CUDA kernels and more advanced frameworks",
+        "evidence": {
+          "quote": "We found a python-based implementation of RocketKV under gpt-fast is sufficient to demonstrate its efficiency benefit, but it could be further improved with customized CUDA kernels and more advanced frameworks such as FlashInfer (Ye et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "other"
+      ],
+      "granularity": [
+        "token",
+        "head"
+      ],
+      "training_free": true,
+      "compression_ratio": "up to 400x",
+      "base_models": [
+        {
+          "value": "Llama3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We conduct our experiments on three widely used longcontext models: Llama3.1-8B-Instruct (AI@Meta, 2024), Mistral-7B-Instruct-v0.2 (Jiang et al., 2023), and LongChat- 7B-v1.5-32k (Li et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "We conduct our experiments on three widely used longcontext models: Llama3.1-8B-Instruct (AI@Meta, 2024), Mistral-7B-Instruct-v0.2 (Jiang et al., 2023), and LongChat- 7B-v1.5-32k (Li et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongChat-7B-v1.5-32k",
+          "evidence": {
+            "quote": "We conduct our experiments on three widely used longcontext models: Llama3.1-8B-Instruct (AI@Meta, 2024), Mistral-7B-Instruct-v0.2 (Jiang et al., 2023), and LongChat- 7B-v1.5-32k (Li et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 109000,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2502.14051",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 95.0,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention_qkv",
+        "type": "attention",
+        "params": [
+          {
+            "key": "attention_type",
+            "value": "GQA (Llama3.1-8B-Ins, Mistral-7B-Ins-v0.2); MHA (LongChat-7B-v1.5)"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "keys and values of prompt and generated tokens"
+          }
+        ]
+      },
+      {
+        "id": "stage1_snapkv",
+        "type": "kv_eviction",
+        "params": [
+          {
+            "key": "method",
+            "value": "SnapKV permanent eviction on input KV tokens, per-group selection"
+          },
+          {
+            "key": "pooling_kernel_size",
+            "value": "63"
+          },
+          {
+            "key": "compression_ratio",
+            "value": "c^r"
+          },
+          {
+            "key": "phase",
+            "value": "prefill"
+          }
+        ]
+      },
+      {
+        "id": "stage2_hsa",
+        "type": "kv_selection",
+        "params": [
+          {
+            "key": "method",
+            "value": "Hybrid Sparse Attention (sequence dim paging with Kmax/Kmin plus head dim top-k1 sparsity)"
+          },
+          {
+            "key": "k1",
+            "value": "top-k1 head-dim indices"
+          },
+          {
+            "key": "k2",
+            "value": "top-k2 sequence indices"
+          },
+          {
+            "key": "compression_ratio",
+            "value": "c^(1-r)"
+          },
+          {
+            "key": "phase",
+            "value": "decode"
+          }
+        ]
+      },
+      {
+        "id": "sparse_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "attention over selected k2 KV tokens"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama3.1-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_embedding",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "attention_qkv"
+      },
+      {
+        "src": "attention_qkv",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "stage1_snapkv"
+      },
+      {
+        "src": "stage1_snapkv",
+        "dst": "stage2_hsa"
+      },
+      {
+        "src": "stage2_hsa",
+        "dst": "sparse_attention"
+      },
+      {
+        "src": "sparse_attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "lm_head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama3.1-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "hybrid: eviction + dynamic selection (two-stage)",
+      "granularity": "per attention group; token-level eviction (SnapKV), page-level plus head-dimension selection (HSA)",
+      "budget": "256-4096 tokens (token budget, includes top-k estimation traffic); adaptive split r=min(0.2+0.06*log2(c),0.8)",
+      "phase": "prefill (stage 1 eviction) and decode (stage 2 selection)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "norm",
+      "attention_qkv",
+      "kv_cache",
+      "stage1_snapkv",
+      "stage2_hsa",
+      "sparse_attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2502.14051",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": 0.03125,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

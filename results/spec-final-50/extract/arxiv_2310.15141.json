@@ -1,0 +1,300 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative decoding be understood through optimal transport with membership cost, and generalized to multiple drafts per token to give further speedup while preserving the large model's output distribution?",
+      "evidence": {
+        "quote": "In this work, we provide a principled understanding of speculative decoding through the lens of optimal transport (OT) with membership cost.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SpecTr",
+        "evidence": {
+          "quote": "Using this new draft selection algorithm, we develop a new autoregressive sampling algorithm called SpecTr, which provides speedup in decoding while ensuring that there is no quality degradation in the decoded output.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "K-SEQ (k-sequential selection)",
+        "evidence": {
+          "quote": "In this section, we present a sequential selection algorithm (K-SEQ), an approximate solution11 to the optimal transport problem in Eq. (3), which can be efficiently computed in time almost linear in |Ω| and logarithmic in k.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OTM-k (optimal transport with membership cost via linear programming)",
+        "evidence": {
+          "quote": "We refer to the optimal coupling obtained above as OTM-k and denote it as πOTM−k.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speculative decoding (baseline, K=1)",
+        "evidence": {
+          "quote": "We empirically evaluate SpecTr and compare it with two methods: (1) the baseline auto-regressive decoding; and (2) speculative decoding with K = 1.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LM1B",
+        "evidence": {
+          "quote": "We first present the performance of our algorithm and compare it to speculative decoding using state-of-the-art PALM-2 models with prompts from the one-billion language benchmark (LM1B) [3] .",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Autoregressive sampling/decoding acceleration for language models",
+        "evidence": {
+          "quote": "Using this new draft selection algorithm, we develop a new autoregressive sampling algorithm called SpecTr, which provides speedup in decoding while ensuring that there is no quality degradation in the decoded output.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Block efficiency",
+        "evidence": {
+          "quote": "With these, the theoretical speedup compared to baseline decoding will be the average number of decoded tokens per serial call, which is called block efficiency [19], defined below Block efficiency :=Total number of decoded tokens Number of serial calls to Mb .",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Relative wall clock speedup",
+        "evidence": {
+          "quote": "The wall clock speedup is normalized by the wall clock latency of baseline autoregressive decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "SpecTr achieves 2.13x wall clock speedup with PaLM-2, a further 1.37x over speculative decoding",
+        "evidence": {
+          "quote": "In particular, when L = 8 and K = 8, our proposed SpecTr algorithm has a speedup of 2.13x, a further 1.37x increase compared to speculative decoding (K = 1).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "K-SEQ achieves at least (1-1/e) of the optimal acceptance probability",
+        "evidence": {
+          "quote": "When ρ = ρ∗, we have α(π K-SEQ ρ∗ ) ≥(1 −e−1)αk(p, q).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Larger draft models improve block efficiency of all speculative methods, with SpecTr best across sizes",
+        "evidence": {
+          "quote": "As expected, the larger draft models improve all speculative methods’ block efficiency with SpecTr maintaining the best performance across all draft model sizes.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "K-SEQ can have strictly worse acceptance probability than the OTM optimum in some cases",
+        "evidence": {
+          "quote": "It can be shown that K-SEQ could have a strictly worse acceptance probability compared to the OTM solution for certain cases while there also exist non-trivial cases where K-SEQ achieves the optimal acceptance probability.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Actual wall clock speedup is smaller than the theoretical block efficiency due to overheads",
+        "evidence": {
+          "quote": "As seen from the table, the actual wall clock speedup is smaller than the theoretical speedup of block efficiency, which is consistent with what we expected.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Systematic comparison of OTM/K-SEQ with the multi-round rejection sampling algorithm",
+        "evidence": {
+          "quote": "We leave a systematic comparison of the algorithms as future work.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2310.15141",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "context",
+        "type": "input",
+        "params": [
+          {
+            "key": "description",
+            "value": "prompt/context x_t plus previously decoded tokens"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "name",
+            "value": "PaLM-2-Gecko"
+          },
+          {
+            "key": "role",
+            "value": "samples K i.i.d. draft sequences of length L from Ms"
+          }
+        ]
+      },
+      {
+        "id": "large_model",
+        "type": "base_model",
+        "params": [
+          {
+            "key": "name",
+            "value": "PaLM-2-Bison"
+          },
+          {
+            "key": "role",
+            "value": "computes conditional probabilities Mb for all draft prefixes in parallel"
+          }
+        ]
+      },
+      {
+        "id": "draft_selection",
+        "type": "verification",
+        "params": [
+          {
+            "key": "method",
+            "value": "OTM transport plan / K-SEQ multi-draft selection"
+          },
+          {
+            "key": "K",
+            "value": "8"
+          },
+          {
+            "key": "L",
+            "value": "4 or 8"
+          }
+        ]
+      },
+      {
+        "id": "residual_sample",
+        "type": "sampling",
+        "params": [
+          {
+            "key": "description",
+            "value": "sample correction token from residual distribution for rejected token"
+          }
+        ]
+      },
+      {
+        "id": "output",
+        "type": "output",
+        "params": [
+          {
+            "key": "description",
+            "value": "accepted tokens appended to context, next iteration until EOS"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "PaLM-2-Bison"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "context",
+        "dst": "draft_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "large_model"
+      },
+      {
+        "src": "context",
+        "dst": "large_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "draft_selection"
+      },
+      {
+        "src": "large_model",
+        "dst": "draft_selection"
+      },
+      {
+        "src": "draft_selection",
+        "dst": "residual_sample"
+      },
+      {
+        "src": "draft_selection",
+        "dst": "output"
+      },
+      {
+        "src": "residual_sample",
+        "dst": "output"
+      },
+      {
+        "src": "output",
+        "dst": "context"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2310.15141",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

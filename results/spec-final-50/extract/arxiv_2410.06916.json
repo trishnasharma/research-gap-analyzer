@@ -1,0 +1,319 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can layer-skipping self-speculative decoding be made plug-and-play, adapting the skipped layer set on the fly during inference without auxiliary models or training, while remaining lossless?",
+      "evidence": {
+        "quote": "To address this limitation, we explore a novel plugand-play SD solution with layer-skipping, which skips intermediate layers of the target LLM as the compact draft model.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SWIFT",
+        "evidence": {
+          "quote": "Building on these insights, we introduce SWIFT, an on-the-fly self-speculative decoding algorithm that adaptively selects intermediate layers of LLMs to skip during inference.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Context-based layer set optimization",
+        "evidence": {
+          "quote": "SWIFT integrates two key innovations: (1) a context-based layer set optimization mechanism that leverages LLMgenerated context to efficiently identify the optimal set of skipped layers corresponding to the current input stream, and (2) a confidence-aware inference acceleration strategy that maximizes the use of draft tokens, improving both speculation accuracy and verification efficiency.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Confidence-aware inference acceleration (early-stopping drafting and dynamic verification)",
+        "evidence": {
+          "quote": "As shown in Figure 5, we integrate SWIFT with two confidence-aware inference strategies1: 1) Early-stopping Drafting.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "CNN/Daily Mail",
+        "evidence": {
+          "quote": "The evaluation datasets include CNN/Daily Mail (CNN/DM) (Nallapati et al., 2016), GSM8K (Cobbe et al., 2021), TinyStories (Eldan & Li, 2023), and HumanEval (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "The evaluation datasets include CNN/Daily Mail (CNN/DM) (Nallapati et al., 2016), GSM8K (Cobbe et al., 2021), TinyStories (Eldan & Li, 2023), and HumanEval (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TinyStories",
+        "evidence": {
+          "quote": "The evaluation datasets include CNN/Daily Mail (CNN/DM) (Nallapati et al., 2016), GSM8K (Cobbe et al., 2021), TinyStories (Eldan & Li, 2023), and HumanEval (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "The evaluation datasets include CNN/Daily Mail (CNN/DM) (Nallapati et al., 2016), GSM8K (Cobbe et al., 2021), TinyStories (Eldan & Li, 2023), and HumanEval (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca, WMT14 DE-EN, Nature Questions",
+        "evidence": {
+          "quote": "We selected CNN/DM, GSM8K, Alpaca (Taori et al., 2023), WMT14 DE-EN, and Nature Questions (Kwiatkowski et al., 2019) for the evaluation on summarization, reasoning, instruction following, translation, and question answering tasks, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WMT16 DE-EN",
+        "evidence": {
+          "quote": "To address this, we conducted domain shift experiments using LLaMA-2-13B on the CNN/Daily Mail, GSM8K, TinyStories, and WMT16 DE-EN datasets.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Summarization, mathematical reasoning, storytelling, code generation, instruction following, translation, question answering",
+        "evidence": {
+          "quote": "We mainly evaluate SWIFT on LLaMA-2 (Touvron et al., 2023b) and CodeLLaMA series (Rozi`ere et al., 2023) across various tasks, including summarization, mathematical reasoning, storytelling, and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean generated length M, token acceptance rate α, tokens/s, wall-time speedup",
+        "evidence": {
+          "quote": "We report two widely-used metrics for SWIFT evaluation: mean generated length M (Stern et al., 2018) and token acceptance rate α (Leviathan et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "pass@1 and pass@10 on HumanEval",
+        "evidence": {
+          "quote": "We compare pass@1 and pass@10 for HumanEval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "SWIFT achieves 1.3x-1.6x speedup over vanilla autoregressive decoding across models and tasks",
+        "evidence": {
+          "quote": "(1) SWIFT shows superior efficiency over prior methods, achieving consistent speedups of 1.3×∼1.6× over vanilla autoregressive decoding across various models and tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SWIFT maintains 98%-100% token acceptance on LLaMA-2 series",
+        "evidence": {
+          "quote": "Notably, for the LLaMA-2 series, this acceptance rate remains stable at 98%∼100%, indicating that nearly all draft tokens are accepted by the target LLM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Optimization overhead is small and far lower than Self-SD",
+        "evidence": {
+          "quote": "Compared with Self-SD (Zhang et al., 2024) that requires a time-consuming optimization process (e.g., 7.5 hours for LLaMA-2-13B on CNN/DM), SWIFT achieves a nearly 180× optimization time reduction, facilitating on-the-fly inference acceleration.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Uniform layer skipping gives 1.22x average speedup; speedup falls from 1.47x to 1.01x under task transfer",
+        "evidence": {
+          "quote": "For example, the speedup decreases from 1.47× to 1.01× when the optimized skipped layer set from a storytelling task is applied to a mathematical reasoning task, indicating that the optimized skipped layer set for one specific task does not generalize effectively to others.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [
+      {
+        "value": "Accelerating larger LLMs (e.g., 175B) left for future investigation",
+        "evidence": {
+          "quote": "This finding highlights the potential of SWIFT for accelerating LLMs of larger sizes (e.g., 175B), which we leave for future investigation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2410.06916",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_llm",
+        "type": "target LLM (full layers: attention + MLP blocks)",
+        "params": []
+      },
+      {
+        "id": "draft_model",
+        "type": "draft model (target LLM with skipped layer set z, shares KV cache)",
+        "params": [
+          {
+            "key": "initialization",
+            "value": "uniform layer skipping"
+          }
+        ]
+      },
+      {
+        "id": "layer_set_optimizer",
+        "type": "layer set optimization (random search + interval Bayesian optimization)",
+        "params": [
+          {
+            "key": "bayes_interval_beta",
+            "value": "25"
+          },
+          {
+            "key": "objective",
+            "value": "matchness score"
+          }
+        ]
+      },
+      {
+        "id": "parallel_eval",
+        "type": "parallel candidate evaluation using LLM-generated context",
+        "params": []
+      },
+      {
+        "id": "early_stop_drafting",
+        "type": "confidence-based early-stopping drafting",
+        "params": [
+          {
+            "key": "threshold",
+            "value": "epsilon"
+          }
+        ]
+      },
+      {
+        "id": "dynamic_verification",
+        "type": "dynamic verification with top-k draft candidates",
+        "params": [
+          {
+            "key": "k",
+            "value": "10,5,3,1 for confidence ranges"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "target LLM parallel verification with tree causal mask",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-13B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:NousResearch/Llama-2-13b-hf"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input",
+        "dst": "target_llm"
+      },
+      {
+        "src": "target_llm",
+        "dst": "draft_model"
+      },
+      {
+        "src": "layer_set_optimizer",
+        "dst": "draft_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "parallel_eval"
+      },
+      {
+        "src": "parallel_eval",
+        "dst": "layer_set_optimizer"
+      },
+      {
+        "src": "draft_model",
+        "dst": "early_stop_drafting"
+      },
+      {
+        "src": "early_stop_drafting",
+        "dst": "dynamic_verification"
+      },
+      {
+        "src": "dynamic_verification",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "target_llm"
+      },
+      {
+        "src": "target_llm",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-2-13B",
+      "n_layers": 40,
+      "n_heads": 40,
+      "n_kv_heads": 40,
+      "head_dim": 128,
+      "hidden_size": 5120,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.06916",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,357 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache be compressed at the weight level via low-rank approximation of KV weight matrices, with layerwise progressive compression, without retraining or task-specific profiling?",
+      "evidence": {
+        "quote": "We propose a low-rank approximation of KV weight matrices, allowing for plugin integration with existing transformer-based LLMs without model retraining.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "LORC (low-rank compression of KV weight matrices with progressive layerwise compression)",
+        "evidence": {
+          "quote": "In conclusion, we proposed LORC, a novel approach to KV cache compression that capitalizes on the inherent low-rank properties of weight matrices.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Cumulative condition number based compression dimension",
+        "evidence": {
+          "quote": "For a model with L layers, we calculate the cumulative condition number for each layer l by multiplying the condition numbers of the current layer and all subsequent layers:",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "BoolQ",
+        "evidence": {
+          "quote": "We follow Touvron et al. (2023) to evaluate our methods on the following tasks: BoolQ (Clark et al., 2019) for reading comprehension, XSum (Narayan et al., 2018) for text summarization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "We follow Touvron et al. (2023) to evaluate our methods on the following tasks: BoolQ (Clark et al., 2019) for reading comprehension, XSum (Narayan et al., 2018) for text summarization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OpenBook QA",
+        "evidence": {
+          "quote": "Openbook QA (Mihaylov et al., 2018) for commonsense reasoning, and GSM8K (Cobbe et al., 2021) for mathematical reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "Openbook QA (Mihaylov et al., 2018) for commonsense reasoning, and GSM8K (Cobbe et al., 2021) for mathematical reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "reading comprehension, text summarization, commonsense reasoning, mathematical reasoning",
+        "evidence": {
+          "quote": "Experiments across tasks such as commonsense reasoning, reading comprehension, text summarization, and mathematical reasoning, demonstrate that our approach can reduce substantial GPU memory footprint while maintaining minimal impact on performance.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "ROUGE for XSum; accuracy for other tasks",
+        "evidence": {
+          "quote": "We use ROUGE score (Lin, 2004) as the evaluation metric for XSum and accuracy for the other tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "55%-60% KV compression with under 1% average performance drop",
+        "evidence": {
+          "quote": "By controlling the performance drop averaged on the four tasks less than 1%, we can achieve a considerable compression ratio from 55%-60%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Compressing shallow layers hurts sharply, e.g. LLaMA-3-70B drops 68.0% for shallow blocks",
+        "evidence": {
+          "quote": "Notably, the LLaMA-3-Instruct-70b model shows a drastic 68.0% decline, highlighting a significant sensitivity to shallow layer compression.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On GSM8K compression gave more than 10% improvement",
+        "evidence": {
+          "quote": "Particularly, on the GSM8K dataset, performing KV cache compression leads to more than 10% performance improvement.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Error bound uses simplified Lipschitz nonlinearity; real transformer nonlinearities may deviate",
+        "evidence": {
+          "quote": "In practice, transformer models like LLaMA incorporate complex nonlinear components, so the exact error propagation may deviate from this simplified bound due to intricate nonlinearities.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Task-specific profiling or adapting the method in model finetuning",
+        "evidence": {
+          "quote": "We believe this phenomenon demonstrates the feasibility of conducting task-specific profiling for better performance, or adapting our proposed method in model finetuning.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "low_rank"
+      ],
+      "granularity": [
+        "layer",
+        "head"
+      ],
+      "training_free": true,
+      "compression_ratio": "55%-60% KV cache compression",
+      "base_models": [
+        {
+          "value": "LLaMA-2-13B",
+          "evidence": {
+            "quote": "We conduct experiments using two attention mechanisms, Multi-Head Attention (MHA) (Vaswani et al., 2017) and Graph Query Attention (GQA) (Ainslie et al., 2023), across three models: LLaMA- 2-13B, LLaMA-3-Instruct-8B, and LLaMA-3-Instruct-70B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-3-Instruct-8B",
+          "evidence": {
+            "quote": "We conduct experiments using two attention mechanisms, Multi-Head Attention (MHA) (Vaswani et al., 2017) and Graph Query Attention (GQA) (Ainslie et al., 2023), across three models: LLaMA- 2-13B, LLaMA-3-Instruct-8B, and LLaMA-3-Instruct-70B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-3-Instruct-70B",
+          "evidence": {
+            "quote": "We conduct experiments using two attention mechanisms, Multi-Head Attention (MHA) (Vaswani et al., 2017) and Graph Query Attention (GQA) (Ainslie et al., 2023), across three models: LLaMA- 2-13B, LLaMA-3-Instruct-8B, and LLaMA-3-Instruct-70B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 2048,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2410.03111",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "attn_q",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_q' = W_q U_k[:, :d_c] (query absorbs left singular vectors of key)"
+          }
+        ]
+      },
+      {
+        "id": "attn_k_compressed",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "X (Sigma V^T)^T, SVD low-rank key of dim d_c"
+          },
+          {
+            "key": "cached",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "attn_v_compressed",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "X (Sigma V^T)^T, SVD low-rank value of dim d_c"
+          },
+          {
+            "key": "cached",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "cached_dim",
+            "value": "d_c per layer (progressive, from cumulative condition number)"
+          }
+        ]
+      },
+      {
+        "id": "attn_out",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_o' = U_v^T W_o"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-13B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:NousResearch/Llama-2-13b-hf"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "hidden_size"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "attn_q"
+      },
+      {
+        "src": "norm",
+        "dst": "attn_k_compressed"
+      },
+      {
+        "src": "norm",
+        "dst": "attn_v_compressed"
+      },
+      {
+        "src": "attn_k_compressed",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attn_v_compressed",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attn_q",
+        "dst": "attn_out"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attn_out"
+      },
+      {
+        "src": "attn_out",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-2-13B",
+      "n_layers": 40,
+      "n_heads": 40,
+      "n_kv_heads": 40,
+      "head_dim": 128,
+      "hidden_size": 5120,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "low-rank approximation (SVD of KV weight matrices)",
+      "granularity": "layer-wise, progressive compression dimension per layer",
+      "budget": "55-60% compression ratio (KV cache budget 55-100%)",
+      "phase": "post-training, plug-and-play, no retraining"
+    },
+    "reported_kv_memory_gb": 27.5,
+    "repeated_block": [
+      "attn_q",
+      "attn_k_compressed",
+      "attn_v_compressed",
+      "kv_cache",
+      "attn_out",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.03111",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 3.355,
+      "fraction_kept": 0.6,
+      "expected_gb": 2.013,
+      "reported_gb": 27.5,
+      "rel_error": 0.927,
+      "status": "mismatch"
+    }
+  },
+  "notes": []
+}

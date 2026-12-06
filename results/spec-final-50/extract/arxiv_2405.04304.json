@@ -1,0 +1,264 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Is a static speculation lookahead suboptimal in speculative decoding, and can dynamically selecting the SL per iteration yield better speedup without changing the output?",
+      "evidence": {
+        "quote": "In this work we show that the common practice of using the same SL for all iterations (static SL) is suboptimal.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DISCO (DynamIc SpeCulation lookahead Optimization)",
+        "evidence": {
+          "quote": "We introduce DISCO (DynamIc SpeCulation lookahead Optimization), a novel method for dynamically selecting the SL.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Oracle SL",
+        "evidence": {
+          "quote": "This work starts by defining an oracle SL—a method that assigns each iteration its optimal SL.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "dynHeur SL (Gante, 2023) baseline",
+        "evidence": {
+          "quote": "We compare the LLM inference latency of DISCO to both static SL (static SL-5) and dynamic heuristic SL setups (dynHeur SL; Gante, 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "We evaluate our method on four datasets spanning three tasks: code generation using MBPP Austin et al. [2021] and HumanEval Chen et al. [2021]; text summarization using CNN-DailyMail Nallapati et al. [2016]; and instruction-following using Alpaca.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We evaluate our method on four datasets spanning three tasks: code generation using MBPP Austin et al. [2021] and HumanEval Chen et al. [2021]; text summarization using CNN-DailyMail Nallapati et al. [2016]; and instruction-following using Alpaca.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN-DailyMail",
+        "evidence": {
+          "quote": "We evaluate our method on four datasets spanning three tasks: code generation using MBPP Austin et al. [2021] and HumanEval Chen et al. [2021]; text summarization using CNN-DailyMail Nallapati et al. [2016]; and instruction-following using Alpaca.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "We evaluate our method on four datasets spanning three tasks: code generation using MBPP Austin et al. [2021] and HumanEval Chen et al. [2021]; text summarization using CNN-DailyMail Nallapati et al. [2016]; and instruction-following using Alpaca.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "code generation, text summarization, instruction following",
+        "evidence": {
+          "quote": "We evaluate DISCO across various tasks: code generation, text summarization, and instruction following.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Latency (ms) and speedup",
+        "evidence": {
+          "quote": "Table 1: Average latency results (in milliseconds) on different benchmarks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Classifier F1 score",
+        "evidence": {
+          "quote": "We evaluate the quality of the classifier by measuring its F1 score on the validation set.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "DISCO improves latency by 10.3% over optimal static SL and 31.4% over dynHeur SL on average.",
+        "evidence": {
+          "quote": "Average latency improvements of DISCO over the optimal static SL and the dynamic heuristic baselines are 10.3% and 31.4% respectively, while preserving the same output as the target model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "DISCO transfers from MBPP to HumanEval and still beats all baselines.",
+        "evidence": {
+          "quote": "Finally, DISCO transfers well across tasks: when trained on MBPP, it is still outperforms all baselines on HumanEval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Oracle SL shows potential speedup of up to 39%.",
+        "evidence": {
+          "quote": "We then use this oracle to estimate an upper bound of the expected speedup (compared to using static SLs), showing a potential gain of up to 39% speedup.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "F1 does not capture alignment with oracle latency behavior; FN and FP errors affect speedup differently.",
+        "evidence": {
+          "quote": "F1 score measures the accuracy of the classifier in predicting the speculative length (SL) but does not account for how well the predictions align with the oracle’s behavior in reducing latency.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Apply DISCO to approaches that train specialized draft layers and use static SL.",
+        "evidence": {
+          "quote": "At inference time, they employ a static SL; we believe that DISCO can be beneficially applied to these approaches, we leave this research for future work.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2405.04304",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Starcoder 168M (code) / Vicuna 68M (other tasks)"
+          }
+        ]
+      },
+      {
+        "id": "disco_classifier",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "layers",
+            "value": "2"
+          },
+          {
+            "key": "inputs",
+            "value": "Concat(Topk(draft probs, k=10), entropy, token position i)"
+          },
+          {
+            "key": "output",
+            "value": "confidence score C_i compared to threshold tau"
+          },
+          {
+            "key": "SL_max",
+            "value": "limit on draft tokens"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Starcoder 15B (code) / Vicuna 13B (other tasks)"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "method",
+            "value": "rejection sampling (Leviathan et al. 2023)"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Starcoder-15B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "disco_classifier"
+      },
+      {
+        "src": "disco_classifier",
+        "dst": "draft_model"
+      },
+      {
+        "src": "disco_classifier",
+        "dst": "target_model"
+      },
+      {
+        "src": "target_model",
+        "dst": "verification"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2405.04304",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

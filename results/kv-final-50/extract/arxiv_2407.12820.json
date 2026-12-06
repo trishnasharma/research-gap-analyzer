@@ -1,0 +1,403 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can treating KVCache storage and retrieval as an embedding retrieval problem and using Product Quantization maintain model quality while ensuring low serving latency in long-context LLM inference?",
+      "evidence": {
+        "quote": "Drawing inspiration from advanced embedding retrieval techniques prevalent in the data management community, we consider the storage and retrieval of KVCache as a typical embedding retrieval problem.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "PQCache",
+        "evidence": {
+          "quote": "We propose PQCache, which employs Product Quantization (PQ) to manage KVCache, maintaining model quality while ensuring low serving latency.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Adaptive K-Means clustering",
+        "evidence": {
+          "quote": "To address this issue and ensure that the clustering can be overlapped by GPU computation, we propose an adaptive K-Means method that limits the maximum number of iterations for clustering.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Block-level GPU cache",
+        "evidence": {
+          "quote": "To accommodate these tokens, we design a block-level GPU cache, employing either a Least Frequently Used (LFU) or Least Recently Used (LRU) eviction policy.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We evaluate PQCache on two multitask benchmarks for long context inference: LongBench [10] and InfiniteBench [111].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "InfiniteBench",
+        "evidence": {
+          "quote": "We evaluate PQCache on two multitask benchmarks for long context inference: LongBench [10] and InfiniteBench [111].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "We also experiment on two additional tasks: the Needle-in-a-Haystack [49] and the GSM8k Chain-of-Thought (CoT) reasoning [94].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8k CoT",
+        "evidence": {
+          "quote": "We also experiment on two additional tasks: the Needle-in-a-Haystack [49] and the GSM8k Chain-of-Thought (CoT) reasoning [94].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "question answering, summarization, few-shot learning, multiple choice, and retrieval",
+        "evidence": {
+          "quote": "The evaluation tasks encompass question answering, summarization, few-shot learning, multiple choice, and retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Task score (accuracy, Rouge-L, F1)",
+        "evidence": {
+          "quote": "Each task employs a specific evaluation metric, such as accuracy, Rouge-L, or F1-score, which we simply call “score”.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Time To Second Token (TT2T) and Time Per Output Token (TPOT)",
+        "evidence": {
+          "quote": "Therefore, instead of evaluating Time To First Token (TTFT), we use Time To Second Token (TT2T) to assess system optimization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "4.60% improvement on InfiniteBench over baselines with 1/10 tokens",
+        "evidence": {
+          "quote": "Compared to the baselines, PQCache performs the best and achieves an improvement of +1.50% using 1/5 #tokens and +4.60% using 1/10 #tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Block-level GPU cache reduces TPOT by 26.3% and 32.8% for 4K and 8K cache sizes",
+        "evidence": {
+          "quote": "Compared to the no-cache setting, the current block-level cache significantly reduces TPOT, decreasing time by 26.3% and 32.8% for 4K and 8K cache sizes, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Model performance can be constrained by CPU computational capability due to limited clustering iterations",
+        "evidence": {
+          "quote": "In PQCache, model performance can sometimes be constrained by CPU computational capability, as we limit the number of clustering iterations on the CPU to prevent blocking GPU computation.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Explore other retrieval techniques such as IVF and HNSW for LLM inference",
+        "evidence": {
+          "quote": "Other retrieval techniques, such as IVF [48] and HNSW [62], along with recent advancements, could potentially contribute to more efficient LLM inference.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization",
+        "offloading"
+      ],
+      "granularity": [
+        "token",
+        "head",
+        "layer"
+      ],
+      "training_free": true,
+      "compression_ratio": "1/5 or 1/10 of tokens with 1/128 or 1/64 extra communication",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B",
+          "evidence": {
+            "quote": "We conduct experiments using two representative open-source LLMs: Llama-",
+            "section": "experiments"
+          },
+          "confidence": "low"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "We conduct experiments using two representative open-source LLMs: Llama-\n3.1-8B [26] and Mistral-7B-Instruct-v0.2 [45], which support context lengths of 128K and 32K, respectively.",
+            "section": "experiments"
+          },
+          "confidence": "low"
+        },
+        {
+          "value": "Llama-3.1-70B",
+          "evidence": {
+            "quote": "To evaluate the performance of PQCache on larger LLMs, we conduct additional experiments using the Llama-3.1-70B model, with the results presented in Table 6.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 131000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.12820",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 94.7,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "projection",
+        "params": [
+          {
+            "key": "outputs",
+            "value": "Q, K, V"
+          }
+        ]
+      },
+      {
+        "id": "kv_offload",
+        "type": "kv_cache_offload",
+        "params": [
+          {
+            "key": "direction",
+            "value": "GPU to CPU async"
+          },
+          {
+            "key": "storage",
+            "value": "full KVCache on CPU"
+          }
+        ]
+      },
+      {
+        "id": "pq_construction",
+        "type": "pq_compression",
+        "params": [
+          {
+            "key": "method",
+            "value": "K-Means per sub-space"
+          },
+          {
+            "key": "m",
+            "value": "2 (LongBench), 4 (InfiniteBench)"
+          },
+          {
+            "key": "b",
+            "value": "6 (LongBench), 8 (InfiniteBench)"
+          },
+          {
+            "key": "location",
+            "value": "CPU, prefilling"
+          }
+        ]
+      },
+      {
+        "id": "pq_search",
+        "type": "pq_retrieval",
+        "params": [
+          {
+            "key": "steps",
+            "value": "query x centroids, aggregate with PQ codes, top-k"
+          },
+          {
+            "key": "location",
+            "value": "GPU, decoding"
+          }
+        ]
+      },
+      {
+        "id": "gpu_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "policy",
+            "value": "LFU or LRU"
+          },
+          {
+            "key": "block_size",
+            "value": "128 tokens"
+          }
+        ]
+      },
+      {
+        "id": "init_local_kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "initial tokens and local tokens on GPU"
+          }
+        ]
+      },
+      {
+        "id": "selective_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv",
+            "value": "initial + top-k + local"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "classifier",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "head_dim,hidden_size,max_context,n_kv_heads"
+          },
+          {
+            "key": "from_config",
+            "value": "n_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_hidden",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "kv_offload"
+      },
+      {
+        "src": "kv_offload",
+        "dst": "pq_construction"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "pq_search"
+      },
+      {
+        "src": "pq_construction",
+        "dst": "pq_search"
+      },
+      {
+        "src": "pq_search",
+        "dst": "gpu_cache"
+      },
+      {
+        "src": "gpu_cache",
+        "dst": "selective_attention"
+      },
+      {
+        "src": "init_local_kv",
+        "dst": "selective_attention"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "selective_attention"
+      },
+      {
+        "src": "selective_attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "classifier"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "retrieval/offloading with product quantization (ANNS-based selective attention)",
+      "granularity": "token-level (per head, PQ sub-vectors); block-level GPU cache of 128 tokens",
+      "budget": "1/5 or 1/10 of tokens attended, plus 1/128 (LongBench) or 1/64 (InfiniteBench) extra communication",
+      "phase": "PQ construction in prefilling, PQ search and top-k fetch in decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "kv_offload",
+      "pq_construction",
+      "pq_search",
+      "gpu_cache",
+      "init_local_kv",
+      "selective_attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.12820",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

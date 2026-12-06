@@ -1,0 +1,311 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can head-level KV cache budget allocation, guided by a head importance estimate that captures both retrieval and reasoning ability, compress the KV cache better than layer-level methods?",
+      "evidence": {
+        "quote": "Recognizing the distinct roles of attention heads in generation, we propose HeadKV, a head-level KV cache compression method, and HeadKV-R2, which leverages a novel contextual reasoning ability estimation for compression.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "HeadKV-R2",
+        "evidence": {
+          "quote": "In this paper, we introduce HeadKV-R2, a head-level KV cache compression method with two key components.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HeadKV-R",
+        "evidence": {
+          "quote": "We perform head-level allocation using both the standard Retrieval Heads distribution (HeadKV-R) and our Retrieval-Reasoning Heads distribution (HeadKV-R2) for global KV cache allocation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HeadKV-ER",
+        "evidence": {
+          "quote": "HeadKV-ER uses the retrieval examples from Wu et al. (2024) but with our proposed importance score estimation method.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "The evaluation is based on two benchmarks for long-context understanding: LongBench (Bai et al., 2024) and LooGLE (Li et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LooGLE",
+        "evidence": {
+          "quote": "The evaluation is based on two benchmarks for long-context understanding: LongBench (Bai et al., 2024) and LooGLE (Li et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Reasoning-in-a-Haystack (bAbI with PG19 haystack)",
+        "evidence": {
+          "quote": "This test enhances the bAbI benchmark (Weston et al., 2015), designed for reasoning evaluation, by using text from the PG19 dataset (Rae et al., 2020) as the haystack.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Contextual question answering (single-doc and multi-doc QA, long dependency QA)",
+        "evidence": {
+          "quote": "For LongBench, we use datasets from the Single-Doc QA and Multi-Doc QA categories to assess contextual reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack retrieval",
+        "evidence": {
+          "quote": "We conduct the Needle-in-a-Haystack test to assess the long-context retrieval ability of different KV cache compression methods.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "F1",
+        "evidence": {
+          "quote": "Source Label Task Task Type Eval metric Avg Len Language Nums LongBench NrtvQA NarrativeQA Single-Doc. QA F1 18,409 EN",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "Retains 1.5% of KV cache while achieving 97% of full KV performance on contextual QA",
+        "evidence": {
+          "quote": "Notably, our method retains just 1.5% of the KV cache while achieving 97% of the performance of the full KV cache on the contextual question answering benchmark.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HeadKV-R2 exceeds Full-KV average on Llama-3-8B-Instruct with 1024 KV cache (32.95 vs 32.90)",
+        "evidence": {
+          "quote": "Our Retrieval-Reasoning distribution even surpasses the Full-KV cache average (32.90), achieving 32.95 with a 1024 KV cache.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Head-level management may add parallel overhead and reduce decoding speed in multi-GPU settings",
+        "evidence": {
+          "quote": "The synchronization and computational costs associated with head-level operations may reduce decoding speed in multi-GPU environments, leading to a trade-off between performance and efficiency.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Explore other head types (in-context learning, truthfulness) and task-specific score estimation, e.g. via gradients",
+        "evidence": {
+          "quote": "Additionally, it would be worthwhile to investigate the development of a general task-specific score estimation algorithm.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "head",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "KV size 64-1024 per head; 1.5% of KV cache retained for 97% of full performance",
+      "base_models": [
+        {
+          "value": "Llama-3-8B-Instruct",
+          "evidence": {
+            "quote": "We compare our head-level KV cache compression method against strong baselines using two open-source LLMs: Llama-3-8B-Instruct (Dubey et al., 2024) and Mistral-7B- Instruct (Jiang et al., 2023a).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct",
+          "evidence": {
+            "quote": "We compare our head-level KV cache compression method against strong baselines using two open-source LLMs: Llama-3-8B-Instruct (Dubey et al., 2024) and Mistral-7B- Instruct (Jiang et al., 2023a).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32768,
+      "phase": [
+        "prefill"
+      ]
+    },
+    "paper_id": "arxiv:2410.19258",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kind",
+            "value": "multi-head attention"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "allocation",
+            "value": "head-level, proportional to R2 importance scores"
+          }
+        ]
+      },
+      {
+        "id": "headkv",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "basic_budget",
+            "value": "b - b/beta"
+          },
+          {
+            "key": "dynamic_pool",
+            "value": "B = b/beta * L * H"
+          },
+          {
+            "key": "local_window_alpha",
+            "value": "8"
+          },
+          {
+            "key": "selection",
+            "value": "SnapKV-style attention pooling"
+          }
+        ]
+      },
+      {
+        "id": "importance",
+        "type": "head_importance_estimation",
+        "params": [
+          {
+            "key": "method",
+            "value": "Retrieval-Reasoning heads score"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-3-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "importance",
+        "dst": "headkv"
+      },
+      {
+        "src": "headkv",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction/selection with head-level budget allocation",
+      "granularity": "head-level",
+      "budget": "KV size 64-1024 tokens per head (128 main setting)",
+      "phase": "prefill"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "kv_cache",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.19258",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

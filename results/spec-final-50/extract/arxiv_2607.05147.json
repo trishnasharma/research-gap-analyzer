@@ -1,0 +1,378 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can speculative decoding combine high-throughput parallel drafting with mitigation of suffix acceptance decay and load-aware adaptive verification length, to improve throughput and per-user speed in high-concurrency serving?",
+      "evidence": {
+        "quote": "We introduce DSpark, a speculative decoding framework that unifies high-throughput parallel generation with adaptive, load-aware verification.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DSpark (semi-autoregressive drafter with parallel backbone plus lightweight sequential head)",
+        "evidence": {
+          "quote": "To maintain draft quality, DSpark utilizes a semi-autoregressive architecture—coupling a parallel backbone with a lightweight sequential module—to introduce intra-block dependency modeling and mitigate suffix decay.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Confidence-scheduled verification with Hardware-Aware Prefix Scheduler",
+        "evidence": {
+          "quote": "DSpark achieves this by coupling a confidence head (Section 3.2.1) that predicts prefix survival probabilities, with a hardware-aware prefix scheduler (Section 3.2.2) that dynamically determines the optimal verification lengths based on current system load.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sequential Temperature Scaling (STS)",
+        "evidence": {
+          "quote": "To address this, we introduce Sequential Temperature Scaling (STS).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Markov head and RNN head sequential blocks",
+        "evidence": {
+          "quote": "We describe two instantiations of the sequential block below.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Open-PerfectBlend (training prompts)",
+        "evidence": {
+          "quote": "We use Open-PerfectBlend, an open-sourced version of PerfectBlend (Xu et al., 2024) consisting of 1.3 million samples.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K, MATH500, AIME25",
+        "evidence": {
+          "quote": "1. Mathematical Reasoning, including GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024) and AIME25 (Zhang and Math-AI, 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP, HumanEval, LiveCodeBench",
+        "evidence": {
+          "quote": "2. Code Generation, including MBPP (Austin et al., 2021b), HumanEval (Chen et al., 2021) and Live-CodeBench (Jain et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench, Alpaca, Arena-Hard",
+        "evidence": {
+          "quote": "3. Daily Chat, including MT-Bench (Zheng et al., 2023), Alpaca (Taori et al., 2023) and Arena-Hard (Li et al., 2024a, 2025b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Mathematical reasoning, code generation, and daily chat evaluation of speculative decoding",
+        "evidence": {
+          "quote": "We evaluate the performance of different algorithms on three domains:",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accepted length (tau) per decoding round",
+        "evidence": {
+          "quote": "We report the accepted length (𝜏) per decoding round4.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Per-user generation speed (tok/s/user) and aggregate throughput under SLAs",
+        "evidence": {
+          "quote": "Figure 7 illustrates the trade-off between aggregate system throughput and per-user generation speed (interactivity).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Expected Calibration Error and ROC-AUC for the confidence head",
+        "evidence": {
+          "quote": "The reliability diagram (Figure 6) demonstrates that while the raw model achieves strong discrimination (ROC-AUC (Hanley and McNeil, 1982) ranging from 0.81 to 0.90), it is overly confident (ECE 3%–8%).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Offline accepted length gains over Eagle3 and DFlash on Qwen3",
+        "evidence": {
+          "quote": "Specifically, across the Qwen3-4B, 8B, and 14B models, DSpark improves the macro-average accepted length over Eagle3 by 30.9%, 26.7%, and 30.0%, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Gains over DFlash",
+        "evidence": {
+          "quote": "Similarly, compared to DFlash, DSpark yields relative improvements of 16.3%, 18.4%, and 18.3% across the three scales.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Production speedup over MTP-1 at matched throughput on V4-Flash",
+        "evidence": {
+          "quote": "At matched practical throughput levels, which provide a more stable comparison, DSpark accelerates per-user generation speeds by 60% to 85%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sequential head latency overhead is marginal",
+        "evidence": {
+          "quote": "Consequently, scaling the draft length from 4 to 16 adds a marginal 0.2% to 1.3% to the full-round latency over the DFlash baseline, despite delivering up to a 30% improvement in accepted length.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "STS reduces average ECE to about 1%",
+        "evidence": {
+          "quote": "Applying post-hoc STS (Section 3.2.1) mitigates this overconfidence, reducing the average ECE to ∼1% and yielding reliable survival estimates.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Fixed draft-side cost for initial block generation is unrecoverable for low-acceptance queries",
+        "evidence": {
+          "quote": "For complex queries with inherently low acceptance rates, this upfront drafting compute is unrecoverable.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Difficulty-aware early exiting within the draft model",
+        "evidence": {
+          "quote": "Future optimizations could introduce difficulty-aware early exiting within the draft model, enabling such requests to bypass full-block generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2607.05147",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "frozen target LLM; generates anchor/bonus token and verifies scheduled draft prefix in parallel"
+          }
+        ]
+      },
+      {
+        "id": "parallel_backbone",
+        "type": "parallel_block",
+        "params": [
+          {
+            "key": "instantiation",
+            "value": "DFlash"
+          },
+          {
+            "key": "input",
+            "value": "anchor + gamma-1 mask tokens"
+          },
+          {
+            "key": "layers",
+            "value": "5"
+          },
+          {
+            "key": "output",
+            "value": "hidden states h_k and base logits U_k"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "note",
+            "value": "shared with target, frozen; produces base logits"
+          }
+        ]
+      },
+      {
+        "id": "sequential_block",
+        "type": "sequential_block",
+        "params": [
+          {
+            "key": "variant_default",
+            "value": "Markov head"
+          },
+          {
+            "key": "alt_variant",
+            "value": "RNN head"
+          },
+          {
+            "key": "low_rank_r",
+            "value": "256"
+          },
+          {
+            "key": "function",
+            "value": "prefix-dependent transition bias B_k added to base logits"
+          }
+        ]
+      },
+      {
+        "id": "confidence_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "form",
+            "value": "linear + sigmoid on [h_k; W1[x_{k-1}]]"
+          },
+          {
+            "key": "calibration",
+            "value": "Sequential Temperature Scaling"
+          }
+        ]
+      },
+      {
+        "id": "prefix_scheduler",
+        "type": "scheduler",
+        "params": [
+          {
+            "key": "name",
+            "value": "Hardware-Aware Prefix Scheduler"
+          },
+          {
+            "key": "objective",
+            "value": "maximize throughput tau*SPS(B) via greedy admission with early stopping"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "mode",
+            "value": "parallel verification of scheduled prefix by target model"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen3-4B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen3-4B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "target_model",
+        "dst": "parallel_backbone"
+      },
+      {
+        "src": "shared_embedding",
+        "dst": "parallel_backbone"
+      },
+      {
+        "src": "parallel_backbone",
+        "dst": "lm_head"
+      },
+      {
+        "src": "lm_head",
+        "dst": "sequential_block"
+      },
+      {
+        "src": "parallel_backbone",
+        "dst": "sequential_block"
+      },
+      {
+        "src": "parallel_backbone",
+        "dst": "confidence_head"
+      },
+      {
+        "src": "sequential_block",
+        "dst": "confidence_head"
+      },
+      {
+        "src": "sequential_block",
+        "dst": "prefix_scheduler"
+      },
+      {
+        "src": "confidence_head",
+        "dst": "prefix_scheduler"
+      },
+      {
+        "src": "prefix_scheduler",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "target_model"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen3-4B",
+      "n_layers": 36,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 2560,
+      "max_context": 40960
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": 5,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2607.05147",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

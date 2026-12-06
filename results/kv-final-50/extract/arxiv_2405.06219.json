@@ -1,0 +1,322 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can KV cache be quantized to extremely low bitwidth (2-bit keys, 1.5-bit values) with minimal accuracy loss for long-context LLMs?",
+      "evidence": {
+        "quote": "This paper introduces SKVQ (Sliding-window KV cache Quantization), a strategy designed to address the challenge of extremely low bitwidth KV cache quantization.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SKVQ (sliding-window KV cache quantization)",
+        "evidence": {
+          "quote": "The proposed method is named as sliding-window KV cache quantization (SKVQ).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Channel reorder with KMeans grouping",
+        "evidence": {
+          "quote": "Specifically, we extract the distribution feature of each channel and then use the KMeans algorithm to cluster channels with similar characteristics into the same group.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Clipped dynamic quantization",
+        "evidence": {
+          "quote": "In order to reduce the impact of these outliers on other values in the same group, we propose the clipped dynamic quantization, which can be formulated as:",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Attention sink retention",
+        "evidence": {
+          "quote": "Consequently, we incorporated an attention sink into our filter rules, reserving the first few tokens at high precision.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We use LongBench (Bai et al., 2023) to evaluate on various datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "We also tested SKVQ on Needle-in-a-Haystack (Kamradt, 2023), which is a popular test-bed for whether models can actually utilize long context length.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "wikitext2",
+        "evidence": {
+          "quote": "Finally, to provide a clearer picture of the effects of the SKVQ components and to compare with previous methods, we also measure the perplexity on wikitext2 (Merity et al., 2016) in Section 4.3.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context tasks: QA, summarization, few-shot learning, code completion, needle retrieval",
+        "evidence": {
+          "quote": "We evaluate SKVQ mainly on long sequence tasks, as this is the scenario for which KV cache quantization is most suitable.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "Perplexity is Llama-2-13b test on Wikitext-2 with sequence length 4096.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average bits per KV element",
+        "evidence": {
+          "quote": "We count the storage for meta data including quantization params and reorder index.",
+          "section": "introduction"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "SKVQ quantizes keys to 2 bits and values to 1.5 bits with almost no accuracy drop",
+        "evidence": {
+          "quote": "The result in Figure 4 shows that SKVQ can compress key cache into 2 bits and value cache into 1.5 bits with almost no accuracy drop.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SKVQ beats KIVI on needle-in-haystack with lower bitwidth",
+        "evidence": {
+          "quote": "As shown in Figure 5, in key cache 2bits, value cache 2bits, group size 128 setting, KIVI got 244.5, while our SKVQ achieved 272.2 even with 2 bits key cache and 1.5 bits value cache in group size 128.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "1M context on single A100-80GB for 7B model, theoretical 7x decode speedup",
+        "evidence": {
+          "quote": "Our performance analysis shows SKVQ enables 1M context length in a single A100-80GB for a 7b model.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [
+      {
+        "value": "Optimize filter rules and kernel implementation",
+        "evidence": {
+          "quote": "In the future, we will further optimize the filter rules and the kernel implementation.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization",
+        "sliding_window_sink"
+      ],
+      "granularity": [
+        "channel",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "2-bit keys, 1.5-bit values",
+      "base_models": [
+        {
+          "value": "Llama2-7b-chat",
+          "evidence": {
+            "quote": "We select a wide range of models with different architectures and different size to demonstrate the generalizability of our approach: Llama2-13b (Touvron et al., 2023), and models fine-tuned based on Llama2: Llama2-7b-chat, Llama2-13b-chat, Llama2-7b-80k (Fu et al., 2024), Vicuna-v1.5-7b-16k (Chiang et al., 2023), LongChat-v1.5-32k (Li et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7b-v0.1",
+          "evidence": {
+            "quote": "We also evaluate models of Mistral family which are recently very popular: Mistral-7bv0.1(Jiang et al., 2023), Mistral-7b-instruct-v0.2.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2405.06219",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "note",
+            "value": "Q/K/V projections with channel reorder fused into weights (Pk, Pv)"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "recent_window",
+            "value": "w=128 tokens full precision"
+          },
+          {
+            "key": "attention_sink",
+            "value": "first 5 tokens full precision"
+          }
+        ]
+      },
+      {
+        "id": "skvq",
+        "type": "quantization",
+        "params": [
+          {
+            "key": "steps",
+            "value": "channel reorder (KMeans grouping), group clipping, per-token dynamic quantization"
+          },
+          {
+            "key": "bits",
+            "value": "key 2-bit, value 2 or 1.5-bit"
+          },
+          {
+            "key": "group_size",
+            "value": "128 (also 64, 32)"
+          },
+          {
+            "key": "quant_param_dtype",
+            "value": "FP8 E4M3"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "formula",
+            "value": "O = Softmax(PkQ (K^T Pk^T)) PvV Wo Pv^T"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7b-chat"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/llama-2-7b-chat"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "skvq"
+      },
+      {
+        "src": "skvq",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "out"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7b-chat",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "per-token, channel-reordered groups (group size 128 average)",
+      "budget": "2-bit key, 2-bit value (down to 1.5-bit value)",
+      "phase": "prefill and decode"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "kv_cache",
+      "skvq",
+      "attn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2405.06219",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.125,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

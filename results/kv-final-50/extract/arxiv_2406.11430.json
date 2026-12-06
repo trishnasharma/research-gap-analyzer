@@ -1,0 +1,307 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can we compress the KV Cache based on the L2 norm of the key embeddings?",
+      "evidence": {
+        "quote": "Based on our observation, we consider the following research question: can we compress the KV Cache based on the L2 norm of the key embeddings?",
+        "section": "method"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "L2 norm-based KV cache compression (keep keys with lowest L2 norm)",
+        "evidence": {
+          "quote": "Based on this observation, we propose a simple and highly effective strategy for KV Cache compression: keeping in memory only the keys with lowest L2 norm, and the corresponding values.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "FastGen (baseline, without attention scores)",
+        "evidence": {
+          "quote": "For a fair comparison, we implement FastGen without using the attention scores, i.e., we only consider local, punctuation and special tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "Additionally, we evaluate on LongBench [Zhang et al., 2024a].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Wikipedia (language modelling)",
+        "evidence": {
+          "quote": "All experiments are averaged over 50 chunks from English Wikipedia.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "language modelling",
+        "evidence": {
+          "quote": "We evaluate our method on language modelling and two long-context modelling tasks, i.e., needlein-a-haystack and passkey retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "needle-in-a-haystack",
+        "evidence": {
+          "quote": "We evaluate our method on language modelling and two long-context modelling tasks, i.e., needlein-a-haystack and passkey retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "passkey retrieval",
+        "evidence": {
+          "quote": "We evaluate our method on language modelling and two long-context modelling tasks, i.e., needlein-a-haystack and passkey retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "perplexity",
+        "evidence": {
+          "quote": "We show in Figure 3 that evicting even up to the 50% of KV Cache does not impact perplexity.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "accuracy",
+        "evidence": {
+          "quote": "Additionally, the model can achieve 100% accuracy on the passkey retrieval task even when compressing 90% of the KV Cache, as shown in Figure 4b.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "50% reduction on language modelling and needle-in-a-haystack, 90% on passkey retrieval without losing accuracy",
+        "evidence": {
+          "quote": "Our experimental results show that this simple strategy can reduce the KV Cache size by 50% on language modelling and needle-in-a-haystack tasks and 90% on passkey retrieval tasks without losing accuracy.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Outperforms FastGen variant up to 50% eviction",
+        "evidence": {
+          "quote": "Our method still outperforms FastGen with up to 50% KV Cache eviction.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Only tested on small models up to 8B",
+        "evidence": {
+          "quote": "While our research offers valuable insights, we tested only on relatively small models (Llama family and Gemma up to 8 billion parameters).",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "No theoretical explanation",
+        "evidence": {
+          "quote": "Additionally, while we show that the L2 norm played a significant role in our experiments, we do not have a comprehensive theoretical explanation for why this is the case.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Investigate per-head compression ratios",
+        "evidence": {
+          "quote": "Finally, we observed (Figure 2) that compressing based on L2 norm can be less effective depending on the layer and head considered, and we intend to investigate per-head compression ratios to leverage this observation.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Test on larger-scale models",
+        "evidence": {
+          "quote": "In future work, we will assess our method on larger-scale models to ensure our findings generalize Additionally, while we show that the L2 norm played a significant role in our experiments, we do not have a comprehensive theoretical explanation for why this is the case.",
+          "section": "limitations"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "50% on language modelling and needle-in-a-haystack; 90% on passkey retrieval",
+      "base_models": [
+        {
+          "value": "Llama-2-7b",
+          "evidence": {
+            "quote": "In Figure 1, we provide an example using Llama-2-7b [Touvron et al., 2023], where the columns represent different heads, the first row presents the attention distribution over the KV pairs, and the second row presents the L2 norm of each key embedding.",
+            "section": "method"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-2-7b-80k",
+          "evidence": {
+            "quote": "In Figure 4a and Figure 4b, we present the experimental results of Llama-2-7b-80k [Fu et al., 2024].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-3-8b",
+          "evidence": {
+            "quote": "We perform experiments on language modelling with the Llama3 model [Dubey et al., 2024].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2406.11430",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": []
+      },
+      {
+        "id": "l2_norm_compression",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "criterion",
+            "value": "L2 norm of key embeddings; evict keys with highest L2 norm"
+          },
+          {
+            "key": "skipped_layers",
+            "value": "first two layers not compressed by default"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7b"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "l2_norm_compression"
+      },
+      {
+        "src": "l2_norm_compression",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7b",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction",
+      "granularity": "token",
+      "budget": "up to 50% of KV cache evicted without loss (up to 90% on passkey retrieval)",
+      "phase": "decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "kv_cache",
+      "l2_norm_compression",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.11430",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

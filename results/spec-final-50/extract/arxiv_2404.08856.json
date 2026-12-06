@@ -1,0 +1,323 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative decoding accelerate inference of multimodal LLMs (LLaVA 7B), and can a language-only draft model without image tokens serve as an effective draft model?",
+      "evidence": {
+        "quote": "In this paper, we explore the application of speculative decoding to enhance the inference efficiency of MLLMs, specifically the LLaVA 7B model.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Speculative decoding (SPD) with language-only draft model for LLaVA-7B",
+        "evidence": {
+          "quote": "We show that a languageonly model can serve as a good draft model for speculative decoding with LLaVA 7B, bypassing the need for image tokens and their associated processing components from the draft model.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Compact LLaVA draft model with image adapter (ft-llava)",
+        "evidence": {
+          "quote": "Additionally, we introduce a compact LLaVA draft model incorporating an image adapter, which shows marginal performance gains in image captioning while maintaining comparable results in other tasks.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LLaVA Instruct 150K",
+        "evidence": {
+          "quote": "We conduct experiments on three different tasks including image QA on LLaVA Instruct 150K dataset [13], image captioning on Coco dataset [11] and ScienceQA dataset [14], using draft model candidates which have gone through different stages of training and fine-tuning.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "COCO",
+        "evidence": {
+          "quote": "We conduct experiments on three different tasks including image QA on LLaVA Instruct 150K dataset [13], image captioning on Coco dataset [11] and ScienceQA dataset [14], using draft model candidates which have gone through different stages of training and fine-tuning.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ScienceQA",
+        "evidence": {
+          "quote": "We conduct experiments on three different tasks including image QA on LLaVA Instruct 150K dataset [13], image captioning on Coco dataset [11] and ScienceQA dataset [14], using draft model candidates which have gone through different stages of training and fine-tuning.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Image question answering / visual instruction following",
+        "evidence": {
+          "quote": "We run experiments on three visual instruction tasks using SPD with LLaVA-7B [12] as our target model which uses the LLaMA-7B model as the language-model backbone.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Image captioning",
+        "evidence": {
+          "quote": "To this end, we evaluate on 1) LLaVA Instruct 150K dataset [13], 2) Image captioning task on images from COCO dataset [11], and 3) Science QA (SQA) with chain-ofthought (CoT) reasoning [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Science QA with chain-of-thought reasoning",
+        "evidence": {
+          "quote": "To this end, we evaluate on 1) LLaVA Instruct 150K dataset [13], 2) Image captioning task on images from COCO dataset [11], and 3) Science QA (SQA) with chain-ofthought (CoT) reasoning [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Block efficiency",
+        "evidence": {
+          "quote": "1) block efficiency (τ), the average number of tokens generated per block (or target model run), for a block of size γ and input x, the maximum value of τ(x) can be γ + 1, block-size (γ) is also known as draft length (DL) in some works;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Memory-bound speedup (MBSU)",
+        "evidence": {
+          "quote": "2) memory-bound speedup (MBSU), the hypothetical speedup achieved by SPD for a given block efficiency τ(x) and a relative latency c defined as ratio between number of parameters of draft to target model, i.e., MBSU(x) = cτ(x) cγ+1;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Token rate",
+        "evidence": {
+          "quote": "3) token rate, the total number of tokens generated divided by the total time of generation, giving an estimate of tokens generated for per second.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Memory-bound speedup of up to 2.37× with a 115M language-only draft model",
+        "evidence": {
+          "quote": "Our results show that we can achieve memory-bound speedup of upto 2.37× using only a language model as draft model.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SPD gives more than 2× gains in block efficiency and MBSU",
+        "evidence": {
+          "quote": "From Figure 2 (top and middle plots), we observe that using SPD gives more than 2× gains in terms of block efficiency and MBSU.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Text-only draft is competitive with image-aware draft",
+        "evidence": {
+          "quote": "We show that using the textonly draft model achieves performance competitive to using a draft model utilizing image features.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Block size 3 gives better token rate than block size 5",
+        "evidence": {
+          "quote": "In addition, all our draft models show the improved token rate compared to auto-regressive generation in Figure 2 (bottom) with block size 3 giving better token rate than block size 5, thus, SPD generates more token tokens per second than autoregressive decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Only a single in-context example was used for ScienceQA, since LLaVA 7B cannot consume multiple images",
+        "evidence": {
+          "quote": "We leave it as a future work to experiment SPD with more than 1 in-context examples.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Explore sampling-based decoding for SPD with MLLMs",
+        "evidence": {
+          "quote": "We leave it as future work to explore sampling-based decoding (varying temperature, varying top-p, top-k) in the context of SPD for MLLMs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "More rigorous training of a small multimodal draft model",
+        "evidence": {
+          "quote": "Lastly, performing more rigorous training on a small multi-modal language model is left as our future work.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Extend to other target models and modalities, and tree-based decoding",
+        "evidence": {
+          "quote": "Our work can be extended to other target models such as BLIP-2 [10], MiniGPT- 4 [22] and OpenFlamingo [1], and other modalities such as audio [4] which are also bottlenecked by autoregressive generation.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2404.08856",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "vision_encoder",
+        "type": "vision_encoder",
+        "params": [
+          {
+            "key": "model",
+            "value": "CLIP-based, shared between draft and target"
+          }
+        ]
+      },
+      {
+        "id": "image_projector",
+        "type": "adapter",
+        "params": []
+      },
+      {
+        "id": "target_lm",
+        "type": "target_language_model",
+        "params": [
+          {
+            "key": "backbone",
+            "value": "LLaMA-7B"
+          }
+        ]
+      },
+      {
+        "id": "draft_lm",
+        "type": "draft_language_model",
+        "params": [
+          {
+            "key": "size",
+            "value": "115M"
+          },
+          {
+            "key": "architecture",
+            "value": "LLaMA-2"
+          },
+          {
+            "key": "input",
+            "value": "text tokens only"
+          }
+        ]
+      },
+      {
+        "id": "draft_image_adapter",
+        "type": "adapter",
+        "params": [
+          {
+            "key": "note",
+            "value": "smaller image adapter used only by ft-llava draft, initialized by subcloning"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "accept_prob",
+            "value": "min(1,q/p)"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaVA-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "vision_encoder",
+        "dst": "image_projector"
+      },
+      {
+        "src": "image_projector",
+        "dst": "target_lm"
+      },
+      {
+        "src": "text_tokenizer",
+        "dst": "target_lm"
+      },
+      {
+        "src": "text_tokenizer",
+        "dst": "draft_lm"
+      },
+      {
+        "src": "vision_encoder",
+        "dst": "draft_image_adapter"
+      },
+      {
+        "src": "draft_image_adapter",
+        "dst": "draft_lm"
+      },
+      {
+        "src": "draft_lm",
+        "dst": "target_lm"
+      },
+      {
+        "src": "target_lm",
+        "dst": "verification"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2404.08856",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

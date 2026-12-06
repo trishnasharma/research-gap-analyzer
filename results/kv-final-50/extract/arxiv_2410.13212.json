@@ -1,0 +1,293 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Why is transformer output loss more sensitive to key-matrix quantization than value-matrix quantization, and can an asymmetric layer-wise quantization of the KV cache enable 1-bit quantization while preserving performance?",
+      "evidence": {
+        "quote": "This work delves deeper into the asymmetric structural roles of KV Cache, a phenomenon where the transformer’s output loss is more sensitive to the quantization of key matrices.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "AsymKV",
+        "evidence": {
+          "quote": "To counteract the impact of asymmetric structural roles, this paper proposes AsymKV, a simple yet effective approach that combines varied degrees of quantization configurations at the layer level.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "KIVI-2bit (baseline)",
+        "evidence": {
+          "quote": "Regarding model efficiency, we assess the memory usage of AsymKV under various quantization configurations, comparing it with previous works that handle the key and value matrices uniformly, including the original floating implementation, and KIVI (Liu et al., 2024c) with 2-bit quantization.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "CoQA",
+        "evidence": {
+          "quote": "In terms of model performance, we evaluate AsymKV on tasks with a standard context length, including CoQA and TruthfulQA from LM-Eval (Gao et al., 2024), as well as tasks with long context length from LongBench (Bai et al., 2023), including TriviaQA, TREC, SAMSum, RepoBench-P, and Qasper.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TruthfulQA",
+        "evidence": {
+          "quote": "In terms of model performance, we evaluate AsymKV on tasks with a standard context length, including CoQA and TruthfulQA from LM-Eval (Gao et al., 2024), as well as tasks with long context length from LongBench (Bai et al., 2023), including TriviaQA, TREC, SAMSum, RepoBench-P, and Qasper.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench (TriviaQA, TREC, SAMSum, RepoBench-P, Qasper)",
+        "evidence": {
+          "quote": "In terms of model performance, we evaluate AsymKV on tasks with a standard context length, including CoQA and TruthfulQA from LM-Eval (Gao et al., 2024), as well as tasks with long context length from LongBench (Bai et al., 2023), including TriviaQA, TREC, SAMSum, RepoBench-P, and Qasper.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [],
+    "metrics": [
+      {
+        "value": "Peak GPU memory",
+        "evidence": {
+          "quote": "Fig. 4 reports the experimental results of the peak memory in GPU for AsymKV.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "AsymKV with higher-bit keys (e.g., 16/0) outperforms higher-bit values (0/16) at equal memory, and reaches at least 90% of float performance.",
+        "evidence": {
+          "quote": "In particular, AsymKV-16/0 and AsymKV-20/0 assures a minimum performance of 91.0% that of Llama and 92.2% that of KIVI.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Memory savings versus KIVI on Llama-7b: 9.0 GB (normal context) and 6.0 GB (long context).",
+        "evidence": {
+          "quote": "For Llama-7b, AsymKV can ensure similar performance while saving 9.0 GB and 6.0 GB of space for the tasks with normal and long context lengths respectively, compared to KIVI.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On long-context tasks AsymKV needs more higher-bit layers (lk=32/40) and falls short on RepoBench-P.",
+        "evidence": {
+          "quote": "When contrasted with the baselines, AsymKV could assure performance levels of at least 91.8% and 92.0% relative to Llama and KIVI across 4 out of 5 datasets, except for RepoBench-P.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Requires exhaustive testing to find optimal configurations per LLM, which is inefficient.",
+        "evidence": {
+          "quote": "Despite AsymKV facilitating the quantization of 1 bit for KV cache in LLMs, it still depends on exhaustive testing to identify the optimal configurations for different LLMs, i.e., configurations that yield performance close to models in floating types.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Efficiently identify optimal configurations for LLMs.",
+        "evidence": {
+          "quote": "A potential futural direction could involve efficiently identifying the optimal configurations for LLMs.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "layer",
+        "channel",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "1-bit for up to 75% of decoder layers, 2-bit for the rest",
+      "base_models": [
+        {
+          "value": "Llama-2-7b",
+          "evidence": {
+            "quote": "We examine the performance of AsymKV using the widely used LLM family Llama (Touvron et al., 2023), which includes Llama-2-7b and Llama-2-13b.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-2-13b",
+          "evidence": {
+            "quote": "We examine the performance of AsymKV using the widely used LLM family Llama (Touvron et al., 2023), which includes Llama-2-7b and Llama-2-13b.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2410.13212",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attn_qkv",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projections",
+            "value": "Q, K, V"
+          }
+        ]
+      },
+      {
+        "id": "kv_quant",
+        "type": "kv_cache_quantizer",
+        "params": [
+          {
+            "key": "key_quant",
+            "value": "per-channel, group size 32"
+          },
+          {
+            "key": "value_quant",
+            "value": "per-token, group size 32"
+          },
+          {
+            "key": "bits",
+            "value": "layers i<=l_k keys 2-bit else 1-bit; layers i<=l_v values 2-bit else 1-bit"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "quantized K and V"
+          }
+        ]
+      },
+      {
+        "id": "attn_out",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "softmax(qK^T/sqrt(h))V"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7b"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attn_qkv"
+      },
+      {
+        "src": "attn_qkv",
+        "dst": "kv_quant"
+      },
+      {
+        "src": "kv_quant",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attn_out"
+      },
+      {
+        "src": "attn_out",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7b",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "layer-wise asymmetric; keys per-channel, values per-token, group size 32",
+      "budget": "1-bit/2-bit mix (first l_k key layers and first l_v value layers 2-bit, rest 1-bit)",
+      "phase": "decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attn_qkv",
+      "kv_quant",
+      "kv_cache",
+      "attn_out",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.13212",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

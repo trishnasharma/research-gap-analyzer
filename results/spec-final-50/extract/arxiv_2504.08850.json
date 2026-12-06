@@ -1,0 +1,346 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative models be used to reduce the vocabulary search space of early-exiting predictors, enabling lightweight, well-scheduled predictors that also support speculative decoding, to accelerate LLM inference?",
+      "evidence": {
+        "quote": "We propose a novel paradigm using speculative models to reduce this search space, while addressing three critical challenges for further predictor optimization.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SpecEE",
+        "evidence": {
+          "quote": "To address the above challenges, we present SpecEE, a fast LLM inference engine with speculative early exiting.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speculation-based lightweight predictor",
+        "evidence": {
+          "quote": "To fully leverage the high computational capacity of the GPU’s Tensor Cores, we employ a two-layer MLP as the predictor with the hidden dimension of 512 instead of traditional machine learning methods (e.g., SVM).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Two-level heuristic predictor scheduling",
+        "evidence": {
+          "quote": "Online scheduling is performed runtime based on the contextual similarity of the exit layer positions, where the probability that the exit layer position of the current token is within ±2 layers of the previous five tokens exceeds 70%.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Context-aware merged mapping (hyper-token)",
+        "evidence": {
+          "quote": "Thus, we propose the context-aware merge-based mapping for predictors in speculative decoding, where the tokens in a path of the token tree is merged as a single hyper-token as shown in Figure 13.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "For evaluation on speedup and throughput, we select nine datasets in real scenarios: MT-Bench (MT-B.) [46], SUM [32], QA [22], Alpaca [40], GSM8K [6], HumanEval (Heval) [5], MMLU [17], CommonsenseQA (CSQA) [39], and SST2 [37].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MMLU",
+        "evidence": {
+          "quote": "For evaluation on speedup and throughput, we select nine datasets in real scenarios: MT-Bench (MT-B.) [46], SUM [32], QA [22], Alpaca [40], GSM8K [6], HumanEval (Heval) [5], MMLU [17], CommonsenseQA (CSQA) [39], and SST2 [37].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For evaluation on speedup and throughput, we select nine datasets in real scenarios: MT-Bench (MT-B.) [46], SUM [32], QA [22], Alpaca [40], GSM8K [6], HumanEval (Heval) [5], MMLU [17], CommonsenseQA (CSQA) [39], and SST2 [37].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CommonsenseQA",
+        "evidence": {
+          "quote": "For evaluation on speedup and throughput, we select nine datasets in real scenarios: MT-Bench (MT-B.) [46], SUM [32], QA [22], Alpaca [40], GSM8K [6], HumanEval (Heval) [5], MMLU [17], CommonsenseQA (CSQA) [39], and SST2 [37].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "For evaluation on speedup and throughput, we select nine datasets in real scenarios: MT-Bench (MT-B.) [46], SUM [32], QA [22], Alpaca [40], GSM8K [6], HumanEval (Heval) [5], MMLU [17], CommonsenseQA (CSQA) [39], and SST2 [37].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Question answering, code generation, sentiment analysis, text generation",
+        "evidence": {
+          "quote": "These tasks cover question answering, code generation, sentiment analysis, and text generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup and throughput (tokens/s)",
+        "evidence": {
+          "quote": "We integrated SpecEE into Hugging Face [42], vllm [23] and AWQ [28] and thus we compare the inference performance in decoding speedup and throughput with the above frameworks on two GPUs mentioned above.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Accuracy and perplexity (PPL), average forward layers",
+        "evidence": {
+          "quote": "We select seven representative datasets: MMLU, CommonsenseQA, SST2 and GSM8k for accuracy evaluation, and SUM, MT-Bench and Alpaca for perplexity (PPL) evaluation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "2.25x and 2.43x speedup on Llama2-7B in cloud and PC scenarios",
+        "evidence": {
+          "quote": "SpecEE proposes three techniques for further predictor optimization at three levels of algorithm, system and mapping, and achieves 2.25× and 2.43× speedup on Llama2-7B in cloud and PC scenarios, respectively, successfully pushing the Pareto frontier of accuracy and speedup.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Negligible accuracy loss (<1%)",
+        "evidence": {
+          "quote": "Table 4 shows that SpecEE achieves negligible accuracy loss (< 1%) compared with the original model and far outperforms the AdaInfer, whose data is obtained in its paper, both on accuracy and average forward layers.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Draft model adds extra memory (~0.9GB for 7B, ~1.4GB for 13B)",
+        "evidence": {
+          "quote": "Due to the draft language model and predictors, the memory usage of SpecEE is initially higher than original model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Extend the search space reduction paradigm to other ML architecture and system design studies",
+        "evidence": {
+          "quote": "We think the methodology and perspective can be extended to further studies on machine learning architecture and system design considering search space reduction.",
+          "section": "conclusion"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2504.08850",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 94.4,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "decode_layers",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "description",
+            "value": "Llama2 decoder layers (attention+FFN), executed layer by layer with possible early exit"
+          }
+        ]
+      },
+      {
+        "id": "speculative_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "source",
+            "value": "EAGLE DLM"
+          },
+          {
+            "key": "num_speculative_tokens",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "id": "speculative_lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "description",
+            "value": "columns of lm_head for speculative tokens, size hidden x 4"
+          }
+        ]
+      },
+      {
+        "id": "feature_extraction",
+        "type": "feature_extraction",
+        "params": [
+          {
+            "key": "features",
+            "value": "speculative token logits, local probabilities, probability variation"
+          },
+          {
+            "key": "dim",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "id": "mlp_predictor",
+        "type": "predictor",
+        "params": [
+          {
+            "key": "layers",
+            "value": "2"
+          },
+          {
+            "key": "hidden_dim",
+            "value": "512"
+          },
+          {
+            "key": "activation",
+            "value": "ReLU"
+          },
+          {
+            "key": "output",
+            "value": "Sigmoid"
+          },
+          {
+            "key": "threshold",
+            "value": "0.5"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "description",
+            "value": "full lm_head global argmax must be in speculative tokens"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "scheduler",
+        "type": "scheduler",
+        "params": [
+          {
+            "key": "description",
+            "value": "two-level heuristic scheduling: offline frequency ranking and online circular queue of last 5 tokens"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "hidden_size,max_context,n_heads,n_layers"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,n_kv_heads"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "decode_layers"
+      },
+      {
+        "src": "speculative_model",
+        "dst": "speculative_lm_head"
+      },
+      {
+        "src": "decode_layers",
+        "dst": "speculative_lm_head"
+      },
+      {
+        "src": "speculative_lm_head",
+        "dst": "feature_extraction"
+      },
+      {
+        "src": "feature_extraction",
+        "dst": "mlp_predictor"
+      },
+      {
+        "src": "scheduler",
+        "dst": "mlp_predictor"
+      },
+      {
+        "src": "mlp_predictor",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "lm_head"
+      },
+      {
+        "src": "decode_layers",
+        "dst": "lm_head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "decode_layers",
+      "mlp_predictor"
+    ],
+    "num_layers": 32,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2504.08850",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

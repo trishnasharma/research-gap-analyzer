@@ -1,0 +1,315 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can we draft and verify in parallel and adaptively adjust draft length to alleviate the mutual waiting problem in speculative decoding?",
+      "evidence": {
+        "quote": "Therefore, in this paper, we seek to answer the question: Can we draft and verify in parallel and adaptively adjust draft length?",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "PEARL (Parallel spEculative decoding with Adaptive dRaft Length)",
+        "evidence": {
+          "quote": "With this consideration, we propose a conceptually simple, flexible, and general framework to boost speculative decoding, namely Parallel spEculative decoding with Adaptive dRaft Length (PEARL).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "pre-verify",
+        "evidence": {
+          "quote": "(i) pre-verify uses the target model to verify the first draft token during drafting phase, which allows the draft model to generate less draft tokens in difficult scenarios;",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "post-verify",
+        "evidence": {
+          "quote": "(ii) post-verify uses the draft model to continue generating draft tokens during verification phase, which provides more draft tokens in simple situations.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "For the code generation task, we employ HumanEval (Chen et al., 2021), a famous code generation benchmark which is composed of 164 entries.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For GSM8K, we sample the first 100 entries for evaluation.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MGSM",
+        "evidence": {
+          "quote": "For arithmetic reasoning and multilingual inference, we employ GSM8K and MGSM (Cobbe et al., 2021; Shi et al.) as the evaluation benchmark.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-bench",
+        "evidence": {
+          "quote": "For multi-round dialogue, we employ MT-bench(Zheng et al., 2024) as the benchmark.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "code generation, multilingual arithmetic reasoning, multi-round dialogue",
+        "evidence": {
+          "quote": "We conduct experiments on various text generation tasks to evaluate the effectiveness of our PEARL, including HumanEval (code generation task) (Chen et al., 2021), GSM8K & MGSM (multilingual arithmetic reasoning task, MGSM is the multilingual translation of GSM8K) (Cobbe et al., 2021; Shi et al.), and MT-bench (multi-round dialogue task) (Zheng et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "walltime speedup ratio",
+        "evidence": {
+          "quote": "We report the walltime speedup ratio as the metric.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "mean accepted tokens",
+        "evidence": {
+          "quote": "Note that the mean accepted tokens (MAT) and the speed ratio c between the draft model and the target model both influence the final speed-up results.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 4.43x speedup over auto-regressive decoding and 1.50x over vanilla SD",
+        "evidence": {
+          "quote": "Specifically, PEARL can achieve up to 4.43× and 1.50× speed up compared with vanilla auto-regressive methods and vanilla speculative decoding, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Removing post-verify hurts more than removing pre-verify",
+        "evidence": {
+          "quote": "The absence of the post-verify strategy exhibits a more pronounced impact on the performance of PEARL than the pre-verify strategy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Under resource competition, PEARL with pipeline parallelism retains 89%~99% of its performance",
+        "evidence": {
+          "quote": "We conduct some experiments in Table 8 and find that this strategy allows PEARL to retain 89% ∼99% of its original performance, demonstrating the effectiveness of our PEARL in such conditions.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Scheduling GPU resources to avoid resource competition is challenging and may increase power consumption",
+        "evidence": {
+          "quote": "As our PEARL is a parallel acceleration framework, it remains a challenge to schedule the GPU resources to avoid resource competitions, which may potentially increase power consumption.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PEARL needs more forward passes of both models than SD",
+        "evidence": {
+          "quote": "The results show that our PEARL exhibits relatively more forward times of both the draft model and the target model compared to traditional SD.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Integrate PEARL with existing accelerated inference methods",
+        "evidence": {
+          "quote": "For future research, we aim to integrate PEARL with existing accelerated inference methods to explore more efficient and resource-friendly acceleration approaches for LLM inference.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Pre-verify multiple draft tokens",
+        "evidence": {
+          "quote": "Meanwhile, we can further improve the pre-verify strategy by pre-verifying multiple draft tokens (similar to the cache pool in Ouroboros and Lookahead Decoding) for more acceleration.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2408.11850",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "small model Mq drafting gamma tokens"
+          },
+          {
+            "key": "window_size_gamma",
+            "value": "round integer of speed ratio c"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "large model Mp verifying draft tokens"
+          }
+        ]
+      },
+      {
+        "id": "pre_verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "description",
+            "value": "target model verifies first draft token in parallel with drafting using prefix logits Mp(x)"
+          }
+        ]
+      },
+      {
+        "id": "post_verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "description",
+            "value": "draft model continues drafting during target verification, assuming all draft tokens accepted"
+          }
+        ]
+      },
+      {
+        "id": "mode_switch",
+        "type": "controller",
+        "params": [
+          {
+            "key": "description",
+            "value": "switches between pre-verify and post-verify based on previous verification result"
+          }
+        ]
+      },
+      {
+        "id": "output",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "CodeLlama-34B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:codellama/CodeLlama-34b-hf"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_prefix",
+        "dst": "draft_model"
+      },
+      {
+        "src": "input_prefix",
+        "dst": "target_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "pre_verify"
+      },
+      {
+        "src": "target_model",
+        "dst": "pre_verify"
+      },
+      {
+        "src": "draft_model",
+        "dst": "post_verify"
+      },
+      {
+        "src": "target_model",
+        "dst": "post_verify"
+      },
+      {
+        "src": "pre_verify",
+        "dst": "mode_switch"
+      },
+      {
+        "src": "post_verify",
+        "dst": "mode_switch"
+      },
+      {
+        "src": "mode_switch",
+        "dst": "draft_model"
+      },
+      {
+        "src": "mode_switch",
+        "dst": "output"
+      }
+    ],
+    "base_model": {
+      "name": "CodeLlama-34B",
+      "n_layers": 48,
+      "n_heads": 64,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 8192,
+      "max_context": 16384
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2408.11850",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

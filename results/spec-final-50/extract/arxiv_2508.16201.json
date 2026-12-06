@@ -1,0 +1,314 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative decoding losslessly accelerate Vid-LLM decoding by pruning video tokens for the draft model, given that draft speculation is insensitive to video token pruning?",
+      "evidence": {
+        "quote": "To mitigate the information loss of recent video token reduction methods and accelerate the decoding stage of Vid-LLMs losslessly, we introduce SPECVLM, a training-free speculative decoding (SD) framework tailored for Vid-LLMs that incorporates staged video token pruning.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SPECVLM",
+        "evidence": {
+          "quote": "To achieve this, we perform a two-stage pruning process: Stage I selects highly informative tokens guided by attention signals from the verifier (target model), while Stage II prunes the remaining redundant ones in a spatially uniform manner.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SD-Rand (random token pruning baseline)",
+        "evidence": {
+          "quote": "“SD-Rand” denotes SD-Tree incorporated with random token pruning.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SD-Tree",
+        "evidence": {
+          "quote": "“SD-Tree” denotes speculative decoding with draft trees.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "VideoDetailCaption",
+        "evidence": {
+          "quote": "The benchmarks we use include VideoDetailCaption (LMMs-Lab, 2024), MVBench (Li et al., 2024b), MVLU (Zhou et al., 2025a), and LongVideoBench (Wu et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MVBench",
+        "evidence": {
+          "quote": "The benchmarks we use include VideoDetailCaption (LMMs-Lab, 2024), MVBench (Li et al., 2024b), MVLU (Zhou et al., 2025a), and LongVideoBench (Wu et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MVLU",
+        "evidence": {
+          "quote": "The benchmarks we use include VideoDetailCaption (LMMs-Lab, 2024), MVBench (Li et al., 2024b), MVLU (Zhou et al., 2025a), and LongVideoBench (Wu et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongVideoBench",
+        "evidence": {
+          "quote": "The benchmarks we use include VideoDetailCaption (LMMs-Lab, 2024), MVBench (Li et al., 2024b), MVLU (Zhou et al., 2025a), and LongVideoBench (Wu et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "video captioning and video description",
+        "evidence": {
+          "quote": "Since SPECVLM mainly focuses on the acceleration during decoding, we evaluate its performance in video captioning and video description tasks, which require generating long text paragraphs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "decoding speed and wall-time speedup ratio",
+        "evidence": {
+          "quote": "We assess the acceleration effects using: (i) decoding speed and wall time speedup ratio relative to vanilla autoregressive decoding, and (ii) average accept length τ, which directly reflects the speculation accuracy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "average accept length τ",
+        "evidence": {
+          "quote": "We assess the acceleration effects using: (i) decoding speed and wall time speedup ratio relative to vanilla autoregressive decoding, and (ii) average accept length τ, which directly reflects the speculation accuracy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 2.68x speedup on LLaVA-OneVision-72B and 2.11x on Qwen2.5-VL-32B",
+        "evidence": {
+          "quote": "SPECVLM achieves up to 2.68× speedup on LLaVA-OneVision-72B and 2.11× on Qwen2.5- VL-32B across multiple video understanding tasks.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Under 90% pruning, SPECVLM's accept length on LLaVA-OneVision-7B drops only 5%, 40% of SD-Rand's degradation",
+        "evidence": {
+          "quote": "On VideoDetailCaption, the average accept length τ of LLaVA-OneVision-7B using our method drops by only 5% under 90% video token reduction, which is 40% of the degradation observed with SD-Rand.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Temporal redundancy-based pruning underperforms spatially uniform pruning and even random pruning",
+        "evidence": {
+          "quote": "Fig. 7 (b) suggests that temporal redundancybased methods consistently underperform compared to spatially uniform pruning (our focus)—and even random pruning—within the SD framework.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Draft model not fine-tuned, which constrains the maximum achievable acceleration",
+        "evidence": {
+          "quote": "This design choice imposes certain constraints on the maximum achievable acceleration.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Primarily applicable to resource-constrained long-video scenarios where memory bandwidth is the bottleneck",
+        "evidence": {
+          "quote": "First, our method is primarily applicable to resourceconstrained long-video scenarios, where memory bandwidth becomes the dominant bottleneck.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Explore draft model optimization techniques and more efficient training strategies for Vid-LLM draft models",
+        "evidence": {
+          "quote": "As the technology for training lightweight Vid-LLMs is still in its early stages and lacks suitable candidates, we believe future work can explore more draft model optimization techniques (Li et al., 2024d; Du et al., 2024) to address this limitation.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2508.16201",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "verifier Vid-LLM (e.g. LLaVA-OneVision-72B)"
+          },
+          {
+            "key": "output",
+            "value": "language-to-video attention scores averaged over layers and heads"
+          }
+        ]
+      },
+      {
+        "id": "token_rating",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "attention-guided token rating, G=Attention(Q_L,K_V), A=mean score per video token"
+          }
+        ]
+      },
+      {
+        "id": "stage1_topp",
+        "type": "pruning",
+        "params": [
+          {
+            "key": "role",
+            "value": "Top-P retention of highly informative tokens with cumulative attention threshold lambda_r"
+          }
+        ]
+      },
+      {
+        "id": "stage2_uniform",
+        "type": "pruning",
+        "params": [
+          {
+            "key": "role",
+            "value": "spatially uniform reduction of low-attention tokens at fixed interval I"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "role",
+            "value": "draft model prefilled with pruned video tokens and prompt; KV cache reduced to 1-r"
+          },
+          {
+            "key": "variants",
+            "value": "smaller same-series Vid-LLM (Std.-SD) or the target itself (Self-SD)"
+          }
+        ]
+      },
+      {
+        "id": "draft_tree",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "static tree attention from EAGLE with tree attention mask"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "parallel verification of draft tree by target model"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaVA-OneVision-72B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "video_tokens",
+        "dst": "target_model"
+      },
+      {
+        "src": "target_model",
+        "dst": "token_rating"
+      },
+      {
+        "src": "token_rating",
+        "dst": "stage1_topp"
+      },
+      {
+        "src": "stage1_topp",
+        "dst": "stage2_uniform"
+      },
+      {
+        "src": "stage2_uniform",
+        "dst": "draft_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "draft_tree"
+      },
+      {
+        "src": "draft_tree",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "target_model"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2508.16201",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

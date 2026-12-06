@@ -1,0 +1,448 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative decoding give substantial speedups for vision-language models if the draft model is made vision-aware, compressing redundant image tokens and injecting global visual features?",
+      "evidence": {
+        "quote": "We hypothesize that large VLMs can effectively filter redundant image information layer by layer without compromising textual comprehension, whereas smaller draft models struggle to do so.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "ViSpec (Vision-Aware Speculative Decoding)",
+        "evidence": {
+          "quote": "To address this, we introduce Vision-Aware Speculative Decoding (ViSpec), a novel framework tailored for VLMs.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lightweight Q-Former-inspired vision adaptor for image embedding compression",
+        "evidence": {
+          "quote": "we propose a lightweight Q-Former-inspired [16] vision adaptor (see Fig. 3).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Global visual feature injection",
+        "evidence": {
+          "quote": "To address these challenges, we propose extracting a global feature vector from the input image and integrating it into each subsequent text token, ensuring persistent access to global visual context throughout the text generation process.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Synthetic long-response dataset generation with multi-token prediction training",
+        "evidence": {
+          "quote": "We modify prompts in datasets such as visual question answering or image captioning to elicit longer, more descriptive responses from the target VLM.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Medusa and EAGLE-2 (baselines adapted to VLMs)",
+        "evidence": {
+          "quote": "We compare ViSpec against two established speculative decoding frameworks originally designed for language models: Medusa [2] and EAGLE-2 [18].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "ScienceQA",
+        "evidence": {
+          "quote": "We evaluate performance on eight diverse multimodal benchmarks: ScienceQA (SQA) [24], MM-Vet [35], MME [7], TextVQA [27], COCO Captions (COCO Caps) [4], VizWiz [9], GQA [11], and SEED-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MM-Vet",
+        "evidence": {
+          "quote": "We evaluate performance on eight diverse multimodal benchmarks: ScienceQA (SQA) [24], MM-Vet [35], MME [7], TextVQA [27], COCO Captions (COCO Caps) [4], VizWiz [9], GQA [11], and SEED-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MME",
+        "evidence": {
+          "quote": "We evaluate performance on eight diverse multimodal benchmarks: ScienceQA (SQA) [24], MM-Vet [35], MME [7], TextVQA [27], COCO Captions (COCO Caps) [4], VizWiz [9], GQA [11], and SEED-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TextVQA",
+        "evidence": {
+          "quote": "We evaluate performance on eight diverse multimodal benchmarks: ScienceQA (SQA) [24], MM-Vet [35], MME [7], TextVQA [27], COCO Captions (COCO Caps) [4], VizWiz [9], GQA [11], and SEED-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "COCO Captions",
+        "evidence": {
+          "quote": "We evaluate performance on eight diverse multimodal benchmarks: ScienceQA (SQA) [24], MM-Vet [35], MME [7], TextVQA [27], COCO Captions (COCO Caps) [4], VizWiz [9], GQA [11], and SEED-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "VizWiz",
+        "evidence": {
+          "quote": "We evaluate performance on eight diverse multimodal benchmarks: ScienceQA (SQA) [24], MM-Vet [35], MME [7], TextVQA [27], COCO Captions (COCO Caps) [4], VizWiz [9], GQA [11], and SEED-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GQA",
+        "evidence": {
+          "quote": "We evaluate performance on eight diverse multimodal benchmarks: ScienceQA (SQA) [24], MM-Vet [35], MME [7], TextVQA [27], COCO Captions (COCO Caps) [4], VizWiz [9], GQA [11], and SEED-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SEED-Bench",
+        "evidence": {
+          "quote": "We evaluate performance on eight diverse multimodal benchmarks: ScienceQA (SQA) [24], MM-Vet [35], MME [7], TextVQA [27], COCO Captions (COCO Caps) [4], VizWiz [9], GQA [11], and SEED-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "Initially, all draft models are trained on the ShareGPT dataset, comprising 68,000 dialogue iterations, to establish a robust text-based foundation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LLaVA Visual Instruct Pretrain LCS",
+        "evidence": {
+          "quote": "For multimodal training, we fine-tune the baseline draft models (Medusa and EAGLE-2) on 68,000 samples randomly selected from the LLaVA Visual Instruct Pretrain LCS dataset [15], enabling them to process visual inputs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HR-Bench 4K and MME-RealWorld",
+        "evidence": {
+          "quote": "We conducted experiments on high-resolution datasets [31, 37], where ViSpec continues to demonstrate strong performance.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "MSVD-QA and MVBench",
+        "evidence": {
+          "quote": "For this preliminary experiment, we compress each video frame into a single embedding, average their global features, and evaluate the Qwen2.5-VL 7B model on the MSVD-QA [6] and MVBench [17] datasets.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Visual question answering, image captioning, and multimodal evaluation",
+        "evidence": {
+          "quote": "These datasets cover tasks such as visual question answering, image captioning, and multimodal evaluation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Average acceptance length τ",
+        "evidence": {
+          "quote": "Average Acceptance Length τ: The average number of tokens accepted from the draft model per drafting-verification cycle.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup ratio",
+        "evidence": {
+          "quote": "Speedup Ratio: The ratio of inference time for standard autoregressive decoding to that for different speculative decoding methods.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "ViSpec reaches speedups of 1.37x to 3.22x, versus EAGLE-2 (1.06x to 2.17x) and Medusa (0.95x to 1.67x).",
+        "evidence": {
+          "quote": "These results underscore ViSpec’s superior acceleration capabilities, with speedup ratios ranging from 1.37× to 3.22×, compared to EAGLE-2 (1.06× to 2.17×) and Medusa (0.95× to 1.67×).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Image embedding compression raises speedup by up to 30%, global feature injection adds 7%, and dataset generation adds another 30%.",
+        "evidence": {
+          "quote": "The inclusion of dataset generation yields an additional 30% speedup, equipping the draft model to handle extended multimodal sequences effectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "A single compressed image embedding suffices to capture essential visual information.",
+        "evidence": {
+          "quote": "A single compressed image embedding adequately captures essential visual information, prompting us to adopt one compressed embedding in our final implementation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Longer outputs generally give higher speedups.",
+        "evidence": {
+          "quote": "As expected, longer generation sequences generally yield higher speedup ratios, since they offer more opportunities for successful draft model predictions.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "ViSpec's absolute speedup trails state-of-the-art text-only methods.",
+        "evidence": {
+          "quote": "Despite this breakthrough, ViSpec’s absolute speedup trails state-of-the-art text-only methods.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long prefill times for high-resolution inputs reduce the overall speedup because speculative decoding only accelerates decoding.",
+        "evidence": {
+          "quote": "Since speculative decoding accelerates only the decoding stage, this extended prefill duration reduces the overall speedup ratio.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Curate higher-quality multimodal training datasets with greater conversational depth, and optimize vision encoder architectures.",
+        "evidence": {
+          "quote": "We identify two primary avenues for improvement: first, curating higher-quality multimodal training datasets with greater conversational depth to enhance the draft model’s predictive accuracy; second, optimizing vision encoder architectures, potentially via dynamic patch reduction or neural compression, to reduce visual processing overhead.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Develop a dedicated framework optimized for video data.",
+        "evidence": {
+          "quote": "Developing a dedicated framework optimized for video data remains a promising direction for future work.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2509.15235",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_decoder_layers",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "target model decoder layers producing last-layer hidden state f"
+          }
+        ]
+      },
+      {
+        "id": "target_lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "target LM head"
+          }
+        ]
+      },
+      {
+        "id": "vision_adaptor",
+        "type": "attention",
+        "params": [
+          {
+            "key": "design",
+            "value": "lightweight Q-Former-inspired Transformer encoder with fixed learnable queries"
+          },
+          {
+            "key": "num_compressed_tokens",
+            "value": "1"
+          },
+          {
+            "key": "outputs",
+            "value": "compressed image tokens c and global visual feature g"
+          }
+        ]
+      },
+      {
+        "id": "global_feature_injection",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "op",
+            "value": "f_aug = f + Wg g"
+          }
+        ]
+      },
+      {
+        "id": "draft_decoder_layer",
+        "type": "attention",
+        "params": [
+          {
+            "key": "layers",
+            "value": "1"
+          },
+          {
+            "key": "inputs",
+            "value": "compressed image tokens, text embeddings, target hidden states f and draft hidden states f'"
+          }
+        ]
+      },
+      {
+        "id": "draft_mlp",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "role",
+            "value": "MLP fusing hidden state and embedding"
+          }
+        ]
+      },
+      {
+        "id": "draft_lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "draft LM head predicting speculative tokens"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "norm",
+        "params": [
+          {
+            "key": "role",
+            "value": "strict speculative decoding verification by target model"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaVA-v1.6-Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:liuhaotian/llava-v1.6-vicuna-7b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "vision_encoder",
+        "dst": "target_decoder_layers"
+      },
+      {
+        "src": "text_embedding",
+        "dst": "target_decoder_layers"
+      },
+      {
+        "src": "target_decoder_layers",
+        "dst": "target_lm_head"
+      },
+      {
+        "src": "vision_encoder",
+        "dst": "vision_adaptor"
+      },
+      {
+        "src": "vision_adaptor",
+        "dst": "draft_decoder_layer"
+      },
+      {
+        "src": "vision_adaptor",
+        "dst": "global_feature_injection"
+      },
+      {
+        "src": "text_embedding",
+        "dst": "draft_decoder_layer"
+      },
+      {
+        "src": "target_decoder_layers",
+        "dst": "draft_decoder_layer"
+      },
+      {
+        "src": "global_feature_injection",
+        "dst": "draft_decoder_layer"
+      },
+      {
+        "src": "draft_decoder_layer",
+        "dst": "draft_mlp"
+      },
+      {
+        "src": "draft_mlp",
+        "dst": "draft_lm_head"
+      },
+      {
+        "src": "draft_lm_head",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "target_decoder_layers"
+      }
+    ],
+    "base_model": {
+      "name": "LLaVA-v1.6-Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": 1,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2509.15235",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

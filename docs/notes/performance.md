@@ -10,8 +10,9 @@ How long each stage takes, what it costs, and how good the output is, measured o
 | `spec-dev-50` | Speculative decoding | 50 | One clean end-to-end run (the reference for timing and per-stage cost), then one rerun of normalize onward after the name merge |
 | `dev-50` | KV cache compression | 50 | First full run plus four partial reruns (gap-card fixes, name merge); all calls counted |
 | `golden-dev` | KV cache compression | 8 | The 8 hand-labeled papers, used for extraction F1 |
+| `kv-final-50`, `spec-final-50` | both | 50 each | Final tier (Sonnet), one clean run each on 2026-12-06: see [Final tier](#final-tier-sonnet-runs-2026-12-06) |
 
-Setup for all runs: `--tier dev`: Haiku 5.5 for every stage except the judge (Sonnet 5.5); 4 papers in
+Setup for the dev runs: `--tier dev`: Haiku 5.5 for every stage except the judge (Sonnet 5.5); 4 papers in
 parallel (`--concurrency 4`); PDFs parsed with PyMuPDF; network gap search off.
 
 ## Headline numbers
@@ -126,6 +127,46 @@ F1 is limited by naming differences against the answer key and by papers that me
 Fewer speculative decoding papers get a complete base model because many describe a draft and a target
 model pair; the architecture pass expects one base model.
 
+## Final tier (Sonnet) runs, 2026-12-06
+
+`--tier final`: Sonnet 5.5 for schema, extraction (text and architecture), facets, gap cards and baseline;
+Haiku 5.5 for the verifier; Opus 5.5 for the judge (the judge never grades its own model). Same papers,
+same settings otherwise, one clean invocation per topic with nothing cached.
+
+| | KV `dev-50` (Haiku) | KV `kv-final-50` (Sonnet) | Spec `spec-dev-50` (Haiku, first pass) | Spec `spec-final-50` (Sonnet) |
+|---|---|---|---|---|
+| Wall time | not measured in one piece | 7.7 min | 6.9 min | 7.0 min |
+| LLM calls | 322 (all reruns) | 232 | 233 | 232 |
+| Tokens in / out | 3.39M / 0.29M | 3.27M / 0.20M | 2.93M / 0.22M | 2.92M / 0.20M |
+| Total cost | $0.64 (all reruns) | **$7.41** | $0.45 | **$6.69** |
+| Cost per paper | $0.013 | $0.148 | $0.009 | $0.134 |
+| Quotes found in the paper | 99.8% | 99.5% | 99.5% | 99.7% |
+| Gap cards (judge: supported / partly / unsupported) | 15 (7 / 8 / 0), Sonnet judge | 15 (8 / 7 / 0), Opus judge | 15 (9 / 6 / 0), Sonnet judge | 15 (14 / 1 / 0), Opus judge |
+| Single-prompt baseline gaps | 9 | 12 | 11 | 12 |
+| Extraction F1 vs answer key, paraphrases count | **0.47** | 0.41 | no answer key | no answer key |
+| Extraction F1, exact wording | 0.26 | 0.22 | | |
+| Base model identified (vs answer key) | 4 / 8 | 5 / 8 | | |
+| Base-model config complete | 47 / 50 | 48 / 50 | 31 / 50 | 35 / 50 |
+
+Where the final-tier money goes (KV / spec): text extraction $3.68 / $3.18 (about 48%), facets
+$1.70 / $1.61 (23%), architecture extraction $1.60 / $1.50 (22%); verifier, schema, gap cards, judge and
+baseline together are under $0.50 per run. Stage times barely change: extraction takes about 215–220 s
+instead of 157 s, facets and verify are faster, and the Opus judge takes 54–72 s instead of 36 s.
+
+What this says:
+- **Sonnet costs about 12–15× more per paper and did not raise extraction F1** on the 8 labeled KV papers
+  (0.41 vs 0.47 paraphrase-aware). Per field it is better on research question (1.00 vs 0.86) and future
+  work (0.67 vs 0.61), worse on limitations (0.60 vs 0.77), methods (0.25 vs 0.33) and datasets
+  (0.38 vs 0.46). Eight papers is a small sample, so read this as "no clear gain", not "worse".
+- **Grounding is the same** (99.5–99.8%) on both tiers: the quote check, not the model, keeps it high.
+- **Gap cards judged better on speculative decoding** (14 of 15 fully supported), but the judge also changed
+  (Opus instead of Sonnet), so the two columns are not a like-for-like comparison of the cards.
+- **Base models:** slightly more complete on Sonnet (35 vs 31 of 50 for speculative decoding, 5 vs 4 of 8
+  identified for KV).
+- **The dev tier is the better default** for this corpus size; the final tier is worth it mainly for the
+  schema and gap-card stages, which are cheap (under $0.20 together). A mixed tier (Sonnet for schema,
+  gap cards and judge-facing text; Haiku for per-paper extraction and facets) would cost close to the dev tier.
+
 ## Known limits and next optimizations
 
 - **Wall time for `dev-50` as one piece is not recorded:** each invocation overwrites the stage times
@@ -133,6 +174,6 @@ model pair; the architecture pass expects one base model.
 - **Run synthesize and judge calls in parallel:** about 1.5 min saved per run (they are sequential now).
 - **Send each paper's text once:** three passes each read the full paper. Prompt caching or merging the
   facet pass into the text pass could cut most of the 59k input tokens per paper. Not measured yet.
-- **Speculative decoding has no answer key,** so its extraction F1 is unknown; labeling 5–8 papers would
-  give it one.
+- **Speculative decoding has no reviewed answer key,** so its extraction F1 is unknown. Five draft files are
+  in `evals/golden/spec/`; once reviewed they give it one.
 - **PDF download and parsing** (A's ingest) are not timed by the pipeline; they ran once per corpus.

@@ -1,0 +1,344 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache size be reduced without losing semantic information, by using separate caching strategies for retrieval and non-retrieval attention heads?",
+      "evidence": {
+        "quote": "This leads us to pose a critical question: “Can we find a way to reduce the KV cache size without losing semantic information?”",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "RazorAttention",
+        "evidence": {
+          "quote": "Therefore, we propose RazorAttention, a training-free KV cache compression algorithm, which maintains a full cache for these crucial retrieval heads and discards the remote tokens in non-retrieval heads.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Compensation token",
+        "evidence": {
+          "quote": "To further improve performance, we designed a lightweight and effective way to compress the information in the dropped token into a “compensation token”.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O (baseline)",
+        "evidence": {
+          "quote": "We use H2O [4] and StreamingLLM [5] for comparison.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "StreamingLLM (baseline)",
+        "evidence": {
+          "quote": "We use H2O [4] and StreamingLLM [5] for comparison.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "The selected models are evaluated on Longbench [10] and Needle In A Haystack [9] to demonstrate their capabilities in long-context circumstances.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle In A Haystack",
+        "evidence": {
+          "quote": "The selected models are evaluated on Longbench [10] and Needle In A Haystack [9] to demonstrate their capabilities in long-context circumstances.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context understanding",
+        "evidence": {
+          "quote": "In Table 3 we present the results of different algorithms on LongBench [10], which provides a comprehensive assessment to evaluate long-context related abilities of LLMs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle retrieval from long context",
+        "evidence": {
+          "quote": "In Figure 4 we present the results on Needle In A Haystack.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [],
+    "results": [
+      {
+        "value": "RazorAttention reduces KV cache by over 70% without noticeable performance impact",
+        "evidence": {
+          "quote": "Extensive evaluations across a diverse set of large language models (LLMs) demonstrate that RazorAttention achieves a reduction in KV cache size by over 70% without noticeable impacts on performance.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RazorAttention outperforms StreamingLLM and H2O on LongBench, comparable to uncompressed baseline at 3X compression",
+        "evidence": {
+          "quote": "It can be seen that RazorAttention achieved a superior performance across all models compared to StreamingLLM and H2O.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Optimal configuration may differ on other models; higher compression ratio desirable",
+        "evidence": {
+          "quote": "Moreover, although we have tested our algorithm on several models, the optimal configuration on other models might be different, meaning that we might need more or less retrieval heads under different cases.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Investigate why heads behave differently, how retrieval heads operate, and achieve higher compression",
+        "evidence": {
+          "quote": "These topics are quite important and we will keep investigating them in the future work.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "sliding_window_sink",
+        "merging",
+        "eviction"
+      ],
+      "granularity": [
+        "head",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "70% KV cache reduction (3.125x)",
+      "base_models": [
+        {
+          "value": "Qwen1.5-7B",
+          "evidence": {
+            "quote": "We use Qwen1.5-7B and Qwen1.5-72B for testing since they are RoPE models with a context length of 32K.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama3-8B",
+          "evidence": {
+            "quote": "We also include Llama3-8B to validate the performance of RazorAttention on GQA models.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Baichuan2-13B",
+          "evidence": {
+            "quote": "We choose Baichuan2-13B to demonstrate the effectiveness of RazorAttention on ALiBi models.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama2-7B-80K",
+          "evidence": {
+            "quote": "We use Llama2-7B-80K from [8] since the context length of this model is 80K.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 80000,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.15891",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "attention_qkv",
+        "type": "attention",
+        "params": [
+          {
+            "key": "positional_encoding",
+            "value": "RoPE or ALiBi"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": []
+      },
+      {
+        "id": "retrieval_heads",
+        "type": "attention_head_group",
+        "params": [
+          {
+            "key": "selection",
+            "value": "top 14% induction heads + top 1% echo heads"
+          },
+          {
+            "key": "cache",
+            "value": "full KV cache"
+          }
+        ]
+      },
+      {
+        "id": "non_retrieval_heads",
+        "type": "attention_head_group",
+        "params": [
+          {
+            "key": "cache",
+            "value": "sink tokens + recent buffer max(4000, N/5) + compensation token"
+          }
+        ]
+      },
+      {
+        "id": "compensation_token",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "definition",
+            "value": "mean of dropped keys and values"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen1.5-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen1.5-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_embedding",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "attention_qkv"
+      },
+      {
+        "src": "attention_qkv",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "retrieval_heads"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "non_retrieval_heads"
+      },
+      {
+        "src": "non_retrieval_heads",
+        "dst": "compensation_token"
+      },
+      {
+        "src": "retrieval_heads",
+        "dst": "ffn"
+      },
+      {
+        "src": "compensation_token",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen1.5-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 32000
+    },
+    "kv_plugin": {
+      "family": "head-wise eviction with merging (retrieval vs non-retrieval heads)",
+      "granularity": "per attention head",
+      "budget": "3.125x compression (buffer max(4000, N/5))",
+      "phase": "inference"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "norm",
+      "attention_qkv",
+      "kv_cache",
+      "retrieval_heads",
+      "non_retrieval_heads",
+      "compensation_token",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE (also ALiBi for Baichuan2-13B)",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.15891",
+    "kv_memory_check": {
+      "context_len": 32000,
+      "full_cache_gb": 16.777,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

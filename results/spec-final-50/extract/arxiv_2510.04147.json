@@ -1,0 +1,314 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a diffusion LLM act as its own speculative drafter and verifier to accelerate inference losslessly, producing output identical to stepwise decoding without auxiliary modules?",
+      "evidence": {
+        "quote": "To address this problem, we propose Self Speculative Decoding (SSD), a lossless inference acceleration method that leverages the dLLM itself as both speculative decoding drafter and verifier without auxiliary modules.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Self Speculative Decoding (SSD)",
+        "evidence": {
+          "quote": "SSD introduces a selfdrafting mechanism where the model generates predictions for multiple positions, then verifies them through hierarchical verification trees in a single forward pass.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mix-order verification tree",
+        "evidence": {
+          "quote": "To address this, we augment the greedy strategy's N + 1 nodes with additional verification nodes: each non-leaf node can verify its grandchild when out-of-order occurs, as illustrated in Figure 4(b), yielding 2N −1 total nodes.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fast-dLLM dual-cache (used as cache baseline)",
+        "evidence": {
+          "quote": "For cache management, we employ the dual-cache mechanism from Fast-dllm (Wu et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Mathematical reasoning and code generation",
+        "evidence": {
+          "quote": "We consider four widely used benchmarks: GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), HumanEval (Chen et al., 2021), and MBPP (Austin et al., 2021), covering both mathematical reasoning and code generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Throughput (tokens per second, TPS)",
+        "evidence": {
+          "quote": "The primary evaluation metric is throughput, defined as the number of valid tokens generated per second (TPS), which directly reflects the efficiency of dLLMs under different decoding strategies.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Number of decoding steps (step reduction)",
+        "evidence": {
+          "quote": "We also report the number of decoding steps consumed during generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 3.46× speedup with identical output on LLaDA and Dream",
+        "evidence": {
+          "quote": "Our experiments demonstrate that SSD achieves up to 3.46× speedup while keeping the output identical to stepwise decoding on open source models such as LLaDA and Dream.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dream-Instruct best case: 6.37 to 22.07 TPS, 77.4% fewer steps at draft length 5",
+        "evidence": {
+          "quote": "The performance gains are most pronounced for Dream-Instruct, which achieves a 3.46× mean speedup (from 6.37 to 22.07 TPS) and a 77.4% reduction in decoding steps with a draft length of 5.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Mix-order strategy gives only 2.5%-3.1% extra step reduction at 50%-67% larger verification batches, so greedy is kept",
+        "evidence": {
+          "quote": "Table 3 shows that while mix-order strategy achieves 2.5%-3.1% additional step reduction, it requires 50%-67% larger verification batches (e.g., from 5 to 8 nodes for draft length 4).",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Speedup narrows with longer prompts as prefill dominates",
+        "evidence": {
+          "quote": "This indicates that our method is particularly effective when the prefill is short, where memory reuse dominates, while its advantage becomes less dramatic as prompt length grows and prefill computation increasingly dominates runtime.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Greedy top-1 self-drafting imposes an inherent acceptance rate limit",
+        "evidence": {
+          "quote": "This implies an inherent acceptance rate limit for self-draft.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Adaptive verification trees and extending self-speculation to other non-AR generation paradigms",
+        "evidence": {
+          "quote": "Future work includes exploring adaptive verification trees and extending the self-speculative principle to other non-AR generation paradigms.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2510.04147",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "dllm",
+        "type": "transformer",
+        "params": [
+          {
+            "key": "attention",
+            "value": "bidirectional"
+          },
+          {
+            "key": "generation",
+            "value": "semi-autoregressive block-wise, block length 8"
+          }
+        ]
+      },
+      {
+        "id": "self_draft",
+        "type": "draft",
+        "params": [
+          {
+            "key": "description",
+            "value": "single forward pass drafts tokens and confidences for all masked positions"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "type": "selection",
+        "params": [
+          {
+            "key": "strategy",
+            "value": "greedy by confidence within current block, up to N positions"
+          },
+          {
+            "key": "draft_length",
+            "value": "3,4,5"
+          }
+        ]
+      },
+      {
+        "id": "verification_tree",
+        "type": "verification",
+        "params": [
+          {
+            "key": "structure",
+            "value": "linear chain with N+1 nodes"
+          }
+        ]
+      },
+      {
+        "id": "batch_verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "description",
+            "value": "all tree nodes processed in single batch forward pass by same dLLM; accept while parent prediction matches child draft"
+          }
+        ]
+      },
+      {
+        "id": "cache",
+        "type": "cache",
+        "params": [
+          {
+            "key": "mechanism",
+            "value": "Fast-dLLM dual cache, refresh interval 8"
+          }
+        ]
+      },
+      {
+        "id": "output",
+        "type": "head",
+        "params": [
+          {
+            "key": "description",
+            "value": "accepted tokens appended to decoded sequence"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaDA-Base"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input",
+        "dst": "dllm"
+      },
+      {
+        "src": "dllm",
+        "dst": "self_draft"
+      },
+      {
+        "src": "self_draft",
+        "dst": "selection"
+      },
+      {
+        "src": "selection",
+        "dst": "verification_tree"
+      },
+      {
+        "src": "verification_tree",
+        "dst": "batch_verify"
+      },
+      {
+        "src": "batch_verify",
+        "dst": "dllm"
+      },
+      {
+        "src": "cache",
+        "dst": "dllm"
+      },
+      {
+        "src": "batch_verify",
+        "dst": "output"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2510.04147",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

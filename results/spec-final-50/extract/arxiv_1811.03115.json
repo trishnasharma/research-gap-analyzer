@@ -1,0 +1,286 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can predicting multiple future tokens in parallel and verifying them with a scoring model speed up autoregressive decoding without losing quality?",
+      "evidence": {
+        "quote": "To overcome this limitation, we propose a novel blockwise parallel decoding scheme in which we make predictions for multiple time steps in parallel then back off to the longest preﬁx validated by a scoring model.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Blockwise parallel decoding",
+        "evidence": {
+          "quote": "We propose the following blockwise parallel decoding algorithm (illustrated in Figure 1), which is guaranteed to produce the same prediction ˆy that would be found under greedy decoding but uses as few as m/k steps.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combined scoring and proposal model",
+        "evidence": {
+          "quote": "we can further reduce the number of model invocations from 2m/k to m/k + 1 if we assume a combined scoring and proposal model, in which case the nth veriﬁcation substep can be merged with the (n + 1)st prediction substep.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Top-k selection and distance-based approximate verification",
+        "evidence": {
+          "quote": "By relaxing the criterion used during veriﬁcation, we can allow for additional speedups at the cost of potentially deviating from the greedy output.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sequence-level knowledge distillation",
+        "evidence": {
+          "quote": "We posit that sequence-level distillation could be especially useful for blockwise parallel decoding, as it tends to result in a training set with greater predictability due to consistent mode breaking from the teacher model.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "WMT 2014 English-German",
+        "evidence": {
+          "quote": "For our machine translation experiments, we use the WMT 2014 English-German translation dataset.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CelebA",
+        "evidence": {
+          "quote": "For our super-resolution experiments, we use the training and development data from the CelebA dataset (Liu et al., 2015).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Machine translation (English-German)",
+        "evidence": {
+          "quote": "For our machine translation experiments, we use the WMT 2014 English-German translation dataset.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Image super-resolution",
+        "evidence": {
+          "quote": "Our task is to generate a 32 × 32 pixel output image from an 8 × 8 pixel input.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "BLEU",
+        "evidence": {
+          "quote": "We measure the BLEU score and the mean accepted block size ˆk on the development set under a variety of settings.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean accepted block size",
+        "evidence": {
+          "quote": "We measure the mean accepted block size on the development set for each model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Wall-clock speedup",
+        "evidence": {
+          "quote": "Another metric of interest is actual wall-clock speedup relative to greedy decoding, which takes into account the additional overhead required for blockwise parallel prediction.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Human evaluation preference",
+        "evidence": {
+          "quote": "To evaluate the quality of our results, we also ran a human evaluation in which workers on Mechanical Turk were shown pairs of decoder outputs for examples from the development set and were asked to pick which one they thought was more likely to have been taken by a camera.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 2x iteration reduction with no quality loss, up to 7x with slight loss, and up to 4x wall-clock speedup",
+        "evidence": {
+          "quote": "achieving iteration reductions of up to 2x over a baseline greedy decoder with no loss in quality, or up to 7x in exchange for a slight decrease in performance.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Translation wall-clock speedup peaks at 3.3x (k=8); super-resolution reaches 4.0x (k=6)",
+        "evidence": {
+          "quote": "For translation, the wall-clock speedup peaks at 3.3x, corresponding to the setting with k = 8 and mean accepted block size 4.7.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On newstest2014, BLEU within 0.29 of the original Transformer with over 3x speedup",
+        "evidence": {
+          "quote": "We achieve a BLEU score within 0.29 of the original Transformer with a real-time speedup over our baseline exceeding 3x.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Larger block sizes degrade wall-clock improvement due to higher computational cost, even as iteration count improves",
+        "evidence": {
+          "quote": "In both cases, larger block sizes k continue to improve in terms of iteration count, but start to decline in terms of wall-clock improvement due to their higher computational cost.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combine the technique with orthogonal approaches such as discrete latent variable methods",
+        "evidence": {
+          "quote": "In future work we plan to investigate combinations of this technique with potentially orthogonal approaches such as those based on sequences of discrete latent variables (Kaiser et al., 2018).",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:1811.03115",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "decoder_output",
+        "type": "decoder",
+        "params": [
+          {
+            "key": "note",
+            "value": "original Transformer decoder output (transformer_base)"
+          }
+        ]
+      },
+      {
+        "id": "hidden_ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "hidden_size",
+            "value": "k x d_hidden"
+          },
+          {
+            "key": "output_size",
+            "value": "k x d_model"
+          },
+          {
+            "key": "residual",
+            "value": "residual connection between input and each of k outputs"
+          }
+        ]
+      },
+      {
+        "id": "vocab_projection",
+        "type": "head",
+        "params": [
+          {
+            "key": "note",
+            "value": "original projection layer applied identically to each of k outputs"
+          }
+        ]
+      },
+      {
+        "id": "proposal_heads",
+        "type": "head",
+        "params": [
+          {
+            "key": "outputs",
+            "value": "p1, p2, ..., pk"
+          }
+        ]
+      },
+      {
+        "id": "verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "criterion",
+            "value": "largest prefix matching p1 greedy; optional top-k or distance-based"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Transformer (transformer_base)"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "decoder_output",
+        "dst": "hidden_ffn"
+      },
+      {
+        "src": "hidden_ffn",
+        "dst": "vocab_projection"
+      },
+      {
+        "src": "vocab_projection",
+        "dst": "proposal_heads"
+      },
+      {
+        "src": "proposal_heads",
+        "dst": "verify"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:1811.03115",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

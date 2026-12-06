@@ -1,0 +1,312 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV caches be shared across layers of a well-trained LLM, without further training, to achieve layer-wise KV cache compression, and does sharing dissimilar KV caches preserve performance better than sharing similar ones?",
+      "evidence": {
+        "quote": "In this paper, we propose a plug-and-play method called KVSharer, which shares the KV cache between layers to achieve layer-wise compression.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "KVSharer",
+        "evidence": {
+          "quote": "In this paper, we introduce KVSharer, a plug-and-play method for compressing the KV cache of well-trained LLMs.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "KVSharer combined with H2O and PyramidInfer",
+        "evidence": {
+          "quote": "Specifically, we combine it with H2O (Zhang et al., 2024b) and PyramidInfer (Yang et al., 2024b), which are popular intra-layer compression methods.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Wikipedia (calibration and PPL)",
+        "evidence": {
+          "quote": "For all the models, we randomly select 30 sentences from English Wikipedia as the calibration dataset where each sentence has 64 tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BookCorpus (calibration ablation)",
+        "evidence": {
+          "quote": "To investigate the impact of different calibration datasets, we replace the Wikipedia dataset with a randomly selected, equally sized subset of the BookCorpus dataset (Kiros et al., 2015).",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OpenCompass benchmarks (CMNLI, HellaSwag, PIQA, CHID, WSC, CSQA, BoolQ, MMLU, CMMLU, Race-H/M, XSum, C3)",
+        "evidence": {
+          "quote": "To comprehensively evaluate the model’s widely focused capabilities, we utilize the OpenCompass evaluation framework Contributors (2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Evaluation across reasoning, language, knowledge, examination and understanding",
+        "evidence": {
+          "quote": "Specifically, we conduct evaluations in five aspects: Reasoning, Language, Knowledge, Examination and Understanding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity (PPL)",
+        "evidence": {
+          "quote": "Experiments using PPL (Perplexity) and various downstream benchmarks demonstrate that KVSharer can effectively reduce memory consumption without significantly affecting model performance.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Memory usage, prefill time, generation speed",
+        "evidence": {
+          "quote": "Specifically, we test the memory consumption, prefill time, and generation speed of Under Review Table 2: Memory usage (MB), prefill time (s) and generation speed (tokens/s) of the Llama2-13B- Chat.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "Retains over 95% of performance with 70% of the memory",
+        "evidence": {
+          "quote": "For example, it retains over 95% of the model performance while using only 70% of the original memory.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sharing dissimilar KV caches gives much lower PPL than sharing similar ones",
+        "evidence": {
+          "quote": "The results indicate that, for each model, at the given compression rates, the PPL of the similaritybased sharing strategy is significantly higher, often nearly twice as high or more than that of the dissimilarity-based strategy.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Random sharing degrades performance sharply",
+        "evidence": {
+          "quote": "Across different benchmarks, the randomly selected strategy also reduces the model’s performance, typically by about 30%.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Generation acceleration of over 1.6x at 512+2048 tokens",
+        "evidence": {
+          "quote": "When the length reaches 512+2048, it can provide over 1.6 times acceleration during the generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Memory savings are small for short sequences and prefill is not accelerated",
+        "evidence": {
+          "quote": "When the sentence length is relatively short, such as 512+32 tokens, the memory-saving effect of KVSharer is not significant, as the current memory usage is still primarily due to the model itself.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Further explore the redundancy in KV cache / the effect of keys and values on hidden states",
+        "evidence": {
+          "quote": "We will continue to explore this in the future.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "merging",
+        "architectural"
+      ],
+      "granularity": [
+        "layer"
+      ],
+      "training_free": true,
+      "compression_ratio": "12.5%, 25%, 37.5% of layers share KV cache",
+      "base_models": [
+        {
+          "value": "Llama2-7B and 13B",
+          "evidence": {
+            "quote": "To evaluate the effectiveness of the proposed KVSharer, we perform experiments on widely-used English LLMs, specifically Llama2-7B and 13B (Touvron et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "InternLM2-7B and 20B",
+          "evidence": {
+            "quote": "We also examine its effectiveness on bilingual LLMs, namely InternLM2-7B and 20B (Cai et al., 2024), which support both Chinese and English.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.3",
+          "evidence": {
+            "quote": "Additionally, we include experiments on the advanced Mistral-7B-Instruct-v0.3 (Jiang et al., 2023) to validate the universality of our method.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2410.18517",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "layer_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_cache",
+            "value": "computed per layer unless shared"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "sharing",
+            "value": "layer-wise replacement by KV cache of a previous layer"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "kvsharer_strategy",
+        "type": "plugin",
+        "params": [
+          {
+            "key": "search",
+            "value": "euclidean distance descending, dissimilar layer pairs, cosine similarity threshold T=0.5"
+          },
+          {
+            "key": "calibration",
+            "value": "30 Wikipedia sentences, 64 tokens"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama2-7B-Chat"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/llama-2-7b-chat"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "n_layers"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "layer_attention"
+      },
+      {
+        "src": "layer_attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kvsharer_strategy",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "layer_attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama2-7B-Chat",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "layer-wise KV cache sharing (inter-layer)",
+      "granularity": "layer",
+      "budget": "12.5%, 25%, 37.5% of layers share KV cache",
+      "phase": "prefill and generation"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "layer_attention",
+      "kv_cache",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.18517",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.125,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

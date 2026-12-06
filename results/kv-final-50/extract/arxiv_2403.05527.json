@@ -1,0 +1,373 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How to reduce the approximation error of compressed KV caches, which compounds during autoregressive decoding, so that ultra-low-precision compression stays near-lossless on complex generative tasks.",
+      "evidence": {
+        "quote": "Therefore, the crux of the issue lies in high approximation errors of these methods, especially under high compression ratios.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "GEAR (quantization + low-rank + sparse outlier matrix)",
+        "evidence": {
+          "quote": "To address this challenge, we propose GEAR (GEnerative Inference with Approximation Error Reduction), an efficient error reduction framework that augments existing KV cache quantization schemes with two error-reduction techniques, and adeptly integrate them to exploit their full potentials.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GEAR-L (low-rank only)",
+        "evidence": {
+          "quote": "We refer to this lite version of GEAR as GEAR-L.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "KCVT quantization",
+        "evidence": {
+          "quote": "We refer to it as KCVT, a variant of KIVI with coarse-grained per-vector grouping where all Key entries of one channel forms a group of size n and all Value entries of one token forms a group of size d, significantly reducing the scaling and zero point storage overhead.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Streaming buffer",
+        "evidence": {
+          "quote": "Additionally, we incorporate a streaming buffer strategy for GEAR to further improve inference efficiency.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8k",
+        "evidence": {
+          "quote": "We conduct experiments on diverse tasks and models to demonstrate the effectiveness of GEAR.",
+          "section": "introduction"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "AQuA",
+        "evidence": {
+          "quote": "GSM8k (Cobbe et al., 2021) and AQuA (Ling et al., 2017) are widely used math reasoning datasets that test models’ ability of arithmetic reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BigBench Hard (BBH)",
+        "evidence": {
+          "quote": "BBH (Suzgun et al., 2022) is a suite of language and symbolic reasoning problems consisting of 6.5k problems within 23 subsets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "Specifically, we evaluate the performance with LLaMA2-7B on LongBench (Bai et al., 2023), which is a suit of 21 long-context understanding tasks including question answering, summarization, code completion, etc.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Math reasoning with CoT",
+        "evidence": {
+          "quote": "We compare different methods with LLaMA3-8B, LLaMA2-13B, and Mistral-7B on three challenging CoT generative tasks: GSM8k, AQuA, and BBH with 8-shot CoT demonstrations.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context understanding",
+        "evidence": {
+          "quote": "Specifically, we evaluate the performance with LLaMA2-7B on LongBench (Bai et al., 2023), which is a suit of 21 long-context understanding tasks including question answering, summarization, code completion, etc.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy",
+        "evidence": {
+          "quote": "For example, GEAR achieves 49.96% accuracy on GSM8k (5-shot) when compressing KV caches of LLaMA3-8B to 2-bit, which is 7.42% higher then KIVI.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Peak memory and throughput",
+        "evidence": {
+          "quote": "Additionally, compared to LLM inference with FP16 KV cache, GEAR can reduce peak-memory of up to 2.39×, bringing 2.1× ∼5.07× throughput improvement.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "2-bit: GEAR improves average accuracy by 14.95% over the best baseline",
+        "evidence": {
+          "quote": "For example, when compressing KV caches to 2-bit, GEAR achieves an remarkable average accuracy improvement of 14.95% over the best-performing baseline across various models and datasets.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Peak memory reduction up to 2.39× and throughput up to 5.07×",
+        "evidence": {
+          "quote": "Regarding the inference efficiency, compared to the FP16 baseline, GEAR can reduce the peak memory up to 2.39×, bring 2.10× ∼5.07× throughput improvement.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Same rank used for every Key/Value matrix, ignoring varying importance across layers and heads",
+        "evidence": {
+          "quote": "A potential limitation of our work is that we set the rank identical for every Key/Value matrix when recover quantization residuals with low-rank approximation.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Adaptively allocate low-rank budget across Key and Value matrices",
+        "evidence": {
+          "quote": "Empirically, we find that it can further improve the performance of GEAR by adaptively allocating the budget of low-rank approximation across various Key and Value matrices.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization",
+        "low_rank"
+      ],
+      "granularity": [
+        "channel",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "2-bit and 4-bit",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B",
+          "evidence": {
+            "quote": "We use GEAR as a plug-and-play KV cache compression for generative inference with various LLM models (including LLaMA2-7B/13B Touvron et al. (2023b), Mistral-7B Jiang et al. (2023) and LLaMA3-8B Meta (2024)) on generative tasks including math reasoning (GSM8k (Cobbe et al., 2021) and AQuA (Ling et al., 2017)), symbolic reasoning (BigBench Hard (BBH) (Suzgun et al., 2022)) with CoT prompting Wei et al. (2023), and long-context understanding (LongBench (Bai et al., 2023)).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA3-8B",
+          "evidence": {
+            "quote": "We use GEAR as a plug-and-play KV cache compression for generative inference with various LLM models (including LLaMA2-7B/13B Touvron et al. (2023b), Mistral-7B Jiang et al. (2023) and LLaMA3-8B Meta (2024)) on generative tasks including math reasoning (GSM8k (Cobbe et al., 2021) and AQuA (Ling et al., 2017)), symbolic reasoning (BigBench Hard (BBH) (Suzgun et al., 2022)) with CoT prompting Wei et al. (2023), and long-context understanding (LongBench (Bai et al., 2023)).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B",
+          "evidence": {
+            "quote": "We use GEAR as a plug-and-play KV cache compression for generative inference with various LLM models (including LLaMA2-7B/13B Touvron et al. (2023b), Mistral-7B Jiang et al. (2023) and LLaMA3-8B Meta (2024)) on generative tasks including math reasoning (GSM8k (Cobbe et al., 2021) and AQuA (Ling et al., 2017)), symbolic reasoning (BigBench Hard (BBH) (Suzgun et al., 2022)) with CoT prompting Wei et al. (2023), and long-context understanding (LongBench (Bai et al., 2023)).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2403.05527",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "tensors",
+            "value": "Key K_t and Value V_t"
+          }
+        ]
+      },
+      {
+        "id": "outlier_filter",
+        "type": "sparse_outlier_extraction",
+        "params": [
+          {
+            "key": "sparsity_ratio_s",
+            "value": "2%"
+          },
+          {
+            "key": "granularity",
+            "value": "per-channel for Key, per-token for Value"
+          },
+          {
+            "key": "precision",
+            "value": "full precision"
+          }
+        ]
+      },
+      {
+        "id": "quantizer",
+        "type": "quantization",
+        "params": [
+          {
+            "key": "backbone_4bit",
+            "value": "KCVT"
+          },
+          {
+            "key": "backbone_2bit",
+            "value": "KIVI (g=64, nb=64)"
+          }
+        ]
+      },
+      {
+        "id": "low_rank",
+        "type": "low_rank_approximation",
+        "params": [
+          {
+            "key": "rank_prefill",
+            "value": "4"
+          },
+          {
+            "key": "rank_decode",
+            "value": "2"
+          },
+          {
+            "key": "solver",
+            "value": "power iteration"
+          },
+          {
+            "key": "scope",
+            "value": "head-wise residual"
+          }
+        ]
+      },
+      {
+        "id": "streaming_buffer",
+        "type": "buffer",
+        "params": [
+          {
+            "key": "size_nb",
+            "value": "20"
+          },
+          {
+            "key": "precision",
+            "value": "full precision"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "dequant_fused_matmul",
+            "value": "CUDA"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA3-8B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-3-8B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "kv_cache",
+        "dst": "outlier_filter"
+      },
+      {
+        "src": "outlier_filter",
+        "dst": "quantizer"
+      },
+      {
+        "src": "quantizer",
+        "dst": "low_rank"
+      },
+      {
+        "src": "streaming_buffer",
+        "dst": "outlier_filter"
+      },
+      {
+        "src": "quantizer",
+        "dst": "attention"
+      },
+      {
+        "src": "low_rank",
+        "dst": "attention"
+      },
+      {
+        "src": "outlier_filter",
+        "dst": "attention"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA3-8B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "quantization + low-rank + sparse outlier residual",
+      "granularity": "per-channel Key / per-token Value, head-wise low-rank",
+      "budget": "2-bit and 4-bit, s=2%, r=4",
+      "phase": "prefill and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2403.05527",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

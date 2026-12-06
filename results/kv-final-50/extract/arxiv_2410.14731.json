@@ -1,0 +1,319 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache be compressed along the feature dimension via low-rank orthogonal projections tuned with distillation and Matryoshka training, retaining performance at high compression rates?",
+      "evidence": {
+        "quote": "This paper supplements them, focusing on the feature dimension axis, by utilizing low-rank projection matrices to transform the cache features into spaces with reduced dimensions.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "MatryoshkaKV",
+        "evidence": {
+          "quote": "To this end, we introduce a Matryoshka training strategy— compute the model output based on the first r columns of the matrices, where r is randomly sampled from a predefined schedule such as {4, 8, 16, ...}, and ensure its closeness to the original output.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PCA projection (training-free)",
+        "evidence": {
+          "quote": "It is known that the optimal orthogonal projections for compressing a set of high-dimension vectors can be their principal components, so we suggest constructing U based on the PCA results of the key or value states of a long sequence of tokens for each head separately.",
+          "section": "preliminary"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Greedy search for heterogeneous compression rates",
+        "evidence": {
+          "quote": "Algorithm 1 exhibits a greedy algorithm for accelerating this based on accepting proposals in parallel.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "RedPajama",
+        "evidence": {
+          "quote": "We conduct continual pre-training (Ke et al., 2023) using the RedPajama dataset (Computer, 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "To demonstrate improved compression rates in long contexts, we select LongBench (Bai et al., 2024) and calculate perplexity under different cache budget settings of two orthogonal KV compression techniques.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We use LLaMA2-7B-base (Touvron et al., 2023) as our base model and verify the efficacy of our method on PIQA (Bisk et al., 2019), GSM8K (Cobbe et al., 2021), HellaSwag (Zellers et al., 2019), and OpenbookQA (OBQA) (Mihaylov et al., 2018) datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Zero-shot commonsense reasoning benchmarks (PIQA, ARC, WinoGrande, HellaSwag, CommonSenseQA)",
+        "evidence": {
+          "quote": "We use Opencompass (Contributors, 2023) to test performance on several widely-used zero-shot benchmarks: PIQA (Bisk et al., 2019), ARC-challenge (ARC-C) (Clark et al., 2018), ARC-easy (ARC-E) (Clark et al., 2018), WinoGrande (WG) (Sakaguchi et al., 2019), HellaSwag (HLSG) (Zellers et al., 2019), and CommonSenseQA (CSQA) (Talmor et al., 2019).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy",
+        "evidence": {
+          "quote": "Accuracy on HellaSwag, ARC-challenge, ARC-easy, PIQA, Wino- Grande, and CommonSenseQA is reported, with higher scores indicating superior performance, at seven KV cache budgets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "To demonstrate improved compression rates in long contexts, we select LongBench (Bai et al., 2024) and calculate perplexity under different cache budget settings of two orthogonal KV compression techniques.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tokens per second",
+        "evidence": {
+          "quote": "Table 3: Tokens per second at different KV cache budgets with a batch size of 32.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Retains ~93% accuracy with 37.5% cache in CPT",
+        "evidence": {
+          "quote": "Specifically, our method retains 93.10% of LLaMA2- 7B-base’s average accuracy and 92.63% of Mistral-v0.3-7B-base’s average accuracy, while utilizing only 37.5% of the original cache size.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SFT retains 92.47% accuracy at 50% budget",
+        "evidence": {
+          "quote": "It achieves 92.47% of the baseline’s average accuracy while utilizing only 50% of the KV cache budget.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "No system-level optimizations, so speed gains are limited",
+        "evidence": {
+          "quote": "This is because we have not performed system-level optimizations for memory copy and sparse computations involved in our KV mechanism.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "low_rank"
+      ],
+      "granularity": [
+        "head",
+        "layer",
+        "channel"
+      ],
+      "training_free": false,
+      "compression_ratio": "62.5% reduction (37.5% cache budget) retaining over 90% accuracy",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B-base",
+          "evidence": {
+            "quote": "We select LLaMA2-7B-base (Touvron et al., 2023) and Mistral-v0.3-7B-base (Jiang et al., 2023) as our base models.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-v0.3-7B-base",
+          "evidence": {
+            "quote": "We select LLaMA2-7B-base (Touvron et al., 2023) and Mistral-v0.3-7B-base (Jiang et al., 2023) as our base models.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2410.14731",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projection",
+            "value": "orthogonal low-rank projections on keys and values (MatryoshkaKV)"
+          }
+        ]
+      },
+      {
+        "id": "proj_down",
+        "type": "linear",
+        "params": [
+          {
+            "key": "role",
+            "value": "new linear layer projecting K,V to reduced dimension using first r columns of U"
+          },
+          {
+            "key": "parameterization",
+            "value": "Cayley, orthogonal, init PCA"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "reduced-dimension keys and values"
+          },
+          {
+            "key": "compression",
+            "value": "heterogeneous per-head rank via greedy search"
+          }
+        ]
+      },
+      {
+        "id": "matmul_softmax",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "matmul & softmax"
+          }
+        ]
+      },
+      {
+        "id": "add_norm1",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "add_norm2",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-7B-base"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Vishal24/llama2-7B-base"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "head_dim"
+          },
+          {
+            "key": "from_config",
+            "value": "hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "attention",
+        "dst": "proj_down"
+      },
+      {
+        "src": "proj_down",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "matmul_softmax"
+      },
+      {
+        "src": "matmul_softmax",
+        "dst": "add_norm1"
+      },
+      {
+        "src": "add_norm1",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "add_norm2"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA2-7B-base",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "low-rank projection (feature/head-dimension compression)",
+      "granularity": "per-head, per-layer, separate for keys and values",
+      "budget": "25%-100% of KV cache (e.g. 37.5%, 50%)",
+      "phase": "training (distillation with Matryoshka sampling) and inference"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "add_norm1",
+      "ffn",
+      "add_norm2"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.14731",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 1.074,
+      "fraction_kept": 0.25,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}
