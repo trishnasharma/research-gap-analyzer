@@ -1,0 +1,325 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can white-box knowledge distillation better align a small draft model with the target model to improve speculative decoding speed, and which training data and divergence choices work best?",
+      "evidence": {
+        "quote": "To tackle this issue, we propose DistillSpec, a method that uses knowledge distillation to better align the draft model with the target model before applying SD.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DistillSpec",
+        "evidence": {
+          "quote": "In this work, we propose DistillSpec, a general framework that improves SD by better aligning the target model and draft model using white-box knowledge distillation (KD).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "DistillSpec with lossy SD (lenience functions)",
+        "evidence": {
+          "quote": "In this work, we evaluate multiple choices for the lenience functions: flin(p, ϵ) = p/ϵ, fsq(p, ϵ) = p/ϵ2, and fexp(p, ϵ) = pϵ.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "KD variants compared: SeqKD, Supervised KD, ImitKD, f-Distill, GKD",
+        "evidence": {
+          "quote": "We study the five KD algorithms outlined in Table 1.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "The remaining two tasks used to test T5 models are XSum (Narayan et al., 2018) and GSM8K (Cobbe et al., 2021), which deal with abstractive summarization and arithmetic reasoning, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "The remaining two tasks used to test T5 models are XSum (Narayan et al., 2018) and GSM8K (Cobbe et al., 2021), which deal with abstractive summarization and arithmetic reasoning, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/DM",
+        "evidence": {
+          "quote": "We utilize two datasets from the T5 paper, namely WMT EnDe (Bojar et al., 2014) and CNN/DM (Hermann et al., 2015), which deal with translation and text summarization, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WMT EnDe",
+        "evidence": {
+          "quote": "We utilize two datasets from the T5 paper, namely WMT EnDe (Bojar et al., 2014) and CNN/DM (Hermann et al., 2015), which deal with translation and text summarization, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LM1B",
+        "evidence": {
+          "quote": "GPTlike decoder-only Transformer models trained on LM1B task (Chelba et al., 2013) using a standard autoregressive objective, where the target and draft models have 234M and 33M parameters, respectively;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BigBenchHard (23 tasks)",
+        "evidence": {
+          "quote": "We use a draft model distilled on GSM8K and test its ability to speed up SD on zero-shot chain-of-thought (CoT) prompting over 23 reasoning tasks from the BigBenchHard suite (Suzgun et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Abstractive summarization",
+        "evidence": {
+          "quote": "The remaining two tasks used to test T5 models are XSum (Narayan et al., 2018) and GSM8K (Cobbe et al., 2021), which deal with abstractive summarization and arithmetic reasoning, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Machine translation",
+        "evidence": {
+          "quote": "The task entails translating English text to German while preserving content, semantics and style.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Arithmetic reasoning",
+        "evidence": {
+          "quote": "The remaining two tasks used to test T5 models are XSum (Narayan et al., 2018) and GSM8K (Cobbe et al., 2021), which deal with abstractive summarization and arithmetic reasoning, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Acceptance rate, block efficiency, latency speedup",
+        "evidence": {
+          "quote": "We follow Leviathan et al. (2023) and investigate its impact on the acceptance rate α, block efficiency τ, and actual latency speedup with a batch size of 1 under greedy sampling (T = 0) and standard temperature sampling (T = 1).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ROUGE-2, BLEU, accuracy",
+        "evidence": {
+          "quote": "To obtain scores for each task (specifically, ROUGE-2 for XSum and CNN/DM, BLEU for WMT, and accuracy for GSM8K), we employ the evaluation methodology in Agarwal et al. (2023).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "10-45% speedup over standard SD, with 26% average speedup on transfer",
+        "evidence": {
+          "quote": "Notably, DistillSpec yields 10 −45% speedups over standard SD on a range of benchmarks, using both greedy and non-greedy sampling.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "6.4x and 10.7x latency reduction on XSum and GSM8K with minimal performance drop in the model garden setting",
+        "evidence": {
+          "quote": "Specifically, DistillSpec reduces relative latency from 17.3 to 2.7 and from 15.0 to 1.4 on XSum and GSM8K, respectively, representing speedup improvements of 6.4× and 10.7×.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Model-generated data outperforms fixed ground-truth data, and the best divergence is task-dependent",
+        "evidence": {
+          "quote": "We note that using model-generated data (last three rows) yields superior performance than using a fixed dataset (first row).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Directly optimizing TVD does not yield the best performance in most settings",
+        "evidence": {
+          "quote": "Interestingly, although TVD is the objective we should aim to optimize for SD (cf. Eq. 3), its direct optimization does not yield the best performance in most of the settings explored.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Lenience-based interpolation between KD and SD has limited power, and fexp gives a worse trade-off",
+        "evidence": {
+          "quote": "As the GSM8K experiment shows, the power of interpolation can be limited: even using a permissive lenience of ε = 10−5, flin still results in high performance but high latency, while fsq traces a similar but slightly extended tradeoff curve.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2310.08461",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "T5-XL (3B)"
+          },
+          {
+            "key": "role",
+            "value": "teacher Mp, verifies draft tokens, white-box logits p(yt)"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "T5-Small (77M)"
+          },
+          {
+            "key": "role",
+            "value": "student Mq_theta, proposes gamma tokens, distilled via KD"
+          }
+        ]
+      },
+      {
+        "id": "kd_module",
+        "type": "distillation",
+        "params": [
+          {
+            "key": "objective",
+            "value": "min D(Mp||Mq_theta) over training set G"
+          },
+          {
+            "key": "divergence",
+            "value": "FKL, RKL, JSD, TVD (task-dependent)"
+          },
+          {
+            "key": "data",
+            "value": "fixed, student-generated, teacher-generated or mixed"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "accept_prob",
+            "value": "min(1, p/q)"
+          },
+          {
+            "key": "lossy_variant",
+            "value": "min(1, f(p,eps)/q) with flin, fsq, fexp"
+          }
+        ]
+      },
+      {
+        "id": "output",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "accepted tokens, same distribution as target"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "T5-XL (3B)"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input",
+        "dst": "draft_model"
+      },
+      {
+        "src": "input",
+        "dst": "target_model"
+      },
+      {
+        "src": "target_model",
+        "dst": "kd_module"
+      },
+      {
+        "src": "kd_module",
+        "dst": "draft_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "verification"
+      },
+      {
+        "src": "target_model",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "output"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2310.08461",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

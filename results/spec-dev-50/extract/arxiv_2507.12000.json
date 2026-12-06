@@ -1,0 +1,257 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can the speculative decoding verification phase be split between device and edge so that the uplink transmission of vocabulary distributions is replaced by a single downlink transmission, reducing communication latency while preserving inference quality?",
+      "evidence": {
+        "quote": "In this way, DSSD replaces the uplink transmission of multiple vocabulary distributions with a single downlink transmission, significantly reducing communication latency while maintaining inference quality.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Distributed Split Speculative Decoding (DSSD)",
+        "evidence": {
+          "quote": "In this paper, we propose Distributed Split Speculative Decoding (DSSD), a novel architecture that not only preserves the SLM–LLM split but also partitions the verification phase between the device and edge.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Distributed Speculative Decoding (DSD)",
+        "evidence": {
+          "quote": "Fig. 1 illustrates the distributed speculative decoding (DSD) framework: SLM (on device) generates γ draft tokens in an autoregressive manner.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "OPT-125M, OPT-6.7B, OPT-13B models used as draft/target pairs (no named benchmark dataset stated)",
+        "evidence": {
+          "quote": "On the device side, a lightweight draft model (OPT-125M) generates speculative draft tokens, while the base station employs a larger target model (OPT-13B or OPT-6.7B) to verify and correct any token prediction errors.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Text generation from a 128-token narrative prompt generating 128 additional tokens",
+        "evidence": {
+          "quote": "Each experiment begins with a common 128-token narrative prompt and generates an additional 128 tokens using the top-k sampling with a temperature of 1.0 and k = 10, in order to maintain full distribution fidelity.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup ratio (throughput relative to conventional LLM inference)",
+        "evidence": {
+          "quote": "Our main evaluation metric is the Speedup ratio, which quantifies how much the throughput improves when using the existing DSD or proposed DSSD method compared to conventional LLM inference.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Communication time Tcomm",
+        "evidence": {
+          "quote": "Table 1. The value of 1 −αγ and expected communication time Tcomm.",
+          "section": "method"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "DSSD speedup is between 1.5× and 2.4× in the homogeneous setting, while DSD speedup remains at 1× or lower.",
+        "evidence": {
+          "quote": "Specifically, the speed-up of the DSSD method is between 1.5× and 2.4×, while the speedup of DSD only remains at 1× or even lower.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to 1.8× speedup for OPT-13B and 1.4× for OPT-6.7B in heterogeneous setting under realistic communication conditions.",
+        "evidence": {
+          "quote": "throughput gains of up to 1.8× for OPT-13B and 1.4× for OPT-6.7B can be sustained under realistic communication conditions.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "DSD uploads approximately 61,269 bytes per round, whereas DSSD uploads less than 50 bytes each time.",
+        "evidence": {
+          "quote": "The amount of data uploaded by the DSD method is approximately 61,269 bytes per round, in contrast to the DSSD method, which uploads less than 50 bytes each time.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Communication time is the main bottleneck for throughput under the current settings.",
+        "evidence": {
+          "quote": "Under the current settings, communication time is the main bottleneck for throughput.",
+          "section": "conclusion"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Described as an early exploration of distributed LLM inference using speculative decoding.",
+        "evidence": {
+          "quote": "This work presents an early but meaningful exploration of distributed LLM inference using speculative decoding.",
+          "section": "conclusion"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2507.12000",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "slm_draft",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-125M"
+          },
+          {
+            "key": "location",
+            "value": "device"
+          }
+        ]
+      },
+      {
+        "id": "llm_verify",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-6.7B or OPT-13B"
+          },
+          {
+            "key": "location",
+            "value": "base station"
+          }
+        ]
+      },
+      {
+        "id": "accept_reject",
+        "type": "verification",
+        "params": [
+          {
+            "key": "method",
+            "value": "speculative accept/reject against draft distribution"
+          },
+          {
+            "key": "location",
+            "value": "base station"
+          }
+        ]
+      },
+      {
+        "id": "resample",
+        "type": "verification",
+        "params": [
+          {
+            "key": "method",
+            "value": "resample from max(0, P-Q) on device"
+          },
+          {
+            "key": "location",
+            "value": "device"
+          }
+        ]
+      },
+      {
+        "id": "downlink_dist",
+        "type": "communication",
+        "params": [
+          {
+            "key": "content",
+            "value": "vocabulary distribution sent on rejection only"
+          },
+          {
+            "key": "direction",
+            "value": "BS to device"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-13B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:facebook/opt-13b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "slm_draft",
+        "dst": "accept_reject"
+      },
+      {
+        "src": "accept_reject",
+        "dst": "llm_verify"
+      },
+      {
+        "src": "llm_verify",
+        "dst": "accept_reject"
+      },
+      {
+        "src": "accept_reject",
+        "dst": "downlink_dist"
+      },
+      {
+        "src": "downlink_dist",
+        "dst": "resample"
+      }
+    ],
+    "base_model": {
+      "name": "OPT-13B",
+      "n_layers": 40,
+      "n_heads": 40,
+      "n_kv_heads": 40,
+      "head_dim": 128,
+      "hidden_size": 5120,
+      "max_context": 2048
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2507.12000",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

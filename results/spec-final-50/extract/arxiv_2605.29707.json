@@ -1,0 +1,328 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a speculative decoding drafter retain the draft-quality benefit of causal dependency modeling while preserving the low drafting cost of block-parallel generation?",
+      "evidence": {
+        "quote": "This raises a natural question: can we retain the draft-quality benefit of causal dependency modeling while preserving the low drafting cost of block-parallel generation?",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Domino (parallel draft backbone + lightweight Domino head with causal encoder and low-rank correction)",
+        "evidence": {
+          "quote": "Domino first uses a parallel draft backbone to produce preliminary draft distributions for the entire block, and then applies a lightweight Domino head to refine them with prefix-dependent causal information.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Base-anchored training curriculum",
+        "evidence": {
+          "quote": "We linearly anneal λt from 1 to 0 over the course of training, so the objective is initially anchored on the base logits—forcing the parallel backbone to learn a strong base distribution—and gradually shifts to the final logits as the Domino head takes over the residual correction.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Teacher-forced causal encoding",
+        "evidence": {
+          "quote": "Instead, we use teacher forcing and feed the encoder groundtruth token embeddings.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For math reasoning, we evaluate on GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), and AIME25 (Mathematical Association of America, 2025); for code generation, we use HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and LiveCodeBench (Jain et al., 2024); for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH-500",
+        "evidence": {
+          "quote": "For math reasoning, we evaluate on GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), and AIME25 (Mathematical Association of America, 2025); for code generation, we use HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and LiveCodeBench (Jain et al., 2024); for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "AIME25, HumanEval, MBPP, LiveCodeBench, MT-Bench, Alpaca",
+        "evidence": {
+          "quote": "For math reasoning, we evaluate on GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), and AIME25 (Mathematical Association of America, 2025); for code generation, we use HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and LiveCodeBench (Jain et al., 2024); for dialogue, we evaluate on MT-Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "mlabonne/open-perfectblend (training data, regenerated)",
+        "evidence": {
+          "quote": "We train the draft modules on mlabonne/open-perfectblend1, a instructiontuning dataset with 1.42M samples covering chat, math, code, and general instruction-following tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "math reasoning, code generation, and open-ended dialogue",
+        "evidence": {
+          "quote": "Following the evaluation protocol of DFlash (Chen et al., 2026), we consider tasks from three categories: math reasoning, code generation, and open-ended dialogue.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "average acceptance length τ and end-to-end decoding speedup",
+        "evidence": {
+          "quote": "For each task, we report the average acceptance length τ and the end-to-end decoding speedup over the autoregressive baseline.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "serving throughput (TPS) under concurrency",
+        "evidence": {
+          "quote": "We further evaluate serving throughput under different concurrency levels using SGLang.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Domino improves average speedup over DFlash on Qwen3-4B and 8B under greedy decoding",
+        "evidence": {
+          "quote": "Compared with DFlash, Domino further improves the average speedup from 4.70× to 5.47× on Qwen3-4B and from 4.66× to 5.49× on Qwen3-8B under greedy decoding (T = 0).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Teacher forcing beats TTT, curriculum further helps",
+        "evidence": {
+          "quote": "As a result, TF+Curriculum further improves the average acceptance length from 3.96 to 4.19.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Domino head raises acceptance length and speedup",
+        "evidence": {
+          "quote": "As shown in Table 4, enabling the Domino head improves the average acceptance length from 3.49 to 4.19 and the average speedup from 2.84× to 3.31×.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Small overhead vs DFlash with gains in acceptance length and speedup",
+        "evidence": {
+          "quote": "As shown in Figure 1, compared with DFlash, Domino adds only 56M parameters (+5.3%) and incurs only a 2.8% increase in total draft-then-verify latency.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Implementation mainly adapted to SGLang; other frameworks not evaluated",
+        "evidence": {
+          "quote": "Our current implementation is mainly adapted to SGLang, and its compatibility with other serving frameworks remains to be systematically evaluated.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup varies across hardware platforms",
+        "evidence": {
+          "quote": "Moreover, the practical speedup can vary across hardware platforms due to differences in memory bandwidth, compute capability, and kernel efficiency.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Platform-specific optimization for deployment",
+        "evidence": {
+          "quote": "As a result, further platform-specific optimization may be needed for deployment in different environments.",
+          "section": "limitations"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2605.29707",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "parallel_backbone",
+        "type": "attention",
+        "params": [
+          {
+            "key": "architecture",
+            "value": "DFlash"
+          },
+          {
+            "key": "layers",
+            "value": "5"
+          },
+          {
+            "key": "mode",
+            "value": "non-autoregressive single forward pass"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "frozen",
+            "value": "true"
+          },
+          {
+            "key": "description",
+            "value": "target LM head producing base logits"
+          }
+        ]
+      },
+      {
+        "id": "causal_encoder",
+        "type": "gru",
+        "params": [
+          {
+            "key": "hidden_dim",
+            "value": "1024"
+          },
+          {
+            "key": "input",
+            "value": "embeddings of preceding draft tokens"
+          }
+        ]
+      },
+      {
+        "id": "low_rank_correction",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "rank",
+            "value": "256"
+          },
+          {
+            "key": "activation",
+            "value": "SiLU"
+          },
+          {
+            "key": "input",
+            "value": "[H_i; S_{i-1}]"
+          },
+          {
+            "key": "output",
+            "value": "vocab-space residual logits"
+          }
+        ]
+      },
+      {
+        "id": "logit_sum",
+        "type": "head",
+        "params": [
+          {
+            "key": "op",
+            "value": "L_i = L_base_i + delta_L_i"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen3-4B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen3-4B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "target_context",
+        "dst": "parallel_backbone"
+      },
+      {
+        "src": "masked_block_embed",
+        "dst": "parallel_backbone"
+      },
+      {
+        "src": "parallel_backbone",
+        "dst": "lm_head"
+      },
+      {
+        "src": "parallel_backbone",
+        "dst": "low_rank_correction"
+      },
+      {
+        "src": "causal_encoder",
+        "dst": "low_rank_correction"
+      },
+      {
+        "src": "lm_head",
+        "dst": "logit_sum"
+      },
+      {
+        "src": "low_rank_correction",
+        "dst": "logit_sum"
+      },
+      {
+        "src": "logit_sum",
+        "dst": "causal_encoder"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen3-4B",
+      "n_layers": 36,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 2560,
+      "max_context": 40960
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "parallel_backbone"
+    ],
+    "num_layers": 5,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2605.29707",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

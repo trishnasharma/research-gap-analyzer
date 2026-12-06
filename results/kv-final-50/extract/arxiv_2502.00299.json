@@ -1,0 +1,318 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How to avoid isolated token importance measurement and preserve the semantic information in the KV cache during compression?",
+      "evidence": {
+        "quote": "This motivates us to rethink the following question: How to avoid isolated token importance measurement and preserve the semantic information in KV cache?",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "ChunkKV",
+        "evidence": {
+          "quote": "To address the limitations of existing KV cache compression methods, we propose ChunkKV, a novel KV cache compression method that retains the most informative semantic chunks.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Layer-wise index reuse",
+        "evidence": {
+          "quote": "Based on the above findings of the KV cache index, we propose a training-free layer-wise index reuse method to further reduce the additional cost of KV cache compression, which reuses compressed token indices across multiple layers.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We use LongBench [25] to assess the performance of ChunkKV on tasks involving longcontext inputs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-In-A-HayStack (NIAH)",
+        "evidence": {
+          "quote": "We use NIAH [26] to evaluate the long-context retrieval capability of LLMs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "In this section, we evaluate the performance of ChunkKV on the GSM8K, Many-Shot GSM8K [42], and JailbreakV [28] benchmarks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "JailbreakV",
+        "evidence": {
+          "quote": "In this section, we evaluate the performance of ChunkKV on the JailbreakV benchmark [28], which is a safety Jailbreak benchmark for language models.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context understanding and retrieval",
+        "evidence": {
+          "quote": "The second is the Long-Context benchmark, which includes LongBench [25] and Needle-In-A-HayStack (NIAH) [26], both widely used for assessing KV cache compression methods.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "In-context learning (arithmetic reasoning and safety)",
+        "evidence": {
+          "quote": "The first is the In-Context Learning benchmark, for which we select GSM8K [27] and Jailbreakv [28, 35, 36] to evaluate the performance of ChunkKV, furthermore, we also include multistep reasoning LLM DeepSeek-R1-Distill-Llama-8B [29] to evaluate the performance of ChunkKV.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Latency and throughput",
+        "evidence": {
+          "quote": "We evaluated the latency and throughput of ChunkKV compared to FullKV using LLaMA3-8B-Instruct on an A40 GPU.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Layer-wise index reuse gives up to 20.7% latency reduction and 26.5% throughput improvement over FullKV",
+        "evidence": {
+          "quote": "The results in Table 8 show that the layer-wise index reuse strategy (ChunkKV_reuse) further boosts performance, achieving up to a 20.7% reduction in latency, and throughput improvements are particularly notable for longer input sequences, with ChunkKV_reuse delivering up to a 26.5% improvement over FullKV.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ChunkKV total generation time is 27.3% faster than KIVI 2-bit",
+        "evidence": {
+          "quote": "Most remarkably, ChunkKV achieves a 164.66s total generation time compared to KIVI’s 226.52s at 2-bit quantization, representing a 27.3% improvement in overall inference speed.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Chunks as indivisible units may be unsuitable for tasks requiring absolute semantic fidelity",
+        "evidence": {
+          "quote": "This approach may be less suitable for tasks requiring absolute semantic fidelity, where every single token can be critical.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fixed-size chunks are used",
+        "evidence": {
+          "quote": "Finally, our current implementation relies on fixed-size chunks for computational efficiency.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Dynamically adapt compression granularity to the task, and adaptively determine chunk boundaries",
+        "evidence": {
+          "quote": "The ideal approach might involve dynamically adapting the compression granularity based on the perceived task requirements.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token",
+        "block"
+      ],
+      "training_free": true,
+      "compression_ratio": "10%-30% of KV cache retained",
+      "base_models": [
+        {
+          "value": "LLaMA-3-8B-Instruct",
+          "evidence": {
+            "quote": "We evaluated multiple KV cache eviction methods using the LongBench benchmark with LLaMA-3-8B-Instruct [30], Mistral-7B-Instruct-v0.3 [31], and Qwen2-7B-Instruct [32], with a KV cache compression ratio of 10%.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "DeepSeek-R1-Distill-Llama-8B",
+          "evidence": {
+            "quote": "And also different models including DeepSeek-R1-Distill-Llama-8B [29],LLaMA-3-8B-Instruct [30], Mistral-7B-Instruct [31], and Qwen2-7B-Instruct [32].",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2502.00299",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "observe_window_size",
+            "value": "4, 8, 16 or 32"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": []
+      },
+      {
+        "id": "chunkkv",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "chunk_size",
+            "value": "10"
+          },
+          {
+            "key": "selection",
+            "value": "top-k chunks by summed observe-window attention score"
+          },
+          {
+            "key": "observe_window_kept",
+            "value": "last w tokens concatenated"
+          }
+        ]
+      },
+      {
+        "id": "index_reuse",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "n_reuse",
+            "value": "2"
+          },
+          {
+            "key": "description",
+            "value": "layer-wise reuse of retained indices across adjacent layers"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-3-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-3-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "chunkkv"
+      },
+      {
+        "src": "chunkkv",
+        "dst": "index_reuse"
+      },
+      {
+        "src": "index_reuse",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-3-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction",
+      "granularity": "chunk-level (semantic chunks of 10 tokens)",
+      "budget": "10% of KV cache (also 20%, 30%; 96-128 tokens in NIAH)",
+      "phase": "prefill"
+    },
+    "reported_kv_memory_gb": 0.1,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2502.00299",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

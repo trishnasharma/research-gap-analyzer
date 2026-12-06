@@ -1,0 +1,114 @@
+{
+  "run_dir": "C:\\WSL\\Columbia\\gap-analyzer\\data\\runs\\golden-dev",
+  "topic": "KV cache compression",
+  "started": "2026-12-05T14:42:12",
+  "finished": "2026-12-05T14:43:56",
+  "papers_in": 8,
+  "records_out": 8,
+  "cells": 714,
+  "empty_cells": 598,
+  "gap_cards": 0,
+  "matrices": {
+    "technique_x_dataset": 714,
+    "technique_x_context": 84,
+    "technique_x_base_model": 483,
+    "technique_x_compression_mechanism": 63,
+    "technique_x_budget_allocation_granularity": 42,
+    "technique_x_token_selection_criterion": 63,
+    "technique_x_deployment_setting": 63,
+    "technique_x_training_requirement": 21
+  },
+  "verifier_flags": 1,
+  "baseline_gaps": 11,
+  "facets": [
+    "compression_mechanism",
+    "budget_allocation_granularity",
+    "token_selection_criterion",
+    "quantization_bit_width",
+    "deployment_setting",
+    "training_requirement"
+  ],
+  "facet_coverage": {
+    "budget_allocation_granularity": 0.38,
+    "compression_mechanism": 1.0,
+    "deployment_setting": 1.0,
+    "quantization_bit_width": 0.38,
+    "token_selection_criterion": 0.88,
+    "training_requirement": 0.88
+  },
+  "facet_items_dropped": 0,
+  "grounded_pct": 100.0,
+  "items_dropped": 0,
+  "stages": {
+    "parse": {
+      "status": "ok",
+      "done": 8,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 0.02
+    },
+    "schema": {
+      "status": "ok",
+      "seconds": 12.91
+    },
+    "extract": {
+      "status": "ok",
+      "done": 8,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 32.34
+    },
+    "verify": {
+      "status": "ok",
+      "done": 8,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 5.66
+    },
+    "facets": {
+      "status": "ok",
+      "done": 8,
+      "cached": 0,
+      "failed": 0,
+      "seconds": 13.74
+    },
+    "normalize": {
+      "status": "ok",
+      "seconds": 0.04
+    },
+    "compare": {
+      "status": "ok",
+      "seconds": 0.07
+    },
+    "gap_check": {
+      "status": "skipped",
+      "reason": "network search off (pass --search)"
+    },
+    "synthesize": {
+      "status": "ok",
+      "seconds": 31.42
+    },
+    "judge": {
+      "status": "skipped",
+      "reason": "no gap cards to judge"
+    },
+    "baseline": {
+      "status": "ok",
+      "seconds": 7.54
+    }
+  },
+  "tier": "dev",
+  "models": {
+    "extract": "claude-haiku-5-5",
+    "verify": "claude-haiku-5-5",
+    "schema": "claude-haiku-5-5",
+    "synthesize": "claude-haiku-5-5",
+    "judge": "claude-sonnet-5-5"
+  },
+  "usage": {
+    "calls": 44,
+    "input_tokens": 541087,
+    "output_tokens": 47615,
+    "cost_usd": 0.0779
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "TaSQ",
+        "evidence": {
+          "quote": "To address this, we introduce TaSQ, which tailors the VQ target space by combining query-guided channel weighting, cross-head normalization, and covariance-aware channel grouping to better reflect the error sensitivity and statistical structure of cached activations.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "query-guided channel weighting",
+        "evidence": {
+          "quote": "Motivated by the channel-wise variation in query distributions observed in Section 3.1, we derive channel weights from the query–key dot-product error and use them to transform keys into a weighted space.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "cross-head shared-scale normalization",
+        "evidence": {
+          "quote": "For the weighted keys kw p,h, we compute sp = Hd H X h=1 ∥kw p,h∥2 !1/2 , kwn p,h = kw p,h/sp.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "covariance-aware channel grouping",
+        "evidence": {
+          "quote": "We therefore introduce a covarianceaware grouping criterion for the weighted and normalized key space.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fisher-weighted k-means",
+        "evidence": {
+          "quote": "To account for this token-wise variation, we adopt Fisher-weighted k-means following Zhang et al. (2024); Kim et al. (2023).",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We evaluate general performance on GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024), MBPP (Austin et al., 2021), HumanEval (Chen et al., 2021), BBH (Suzgun et al., 2023) and MMLU (Hendrycks et al., 2020) with greedy decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH500",
+        "evidence": {
+          "quote": "We evaluate general performance on GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024), MBPP (Austin et al., 2021), HumanEval (Chen et al., 2021), BBH (Suzgun et al., 2023) and MMLU (Hendrycks et al., 2020) with greedy decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "We evaluate general performance on GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024), MBPP (Austin et al., 2021), HumanEval (Chen et al., 2021), BBH (Suzgun et al., 2023) and MMLU (Hendrycks et al., 2020) with greedy decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We evaluate general performance on GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024), MBPP (Austin et al., 2021), HumanEval (Chen et al., 2021), BBH (Suzgun et al., 2023) and MMLU (Hendrycks et al., 2020) with greedy decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BBH",
+        "evidence": {
+          "quote": "We evaluate general performance on GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024), MBPP (Austin et al., 2021), HumanEval (Chen et al., 2021), BBH (Suzgun et al., 2023) and MMLU (Hendrycks et al., 2020) with greedy decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MMLU",
+        "evidence": {
+          "quote": "We evaluate general performance on GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024), MBPP (Austin et al., 2021), HumanEval (Chen et al., 2021), BBH (Suzgun et al., 2023) and MMLU (Hendrycks et al., 2020) with greedy decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AIME 2024",
+        "evidence": {
+          "quote": "Reasoning performance is evaluated on AIME 2024, AIME 2025, LiveCodeBench v6 (Jain et al., 2024), and SciBench (Wang et al., 2023) with thinking enabled and three sampling seeds; we report mean and standard deviation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AIME 2025",
+        "evidence": {
+          "quote": "Reasoning performance is evaluated on AIME 2024, AIME 2025, LiveCodeBench v6 (Jain et al., 2024), and SciBench (Wang et al., 2023) with thinking enabled and three sampling seeds; we report mean and standard deviation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LiveCodeBench v6",
+        "evidence": {
+          "quote": "Reasoning performance is evaluated on AIME 2024, AIME 2025, LiveCodeBench v6 (Jain et al., 2024), and SciBench (Wang et al., 2023) with thinking enabled and three sampling seeds; we report mean and standard deviation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SciBench",
+        "evidence": {
+          "quote": "Reasoning performance is evaluated on AIME 2024, AIME 2025, LiveCodeBench v6 (Jain et al., 2024), and SciBench (Wang et al., 2023) with thinking enabled and three sampling seeds; we report mean and standard deviation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RULER needle-in-a-haystack",
+        "evidence": {
+          "quote": "Long-context retrieval is evaluated with RULER (Hsieh et al., 2024) needle-in-a-haystack at 4k, 8k, 16k, 32k, and 64k using 200 examples and three seeds per setting.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WikiText-2 perplexity",
+        "evidence": {
+          "quote": "To assess the contribution of individual method components, we measure perplexity (PPL) using Llama-3.1-8B on WikiText-2 with a context length of 2,048, while removing each component individually.",
+          "section": "ablation"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "general reasoning and coding/math evaluation",
+        "evidence": {
+          "quote": "Across general, longchain-of-thought reasoning, and long-context retrieval benchmarks, TaSQ consistently outperforms existing low-bit KV cache VQ baselines while preserving reasoning stability.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "long-context needle-in-a-haystack retrieval",
+        "evidence": {
+          "quote": "Long-context retrieval is evaluated with RULER (Hsieh et al., 2024) needle-in-a-haystack at 4k, 8k, 16k, 32k, and 64k using 200 examples and three seeds per setting.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "accuracy (greedy decoding and sampled reasoning)",
+        "evidence": {
+          "quote": "All results use greedy decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WikiText-2 perplexity",
+        "evidence": {
+          "quote": "We report WikiText-2 perplexity at sequence length 2,048.",
+          "section": "ablation"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "peak throughput (tokens/s)",
+        "evidence": {
+          "quote": "This raises peak throughput from 220.8 to 412.6 tokens/s, a 1.87× improvement.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "TaSQ achieves 1.87× higher peak throughput than the BF16 baseline on a single RTX 6000 Ada GPU",
+        "evidence": {
+          "quote": "On a single RTX 6000 Ada GPU, its SGLang implementation supports up to 14× larger batch sizes and achieves 1.87× higher peak throughput compared to the BF16 baseline.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TaSQ averages 59.21 on Llama-3.1-8B-Instruct general tasks versus 53.30 for NSNQuant",
+        "evidence": {
+          "quote": "TaSQ 1.266/1.250 81.73 34.00 58.40 58.54 64.28 58.33 59.21",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Removing covariance-aware grouping gives the largest perplexity increase (10.1731) in the ablation",
+        "evidence": {
+          "quote": "The results in Table 4 show that while all components improve quantization quality, removing grouping results in the largest increase in perplexity, suggesting that grouping makes the largest contribution among the three components.",
+          "section": "ablation"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Values are not tailored; the value path uses standard contiguous VQ",
+        "evidence": {
+          "quote": "We therefore focus on keys and leave the design of a VQ space tailored to values to future work.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The hierarchical grouping procedure does not guarantee a globally optimal partition",
+        "evidence": {
+          "quote": "Since earlier merges constrain the choices available in subsequent rounds, the hierarchical procedure does not guarantee a globally optimal final partition.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Design a VQ space tailored to values",
+        "evidence": {
+          "quote": "We leave tailoring the quantization space for values to future work.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "channel",
+        "block"
+      ],
+      "training_free": null,
+      "compression_ratio": "1.266-bit K / 1.250-bit V (1,024-centroid VQ)",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We evaluate Llama-3.1-8B-Instruct (Grattafiori et al., 2024), Qwen3-4B, Qwen3-4B- Thinking-2507 (Yang et al., 2025), Deepseek-R1-Distill-Llama-8B (Guo et al., 2025) and Phi-4reasoning-plus (Abdin et al., 2025).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Qwen3-4B",
+          "evidence": {
+            "quote": "We evaluate Llama-3.1-8B-Instruct (Grattafiori et al., 2024), Qwen3-4B, Qwen3-4B- Thinking-2507 (Yang et al., 2025), Deepseek-R1-Distill-Llama-8B (Guo et al., 2025) and Phi-4reasoning-plus (Abdin et al., 2025).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 65536,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2610.03027",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "q_proj",
+        "type": "projection",
+        "params": [
+          {
+            "key": "weight",
+            "value": "P_h W_Q,h (permuted query projection)"
+          }
+        ]
+      },
+      {
+        "id": "k_proj",
+        "type": "projection",
+        "params": [
+          {
+            "key": "weight",
+            "value": "P_h W_h^(1/2) W_K,h (channel weighting and permutation absorbed)"
+          }
+        ]
+      },
+      {
+        "id": "v_proj",
+        "type": "projection",
+        "params": []
+      },
+      {
+        "id": "k_encode_vq",
+        "type": "quantizer",
+        "params": [
+          {
+            "key": "method",
+            "value": "Fisher-weighted k-means VQ, nearest codeword index per channel group"
+          },
+          {
+            "key": "codebook",
+            "value": "1024 centroids per layer, KV head, channel group"
+          },
+          {
+            "key": "scale",
+            "value": "single shared FP16 token scale across heads"
+          }
+        ]
+      },
+      {
+        "id": "k_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "storage",
+            "value": "VQ indices plus shared token scale"
+          }
+        ]
+      },
+      {
+        "id": "k_decode",
+        "type": "dequantizer",
+        "params": [
+          {
+            "key": "method",
+            "value": "codebook lookup with inverse weighting folded into decoder codebooks, multiplied by token scale"
+          }
+        ]
+      },
+      {
+        "id": "v_vq",
+        "type": "quantizer",
+        "params": [
+          {
+            "key": "method",
+            "value": "standard VQ with contiguous channel groups"
+          }
+        ]
+      },
+      {
+        "id": "v_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "storage",
+            "value": "VQ indices"
+          }
+        ]
+      },
+      {
+        "id": "rope",
+        "type": "pos_encoding",
+        "params": [
+          {
+            "key": "type",
+            "value": "pairwise RoPE applied on the fly in permuted coordinates"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "q_proj",
+        "dst": "rope"
+      },
+      {
+        "src": "k_proj",
+        "dst": "k_encode_vq"
+      },
+      {
+        "src": "k_encode_vq",
+        "dst": "k_cache"
+      },
+      {
+        "src": "k_cache",
+        "dst": "k_decode"
+      },
+      {
+        "src": "k_decode",
+        "dst": "rope"
+      },
+      {
+        "src": "rope",
+        "dst": "attention"
+      },
+      {
+        "src": "v_proj",
+        "dst": "v_vq"
+      },
+      {
+        "src": "v_vq",
+        "dst": "v_cache"
+      },
+      {
+        "src": "v_cache",
+        "dst": "attention"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "vector quantization (VQ)",
+      "granularity": "per layer, KV head and channel group; pre-RoPE keys with query-guided weighting and covariance-aware grouping; values with contiguous groups",
+      "budget": "1.266/1.250 bits (K/V)",
+      "phase": "applied to stored KV cache during decoding; codes reconstructed inside attention kernel"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "k_encode_vq",
+      "k_cache",
+      "k_decode",
+      "v_vq",
+      "v_cache",
+      "rope",
+      "attention"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2610.03027",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": 0.078125,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

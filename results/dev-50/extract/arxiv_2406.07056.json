@@ -1,0 +1,333 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV heads of pre-trained LLMs be compressed via low-rank decomposition (MHA-to-GQA conversion) while maintaining accuracy with limited fine-tuning, including compatibility with RoPE?",
+      "evidence": {
+        "quote": "In this work, we explore the low-rank characteristics of the KV caches and propose a novel approach for compressing KV heads.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SVD-a (low-rank compression of KV heads using calibration KV caches, MHA-to-GQA conversion)",
+        "evidence": {
+          "quote": "We name this method SVD-a, as it performs SVD on the output activations.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SVD-w (low-rank decomposition of KV weights, baseline)",
+        "evidence": {
+          "quote": "We treat this strategy as a baseline method and name it SVD-w, as it low-rank decomposes model weight.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean-pooling KV head weights (GQA conversion baseline)",
+        "evidence": {
+          "quote": "Here we compare three different compression strategies, namely directly mean-pooling KV head weights [1], performing SVD for KV head weights (i.e., SVD-w), and our methods (i.e., SVD-a).",
+          "section": "ablation studies"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "xP3 (BLOOMZ fine-tuning data subset)",
+        "evidence": {
+          "quote": "For BLOOMZ-7B1, we sampled 1‰ data from the xP3 dataset.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "FLANv2 (LLaMA2 calibration and fine-tuning data)",
+        "evidence": {
+          "quote": "For LLaMA2 models, following QLoRA [8], we use the FLANv2 [20] dataset and extract 23K data from it.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WikiText2",
+        "evidence": {
+          "quote": "For LLaMA2 models, we evaluate the perplexity on WikiText2 [31] and C4 [27].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XCOPA, XNLI, XWinoGrad, XStoryCloze",
+        "evidence": {
+          "quote": "we evaluate the zero-shot accuracy on XCOPA [25], XNLI [6], XWinoGrad [33] and XStoryCloze [17]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SIQA, HellaSwag, PIQA, WinoGrande, ARC, BoolQ, OpenBookQA",
+        "evidence": {
+          "quote": "We further assess the zero-shot commonsense question answering (QA) ability on tasks covering SIQA [29], HellaSwag [38], PIQA [2], WinoGrande [28], ARC [5], BoolQ [4], and OpenBookQA [23].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MMLU",
+        "evidence": {
+          "quote": "We also evaluate both the zero-shot and five-shot performance of the LLMs on the Massively Multitask Language Understanding (MMLU) benchmark [13].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Language model perplexity and zero-shot multilingual/commonsense QA and MMLU evaluation for compressed KV heads",
+        "evidence": {
+          "quote": "We demonstrate that our method can compress half or even three-quarters of KV heads while maintaining performance comparable to the original LLMs",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "For LLaMA2 models, we evaluate the perplexity on WikiText2 [31] and C4 [27].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Accuracy",
+        "evidence": {
+          "quote": "We adopt lm-eval-harness [9] to produce the accuracy results.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Throughput (token/s)",
+        "evidence": {
+          "quote": "Besides, we also report throughput in an 80G A100 GPU.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Compressing half of KV heads maintains same or higher accuracy with more than 50% decoding throughput improvement",
+        "evidence": {
+          "quote": "when compressing half of KV heads, our algorithm can maintain the same or even higher accuracy, while guaranteeing more than 50% throughput improvement at the decoding process.",
+          "section": "main results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SVD-a far exceeds mean-pooling and SVD-w before and after fine-tuning",
+        "evidence": {
+          "quote": "our method far exceeds them both before & after fine-tuning.",
+          "section": "ablation studies"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Key head compression with RoPE cannot be incorporated into the original model, adding parameters and computation that slightly slow the prefill stage",
+        "evidence": {
+          "quote": "when our method is used in the attention layer with RoPE, the key head compression weights cannot be incorporated into the original model, resulting in additional parameters and computational overhead, which will slightly slow down the prefill stage.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Accuracy decreases to some extent when heavily compressing KV heads or when model size is too large",
+        "evidence": {
+          "quote": "In addition, when heavily compressing KV heads or the model size is too large, LLM's accuracy will decrease to some extent.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "More elegant ways to compress key heads with RoPE",
+        "evidence": {
+          "quote": "So how to compress key heads with RoPE more elegantly will be an interesting direction in the future.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combining the approach with previous KV cache compression methods for extreme compression ratios",
+        "evidence": {
+          "quote": "Besides, our approach can potentially be combined with previous KV cache compression methods to achieve an extreme KV cache compression ratio, which we leave as a viable direction for the future.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "low_rank",
+        "architectural"
+      ],
+      "granularity": [
+        "head"
+      ],
+      "training_free": false,
+      "compression_ratio": "50% and 75% of KV heads removed (32->16/8 heads)",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B",
+          "evidence": {
+            "quote": "We evaluate our framework on the 7B1 model of BLOOMZ [24], and the 7B, 13B models of LLaMA2 [34].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA2-13B",
+          "evidence": {
+            "quote": "LLaMA2-13B contains 40 heads and we reduce them to 20 or 10 heads.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "BLOOMZ-7B1",
+          "evidence": {
+            "quote": "For BLOOMZ-7B1, we continue to reduce KV heads into 4.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 2048,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2406.07056",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 95.8,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "mechanism",
+            "value": "GQA after KV head compression"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "compression",
+            "value": "SVD low-rank (SVD-a)"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "hidden_size,max_context,n_heads"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "low-rank SVD compression of KV heads",
+      "granularity": "per-block key and value heads, grouped into GQA",
+      "budget": "50% and 75% of KV heads removed (16 or 8 heads from 32)",
+      "phase": "post-training compression with calibration data then LoRA fine-tuning; applied during inference via merged weights"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.07056",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 1.074,
+      "fraction_kept": 0.5,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

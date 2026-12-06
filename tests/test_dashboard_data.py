@@ -1,9 +1,11 @@
 import asyncio
+import json
 
 from app import orchestrator
+from app.schemas import CoverageCell
 from tests.test_orchestrator import _ctx
-from ui.run_data import evidence_for, list_runs, load_demo, load_run, matrix_title
-from ui.views.overview import order_columns
+from ui.run_data import evidence_for, list_runs, load_demo, load_run, matrix_title, total_cost
+from ui.views.overview import order_columns, top_cols, top_rows, with_total
 
 
 def test_dummy_data_loads_and_says_so():
@@ -12,6 +14,7 @@ def test_dummy_data_loads_and_says_so():
     assert {"technique_x_context", "technique_x_dataset"} <= set(d.matrices)
     assert d.cards and all(r["gap_id"] for r in d.judge_report)
     assert all("dummy" in r["ours"] for r in d.results)          # no dummy number passes as a result
+    assert d.kpis["cost_usd"] == total_cost(d.run_log) and "human_steps" not in d.kpis
 
 
 def test_run_folder_loads(tmp_path):
@@ -32,3 +35,42 @@ def test_labels_and_column_order():
     assert matrix_title("technique_x_base_model") == "Technique × base model"
     assert order_columns(["16k-64k", "4k-16k", "<=4k"]) == ["<=4k", "4k-16k", "16k-64k"]
     assert order_columns(["PG-19", "LongBench"]) == ["PG-19", "LongBench"]
+
+
+def test_run_cost_is_the_run_log_total(tmp_path):
+    ctx = _ctx(tmp_path, run_id="r1")
+    asyncio.run(orchestrator.run(ctx, orchestrator.fixture_papers()))
+    run = tmp_path / "r1"
+    with open(run / "usage.jsonl", "a", encoding="utf-8") as f:      # an earlier invocation + an eval call
+        f.write(json.dumps({"stage": "extract", "cost_usd": 0.25}) + "\n")
+        f.write(json.dumps({"stage": "semantic_eval", "cost_usd": 0.05}) + "\n")
+    d = load_run(run)
+    log = {r["stage"]: r for r in d.run_log}
+    assert log["other"]["detail"] == "semantic_eval"
+    assert d.kpis["cost_usd"] == total_cost(d.run_log) >= 0.30
+    table = with_total(d.run_log)
+    assert table.iloc[-1]["stage"] == "total" and table.iloc[-1]["cost_usd"] == d.kpis["cost_usd"]
+
+
+def test_top_rows_keeps_the_most_used_methods():
+    cells = [CoverageCell(method=m, dataset=ds, paper_ids=ids, status="covered")
+             for m, ds, ids in [("A", "x", ["p1"]), ("B", "x", ["p1", "p2"]), ("B", "y", ["p3"]),
+                                ("C", "y", ["p1", "p2"])]]
+    assert top_rows(cells, limit=2) == ["B", "C"]
+    assert top_rows(cells) == ["B", "C", "A"]
+    assert top_cols(cells, limit=1) == ["y"] and top_cols(cells) == ["y", "x"]     # y: 3 papers, x: 2
+
+
+
+def test_grounding_percent_keeps_one_decimal():
+    from ui.views.overview import pct
+    assert (pct(99.5), pct(100.0), pct(None)) == ("99.5%", "100%", "—")
+
+
+def test_verdict_counts_marks_unjudged_cards():
+    from ui.views.gap_cards import verdict_counts
+    d = load_demo()
+    judge = {r["gap_id"]: r for r in d.judge_report}
+    counts = verdict_counts(d.cards, judge)
+    assert sum(counts.values()) == len(d.cards)
+    assert verdict_counts(d.cards, {}) == {"not judged": len(d.cards)}

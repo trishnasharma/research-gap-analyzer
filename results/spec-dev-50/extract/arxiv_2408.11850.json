@@ -1,0 +1,276 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative decoding draft and verify in parallel and adaptively adjust draft length to alleviate the mutual waiting problem?",
+      "evidence": {
+        "quote": "Therefore, in this paper, we seek to answer the question: Can we draft and verify in parallel and adaptively adjust draft length?",
+        "section": "Introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "PEARL (Parallel spEculative decoding with Adaptive dRaft Length)",
+        "evidence": {
+          "quote": "we propose a conceptually simple, flexible, and general framework to boost speculative decoding, namely Parallel spEculative decoding with Adaptive dRaft Length (PEARL).",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "pre-verify",
+        "evidence": {
+          "quote": "PEARL proposes preverify to verify the first draft token in advance during the drafting phase, and postverify to generate more draft tokens during the verification phase.",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "post-verify",
+        "evidence": {
+          "quote": "(ii) post-verify uses the draft model to continue generating draft tokens during verification phase, which provides more draft tokens in simple situations.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "For the code generation task, we employ HumanEval (Chen et al., 2021), a famous code generation benchmark which is composed of 164 entries.",
+          "section": "Appendix C.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For arithmetic reasoning and multilingual inference, we employ GSM8K and MGSM (Cobbe et al., 2021; Shi et al.) as the evaluation benchmark.",
+          "section": "Appendix C.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MGSM",
+        "evidence": {
+          "quote": "For arithmetic reasoning and multilingual inference, we employ GSM8K and MGSM (Cobbe et al., 2021; Shi et al.) as the evaluation benchmark.",
+          "section": "Appendix C.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-bench",
+        "evidence": {
+          "quote": "For multi-round dialogue, we employ MT-bench(Zheng et al., 2024) as the benchmark.",
+          "section": "Appendix C.1"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "code generation",
+        "evidence": {
+          "quote": "We conduct experiments on various text generation tasks to evaluate the effectiveness of our PEARL, including HumanEval (code generation task) (Chen et al., 2021), GSM8K & MGSM (multilingual arithmetic reasoning task, MGSM is the multilingual translation of GSM8K) (Cobbe et al., 2021; Shi et al.), and MT-bench (multi-round dialogue task) (Zheng et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "multilingual arithmetic reasoning",
+        "evidence": {
+          "quote": "GSM8K & MGSM (multilingual arithmetic reasoning task, MGSM is the multilingual translation of GSM8K)",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "multi-round dialogue",
+        "evidence": {
+          "quote": "MT-bench (multi-round dialogue task)",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "walltime speedup ratio",
+        "evidence": {
+          "quote": "We report the walltime speedup ratio as the metric.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "PEARL achieves up to 4.43× and 1.50× speedup compared with vanilla auto-regressive decoding and vanilla speculative decoding, respectively.",
+        "evidence": {
+          "quote": "Specifically, PEARL can achieve up to 4.43× and 1.50× speed up compared with vanilla auto-regressive methods and vanilla speculative decoding, respectively.",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PEARL achieves 1.36 to 1.55× speedup compared with vanilla speculative decoding on multilingual arithmetic and multi-round dialogue tasks.",
+        "evidence": {
+          "quote": "whereas PEARL can achieve 1.36 ∼1.55× speedup compared with vanilla speculative decoding.",
+          "section": "Main Results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PEARL retains 89% to 99% of its original performance in resource-competition settings.",
+        "evidence": {
+          "quote": "We conduct some experiments in Table 8 and find that this strategy allows PEARL to retain 89% ∼99% of its original performance, demonstrating the effectiveness of our PEARL in such conditions.",
+          "section": "Main Results / Appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "As our PEARL is a parallel acceleration framework, it remains a challenge to schedule the GPU resources to avoid resource competitions, which may potentially increase power consumption.",
+        "evidence": {
+          "quote": "As our PEARL is a parallel acceleration framework, it remains a challenge to schedule the GPU resources to avoid resource competitions, which may potentially increase power consumption.",
+          "section": "Conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Integrate PEARL with existing accelerated inference methods.",
+        "evidence": {
+          "quote": "For future research, we aim to integrate PEARL with existing accelerated inference methods to explore more efficient and resource-friendly acceleration approaches for LLM inference.",
+          "section": "Conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Pre-verify multiple draft tokens for more acceleration.",
+        "evidence": {
+          "quote": "Meanwhile, we can further improve the pre-verify strategy by pre-verifying multiple draft tokens (similar to the cache pool in Ouroboros and Lookahead Decoding) for more acceleration.",
+          "section": "Ablation Studies"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Integrate tensor parallelism with PEARL.",
+        "evidence": {
+          "quote": "Due to the complexity of implementing TP with an existing framework (vLLM (Kwon et al., 2023)), we leave this as a promising future work to integrate TP with PEARL.",
+          "section": "Appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2408.11850",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft",
+        "params": [
+          {
+            "key": "role",
+            "value": "small draft model (size less than 7B) generating draft tokens"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target",
+        "params": [
+          {
+            "key": "role",
+            "value": "large target model (size greater than 33B) verifying draft tokens"
+          }
+        ]
+      },
+      {
+        "id": "pre_verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "description",
+            "value": "target model computes logits Mp(x) in parallel with drafting to verify the first draft token in advance"
+          }
+        ]
+      },
+      {
+        "id": "post_verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "description",
+            "value": "draft model continues drafting during target model verification, assuming all draft tokens are accepted"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama 2 7B&70B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "pre_verify"
+      },
+      {
+        "src": "pre_verify",
+        "dst": "target_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "post_verify"
+      },
+      {
+        "src": "post_verify",
+        "dst": "target_model"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2408.11850",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

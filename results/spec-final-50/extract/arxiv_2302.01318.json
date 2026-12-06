@@ -1,0 +1,246 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can transformer decoding of very large LMs be accelerated by drafting short continuations with a faster model and scoring them in parallel with the target model, while preserving the target distribution?",
+      "evidence": {
+        "quote": "We present an algorithm to accelerate transformer sampling for latency critical applications, which we call speculative sampling (SpS).",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Speculative sampling (SpS)",
+        "evidence": {
+          "quote": "We present speculative sampling, an algorithm for accelerating transformer decoding by enabling the generation of multiple tokens from each transformer call.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Modified rejection sampling",
+        "evidence": {
+          "quote": "This is combined with a novel modified rejection sampling scheme which preserves the distribution of the target model within hardware numerics.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Wide, shallow 4B draft model trained with the same tokeniser and dataset as Chinchilla",
+        "evidence": {
+          "quote": "This model was trained with the same tokeniser and dataset as Chinchilla, with a slightly smaller width and with only 8 layers.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "XSum",
+        "evidence": {
+          "quote": "The XSum (Narayan et al., 2018) benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "The 100-shot HumanEval task (Chen et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Natural language summarisation (XSum)",
+        "evidence": {
+          "quote": "This is a natural language summarisation task using a 1-shot prompt where we sample a total of 11,305 sequences with a maximum sequence length 128.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code generation (HumanEval)",
+        "evidence": {
+          "quote": "This is a code generation task involves the generation of 16,400 samples with a maximum sequence length of 512.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean token time / speedup",
+        "evidence": {
+          "quote": "Sampling Method Benchmark Result Mean Token Time Speed Up ArS (Nucleus) XSum (ROUGE-2) 0.112 14.1ms/Token 1× SpS (Nucleus) 0.114 7.52ms/Token 1.92×",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ROUGE-2 on XSum",
+        "evidence": {
+          "quote": "Sampling Method Benchmark Result Mean Token Time Speed Up ArS (Nucleus) XSum (ROUGE-2) 0.112 14.1ms/Token 1× SpS (Nucleus) 0.114 7.52ms/Token 1.92×",
+          "section": "method"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Acceptance rate",
+        "evidence": {
+          "quote": "Middle: The average number of tokens accepted divided by 𝐾+ 1 – this serves as a measure of the overall eﬃciency of the modiﬁed rejection scheme, which decreases with the lookahead.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "2-2.5x decoding speedup on Chinchilla 70B",
+        "evidence": {
+          "quote": "We benchmark speculative sampling with Chinchilla, a 70 billion parameter language model, achieving a 2-2.5x decoding speedup in a distributed setup, without compromising the sample quality or making modifications to the model itself.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Benchmark metrics at parity with autoregressive sampling",
+        "evidence": {
+          "quote": "Yet, we have parity in the benchmark metrics – the underlying samples distribution is provably the same up to numerics, and this veriﬁes that the draft model is not biasing the results empirically.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup plateaus or regresses with larger K; XSum optimal at K=3",
+        "evidence": {
+          "quote": "This results in the average speedup plateauing or even degrading with a larger 𝐾(for example, XSum with nucleus’s latency is minimised at 𝐾= 3), depending on the domain.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Larger K increases variance of sequence generation time, problematic for P90/P99 latency",
+        "evidence": {
+          "quote": "This could be problematic for settings where the P90, P99 latencies of concern.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2302.01318",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "target LLM (Chinchilla 70B)",
+        "params": [
+          {
+            "key": "sampling_speed",
+            "value": "14.1ms/token on 16 TPU v4"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "draft model",
+        "params": [
+          {
+            "key": "parameters",
+            "value": "4B"
+          },
+          {
+            "key": "layers",
+            "value": "8"
+          },
+          {
+            "key": "sampling_speed",
+            "value": "1.8ms/token"
+          },
+          {
+            "key": "hardware",
+            "value": "16 TPU v4"
+          }
+        ]
+      },
+      {
+        "id": "speculative_sampling",
+        "type": "verification (modified rejection sampling)",
+        "params": [
+          {
+            "key": "K",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "id": "output",
+        "type": "output tokens",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Chinchilla 70B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "speculative_sampling"
+      },
+      {
+        "src": "target_model",
+        "dst": "speculative_sampling"
+      },
+      {
+        "src": "speculative_sampling",
+        "dst": "output"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2302.01318",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

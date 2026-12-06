@@ -1,0 +1,353 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How to allocate KV cache budgets rationally across layers with different attention patterns (spatial dispersion and temporal shift) and evict tokens with a shift-tolerant indicator, under memory constraints.",
+      "evidence": {
+        "quote": "In this paper, we introduce Cascading and Adaptive KV cache Eviction (CAKE), a novel approach that frames KV cache eviction as a “cake-slicing problem.”",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "CAKE (Cascading and Adaptive KV cache Eviction)",
+        "evidence": {
+          "quote": "In this paper, we introduce Cascading and Adaptive KV cache Eviction (CAKE), enhancing KV cache eviction by leveraging proposed preference-prioritized adaptive cache allocation strategy coupled with an innovative token eviction strategy.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Preference-guided cascading cache management",
+        "evidence": {
+          "quote": "To overcome this, we further develop the preference-guided cascading cache management, as illustrated in Figure 4.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Attention-shift tolerant eviction indicator (mean + variance)",
+        "evidence": {
+          "quote": "We use a multi-faceted indicator considering sustained importance and attention variability.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "LongBench (Bai et al., 2023): Focuses on long-context understanding, encompassing 16 datasets in six categories: Single/Multi-Document QA, Summarization, Few-shot Learning, Synthetic Tasks, and Code Completion.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "NeedleBench",
+        "evidence": {
+          "quote": "NeedleBench (Li et al., 2024a): Tests retrieval and reasoning in complex contexts through three subtasks: Single-Needle Retrieval, Multi-Needle Retrieval, and Multi-Needle Reasoning.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context understanding (QA, summarization, few-shot, synthetic, code)",
+        "evidence": {
+          "quote": "LongBench is a long context dataset comprised of six task categories covering key long-text application scenarios: single-document QA, multi-document QA, summarization, few-shot learning, synthetic tasks and code completion.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle retrieval and reasoning",
+        "evidence": {
+          "quote": "We also test CAKE on retrieval and reasoning tasks using the NeedleBench dataset, with the results depicted in Figure 6.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Average LongBench score",
+        "evidence": {
+          "quote": "Figure 5: Average score among 16 datasets of LongBench under different cache budgets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Peak memory usage and decoding latency",
+        "evidence": {
+          "quote": "Figure 7: Peak memory usage and decoding latency on A100 80GB.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Maintains performance with only 3.2% of KV cache and over 10x decoding speedup at 128K context",
+        "evidence": {
+          "quote": "Comprehensive experiments on LongBench and NeedleBench show that CAKE maintains model performance with only 3.2% of the KV cache and consistently outperforms current baselines across various models and memory constraints, particularly in low-memory settings.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "48.63% peak memory reduction at 128K context vs full cache",
+        "evidence": {
+          "quote": "When compared to the full cache implementation, CAKE achieves an impressive reduction in peak memory usage of approximate 48.63% with a 128K context length.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Layer-level only; no finer-grained within-layer (head-level) handling",
+        "evidence": {
+          "quote": "While CAKE improves cache management at the layer level, it does not address finer-grained dynamics within layers.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Integrate head-level attention patterns with layer-specific variations",
+        "evidence": {
+          "quote": "Future work could explore integrating headlevel attention patterns with layer-specific variations, potentially offering more nuanced control over cache allocation.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combine with cache merging and pruning",
+        "evidence": {
+          "quote": "there is potential to further enhance memory efficiency by combining it with other KV cache optimization techniques such as cache merging (Liu et al., 2024b) and pruning (Xu et al., 2024).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "layer",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "3.2% of KV cache",
+      "base_models": [
+        {
+          "value": "Llama2-7B-Chat",
+          "evidence": {
+            "quote": "We present detailed performance evaluations across cache budgets from 64L to 2048L for three base models: Llama2-7B-Chat (Touvron et al., 2023), Llama3.1-8B-Instruct (Dubey et al., 2024), and Mistral-7B-Instruct-v0.3 (Jiang et al., 2023) (Appendix F.1).",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We present detailed performance evaluations across cache budgets from 64L to 2048L for three base models: Llama2-7B-Chat (Touvron et al., 2023), Llama3.1-8B-Instruct (Dubey et al., 2024), and Mistral-7B-Instruct-v0.3 (Jiang et al., 2023) (Appendix F.1).",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.3",
+          "evidence": {
+            "quote": "We present detailed performance evaluations across cache budgets from 64L to 2048L for three base models: Llama2-7B-Chat (Touvron et al., 2023), Llama3.1-8B-Instruct (Dubey et al., 2024), and Mistral-7B-Instruct-v0.3 (Jiang et al., 2023) (Appendix F.1).",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 130048,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2503.12491",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "structure",
+            "value": "MHA or GQA depending on backbone"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "management",
+            "value": "per-layer adaptive budget B_l"
+          }
+        ]
+      },
+      {
+        "id": "preference_alloc",
+        "type": "cake_allocator",
+        "params": [
+          {
+            "key": "preference",
+            "value": "P = H^tau1 * V^tau2 over recent window attention"
+          },
+          {
+            "key": "budget",
+            "value": "B_l = P_l / sum P_k * B_total"
+          }
+        ]
+      },
+      {
+        "id": "cascading_mgmt",
+        "type": "cake_cache_manager",
+        "params": [
+          {
+            "key": "stages",
+            "value": "L prefilling stages, budget redistributed after each layer"
+          }
+        ]
+      },
+      {
+        "id": "eviction_indicator",
+        "type": "cake_eviction",
+        "params": [
+          {
+            "key": "indicator",
+            "value": "Mean + gamma*Var of window attention, recent tokens preserved, pooling"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama2-7B-Chat"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/llama-2-7b-chat"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "preference_alloc"
+      },
+      {
+        "src": "preference_alloc",
+        "dst": "cascading_mgmt"
+      },
+      {
+        "src": "eviction_indicator",
+        "dst": "cascading_mgmt"
+      },
+      {
+        "src": "cascading_mgmt",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama2-7B-Chat",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "eviction (token selection) with adaptive layer-wise budget allocation",
+      "granularity": "layer-wise budget, token-level eviction",
+      "budget": "64L to 2048L total tokens (e.g., 128L, 1024L)",
+      "phase": "prefilling and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn",
+      "norm"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2503.12491",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

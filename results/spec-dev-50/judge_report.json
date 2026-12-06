@@ -1,0 +1,123 @@
+[
+  {
+    "gap_id": "gap-02",
+    "claim": "Several papers in this corpus state that combining their acceleration method with other acceleration methods is left for future work, so the shared open problem is how to compose orthogonal inference-acceleration techniques.",
+    "verdict": "partly",
+    "reason": "Quotes [2], [3] and [5] clearly defer combining with other acceleration methods, so the core is backed. Quotes [0], [1] and [4] are vague about what is combined or do not say it is future work. The framing of a shared open problem about composing techniques is an inference beyond the quotes.",
+    "unsupported_parts": [
+      "Several papers state that combining their acceleration method with other acceleration methods is left for future work (quotes 0, 1 and 4 do not clearly say this)",
+      "the shared open problem is how to compose orthogonal inference-acceleration techniques"
+    ]
+  },
+  {
+    "gap_id": "gap-04",
+    "claim": "In this corpus, several papers report that their acceleration gains shrink as batch size grows, or they restrict evaluation to batch size 1 or single queries, leaving batched decoding as an open problem.",
+    "verdict": "supported",
+    "reason": "Quotes show papers restricting to single query or batch size 1 ([1],[2]) and papers reporting speedup shrinking with batch size ([3],[4],[5]); [0] suggests batched decoding needs further adaptation, consistent with it being left open.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-06",
+    "claim": "Several papers in this corpus point to more or better draft-model training data or distillation as a route to further speedups, and present this as future work rather than a completed result.",
+    "verdict": "supported",
+    "reason": "All four quotes frame expanded draft-model training data or more advanced distillation as a prospective improvement (\"such as enhancing\", \"suggests the potential\", \"We expect\", \"area for further work\"), which matches the claim of several papers presenting it as future work rather than a completed result.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-08",
+    "claim": "Several papers in this corpus (4) state that their results, speedups, or optimal settings may depend on the hardware platform, so how well these findings transfer across hardware is an open problem.",
+    "verdict": "supported",
+    "reason": "All four quotes say results, throughput, speedups, or optimal budgets may vary with hardware, which backs the claim that cross-hardware transfer is uncertain. Calling it an \"open problem\" is a mild framing but follows from the caveats.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-10",
+    "claim": "Four distinct papers in this corpus (arxiv 2305.09781, 2408.08696, 2401.15077, 2510.04147) state that token tree construction for speculative decoding is left open: one calls dynamic tree expansion an open research problem, others use a static or intuition-based tree and suggest a dynamic or tuned tree could help, and one lists adaptive verification trees as future work.",
+    "verdict": "supported",
+    "reason": "Each of the four papers is backed by a quote: 2305.09781 calls dynamic tree expansion an open research problem, 2408.08696 uses a static tree and says a dynamic one could be used, 2401.15077 uses an intuition-based tree and says tuning could help, and 2510.04147 lists adaptive verification trees as future work.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-12",
+    "claim": "Several speculative decoding papers in this corpus (arxiv:2309.08168, 2401.15077, 2504.08850) report that their draft model or added predictors increase memory use compared with the original or vanilla model, so the memory overhead of the draft model or tree is a shared open limitation.",
+    "verdict": "partly",
+    "reason": "The three quotes confirm that each paper reports higher memory use than the original or vanilla model (draft model, extra parameters, predictors). None of them calls this an open limitation, and none mentions a tree; the quotes don't support framing it as a shared unresolved problem.",
+    "unsupported_parts": [
+      "the memory overhead of the draft model or tree is a shared open limitation"
+    ]
+  },
+  {
+    "gap_id": "gap-14",
+    "claim": "Several papers in this corpus report or leave open that speculative decoding speedups weaken under sampling-based decoding (higher temperature, top-p, top-k), and this regime is either unevaluated or shows reduced speedup relative to greedy decoding.",
+    "verdict": "supported",
+    "reason": "Quote 0 leaves sampling-based decoding unevaluated, quote 2 reports lower speedup under nucleus sampling than greedy, and quote 1 says the draft-tree correlation weakens under random sampling. Together these cover the claim's \"several papers\" and its \"unevaluated or reduced speedup\" disjunction.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-01",
+    "claim": "In this corpus, no paper evaluates Speculative Decoding on MT-Bench, although speculative decoding is presented as a way to sample autoregressive models faster without changing outputs and MT-Bench is used to evaluate dialogue.",
+    "verdict": "partly",
+    "reason": "Quotes [1] and [3] back the two premises: speculative decoding samples faster without changing outputs, and MT-Bench evaluates dialogue. No quote shows the absence of a paper evaluating speculative decoding on MT-Bench. Quote [2] uses MT-Bench in a paper that appears to be about speculative decoding, so it may contradict the gap claim.",
+    "unsupported_parts": [
+      "no paper evaluates Speculative Decoding on MT-Bench"
+    ]
+  },
+  {
+    "gap_id": "gap-03",
+    "claim": "In this corpus, no paper evaluates tree attention on HumanEval; the tree attention papers (e.g., arxiv:2401.06706, which uses it to share generated-token caches across candidates) and the HumanEval papers (arxiv:2506.00413, arxiv:2309.08168) do not overlap, so code generation is untested for this method here.",
+    "verdict": "partly",
+    "reason": "Quotes show 2401.06706 uses tree attention for cache sharing and that 2506.00413 and 2309.08168 evaluate on HumanEval, but they don't show that the sets are disjoint or that no corpus paper tests tree attention on HumanEval; the quotes are also silent on whether 2305.09781 or 2401.06706 use HumanEval.",
+    "unsupported_parts": [
+      "no paper evaluates tree attention on HumanEval",
+      "the tree attention papers and the HumanEval papers do not overlap",
+      "code generation is untested for this method here"
+    ]
+  },
+  {
+    "gap_id": "gap-05",
+    "claim": "In this corpus, no paper evaluates tree attention on CNN/DailyMail, even though tree attention is used in some papers (it generalizes attention to tree structures and is used to share generated-token caches across candidates) and CNN/DailyMail is used as a summarization benchmark in others.",
+    "verdict": "supported",
+    "reason": "Quotes show tree attention is used (generalizing attention to trees, sharing generated-token caches across candidates) and CNN/DailyMail is a summarization benchmark in other papers; the claim only asserts the absence of a combination within this corpus, adding no unstated details.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-09",
+    "claim": "In this corpus, no paper evaluates self-speculative decoding on Alpaca; the quotes show self-speculative decoding is proposed to accelerate LLM inference, and Alpaca is used for dialogue and instruction-following evaluation in other papers.",
+    "verdict": "supported",
+    "reason": "The quotes show self-speculative decoding is proposed to accelerate LLM inference (0, 1) and that Alpaca is used for dialogue and instruction evaluation in other papers (2, 3). The claim is a structural gap claim that adds no unstated specifics.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-11",
+    "claim": "In this corpus, no paper evaluates MEDUSA-1 on GSM8K: MEDUSA-1 is fine-tuned on a frozen backbone LLM and is evaluated on SpecBench and MBPP, while GSM8K appears in other papers' benchmark lists without Medusa.",
+    "verdict": "partly",
+    "reason": "Quotes support MEDUSA-1 being fine-tuned on a frozen backbone and GSM8K appearing in other papers' lists. But the table shows Medusa evaluated on SpecBench only and excludes it from MBPP (no Code Llama variant). A corpus-wide absence claim also can't be confirmed from these few quotes.",
+    "unsupported_parts": [
+      "MEDUSA-1 is evaluated on SpecBench and MBPP",
+      "no paper evaluates MEDUSA-1 on GSM8K"
+    ]
+  },
+  {
+    "gap_id": "gap-13",
+    "claim": "In this corpus, no paper evaluates SpecInfer on GSM8K: SpecInfer appears in papers that introduce it or use it as a baseline ([0], [1]), while GSM8K appears in papers that evaluate other methods ([2], [3]).",
+    "verdict": "supported",
+    "reason": "The quotes show SpecInfer introduced in [0] and used as a baseline in [1], and GSM8K used in [2] and [3] to evaluate other methods. None of the quotes pairs SpecInfer with GSM8K, so the structural claim about this corpus follows.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-15",
+    "claim": "In this corpus, no paper evaluates MEDUSA-1 on HumanEval, although HumanEval is used in other papers and MEDUSA-1 is a frozen-backbone fine-tuning method for lossless inference acceleration; the one code evaluation of Medusa here (MBPP) excludes it because it lacks a Code Llama variant.",
+    "verdict": "partly",
+    "reason": "Quotes back MEDUSA-1 as a frozen-backbone lossless method, HumanEval use in other papers, and MBPP excluding Medusa for lacking a Code Llama variant. They do not show that no paper in the corpus evaluates MEDUSA-1 on HumanEval; that absence is not established by the quotes.",
+    "unsupported_parts": [
+      "no paper evaluates MEDUSA-1 on HumanEval"
+    ]
+  },
+  {
+    "gap_id": "gap-07",
+    "claim": "In this corpus, no paper evaluates Speculative Decoding on Alpaca, although speculative decoding is introduced as a sampling method that is faster without changing outputs and Alpaca is used for instruction and dialogue evaluation in other papers.",
+    "verdict": "supported",
+    "reason": "The quotes show speculative decoding is introduced as a faster sampling method with unchanged outputs, and that Alpaca is used for dialogue and instruction evaluation in other papers. The gap claim is structural and adds no unstated details.",
+    "unsupported_parts": []
+  }
+]

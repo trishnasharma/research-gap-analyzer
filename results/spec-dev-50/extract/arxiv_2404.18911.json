@@ -1,0 +1,218 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a self-speculative decoding framework using a fixed shallow sub-network with a lightweight adapter and early exiting accelerate LLM inference without training a separate draft model?",
+      "evidence": {
+        "quote": "Drawing inspiration from early exiting, we propose a novel self-speculative decoding framework Kangaroo, which uses a fixed shallow sub-network as a self-draft model, with the remaining layers serving as the larger target model.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Kangaroo",
+        "evidence": {
+          "quote": "we propose a novel self-speculative decoding framework Kangaroo, which uses a fixed shallow sub-network as a self-draft model, with the remaining layers serving as the larger target model.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Consistent token acceptance rate (CTAR) metric",
+        "evidence": {
+          "quote": "Thus, we propose a new evaluation metric called consistent token acceptance rate: Definition 1.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dynamic drafting steps with early exiting",
+        "evidence": {
+          "quote": "Therefore, we stop drafting once the top-1 confidence on the self-draft model is below a predefined threshold η, i.e., max n Ms n(x) ≤η.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Spec-Bench",
+        "evidence": {
+          "quote": "Extensive experiments on the Spec-Bench demonstrate the effectiveness of Kangaroo.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "For Kangaroo, we train the adapter network for 10 epochs with the AdamW [36] optimizer on the ShareGPT dataset following Medusa [17].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [],
+    "metrics": [
+      {
+        "value": "Walltime speedup ratio",
+        "evidence": {
+          "quote": "We utilize the compression rate and the walltime speedup ratio metric.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Compression rate",
+        "evidence": {
+          "quote": "The compression rate (CR) is defined as CR = 1 |S| X k sk.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Kangaroo achieves speedups up to 1.68× on Spec-Bench for Vicuna-7B under single-sequence verification, outperforming Medusa-1 with 88.7% fewer additional parameters (67M vs 591M).",
+        "evidence": {
+          "quote": "Under single-sequence verification, Kangaroo achieves speedups up to 1.68× on Spec-Bench, outperforming Medusa-1 with 88.7% fewer additional parameters (67M compared to 591M).",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Kangaroo average speedup 1.50× and CR 1.50 on Vicuna-7B Spec-Bench average",
+        "evidence": {
+          "quote": "Kangaroo 1.41 1.24× 1.87 1.43× 1.87 1.50× 2.14 1.61× 2.05 1.52× 2.22 1.68× 1.50× 13B",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Early exiting from shallow layers incurs performance degradation, and deeper exit layers would result in excessively high inference latency.",
+        "evidence": {
+          "quote": "However, selecting deeper early exiting layers, such as half layers of Mb, would result in excessively high inference latency.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2404.18911",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 91.7,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "shallow_subnetwork",
+        "type": "shallow_subnetwork",
+        "params": [
+          {
+            "key": "early_exit_layer",
+            "value": "2 for Vicuna-7B, 3 for Vicuna-13B"
+          }
+        ]
+      },
+      {
+        "id": "adapter",
+        "type": "adapter",
+        "params": [
+          {
+            "key": "components",
+            "value": "one multi-head attention and two normalization layers"
+          },
+          {
+            "key": "lm_head",
+            "value": "shared with target LLM"
+          }
+        ]
+      },
+      {
+        "id": "draft_tokens",
+        "type": "draft",
+        "params": [
+          {
+            "key": "stopping",
+            "value": "dynamic early exit when max top-1 confidence <= threshold eta=0.6"
+          },
+          {
+            "key": "max_steps",
+            "value": "gamma=6"
+          }
+        ]
+      },
+      {
+        "id": "parallel_verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "verifier",
+            "value": "remaining target layers Mb[l:] run in parallel on concatenated early features"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "shallow_subnetwork",
+        "dst": "adapter"
+      },
+      {
+        "src": "adapter",
+        "dst": "draft_tokens"
+      },
+      {
+        "src": "draft_tokens",
+        "dst": "parallel_verification"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2404.18911",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

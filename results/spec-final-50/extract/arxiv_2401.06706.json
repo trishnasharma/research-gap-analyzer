@@ -1,0 +1,281 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can sampling multiple candidates from a draft model and verifying them in a batch improve the acceptance rate of speculative decoding while preserving the target model's output distribution?",
+      "evidence": {
+        "quote": "This paper proposes sampling multiple candidates from a draft model and then organising them in batches for verification.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Multi-Candidate Speculative Decoding (MCSD)",
+        "evidence": {
+          "quote": "This paper introduces multi-candidate speculative decoding.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-Candidate Speculative Sampling without Replacement",
+        "evidence": {
+          "quote": "An intuitive way to prevent token collisions is to do sampling without replacement in draft model generation.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree Attention",
+        "evidence": {
+          "quote": "We further augment this approach with Tree Attention that reduces communication overhead.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "We evaluate our approach on the conversational dataset Alpaca (Taori et al., 2023; Peng et al., 2023) and the translation dataset WMT EnDe (Bojar et al., 2014), which were used in previous works (Leviathan et al., 2023; Zhou et al., 2023) to evaluate decoding acceleration for LLM, and we observe that the performance of SD varies dramatically between the two datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WMT EnDe",
+        "evidence": {
+          "quote": "We evaluate our approach on the conversational dataset Alpaca (Taori et al., 2023; Peng et al., 2023) and the translation dataset WMT EnDe (Bojar et al., 2014), which were used in previous works (Leviathan et al., 2023; Zhou et al., 2023) to evaluate decoding acceleration for LLM, and we observe that the performance of SD varies dramatically between the two datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Conversational instruction following (Alpaca)",
+        "evidence": {
+          "quote": "We evaluate our approach on the conversational dataset Alpaca (Taori et al., 2023; Peng et al., 2023) and the translation dataset WMT EnDe (Bojar et al., 2014), which were used in previous works (Leviathan et al., 2023; Zhou et al., 2023) to evaluate decoding acceleration for LLM, and we observe that the performance of SD varies dramatically between the two datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Machine translation (WMT EnDe)",
+        "evidence": {
+          "quote": "For the WMT dataset, the source text is embedded in an instruction template to prompt the model to perform the translation task.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Acceptance rate (α)",
+        "evidence": {
+          "quote": "We use the acceptance rate α to evaluate the probability that a candidate token is accepted at each step, which basically indicates the distributional consistency between the draft model and the target model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Block efficiency (τ)",
+        "evidence": {
+          "quote": "Since the draft model generates candidate segments of γ tokens at a time for verification, the block efficiency τ is commonly used as the expected number of generated tokens per block (Leviathan et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Wall clock speedup",
+        "evidence": {
+          "quote": "In a real-world deployment, calling the draft model and executing our algorithm incurs additional overheads, so we report average wall clock speedups besides block efficiency.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Overall, the method consistently achieves higher speedup and block efficiency than SD.",
+        "evidence": {
+          "quote": "Overall, our approach consistently achieves higher speedup and block efficiency compared to and SD baseline, demonstrating the effectiveness in improving the efficiency of the target model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Acceptance rate curves converge around k=32, so small k suffices.",
+        "evidence": {
+          "quote": "The α curves tend to converge when k exceeds 32, at which point it becomes difficult and uneconomical to increase k further.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MCSS gives the most significant improvement over MCNS; Tree Attention substantially reduces communication overhead.",
+        "evidence": {
+          "quote": "The findings, as presented in Table 4, reveal that MCSS offers the most significant improvement when compared to MCNS.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Fine-tuning the draft model gives less enhancement on out-of-distribution WMT data than on Alpaca.",
+        "evidence": {
+          "quote": "Fine-tuning, however, shows domain-specific limitations, yielding less enhancement in baseline acceptance on the WMT dataset compared to the Alpaca dataset.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "The 32-budget configuration yields lower speedup than the 16-budget despite higher block efficiency.",
+        "evidence": {
+          "quote": "Lastly, despite a higher block efficiency, the 32budget group demonstrates a lower speedup than the 16-budget group.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2401.06706",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-68M / LLaMA-160M"
+          },
+          {
+            "key": "candidates_per_step",
+            "value": "k tokens sampled per position (k1 x k2 x ... x kγ, total budget K<=32)"
+          }
+        ]
+      },
+      {
+        "id": "candidate_tree",
+        "type": "candidate_tree",
+        "params": [
+          {
+            "key": "structure",
+            "value": "k-ary tree of candidate tokens, flattened into one sequence"
+          }
+        ]
+      },
+      {
+        "id": "tree_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "mask",
+            "value": "each token attends only to its ancestors; candidates share KV cache"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-13B / LLaMA-33B / Vicuna"
+          },
+          {
+            "key": "role",
+            "value": "parallel scoring of all candidates"
+          }
+        ]
+      },
+      {
+        "id": "mc_speculative_sampling",
+        "type": "verification",
+        "params": [
+          {
+            "key": "algorithm",
+            "value": "Multi-Candidate Speculative Sampling (with or without replacement)"
+          },
+          {
+            "key": "output",
+            "value": "accepted token or residual-sampled endpoint token"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-33B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:alexl83/LLaMA-33B-HF"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "candidate_tree"
+      },
+      {
+        "src": "candidate_tree",
+        "dst": "tree_attention"
+      },
+      {
+        "src": "tree_attention",
+        "dst": "target_model"
+      },
+      {
+        "src": "target_model",
+        "dst": "mc_speculative_sampling"
+      },
+      {
+        "src": "draft_model",
+        "dst": "mc_speculative_sampling"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-33B",
+      "n_layers": 60,
+      "n_heads": 52,
+      "n_kv_heads": 52,
+      "head_dim": 128,
+      "hidden_size": 6656,
+      "max_context": 2048
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": "Each candidate token keeps its original position encoding from its position in the respective sequence",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2401.06706",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

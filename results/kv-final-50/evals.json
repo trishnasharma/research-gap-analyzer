@@ -1,0 +1,829 @@
+{
+  "run": "kv-final-50",
+  "tier": "final",
+  "results": [
+    {
+      "metric": "Extraction F1, paraphrase-aware (8 labeled paper(s))",
+      "ours": "0.41",
+      "baseline": "—"
+    },
+    {
+      "metric": "Extraction F1, strict wording (8 labeled paper(s))",
+      "ours": "0.22",
+      "baseline": "—"
+    },
+    {
+      "metric": "F1 without → with verifier (paraphrase-aware)",
+      "ours": "0.41 → 0.41",
+      "baseline": "—"
+    },
+    {
+      "metric": "Base model identified (vs golden, 8 labeled)",
+      "ours": "5 / 8",
+      "baseline": "—"
+    },
+    {
+      "metric": "Base-model config complete (paper + Hugging Face)",
+      "ours": "48 / 50",
+      "baseline": "—"
+    },
+    {
+      "metric": "Numbers stated in the paper vs HF configs (12 checked)",
+      "ours": "100%",
+      "baseline": "—"
+    },
+    {
+      "metric": "Quotes found in the paper",
+      "ours": "99.5%",
+      "baseline": "no quotes"
+    },
+    {
+      "metric": "Datasets dropped / flagged by the second model",
+      "ours": "1 / 3",
+      "baseline": "—"
+    },
+    {
+      "metric": "Gap cards: judge supported / partly / unsupported",
+      "ours": "8 / 7 / 0",
+      "baseline": "not judged"
+    },
+    {
+      "metric": "Gaps produced",
+      "ours": "15",
+      "baseline": "12"
+    },
+    {
+      "metric": "Cost per paper (every call in the run folder, reruns included)",
+      "ours": "$0.1482",
+      "baseline": "—"
+    },
+    {
+      "metric": "Run time, last invocation (sum of stages; cached stages take ~0 s)",
+      "ours": "7.7 min",
+      "baseline": "—"
+    }
+  ],
+  "detail": {
+    "f1_without_verifier": {
+      "papers": 8,
+      "ALL": 0.216,
+      "research_question": 0.0,
+      "methods": 0.247,
+      "datasets": 0.382,
+      "tasks": 0.115,
+      "metrics": 0.211,
+      "results": 0.103,
+      "limitations": 0.0,
+      "future_work": 0.0
+    },
+    "f1_with_verifier": {
+      "papers": 8,
+      "ALL": 0.216,
+      "research_question": 0.0,
+      "methods": 0.247,
+      "datasets": 0.382,
+      "tasks": 0.115,
+      "metrics": 0.211,
+      "results": 0.103,
+      "limitations": 0.0,
+      "future_work": 0.0
+    },
+    "f1_paraphrase_without_verifier": {
+      "papers": 8,
+      "ALL": 0.41,
+      "research_question": 1.0,
+      "methods": 0.247,
+      "datasets": 0.382,
+      "tasks": 0.385,
+      "metrics": 0.211,
+      "results": 0.586,
+      "limitations": 0.6,
+      "future_work": 0.667
+    },
+    "f1_paraphrase_with_verifier": {
+      "papers": 8,
+      "ALL": 0.41,
+      "research_question": 1.0,
+      "methods": 0.247,
+      "datasets": 0.382,
+      "tasks": 0.385,
+      "metrics": 0.211,
+      "results": 0.586,
+      "limitations": 0.6,
+      "future_work": 0.667
+    },
+    "semantic_matching": {
+      "calls": 0,
+      "cost_usd": 0.0
+    },
+    "base_model_identification": {
+      "identified": 5,
+      "judged": 8,
+      "complete": 48,
+      "graphs": 50,
+      "per_paper": [
+        {
+          "paper_id": "arxiv:2305.17118",
+          "predicted": "OPT-6B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:KoboldAI/OPT-6B-nerys-v2",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2306.14048",
+          "predicted": "OPT-30B",
+          "golden": "LLaMA-7B",
+          "correct": false,
+          "config": "huggingface:facebook/opt-30b",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2309.17453",
+          "predicted": "Llama-2-7B",
+          "golden": "Llama-2-7B",
+          "correct": true,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2310.01801",
+          "predicted": "Llama 1-7B",
+          "golden": "LLaMA-7B",
+          "correct": false,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2401.18079",
+          "predicted": "LLaMA-7B",
+          "golden": "LLaMA-7B",
+          "correct": true,
+          "config": "reference:LLaMA-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.02750",
+          "predicted": "Llama-2-7B",
+          "golden": "Llama-2-7B",
+          "correct": true,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.09398",
+          "predicted": "Llama 2 7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.12065",
+          "predicted": "LLaMA-2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2402.18096",
+          "predicted": "Llama-2-7b",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2403.04643",
+          "predicted": "LLaMA 2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2403.05527",
+          "predicted": "LLaMA3-8B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-3-8B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2403.09054",
+          "predicted": "GPT-J-6B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:EleutherAI/gpt-j-6b",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2404.14469",
+          "predicted": "LWM-Text-Chat-1M",
+          "golden": "Mistral-7B-Instruct-v0.2",
+          "correct": false,
+          "config": "huggingface:LargeWorldModel/LWM-Text-Chat-1M",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2405.06219",
+          "predicted": "Llama-2-7b-chat",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/llama-2-7b-chat",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2405.12532",
+          "predicted": "LLaMA 2-13B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:NousResearch/Llama-2-13b-hf",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2405.14256",
+          "predicted": "Mistral-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:mistralai/Mistral-7B-Instruct-v0.3",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2405.14366",
+          "predicted": "LLaMA-2-7B",
+          "golden": "Llama-2-7B-Chat",
+          "correct": true,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2406.02069",
+          "predicted": "LLaMa-3-8B-Instruct",
+          "golden": "Llama-3-8B-Instruct",
+          "correct": true,
+          "config": "reference:Llama-3-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2406.07056",
+          "predicted": "BLOOMZ-7B1",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:cmarkea/bloomz-7b1-mt-sft-chat",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2406.11430",
+          "predicted": "Llama-2-7b",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2406.13035",
+          "predicted": "Llama-2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2407.01527",
+          "predicted": "Llama-3-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-3-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2407.08454",
+          "predicted": "Llama2-7B-chat",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/llama-2-7b-chat",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2407.11550",
+          "predicted": "Llama-3.1-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2407.12820",
+          "predicted": "Llama-3.1-8B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2407.15891",
+          "predicted": "Qwen1.5-7B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:Qwen/Qwen1.5-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2407.21118",
+          "predicted": "Llama-2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2408.03675",
+          "predicted": "LLaMA2-7B-base",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:Vishal24/llama2-7B-base",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2408.05646",
+          "predicted": "OPT-30b",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:facebook/opt-30b",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2410.03111",
+          "predicted": "LLaMA-2-13B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:NousResearch/Llama-2-13b-hf",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2410.10819",
+          "predicted": null,
+          "golden": null,
+          "correct": null,
+          "config": "none",
+          "complete": false
+        },
+        {
+          "paper_id": "arxiv:2410.13212",
+          "predicted": "Llama-2-7b",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2410.14731",
+          "predicted": "LLaMA2-7B-base",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:Vishal24/llama2-7B-base",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2410.18517",
+          "predicted": "Llama2-7B-Chat",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/llama-2-7b-chat",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2410.19258",
+          "predicted": "Llama-3-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-3-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2410.23079",
+          "predicted": "LLaMA2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2411.18077",
+          "predicted": "LLaMA2-7B-chat",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/llama-2-7b-chat",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2412.03213",
+          "predicted": "GLM4-9B-Chat",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:zai-org/glm-4-9b-chat",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2412.10319",
+          "predicted": "Llama-3.1-8B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2412.14838",
+          "predicted": "LLaMA-3-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-3-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2501.04987",
+          "predicted": "Llama-2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2502.00299",
+          "predicted": "LLaMA-3-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-3-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2502.02617",
+          "predicted": "Llama-3.1-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2502.14051",
+          "predicted": "Llama3.1-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2503.01586",
+          "predicted": "LLaMA2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2503.10714",
+          "predicted": "LLaMA2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2503.12491",
+          "predicted": "Llama2-7B-Chat",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/llama-2-7b-chat",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2610.03027",
+          "predicted": "Llama-3.1-8B-Instruct",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2610.17966",
+          "predicted": "LLaMA-2-7B",
+          "golden": null,
+          "correct": null,
+          "config": "reference:Llama-2-7B",
+          "complete": true
+        },
+        {
+          "paper_id": "arxiv:2611.24969",
+          "predicted": "Llama-3.1-8B",
+          "golden": null,
+          "correct": null,
+          "config": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "complete": true
+        }
+      ]
+    },
+    "architecture": {
+      "accuracy": 1.0,
+      "checked": 12,
+      "per_paper": [
+        {
+          "paper_id": "arxiv:2305.17118",
+          "model": "huggingface:KoboldAI/OPT-6B-nerys-v2",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2306.14048",
+          "model": "huggingface:facebook/opt-30b",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2309.17453",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2401.18079",
+          "model": "LLaMA-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2402.02750",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2402.09398",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2402.12065",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2402.18096",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2403.04643",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2403.05527",
+          "model": "Llama-3-8B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2403.09054",
+          "model": "huggingface:EleutherAI/gpt-j-6b",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2404.14469",
+          "model": "huggingface:LargeWorldModel/LWM-Text-Chat-1M",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2405.06219",
+          "model": "huggingface:unsloth/llama-2-7b-chat",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2405.12532",
+          "model": "huggingface:NousResearch/Llama-2-13b-hf",
+          "checked": 1,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2405.14256",
+          "model": "huggingface:mistralai/Mistral-7B-Instruct-v0.3",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2405.14366",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2406.02069",
+          "model": "Llama-3-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2406.07056",
+          "model": "huggingface:cmarkea/bloomz-7b1-mt-sft-chat",
+          "checked": 2,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2406.11430",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2406.13035",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2407.01527",
+          "model": "Llama-3-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2407.08454",
+          "model": "huggingface:unsloth/llama-2-7b-chat",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2407.11550",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2407.12820",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 2,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2407.15891",
+          "model": "huggingface:Qwen/Qwen1.5-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2407.21118",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2408.03675",
+          "model": "huggingface:Vishal24/llama2-7B-base",
+          "checked": 2,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2408.05646",
+          "model": "huggingface:facebook/opt-30b",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2410.03111",
+          "model": "huggingface:NousResearch/Llama-2-13b-hf",
+          "checked": 1,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2410.13212",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2410.14731",
+          "model": "huggingface:Vishal24/llama2-7B-base",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2410.18517",
+          "model": "huggingface:unsloth/llama-2-7b-chat",
+          "checked": 1,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2410.19258",
+          "model": "Llama-3-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2410.23079",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2411.18077",
+          "model": "huggingface:unsloth/llama-2-7b-chat",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2412.03213",
+          "model": "huggingface:zai-org/glm-4-9b-chat",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2412.10319",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2412.14838",
+          "model": "Llama-3-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2501.04987",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2502.00299",
+          "model": "Llama-3-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2502.02617",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2502.14051",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2503.01586",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2503.10714",
+          "model": "Llama-2-7B",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2503.12491",
+          "model": "huggingface:unsloth/llama-2-7b-chat",
+          "checked": 0,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2610.03027",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 2,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2610.17966",
+          "model": "Llama-2-7B",
+          "checked": 1,
+          "mismatches": []
+        },
+        {
+          "paper_id": "arxiv:2611.24969",
+          "model": "huggingface:unsloth/Llama-3.1-8B-Instruct",
+          "checked": 0,
+          "mismatches": []
+        }
+      ],
+      "no_config": []
+    },
+    "judge_verdicts": {
+      "supported": 8,
+      "partly": 7,
+      "unsupported": 0
+    },
+    "human": {}
+  }
+}

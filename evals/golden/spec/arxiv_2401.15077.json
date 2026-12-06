@@ -1,0 +1,257 @@
+{
+  "_meta": {
+    "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+    "arxiv": "2401.15077",
+    "assigned_to": "TBD (speculative decoding)",
+    "annotator": "Person C (AI-assisted draft, from paper text; not reviewed)",
+    "date": "2026-12-06",
+    "paper_version": "not checked",
+    "role": "HELD OUT: never look at pipeline output for this paper",
+    "status": "draft",
+    "notes": [
+      "Drafted by Claude (Person C's session) from the parsed paper text only, without looking at any pipeline output for this paper; every quote machine-checked against data/topics/spec-decoding/parsed with quote_check. NOT reviewed against the PDF yet.",
+      "Speculative decoding topic: the KV-specific architecture fields (kv_cache, kv_method) do not apply. The architecture block only names the main target model; layer and head numbers are left for the reviewer (Hugging Face config.json).",
+      "Target models: Vicuna 7B/13B/33B, LLaMA2-Chat 7B/13B/70B, Mixtral 8x7B Instruct. The abstract's headline result is LLaMA2-Chat 70B, used as the architecture's model.",
+      "No explicit limitations or future-work statements; the limitations are factual statements from the experiments (MoE speedup, extra memory, batch size). future_work is empty.",
+      "The 'Speculative sampling' baseline quote describes the setup without naming it; needs_review.",
+      "architecture: a lightweight autoregression head predicts the target's second-to-top-layer features (plus the token one step ahead); the target verifies a draft tree."
+    ]
+  },
+  "paper_id": "arxiv:2401.15077",
+  "abstract_only": false,
+  "research_question": {
+    "value": "Can speculative sampling be made faster by drafting autoregressively at the feature (second-to-top-layer) level while resolving sampling uncertainty?",
+    "evidence": {
+      "quote": "Firstly, autoregression at the feature (second-to-top-layer) level is more straightforward than at the token level.",
+      "section": "abstract"
+    },
+    "needs_review": true
+  },
+  "methods": [
+    {
+      "value": "EAGLE",
+      "evidence": {
+        "quote": "we introduce EAGLE (Extrapolation Algorithm for Greater Language-model Efficiency), a simple yet highly efficient speculative sampling framework",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Speculative sampling",
+      "evidence": {
+        "quote": "For other sizes, using the 7B model as the draft model, we iterated through draft lengths from 2 to 10 and reported the highest speedup ratio.",
+        "section": "experiments"
+      },
+      "needs_review": true
+    },
+    {
+      "value": "Lookahead",
+      "evidence": {
+        "quote": "Compared to recently introduced speculative sampling-based methods, Lookahead and Medusa, EAGLE is faster by 1.70x-2.08x and 1.47x-1.60x, respectively.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Medusa",
+      "evidence": {
+        "quote": "Compared to recently introduced speculative sampling-based methods, Lookahead and Medusa, EAGLE is faster by 1.70x-2.08x and 1.47x-1.60x, respectively.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "DistillSpec",
+      "evidence": {
+        "quote": "For DistillSpec, to ensure fairness, we used the same training data as EAGLE.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "gpt-fast",
+      "evidence": {
+        "quote": "We conducted experiments combining EAGLE with gpt-fast, which employs quantization and compilation for acceleration.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "value": "MT-bench",
+      "evidence": {
+        "quote": "employing the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), and Alpaca (Taori et al., 2023) datasets, respectively",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "HumanEval",
+      "evidence": {
+        "quote": "employing the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), and Alpaca (Taori et al., 2023) datasets, respectively",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "GSM8K",
+      "evidence": {
+        "quote": "employing the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), and Alpaca (Taori et al., 2023) datasets, respectively",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Alpaca",
+      "evidence": {
+        "quote": "employing the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), and Alpaca (Taori et al., 2023) datasets, respectively",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ShareGPT",
+      "evidence": {
+        "quote": "EAGLE was trained on the ShareGPT dataset, utilizing 68,000 dialogue iterations with a learning rate set at 3e-5.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "Multi-turn dialogue",
+      "evidence": {
+        "quote": "We evaluated EA- GLE across multiple tasks including multi-turn dialogue, code generation, mathematical reasoning, and instruction following",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Code generation",
+      "evidence": {
+        "quote": "We evaluated EA- GLE across multiple tasks including multi-turn dialogue, code generation, mathematical reasoning, and instruction following",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Mathematical reasoning",
+      "evidence": {
+        "quote": "We evaluated EA- GLE across multiple tasks including multi-turn dialogue, code generation, mathematical reasoning, and instruction following",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Instruction following",
+      "evidence": {
+        "quote": "We evaluated EA- GLE across multiple tasks including multi-turn dialogue, code generation, mathematical reasoning, and instruction following",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Walltime speedup ratio",
+      "evidence": {
+        "quote": "Walltime speedup ratio: The actual test speedup ratio relative to vanilla autoregressive decoding.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Average acceptance length (tau)",
+      "evidence": {
+        "quote": "Average acceptance length τ: The average number of tokens accepted per forward pass of the target LLM.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Acceptance rate (alpha)",
+      "evidence": {
+        "quote": "Acceptance rate α: The ratio of accepted to generated tokens during drafting, gauges draft accuracy.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Throughput",
+      "evidence": {
+        "quote": "Although speculative sampling-based methods predominantly focus on latency, we also investigated EAGLE’s throughput for batch size > 1",
+        "section": "experiments"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "LLaMA2-Chat 70B: 2.7x-3.5x latency speedup and doubled throughput, same output distribution",
+      "evidence": {
+        "quote": "For LLaMA2-Chat 70B, EAGLE achieved a latency speedup ratio of 2.7x-3.5x, doubled throughput, while maintaining the distribution of the generated text.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "MT-bench: 2.1x-3.8x faster than vanilla decoding, 1.7x-2.1x faster than Lookahead, 1.5x-1.6x faster than Medusa",
+      "evidence": {
+        "quote": "On MT-bench, EAGLE is 2.1x-3.8x faster than vanilla autoregressive decoding, 1.7x-2.1x faster than Lookahead, and 1.5x-1.6x faster than Medusa.",
+        "section": "conclusion"
+      }
+    },
+    {
+      "value": "Best acceleration on code generation (HumanEval)",
+      "evidence": {
+        "quote": "In code generation tasks (HumanEval), EAGLE achieves its best acceleration performance.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Mixtral 8x7B Instruct: 1.5x speedup",
+      "evidence": {
+        "quote": "Table 3 reveals that EAGLE achieved a 1.5x speedup with the Mixtral 8x7B Instruct model.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Tree draft and verification add about 0.6-0.8 acceptance length and 0.3-0.5 speedup",
+      "evidence": {
+        "quote": "The implementation of tree draft and verification in EAGLE results in an approximate increase of 0.6-0.8 in the average acceptance length and about 0.3-0.5 in the speedup ratio.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "EAGLE + gpt-fast: 160.4 tokens/s for LLaMA2-Chat 7B on one RTX 3090",
+      "evidence": {
+        "quote": "by integrating EAGLE with gpt-fast, we increased the generation speed of LLaMA2- Chat 7B on a single RTX 3090 to 160.4 tokens/s",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "Modest speedup on MoE models (Mixtral)",
+      "evidence": {
+        "quote": "This modest acceleration, compared to models like LLaMA, is due to a shorter average acceptance length and the complexity of accelerating MoE models via speculative sampling.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Requires slightly more CUDA memory than vanilla decoding",
+      "evidence": {
+        "quote": "Compared to vanilla autoregressive decoding, EA- GLE requires slightly more CUDA memory.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Speedup diminishes as batch size increases",
+      "evidence": {
+        "quote": "As demonstrated in Table 7, the speedup ratio diminishes with increasing batch size.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "future_work": [],
+  "architecture": {
+    "paper_id": "arxiv:2401.15077",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-Chat 70B"
+          }
+        ]
+      }
+    ],
+    "edges": []
+  }
+}

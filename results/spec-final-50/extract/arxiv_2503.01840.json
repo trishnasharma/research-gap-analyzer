@@ -1,0 +1,311 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Why does scaling up training data give limited gains for EAGLE, and can a new draft architecture (EAGLE-3) with direct token prediction and multi-layer feature fusion overcome this to improve speculative sampling speedups?",
+      "evidence": {
+        "quote": "However, we observe that scaling up data provides limited improvements for EAGLE.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "EAGLE-3",
+        "evidence": {
+          "quote": "In this paper, we introduce EAGLE-3, which abandons feature prediction in favor of direct token prediction and replaces reliance on top-layer features with multi-layer feature fusion via a technique named training-time test.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Training-time test",
+        "evidence": {
+          "quote": "We name this technique as training-time test.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-layer feature fusion",
+        "evidence": {
+          "quote": "We concatenate the k-dimensional vectors l, m, and h to form a 3k-dimensional vector, then pass it through a fully connected (FC) layer to reduce it to k-dimensions, obtaining a feature g that integrates information from different layers.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-bench",
+        "evidence": {
+          "quote": "For multi-turn conversation, code genera- How can I How can I ✓ ✓✓ ✓✓✓ How can I How can I are we do How can I ✓ ✓ ✓✓ ✓ ✓✓✓ ✓ are we do are we do How can I are we do you help it How can I ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ you help it are we do you help it Query Key Query Key Query Key Figure 6: Diagram of the attention causal masks during training-time test.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "Due to the presence of many fixed templates in code generation tasks, generating drafts is the easiest, which is why EAGLE-3 performs best on HumanEval, achieving a speedup ratio of up to 6.5x and an average acceptance length of up to 7.5.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "DeepSeek-R1-Distill-LLaMA 8B is an exception, with the highest speedup ratio on the mathematical reasoning dataset GSM8K.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "Alpaca (Taori et al., 2023), and CNN/Daily Mail (Nallapati et al., 2016) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/Daily Mail",
+        "evidence": {
+          "quote": "Alpaca (Taori et al., 2023), and CNN/Daily Mail (Nallapati et al., 2016) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization",
+        "evidence": {
+          "quote": "Following EAGLE (Li et al., 2024c) and Spec-Bench (Xia et al., 2024), we evaluate on five common tasks, using the same weights for all tasks without fine-tuning on the respective tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup Ratio",
+        "evidence": {
+          "quote": "Speedup Ratio: The actual test speedup ratio relative to vanilla autoregressive decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average Acceptance Length τ",
+        "evidence": {
+          "quote": "Average Acceptance Length τ: The average number of tokens generated per draftingverification cycle, which corresponds to the number of tokens accepted from the draft.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Acceptance Rate n-α",
+        "evidence": {
+          "quote": "Acceptance Rate n-α: The proportion of draft tokens accepted, which directly reflects the draft model’s approximation to the target model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "EAGLE-3 achieves speedup up to 6.5x, about 1.4x over EAGLE-2.",
+        "evidence": {
+          "quote": "The results show that EAGLE-3 achieves a speedup ratio up to 6.5x, with about 1.4x improvement over EAGLE-2.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "In SGLang, EAGLE-3 gives 38% throughput improvement at batch size 64.",
+        "evidence": {
+          "quote": "EAGLE reduces throughput at a batch size of 24, whereas EAGLE-3 still achieves a 38% throughput improvement at a batch size of 64.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Both removing the feature constraint and fusing features improve acceptance length and speedup.",
+        "evidence": {
+          "quote": "The results, shown in Table 2, indicate that both improvements in EAGLE-3 significantly enhance the acceptance length and speedup ratio, demonstrating the rationality of the EAGLE-3 design.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Could not test on 405B and 671B models due to GPU constraints.",
+        "evidence": {
+          "quote": "Due to the GPU constraint, we are unable to test EAGLE-3 on the 405B and 671B models.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2503.01840",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "target_llm",
+        "params": [
+          {
+            "key": "role",
+            "value": "target model forward pass for prefill/verification; records low, middle, high-level features"
+          }
+        ]
+      },
+      {
+        "id": "feature_fusion_fc",
+        "type": "fc",
+        "params": [
+          {
+            "key": "input",
+            "value": "concat of low, middle, high features (3k)"
+          },
+          {
+            "key": "output",
+            "value": "k (fused feature g)"
+          }
+        ]
+      },
+      {
+        "id": "concat_fc",
+        "type": "fc",
+        "params": [
+          {
+            "key": "input",
+            "value": "concat of g (or draft output a) and token embedding (2k)"
+          },
+          {
+            "key": "output",
+            "value": "k"
+          }
+        ]
+      },
+      {
+        "id": "draft_decoder_layer",
+        "type": "decoder_layer",
+        "params": [
+          {
+            "key": "count",
+            "value": "1"
+          },
+          {
+            "key": "note",
+            "value": "single Transformer decoder layer; self-attention mask modified for training-time test"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "produces draft token from output a"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "type",
+            "value": "strict speculative sampling acceptance by target model"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna 13B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-13b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "target_model",
+        "dst": "feature_fusion_fc"
+      },
+      {
+        "src": "feature_fusion_fc",
+        "dst": "concat_fc"
+      },
+      {
+        "src": "token_embedding",
+        "dst": "concat_fc"
+      },
+      {
+        "src": "concat_fc",
+        "dst": "draft_decoder_layer"
+      },
+      {
+        "src": "draft_decoder_layer",
+        "dst": "lm_head"
+      },
+      {
+        "src": "draft_decoder_layer",
+        "dst": "concat_fc"
+      },
+      {
+        "src": "lm_head",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "target_model"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna 13B",
+      "n_layers": 40,
+      "n_heads": 40,
+      "n_kv_heads": 40,
+      "head_dim": 128,
+      "hidden_size": 5120,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2503.01840",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

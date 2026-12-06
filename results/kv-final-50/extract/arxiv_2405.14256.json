@@ -1,0 +1,354 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How to compress the KV cache accurately and efficiently by quantizing tokens adaptively based on a more accurate saliency metric that is compatible with fast attention implementations.",
+      "evidence": {
+        "quote": "In this paper, we present ZipCache, an accurate and efficient KV cache quantization method for large language models (LLMs).",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "ZipCache",
+        "evidence": {
+          "quote": "By integrating these three techniques, we present ZipCache, an accurate and efficient framework for KV cache compression.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Channel-separable tokenwise quantization",
+        "evidence": {
+          "quote": "Motivated by depthwise separable convolution [19], we introduce an efficient channel-separable tokenwise quantization scheme, which disentangles the channel and token dimensions.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Normalized attention score saliency metric",
+        "evidence": {
+          "quote": "To enhance the evaluation of each token’s saliency, we introduce an accurate token saliency metric based on normalized attention scores ˜pi:",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8k",
+        "evidence": {
+          "quote": "These models are evaluated on three challenging benchmarks: GSM8k [6] for math problem solving, HumanEval [4] for code generation, and Line Retrieval [25] for data retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "These models are evaluated on three challenging benchmarks: GSM8k [6] for math problem solving, HumanEval [4] for code generation, and Line Retrieval [25] for data retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Line Retrieval",
+        "evidence": {
+          "quote": "These models are evaluated on three challenging benchmarks: GSM8k [6] for math problem solving, HumanEval [4] for code generation, and Line Retrieval [25] for data retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "math problem solving",
+        "evidence": {
+          "quote": "These models are evaluated on three challenging benchmarks: GSM8k [6] for math problem solving, HumanEval [4] for code generation, and Line Retrieval [25] for data retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "code generation",
+        "evidence": {
+          "quote": "These models are evaluated on three challenging benchmarks: GSM8k [6] for math problem solving, HumanEval [4] for code generation, and Line Retrieval [25] for data retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "data retrieval",
+        "evidence": {
+          "quote": "These models are evaluated on three challenging benchmarks: GSM8k [6] for math problem solving, HumanEval [4] for code generation, and Line Retrieval [25] for data retrieval.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy",
+        "evidence": {
+          "quote": "Table 3: Performance comparisons on GSM8k with CoT prompts.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Compression ratio",
+        "evidence": {
+          "quote": "The compression ratio is calculated with an average input length of l = 840.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Prefill/decoding latency and GPU memory",
+        "evidence": {
+          "quote": "In this subsection, we compare the latency and memory consumption of ZipCache and MiKV [43] under various input lengths, as depicted in Figure 6.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "4.98× compression on Mistral-7B GSM8k with 0.38% accuracy drop",
+        "evidence": {
+          "quote": "For instance, when evaluating Mistral-7B model on GSM8k dataset, ZipCache is capable of compressing the KV cache by 4.98×, with only a 0.38% drop in accuracy.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "37.3% prefill latency reduction, 56.9% decoding latency reduction, 19.8% GPU memory reduction on LLaMA3-8B at 4096 input length",
+        "evidence": {
+          "quote": "Consequently, ZipCache achieves faster inference speed and lower memory usage, boasting a 37.3% reduction in prefill-phase latency, a 56.9% reduction in decoding-phase latency, and a 19.8% reduction in GPU memory usage when the input length scales to 4096.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Saliency ratio is manually specified and not automatically adjusted per task",
+        "evidence": {
+          "quote": "While ZipCache presents promising advancements in KV cache mixed-quantization frameworks for LLMs, the saliency ratio is manually specified before evaluation and cannot be automatically adjusted based on task datasets.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "token",
+        "channel"
+      ],
+      "training_free": true,
+      "compression_ratio": "4.98× (4-bit salient / 2-bit regular tokens)",
+      "base_models": [
+        {
+          "value": "Mistral-7B",
+          "evidence": {
+            "quote": "we conduct experiments with three open-source LLMs: Mistral [20], LLaMA2 [37] and LLaMA3.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA2-7B",
+          "evidence": {
+            "quote": "we conduct experiments with three open-source LLMs: Mistral [20], LLaMA2 [37] and LLaMA3.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA3-8B",
+          "evidence": {
+            "quote": "Data is collected by serving LLaMA3-8B model on a Nvidia A100 GPU.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 4096,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2405.14256",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 95.0,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "implementation",
+            "value": "FlashAttention for regular tokens; standard attention for probe tokens"
+          }
+        ]
+      },
+      {
+        "id": "probe_saliency",
+        "type": "saliency_estimator",
+        "params": [
+          {
+            "key": "metric",
+            "value": "normalized accumulated attention scores"
+          },
+          {
+            "key": "probe_tokens",
+            "value": "10% (5% recent + 5% random)"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "salient_bits",
+            "value": "4"
+          },
+          {
+            "key": "regular_bits",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "key_quant",
+        "type": "quantizer",
+        "params": [
+          {
+            "key": "granularity",
+            "value": "channelwise"
+          }
+        ]
+      },
+      {
+        "id": "value_quant",
+        "type": "quantizer",
+        "params": [
+          {
+            "key": "granularity",
+            "value": "channel-separable tokenwise"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Mistral-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:mistralai/Mistral-7B-Instruct-v0.3"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_tokens",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "probe_saliency"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "probe_saliency",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "key_quant"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "value_quant"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Mistral-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 32768
+    },
+    "kv_plugin": {
+      "family": "mixed-precision quantization with saliency-based adaptive compression",
+      "granularity": "channelwise for keys; channel-separable tokenwise for values; token-level saliency",
+      "budget": "4-bit salient tokens / 2-bit remaining tokens (e.g. 4.98x compression at 60% saliency ratio)",
+      "phase": "prefill and decoding (re-compressed every 100 generated tokens)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2405.14256",
+    "kv_memory_check": {
+      "context_len": 32768,
+      "full_cache_gb": 4.295,
+      "fraction_kept": 0.25,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

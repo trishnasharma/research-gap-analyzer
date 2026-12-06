@@ -1,0 +1,271 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a KV cache eviction policy that retains heavy-hitter and recent tokens substantially reduce KV cache memory footprint and improve throughput and latency without degrading LLM generation quality?",
+      "evidence": {
+        "quote": "In this paper, we introduce a novel approach for implementing the KV cache which significantly reduces its memory footprint.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "H2O (Heavy Hitter Oracle)",
+        "evidence": {
+          "quote": "Based on these insights, we propose Heavy Hitter Oracle (H2O), a KV cache eviction policy that dynamically retains a balance of recent and H2 tokens.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Local strategy baseline",
+        "evidence": {
+          "quote": "Since H2O evenly assigns the caching budget to H2 and the most recent KV, except for full KV cache, we consider the \"Local\" strategy as a baseline method.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "XSUM",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PG-19",
+        "evidence": {
+          "quote": "Figure 5: (Upper) streaming with H2O to handle inputs with sequence lengths of four million tokens.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Few-shot downstream tasks and summarization",
+        "evidence": {
+          "quote": "We evaluate LLMs with KV cache budget ranging from 4% to 100% on 5shot downstream tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Generation throughput (tokens/s)",
+        "evidence": {
+          "quote": "The evaluation metric is generation throughput, which is the number of generated tokens / (prompt time + decoding time).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 29x/29x/3x throughput over DeepSpeed, Accelerate, FlexGen; latency reduced by up to 1.9x",
+        "evidence": {
+          "quote": "Our implementation of H2O with 20% heavy hitters improves the throughput over three leading inference systems DeepSpeed Zero-Inference, Hugging Face Accelerate, and FlexGen by up to 29×, 29×, and 3× on OPT-6.7B and OPT-30B.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Using the accumulated attention score can bias toward retaining earlier tokens; the averaged score alternative degraded performance",
+        "evidence": {
+          "quote": "In H2O, employing the accumulated attention score to evict KV embeddings can lead to a potential bias favoring the least recent tokens.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Leverage H2 in MLP blocks to devise an offloading policy",
+        "evidence": {
+          "quote": "future research efforts can be directed towards leveraging the characteristics of H2 to devise an offloading policy.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "20% KV budget (5x reduction)",
+      "base_models": [
+        {
+          "value": "OPT",
+          "evidence": {
+            "quote": "We validate the accuracy of our algorithm with OPT, LLaMA, and GPT-NeoX across a wide range of tasks.",
+            "section": "abstract"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 4000000,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2306.14048",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "scores",
+            "value": "Softmax(QK^T), accumulated per token"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "contents",
+            "value": "keys and values of heavy-hitter tokens plus recent tokens"
+          }
+        ]
+      },
+      {
+        "id": "h2o_eviction",
+        "type": "kv_eviction",
+        "params": [
+          {
+            "key": "policy",
+            "value": "keep heavy hitters (H2) by accumulated attention score plus recent tokens; evict one KV per step"
+          },
+          {
+            "key": "budget_split",
+            "value": "evenly between H2 and recent"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-30B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:facebook/opt-30b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "h2o_eviction"
+      },
+      {
+        "src": "h2o_eviction",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "OPT-30B",
+      "n_layers": 48,
+      "n_heads": 56,
+      "n_kv_heads": 56,
+      "head_dim": 128,
+      "hidden_size": 7168,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "eviction",
+      "granularity": "token-level",
+      "budget": "20%",
+      "phase": "decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn",
+      "norm"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2306.14048",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 2.819,
+      "fraction_kept": 0.2,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

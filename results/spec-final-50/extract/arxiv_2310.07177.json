@@ -1,0 +1,259 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can continuously updating the draft model online via knowledge distillation on observed query data raise the token acceptance rate and reduce latency in speculative decoding?",
+      "evidence": {
+        "quote": "We introduce online speculative decoding to address this challenge.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Online speculative decoding (OSD)",
+        "evidence": {
+          "quote": "To address this challenge, we introduce a novel method, online speculative decoding (OSD), to periodically finetune the draft model based on the corrections of the target model.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Draft model customization and routing",
+        "evidence": {
+          "quote": "We investigate draft model customization for speculative decoding, wherein each query is directed to the draft model that corresponds with the query’s domain (§ 4.3).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Spider",
+        "evidence": {
+          "quote": "We evaluate performance across Online Speculative Decoding Table 1.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "LMSYS-Chat-1M",
+        "evidence": {
+          "quote": "We evaluate OSD on real LMSYS-chat conversations (Appendix A.7) that span 4 months.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Text-to-SQL",
+        "evidence": {
+          "quote": "We evaluate performance across Online Speculative Decoding Table 1.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Token acceptance rate",
+        "evidence": {
+          "quote": "The acceptance rate, denoted as α, serves as a measure of how closely the draft model approximates the target model.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup",
+        "evidence": {
+          "quote": "The results indicate that our OSD can yield a speedup ranging from 1.42× to 2.17× across the four evaluated datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Acceptance rate up by 0.1 to 0.65, with 1.42× to 2.17× latency reduction",
+        "evidence": {
+          "quote": "The results show a substantial increase in the token acceptance rate by 0.1 to 0.65, bringing 1.42× to 2.17× latency reduction.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [
+      {
+        "value": "Determine the optimal eviction/retention strategy for the replay buffer",
+        "evidence": {
+          "quote": "Determining the optimal eviction/retention strategy is a subject for future exploration.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2310.07177",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_llm",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "role",
+            "value": "teacher / verifier, computes p(.|x) in parallel over k+1 positions"
+          }
+        ]
+      },
+      {
+        "id": "draft_llm",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-160M"
+          },
+          {
+            "key": "role",
+            "value": "student, proposes k=5 tokens, updated online"
+          }
+        ]
+      },
+      {
+        "id": "verify",
+        "type": "verification",
+        "params": [
+          {
+            "key": "step",
+            "value": "speculative decoding accept/reject, yields a+1 tokens"
+          }
+        ]
+      },
+      {
+        "id": "buffer",
+        "type": "replay_buffer",
+        "params": [
+          {
+            "key": "contents",
+            "value": "(x, R) pairs: error index and target logits at draft errors"
+          },
+          {
+            "key": "eviction",
+            "value": "cleared after each update"
+          }
+        ]
+      },
+      {
+        "id": "distill",
+        "type": "distillation_update",
+        "params": [
+          {
+            "key": "loss",
+            "value": "forward KL / reverse KL / JSD"
+          },
+          {
+            "key": "update_interval_I",
+            "value": "8"
+          },
+          {
+            "key": "sampling",
+            "value": "teacher / student / mixed"
+          }
+        ]
+      },
+      {
+        "id": "router",
+        "type": "router",
+        "params": [
+          {
+            "key": "classifier",
+            "value": "language tags or small BERT (67M) topic classifier"
+          },
+          {
+            "key": "granularity",
+            "value": "query-level"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "router",
+        "dst": "draft_llm"
+      },
+      {
+        "src": "draft_llm",
+        "dst": "target_llm"
+      },
+      {
+        "src": "target_llm",
+        "dst": "verify"
+      },
+      {
+        "src": "verify",
+        "dst": "buffer"
+      },
+      {
+        "src": "buffer",
+        "dst": "distill"
+      },
+      {
+        "src": "distill",
+        "dst": "draft_llm"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2310.07177",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

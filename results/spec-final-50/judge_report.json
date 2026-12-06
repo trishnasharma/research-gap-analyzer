@@ -1,0 +1,109 @@
+[
+  {
+    "gap_id": "gap-02",
+    "claim": "In this corpus, several speculative decoding papers report that their speedup shrinks as batch size grows (SpecInfer, a paper with a batch-size table at 2401.15077, and 2402.05109) or restrict evaluation to single-query or small-batch settings (2402.13720, 2309.08168, 2401.10774), leaving efficient speculative decoding under large-batch serving as an open problem.",
+    "verdict": "supported",
+    "reason": "Quotes [0], [3] and [4] state that the speedup shrinks with batch size. [5] states a single-query focus, and [1] and [2] imply evaluation outside large-batch settings, with batched extension left to future work or other libraries. The open-problem conclusion is a reasonable gap inference from these.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-04",
+    "claim": "In this corpus, several papers on speculative decoding (6 evidence items from 5 papers) state a shared open problem: the extra arithmetic and verification compute from larger draft trees, larger budgets, or compute-bound serving (e.g. large batch sizes) can erase or reverse the latency gains, and no method here removes this overhead.",
+    "verdict": "supported",
+    "reason": "The quotes from five papers show that larger trees, larger budgets, or compute-bound serving with large batches add compute that erodes or erases speedups. The claim that no method removes this overhead is a gap statement consistent with the quotes, which describe it only as a limitation.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-06",
+    "claim": "Several papers in this corpus (SpecInfer, SpecExec, PEARL, and others) state as an open problem that their speculative decoding techniques are orthogonal to other LLM acceleration methods and should be combined with them, but this combination is left to future work.",
+    "verdict": "supported",
+    "reason": "Quotes [0], [2] and [3] each describe combining the method with orthogonal or existing acceleration techniques as future work or beyond scope, with SpecInfer and PEARL named explicitly. Quote [2] does not name SpecExec, so that attribution rests on the paper ID rather than the quote text.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-08",
+    "claim": "In this corpus, several papers state that draft token trees for speculative decoding are built with static structures or fixed heuristics, and that dynamic or adaptive tree expansion remains an open problem or future work.",
+    "verdict": "partly",
+    "reason": "Quotes [0], [2] and [4] support dynamic or adaptive tree expansion being an open problem or future work. However, only one paper ([1]) says it uses a static tree, and no quote mentions fixed heuristics. [3] describes a dynamic method that needs better threshold adjustment.",
+    "unsupported_parts": [
+      "several papers state that draft token trees ... are built with static structures or fixed heuristics"
+    ]
+  },
+  {
+    "gap_id": "gap-12",
+    "claim": "Across several papers in this corpus, the quality, coverage and domain match of the draft model's training or fine-tuning data is stated as a limit on speculative decoding acceptance and speedup, and the papers call for broader or higher-quality draft training data and better draft optimization.",
+    "verdict": "supported",
+    "reason": "The quotes show draft training data as a limit: domain gaps lower acceptance [0][2], and expanding the data is suggested [1]. They also call for higher-quality draft training data [4] and better draft optimization [3]. Speedup is not stated outright, but it is implied by the improvement framing.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-14",
+    "claim": "In this corpus, several papers state as an open problem that their methods, evaluated only on text or on a single model structure (e.g. decoder-only), have not yet been extended to other modalities (images, audio, video) or other target models.",
+    "verdict": "supported",
+    "reason": "Together the quotes show papers limited to text [0] or decoder-only structure [1]. Two others name extensions to other target models and audio [2] and to video [3] as future work, which matches the claim's elements.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-10",
+    "claim": "In this corpus, several papers state that their results (e.g., speedups and optimal budgets) may depend on the hardware platform and implementation, and that this hardware/framework dependence remains untested across different systems.",
+    "verdict": "supported",
+    "reason": "Three papers say that outcomes, optimal budgets, and speedups may vary across hardware and implementations. Quote [4] states that compatibility with other frameworks remains to be evaluated, and quote [0] implies the dependence on other hardware was not tested.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-01",
+    "claim": "In this corpus, no paper evaluates Medusa decoding on GSM8K, even though Medusa is described in some papers and GSM8K is used as a benchmark in others.",
+    "verdict": "supported",
+    "reason": "Quotes 0 and 1 describe Medusa, and quotes 2 and 3 show GSM8K used as a benchmark in other papers. The claim of a gap in their combination fits this evidence and adds no unstated specifics.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-03",
+    "claim": "In this corpus, no paper evaluates speculative decoding analyzed through a Markov chain abstraction on GSM8K, although the Markov chain formalization of decoding and speculative decoding appear in some papers and GSM8K is used as a benchmark in others.",
+    "verdict": "supported",
+    "reason": "The quotes show a Markov chain formalization of decoding in [0], speculative decoding in [1], and GSM8K used as a benchmark in [2] and [3]. The gap claim adds no specifics beyond these.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-05",
+    "claim": "In this corpus, no paper evaluates Medusa decoding on HumanEval, even though Medusa is described in some papers and HumanEval is used as a benchmark in others.",
+    "verdict": "supported",
+    "reason": "Quotes 0 and 1 describe Medusa, and quotes 2 and 3 show HumanEval in use as a benchmark. The claim adds no specifics beyond this gap structure.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-07",
+    "claim": "In this corpus, no paper evaluates speculative decoding with a theoretical analysis via Markov chain abstraction on HumanEval, even though the Markov chain formalization and speculative decoding appear in some papers and HumanEval is used in others.",
+    "verdict": "supported",
+    "reason": "Quote 0 shows the Markov chain formalization of decoding and quote 1 shows speculative decoding. Quotes 2 and 3 show HumanEval in use in other papers. The gap claim adds no details beyond these parts.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-09",
+    "claim": "In this corpus, no paper evaluates REST (Retrieval-Based Speculative Decoding) on GSM8K, even though REST is used in two papers and GSM8K is used in 21.",
+    "verdict": "supported",
+    "reason": "Quotes show REST used in two papers (2408.08696, 2311.08252) and GSM8K used elsewhere (2506.00413, 2309.08168), with no quote tying REST to GSM8K. The counts (two, 21) are corpus-level statistics the quotes cannot fully verify, but the gap itself is consistent with them.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-11",
+    "claim": "In this corpus, no paper evaluates SpecInfer on HumanEval, even though SpecInfer is introduced or used as a baseline in some papers and HumanEval is used as an evaluation benchmark in others.",
+    "verdict": "supported",
+    "reason": "Quotes show SpecInfer introduced [0] and used as a baseline [1], and HumanEval used as a benchmark in other papers [2,3]. The claim adds no details beyond what the quotes state, so the gap claim is backed.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-13",
+    "claim": "In this corpus, no paper evaluates speculative sampling on MT-Bench, even though speculative sampling is described in two papers and MT-Bench is used as an evaluation benchmark in others.",
+    "verdict": "supported",
+    "reason": "Quotes 0 and 1 describe speculative sampling in two papers, and quotes 2 and 3 show MT-Bench used as an evaluation benchmark in other papers. The gap claim adds no extra specifics beyond these parts.",
+    "unsupported_parts": []
+  },
+  {
+    "gap_id": "gap-15",
+    "claim": "In this corpus, no paper evaluates Lookahead decoding (Lade) on the Alpaca instruction-following benchmark, even though Lookahead is used as a baseline or method in some papers and Alpaca is used as an evaluation set in others.",
+    "verdict": "supported",
+    "reason": "The quotes show Lookahead decoding used as a method and a baseline in [0] and [1], and Alpaca used as an evaluation set in [2] and [3]. Together these back the parts of the gap claim, and the claim adds no specifics the quotes don't state.",
+    "unsupported_parts": []
+  }
+]

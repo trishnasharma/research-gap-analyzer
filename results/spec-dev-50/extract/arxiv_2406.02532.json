@@ -1,0 +1,276 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How fast can large LLMs run on consumer machines with parameter offloading using speculative decoding?",
+      "evidence": {
+        "quote": "In this work, we ask the opposite question: how fast can we run LLMs on consumer machines?",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SpecExec (Speculative Execution)",
+        "evidence": {
+          "quote": "We propose SPECEXEC (Speculative Execution), a simple parallel decoding method that can generate up to 20 tokens per target model iteration for popular LLM families.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpecInfer",
+        "evidence": {
+          "quote": "Therefore, as our baseline, we choose the SpecInfer algorithm that shares the large token budget across multiple stems in a tree.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Parallel SSSP drafting (modified parallel Dijkstra)",
+        "evidence": {
+          "quote": "To use these observations, we formulate an alternative, simpler speculative decoding strategy.",
+          "section": "method"
+        },
+        "confidence": "low"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "OpenAssistant (OASST1)",
+        "evidence": {
+          "quote": "For prompts, we used subsamples of size 100 from OpenAssistant conversations Köpf et al. [2023], WikiText-2 Merity et al. [2016], MTBench Zheng et al. [2023], and C4 Raffel et al. [2020], measuring the speed of generating 32+ tokens per prompt.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WikiText-2",
+        "evidence": {
+          "quote": "For prompts, we used subsamples of size 100 from OpenAssistant conversations Köpf et al. [2023], WikiText-2 Merity et al. [2016], MTBench Zheng et al. [2023], and C4 Raffel et al. [2020], measuring the speed of generating 32+ tokens per prompt.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MTBench",
+        "evidence": {
+          "quote": "For prompts, we used subsamples of size 100 from OpenAssistant conversations Köpf et al. [2023], WikiText-2 Merity et al. [2016], MTBench Zheng et al. [2023], and C4 Raffel et al. [2020], measuring the speed of generating 32+ tokens per prompt.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "Similar tests were run for non-chat models on the C4 dataset; see Figure 4 for results.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Accelerated LLM text generation (inference speed) with speculative decoding under offloading",
+        "evidence": {
+          "quote": "We propose SPECEXEC (Speculative Execution), a simple parallel decoding method that can generate up to 20 tokens per target model iteration for popular LLM families.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Generation rate (average accepted draft tokens per target iteration)",
+        "evidence": {
+          "quote": "Generation rate (“Gen. rate”) denotes the average number of draft model tokens accepted for one target model iteration.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tokens per second",
+        "evidence": {
+          "quote": "The average inference speed (measured in tokens per second) for A100 GPUs is reported in Tables 1 and 2.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Inference of 50B+ parameter LLMs on consumer GPUs with RAM offloading at 4–6 tokens per second with 4-bit quantization or 2–3 tokens per second with 16-bit weights.",
+        "evidence": {
+          "quote": "Using SpecExec, we demonstrate inference of 50B+ parameter LLMs on consumer GPUs with RAM offloading at 4–6 tokens per second with 4-bit quantization or 2–3 tokens per second with 16-bit weights.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpecExec achieves 18.7x speedup over sequential inference with Llama 2-7B/70B on OAsst at t=0.6 with budget 2048.",
+        "evidence": {
+          "quote": "Llama 2-7B / 70B OAsst 0.6 SX 2048 20.60 3.12 18.7x 0.6 SI 1024 8.41 1.34 8.0x",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpecExec outperforms SpecInfer at larger draft budgets, while performing on par at smaller budgets.",
+        "evidence": {
+          "quote": "For smaller draft budgets, SpecExec performs on par with SpecInfer, but eventually outscales it as we increase the number of draft tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Speedups without offloading are less impressive than in the offloading setting.",
+        "evidence": {
+          "quote": "While these speedups are less impressive than those for offload settings, they are still competitive when compared to recent works such as Chen et al. [2024a].",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Heavier token penalties reduce absolute speedups, as draft models find the task harder.",
+        "evidence": {
+          "quote": "We found that our method’s performance (measured in terms of accepted tokens per iteration) stays stable only with lightweight penalties, yet heavier penalties reduce the absolute speedups.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The goal of the study was not to create the fastest possible implementation of local LLM inference.",
+        "evidence": {
+          "quote": "Although we developed an offloading system to utilize SpecExec in practical settings, the goal of our study was not to create the fastest possible implementation of local LLM inference.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combining SpecExec with orthogonal performance improvements proposed in prior work to achieve faster local inference.",
+        "evidence": {
+          "quote": "Achieving that goal relies on combining our approach with orthogonal performance improvements proposed in prior work, which is beyond the scope of this paper.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Optimizing generation time under bandwidth constraints is likely to grow more important in the future.",
+        "evidence": {
+          "quote": "Therefore, optimizing generation time with bandwidth constraints in mind is likely to grow more important in the future, and our work demonstrates a novel approach to that problem.",
+          "section": "conclusion"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2406.02532",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "offloaded target model"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "draft model producing draft tree"
+          }
+        ]
+      },
+      {
+        "id": "draft_tree",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "speculative cache tree of likely future tokens built by parallel SSSP search"
+          }
+        ]
+      },
+      {
+        "id": "speculative_cache",
+        "type": "norm",
+        "params": [
+          {
+            "key": "role",
+            "value": "cache of target model next-token probabilities"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-Chat-70B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "draft_tree"
+      },
+      {
+        "src": "draft_tree",
+        "dst": "target_model"
+      },
+      {
+        "src": "target_model",
+        "dst": "speculative_cache"
+      },
+      {
+        "src": "speculative_cache",
+        "dst": "draft_model"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.02532",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

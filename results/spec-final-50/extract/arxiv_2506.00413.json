@@ -1,0 +1,312 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can diffusion LLMs be decoded with an adaptive number of parallel tokens to get higher throughput than autoregressive decoding with minimal quality loss?",
+      "evidence": {
+        "quote": "We therefore introduce adaptive parallel decoding (APD), a novel method that dynamically adjusts the number of tokens sampled in parallel.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Adaptive Parallel Decoding (APD)",
+        "evidence": {
+          "quote": "To address this challenge, we introduce Adaptive Parallel Decoding (APD), a novel decoding algorithm designed to dynamically modulate the number of tokens sampled in parallel during the generation process with dLLMs.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Recompute KV Window (KV caching for dLLMs)",
+        "evidence": {
+          "quote": "We enable KV caching for tokens outside a sliding window of size W.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Maximum Masked Lookahead",
+        "evidence": {
+          "quote": "The simple fix is to set a maximum length M for this suffix.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GPQA",
+        "evidence": {
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH",
+        "evidence": {
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [],
+    "metrics": [
+      {
+        "value": "Throughput (tokens/sec)",
+        "evidence": {
+          "quote": "Each plot shows the Grade School Math 8K (GSM8K) [7] accuracy with 500 samples, and the throughput measured by number of tokens generated divided by generation time.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Accuracy",
+        "evidence": {
+          "quote": "Each plot shows the Grade School Math 8K (GSM8K) [7] accuracy with 500 samples, and the throughput measured by number of tokens generated divided by generation time.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "APD generates over 5 tokens per iteration on average while maintaining about 80% GSM8K accuracy, and over 100 tokens/s is possible at some quality cost.",
+        "evidence": {
+          "quote": "Notably, generating over 5 tokens per iteration on average is possible with APD while maintaining ∼80% accuracy on GSM8K.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dream with APD is faster than autoregressive Qwen 7B and Qwen 0.5B, and is Pareto-optimal.",
+        "evidence": {
+          "quote": "We also find that Dream with ADP is faster than the autoregressive Qwen 7B and even Qwen 0.5B.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Tradeoff rather than free lunch; does not improve over base dLLM.",
+        "evidence": {
+          "quote": "We also do not claim to improve over the base diffusion model that we are sampling from.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Higher throughput lowers quality.",
+        "evidence": {
+          "quote": "Higher throughput will lead to lower quality, which is a limitation.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2506.00413",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "dream_diffusion",
+        "type": "diffusion_transformer",
+        "params": [
+          {
+            "key": "role",
+            "value": "diffusion model pD, samples marginals of suffix tokens in parallel"
+          },
+          {
+            "key": "model",
+            "value": "Dream 7B Instruct"
+          },
+          {
+            "key": "attention",
+            "value": "bidirectional masking"
+          },
+          {
+            "key": "recompute_kv_window_W",
+            "value": "KV caching for tokens outside sliding window of size W"
+          }
+        ]
+      },
+      {
+        "id": "gumbel_sample_marginal",
+        "type": "sampler",
+        "params": [
+          {
+            "key": "method",
+            "value": "Gumbel-Softmax universal coupler with shared randomness r"
+          }
+        ]
+      },
+      {
+        "id": "qwen_ar",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "small approximate autoregressive model p_AR-hat computing joint likelihood in parallel"
+          },
+          {
+            "key": "model",
+            "value": "Qwen2.5 0.5B"
+          },
+          {
+            "key": "kv_cache",
+            "value": "KV caching for previous tokens"
+          }
+        ]
+      },
+      {
+        "id": "product_mixture",
+        "type": "multiplicative_mixture",
+        "params": [
+          {
+            "key": "formula",
+            "value": "pT proportional to pD^R * pAR_hat^(1-R)"
+          },
+          {
+            "key": "R",
+            "value": "mixture weight in [0,1]"
+          }
+        ]
+      },
+      {
+        "id": "gumbel_sample_target",
+        "type": "sampler",
+        "params": [
+          {
+            "key": "method",
+            "value": "Gumbel sampling from target with same randomness r"
+          }
+        ]
+      },
+      {
+        "id": "accept",
+        "type": "verification",
+        "params": [
+          {
+            "key": "rule",
+            "value": "accept tokens until first disagreement between x-hat and y-hat; always accept first token"
+          }
+        ]
+      },
+      {
+        "id": "output",
+        "type": "head",
+        "params": [
+          {
+            "key": "note",
+            "value": "accepted tokens appended, t advanced by k"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Dream 7B Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_tokens",
+        "dst": "dream_diffusion"
+      },
+      {
+        "src": "dream_diffusion",
+        "dst": "gumbel_sample_marginal"
+      },
+      {
+        "src": "gumbel_sample_marginal",
+        "dst": "qwen_ar"
+      },
+      {
+        "src": "dream_diffusion",
+        "dst": "product_mixture"
+      },
+      {
+        "src": "qwen_ar",
+        "dst": "product_mixture"
+      },
+      {
+        "src": "product_mixture",
+        "dst": "gumbel_sample_target"
+      },
+      {
+        "src": "gumbel_sample_marginal",
+        "dst": "accept"
+      },
+      {
+        "src": "gumbel_sample_target",
+        "dst": "accept"
+      },
+      {
+        "src": "accept",
+        "dst": "output"
+      },
+      {
+        "src": "output",
+        "dst": "input_tokens"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2506.00413",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

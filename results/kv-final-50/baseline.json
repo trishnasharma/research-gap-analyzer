@@ -1,0 +1,16 @@
+{
+  "output": [
+    "Compression methods are evaluated mostly on single-turn, single-request benchmarks, with little study of multi-turn, shared-prefix, or KV-reuse settings.",
+    "Eviction, quantization, low-rank, merging and layer-sharing methods are rarely combined and compared in a unified, systematic way.",
+    "Safety, hallucination, and instruction-following consequences of KV compression are barely studied.",
+    "Compression for long chain-of-thought and reasoning generation, where the cache grows during decoding, is under-explored.",
+    "Many importance-based eviction methods depend on attention scores, which conflicts with FlashAttention and hurts efficiency, and query-agnostic eviction remains weak.",
+    "There is no principled theory linking compression error to downstream task degradation across layers, heads, and decoding steps.",
+    "Head, layer, and budget allocation is largely static or profiled offline, with limited adaptation to task, input, or runtime memory pressure.",
+    "Ultra-low-bit (1-bit and sub-2-bit) KV quantization lacks robustness, especially for reasoning and long-context retrieval.",
+    "Low-rank and weight-level compression interacts poorly with RoPE and often needs retraining or uptraining.",
+    "End-to-end system evaluation across serving stacks (paged attention, batching, prefix caching, GPU/CPU offloading) is limited and inconsistently reported.",
+    "Generalization of KV compression to newer architectures (GQA/MLA, MoE, hybrid SSM-attention, multimodal) and very large models is under-tested.",
+    "Recallable or retrieval-based approaches (PQCache, ClusterKV) and CPU offloading lack analysis of the accuracy-latency trade-off at scale and under multi-turn use."
+  ]
+}

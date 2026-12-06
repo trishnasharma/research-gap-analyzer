@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "baseline-v1",
+  "n_papers": 50,
+  "gaps": [
+    {
+      "claim": "Most KV cache eviction methods are evaluated mainly on perplexity or short-text or narrow long-context benchmarks, with little standardized evaluation of multi-turn, shared-context, and long-generation scenarios.",
+      "why": "SCBench and StreamingLLM-style results show that single-request, short-text evaluations hide failures in multi-turn reuse and long generation, so the field lacks reliable comparison protocols."
+    },
+    {
+      "claim": "Token-eviction methods irreversibly discard information, and recallable or retrieval-based alternatives remain underexplored relative to permanent eviction.",
+      "why": "ClusterKV and LESS show that recalling evicted tokens can recover accuracy, but few works compare recall-based designs systematically against eviction under identical budgets."
+    },
+    {
+      "claim": "Layer-wise and head-wise budget allocation is studied separately and rarely jointly with token importance, quantization, and low-rank compression.",
+      "why": "PyramidKV, DuoAttention, HeadKV, Ada-KV and CAKE each address one allocation axis, leaving unclear how these axes should be combined under a single global memory budget."
+    },
+    {
+      "claim": "Combinations of orthogonal compression families (eviction, quantization, low-rank, cross-layer sharing) are seldom evaluated together for compounding effects and failure modes.",
+      "why": "Several papers claim compatibility with quantization or other methods, yet few report joint accuracy-memory-latency trade-offs across the full stack."
+    },
+    {
+      "claim": "Sub-4-bit and especially 1-bit KV quantization remain accuracy-limited, and theory on which error metric matters for attention output is still incomplete.",
+      "why": "MiniKV, asymmetric 1-bit quantization and TaSQ report degradation at extreme bitwidths, and existing analyses focus on empirical distributions rather than tight attention-output error bounds."
+    },
+    {
+      "claim": "Most evaluations rely on a limited set of Llama, Mistral, and OPT models, with little analysis of MoE, state-space hybrids, reasoning models, or multimodal models.",
+      "why": "The papers' conclusions about attention sinks and retrieval heads may not transfer to architectures with different attention patterns or to long chain-of-thought generation."
+    },
+    {
+      "claim": "System-level costs such as CPU-GPU transfer, eviction overhead, and kernel fusion are often reported only sparsely, making real serving gains hard to assess.",
+      "why": "Methods like ZipCache, RocketKV and PRKV report latency or overhead inconsistently, and attention-score-based eviction is often incompatible with FlashAttention without approximation."
+    },
+    {
+      "claim": "Safety, faithfulness, and hallucination effects of KV compression are under-measured beyond a few case studies.",
+      "why": "MiKV reports safety breaches induced by eviction, but most compression papers report only task accuracy and not safety or factuality under compression."
+    },
+    {
+      "claim": "Attention-score-based importance estimates are biased toward recency and sink tokens, and principled alternatives that handle temporal shifts in token importance are not well established.",
+      "why": "NACL, CAKE and PRKV each propose different fixes, indicating that the importance criterion itself lacks a consensus theoretical or empirical foundation."
+    }
+  ],
+  "input_tokens": 24930,
+  "output_tokens": 1084,
+  "cost_usd": null,
+  "latency_ms": 6733
+}

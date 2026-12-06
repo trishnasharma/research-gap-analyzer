@@ -1,0 +1,59 @@
+{
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "baseline-v1",
+  "n_papers": 50,
+  "gaps": [
+    {
+      "claim": "Compression methods are evaluated mostly on single-turn, single-request benchmarks, with little study of multi-turn, shared-prefix, or KV-reuse settings.",
+      "why": "Only SCBench and RocketKV's variant touch multi-turn use, and sub-linear-memory methods degrade there, so real serving workloads remain poorly characterized."
+    },
+    {
+      "claim": "Eviction, quantization, low-rank, merging and layer-sharing methods are rarely combined and compared in a unified, systematic way.",
+      "why": "Papers claim orthogonality or compatibility but seldom test interactions or error accumulation, so the best combined recipe is unknown."
+    },
+    {
+      "claim": "Safety, hallucination, and instruction-following consequences of KV compression are barely studied.",
+      "why": "Only MiKV and ChunkKV (JailbreakV) probe safety, while most papers report just perplexity or LongBench accuracy."
+    },
+    {
+      "claim": "Compression for long chain-of-thought and reasoning generation, where the cache grows during decoding, is under-explored.",
+      "why": "Most methods target prompt/prefill compression and are tuned for QA and retrieval, with only a few recent papers testing reasoning stability."
+    },
+    {
+      "claim": "Many importance-based eviction methods depend on attention scores, which conflicts with FlashAttention and hurts efficiency, and query-agnostic eviction remains weak.",
+      "why": "Only a few methods (L2-norm, RazorAttention, ZipCache) avoid explicit attention scores, and question-agnostic performance is rarely reported."
+    },
+    {
+      "claim": "There is no principled theory linking compression error to downstream task degradation across layers, heads, and decoding steps.",
+      "why": "Theoretical bounds exist for individual methods (H2O, Ada-KV, QAQ) but they rely on strong assumptions and do not predict where compression fails in practice."
+    },
+    {
+      "claim": "Head, layer, and budget allocation is largely static or profiled offline, with limited adaptation to task, input, or runtime memory pressure.",
+      "why": "Methods like Ada-KV, HeadKV, PyramidKV and DynamicKV allocate budgets with differing heuristics, and none has been shown to generalize across tasks and models."
+    },
+    {
+      "claim": "Ultra-low-bit (1-bit and sub-2-bit) KV quantization lacks robustness, especially for reasoning and long-context retrieval.",
+      "why": "Several papers note that pushing beyond 2-bit fails to deliver gains, and vector quantization degrades in the 1-bit regime."
+    },
+    {
+      "claim": "Low-rank and weight-level compression interacts poorly with RoPE and often needs retraining or uptraining.",
+      "why": "Palu, EliteKV, and the Matryoshka method each add special handling for RoPE, and no training-free, general solution exists."
+    },
+    {
+      "claim": "End-to-end system evaluation across serving stacks (paged attention, batching, prefix caching, GPU/CPU offloading) is limited and inconsistently reported.",
+      "why": "Reported speedups come from different hardware, kernels, and baselines, which makes them hard to compare, and few methods are validated in production engines such as vLLM or SGLang."
+    },
+    {
+      "claim": "Generalization of KV compression to newer architectures (GQA/MLA, MoE, hybrid SSM-attention, multimodal) and very large models is under-tested.",
+      "why": "Most methods are evaluated on Llama/Mistral-class MHA or GQA models, and some older ones use OPT or GPT-J."
+    },
+    {
+      "claim": "Recallable or retrieval-based approaches (PQCache, ClusterKV) and CPU offloading lack analysis of the accuracy-latency trade-off at scale and under multi-turn use.",
+      "why": "Retrieval overhead, index construction cost, and PCIe bandwidth limits are rarely measured against eviction and quantization baselines."
+    }
+  ],
+  "input_tokens": 24930,
+  "output_tokens": 1294,
+  "cost_usd": null,
+  "latency_ms": 10912
+}

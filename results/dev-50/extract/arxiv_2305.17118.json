@@ -1,0 +1,300 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "SCISSORHANDS",
+        "evidence": {
+          "quote": "we propose SCIS- SORHANDS, a system that maintains the memory usage of KV cache under a fixed budget without finetuning the model.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Persistence of Importance Hypothesis",
+        "evidence": {
+          "quote": "Inspired by the above observation, we articulate the Persistence of Importance Hypothesis: Only pivotal tokens, which had a substantial influence at one previous step, will have a significant influence at a future step.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "4-bit quantization",
+        "evidence": {
+          "quote": "We adopt 4-bit quantization following [7].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hellaswag",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MathQA",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PIQA",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Winogrande",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Language modeling",
+        "evidence": {
+          "quote": "In the language modeling setting, perplexity is the lower the better.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Few-shot downstream tasks",
+        "evidence": {
+          "quote": "Downstream tasks are usually less sensitive to perturbation and bear more variance in terms of accuracy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "In the language modeling setting, perplexity is the lower the better.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Accuracy",
+        "evidence": {
+          "quote": "Downstream tasks are usually less sensitive to perturbation and bear more variance in terms of accuracy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "SCISSORHANDS reduces the inference memory usage of the KV cache by up to 5× without compromising model quality.",
+        "evidence": {
+          "quote": "We validate that SCISSORHANDS reduces the inference memory usage of the KV cache by up to 5× without compromising model quality.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "For OPT-66B, perplexity is maintained until 75% of the original KV cache.",
+        "evidence": {
+          "quote": "For OPT-66B, perplexity is maintained until 75% of the original KV cache.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Accuracy is maintained with 15% - 30% of the original KV cache size on generally.",
+        "evidence": {
+          "quote": "Generally, accuracy is maintained with 15% - 30% of the original KV cache size.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The largest model the authors can fit is OPT-66B due to server limitations in academia.",
+        "evidence": {
+          "quote": "Due to the limitation of the server in academics, the largest model we can fit is OPT-66B.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The authors cannot access the training process and do not know exactly how an LLM is trained to exhibit such behavior.",
+        "evidence": {
+          "quote": "However, we cannot access the training process and fail to know exactly how an LLM is trained to exhibit such behavior.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Investigating the relationship between repetitive attention patterns and undesired generations such as repetitions.",
+        "evidence": {
+          "quote": "It may be worth investigating the relationship between repetitive attention patterns and undesired generations.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Determining whether the repetitive attention behavior is a model architecture bias or an unexpected training outcome.",
+        "evidence": {
+          "quote": "One interesting question that needs to be answered is whether such behavior is a model architecture bias or an unexpected training outcome.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "quantization"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "up to 5x KV cache reduction; combined with 4-bit quantization",
+      "base_models": [
+        {
+          "value": "OPT",
+          "evidence": {
+            "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22]",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2305.17118",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_cache",
+            "value": "SCISSORHANDS budget-constrained KV cache"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "type",
+            "value": "two-layer MLP with skip connection"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-6B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:KoboldAI/OPT-6B-nerys-v2"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "OPT-6B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "attention-score-based eviction (SCISSORHANDS)",
+      "granularity": "token-level",
+      "budget": "up to 5x compression (about 15%-30% of original KV cache)",
+      "phase": "decoding (generation)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2305.17118",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 1.074,
+      "fraction_kept": 0.15,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

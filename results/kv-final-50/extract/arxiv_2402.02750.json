@@ -1,0 +1,356 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can KV cache be quantized to extreme low-bit (2bit) without tuning, by understanding the element distribution of key and value caches?",
+      "evidence": {
+        "quote": "There is a lack of in-depth studies that explore the element distribution of KV cache to understand the hardness and limitation of KV cache quantization.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "KIVI",
+        "evidence": {
+          "quote": "KIVI quantizes key cache per-channel and quantizes value cache per-token.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fake group-wise KV cache quantization (per-channel/per-token configurations)",
+        "evidence": {
+          "quote": "Here fake quantization means we simulate the quantization process by first quantizing KV cache into lower precision and then dequantizing it in the attention layer.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "CoQA",
+        "evidence": {
+          "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TruthfulQA",
+        "evidence": {
+          "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "Specifically, we adopt generation tasks from LM-Eval (Gao et al., 2021) for normal context length evaluation and LongBench (Bai et al., 2023) for long context evaluation, respectively1.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "To evaluate the wall-clock time efficiency of KIVI, following vLLM (Kwon et al., 2023), we synthesize workloads based on ShareGPT (sha, 2023), which contain input and output texts of real LLM services.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [],
+    "metrics": [],
+    "results": [
+      {
+        "value": "2.6× less peak memory, up to 4× larger batch size, 2.35×–3.47× throughput",
+        "evidence": {
+          "quote": "As shown in Figure 5, with similar maximum memory usage, KIVI enables up to 4× larger batch size and gives 2.35× ∼3.47× larger throughput.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Key per-channel and value per-token 2bit is the most accurate configuration",
+        "evidence": {
+          "quote": "OB 3. When using a lower numerical precision such as INT2, the most accurate approach is to quantize key cache per-channel and value cache per-token.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [
+      {
+        "value": "Fuse KV cache quantization with previous operations / optimize implementation to reduce quantization overhead",
+        "evidence": {
+          "quote": "In the future, we will further optimize the implementation to reduce the overhead of quantization process during the prefill and decoding phase.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "channel",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "2-bit",
+      "base_models": [
+        {
+          "value": "Llama-2-7B",
+          "evidence": {
+            "quote": "We compare the standard 16bit configuration with our KIVI compression techniques in Llama-2-7B, Llama-2-13B, Falcon-7B and Mistral-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B",
+          "evidence": {
+            "quote": "We compare the standard 16bit configuration with our KIVI compression techniques in Llama-2-7B, Llama-2-13B, Falcon-7B and Mistral-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Falcon-7B",
+          "evidence": {
+            "quote": "We compare the standard 16bit configuration with our KIVI compression techniques in Llama-2-7B, Llama-2-13B, Falcon-7B and Mistral-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2402.02750",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 87.5,
+    "dropped_ungrounded": 2
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "query_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "new query tQ"
+          }
+        ]
+      },
+      {
+        "id": "new_kv",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "newly arrived key/value tensors tK, tV"
+          }
+        ]
+      },
+      {
+        "id": "key_residual",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "precision",
+            "value": "full precision"
+          },
+          {
+            "key": "residual_length_R",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "key_quant",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "quantization",
+            "value": "per-channel, group-wise"
+          },
+          {
+            "key": "bits",
+            "value": "2"
+          },
+          {
+            "key": "group_size_G",
+            "value": "32"
+          }
+        ]
+      },
+      {
+        "id": "value_residual",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "precision",
+            "value": "full precision queue"
+          },
+          {
+            "key": "residual_length_R",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "value_quant",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "quantization",
+            "value": "per-token, group-wise"
+          },
+          {
+            "key": "bits",
+            "value": "2"
+          },
+          {
+            "key": "group_size_G",
+            "value": "32"
+          }
+        ]
+      },
+      {
+        "id": "q_matmul",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "mixed-precision matmul fusing dequantization (CUDA)"
+          }
+        ]
+      },
+      {
+        "id": "softmax",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "attn_out",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "attention output A*X_V"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "new_kv",
+        "dst": "key_residual"
+      },
+      {
+        "src": "key_residual",
+        "dst": "key_quant"
+      },
+      {
+        "src": "new_kv",
+        "dst": "value_residual"
+      },
+      {
+        "src": "value_residual",
+        "dst": "value_quant"
+      },
+      {
+        "src": "query_proj",
+        "dst": "q_matmul"
+      },
+      {
+        "src": "key_quant",
+        "dst": "q_matmul"
+      },
+      {
+        "src": "key_residual",
+        "dst": "q_matmul"
+      },
+      {
+        "src": "q_matmul",
+        "dst": "softmax"
+      },
+      {
+        "src": "softmax",
+        "dst": "attn_out"
+      },
+      {
+        "src": "value_quant",
+        "dst": "attn_out"
+      },
+      {
+        "src": "value_residual",
+        "dst": "attn_out"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "key per-channel, value per-token, group size 32",
+      "budget": "2-bit (also 4-bit), residual length 128 full precision",
+      "phase": "prefill and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.02750",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,349 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can making draft heads sequentially dependent (Hydra heads), together with tuned training objectives and architectures, improve draft head speculation accuracy and end-to-end decoding throughput over Medusa?",
+      "evidence": {
+        "quote": "In this work, we propose Hydra heads: a sequentially-dependent drop-in replacement for standard draft heads that significantly improves the accuracy of draft head speculation.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Hydra heads",
+        "evidence": {
+          "quote": "We propose Hydra heads, which are sequentially-dependent draft heads.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hydra++",
+        "evidence": {
+          "quote": "We refer to the version of Hydra that leverages all of the above changes as Hydra++.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Medusa decoding (baseline)",
+        "evidence": {
+          "quote": "Medusa decoding (Cai et al., 2024) is a particular configuration of the techniques listed above.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Typical acceptance sampling",
+        "evidence": {
+          "quote": "We now evaluate the impact of Hydra decoding on throughput and quality using the non-greedy, nondistribution-preserving typical acceptance verification criterion introduced by Cai et al. (2024).",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "All evaluations are performed on MT-Bench (Zheng et al., 2023), a multi-turn conversation benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "All models are trained on the ShareGPT dataset (ShareGPT, 2023), a collection of multi-turn conversations.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpecBench",
+        "evidence": {
+          "quote": "In addition to MT-Bench, we evaluate the performance of Hydra++ on the SpecBench (Xia et al., 2024) speculative decoding evaluation suite.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "In practice, we set the maximum tree size as N = 100, and use a 100-question subset of the Alpaca dataset (Taori et al., 2023) to gather our simulated acceptance length and throughput statistics.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multi-turn conversation generation",
+        "evidence": {
+          "quote": "All evaluations are performed on MT-Bench (Zheng et al., 2023), a multi-turn conversation benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpecBench tasks: translation, summary, QA, math, RAG",
+        "evidence": {
+          "quote": "Specifically, SpecBench is composed of multi-turn chat (MT Chat), translation, summary, QA, math, and retrieval augmented generation (RAG) tasks.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Average throughput (tokens per second)",
+        "evidence": {
+          "quote": "Instead, we report the average throughput, which is the number of tokens generated per second, and the average acceptance length, which is the number of tokens generated per decoding step, to evaluate the speed and quality of Hydra decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average acceptance length",
+        "evidence": {
+          "quote": "Instead, we report the average throughput, which is the number of tokens generated per second, and the average acceptance length, which is the number of tokens generated per decoding step, to evaluate the speed and quality of Hydra decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench LLM-as-a-judge score",
+        "evidence": {
+          "quote": "Following Cai et al. (2024), we evaluate typical acceptance on the “Writing” and “Roleplay” categories of MT-Bench, and report the average LLM-as-a-judge score to quantify generation quality (Zheng et al., 2023).",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Hydra++ achieves 2.70x, 2.50x, 2.53x throughput over autoregressive decoding and 1.27x, 1.27x, 1.31x over Medusa for 7B, 13B, 33B models",
+        "evidence": {
+          "quote": "Furthermore, Hydra++ is even more performant and achieves throughput improvements compared to autoregressive decoding of 2.70×, 2.50×, and 2.53× which translates to throughput improvements over Medusa of 1.27×, 1.27×, and 1.31× for the 7B, 13B, and 33B parameter base models respectively.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hydra++ speedup over autoregressive decoding falls from 2.70x at batch size 1 to 1.63x at batch size 8",
+        "evidence": {
+          "quote": "Hydra++ has a 2.70× improvement in throughput compared to standard decoding, but this gain decreases to 1.63× at batch size 8.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "With typical acceptance at epsilon=0.15, Hydra++ matches base model generation quality",
+        "evidence": {
+          "quote": "While neither Medusa nor Hydra is able to achieve the same quality as random sampling from the base model for any of the posterior thresholds considered, for ϵ = 0.15 Hydra++ achieves the same generation quality as sampling directly from the base model.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EAGLE has higher acceptance length but comparable throughput to Hydra++",
+        "evidence": {
+          "quote": "We find that while EAGLE achieves a higher average acceptance length, both EAGLE and Hydra++ achieve comparable decoding throughput.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On SpecBench Hydra++ improves throughput over Medusa by 1.24x on average",
+        "evidence": {
+          "quote": "Averaged across all tasks, Hydra++ achieves an improvement in throughout over Medusa of 1.24×.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Hydra decoding has greater per-step overhead than Medusa",
+        "evidence": {
+          "quote": "As can be seen, Hydra decoding incurs greater overhead than Medusa decoding.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Relative speedup declines with larger batch sizes",
+        "evidence": {
+          "quote": "While we find that all speculative decoding techniques outperform standard autoregressive decoding for all batch sizes examined, the relative improvement of speculative decoding decreases as the batch size increases.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Summary and RAG tasks see the smallest improvement",
+        "evidence": {
+          "quote": "For both Medusa and Hydra++, the summary and RAG tasks see the smallest improvement in throughput over the baseline.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Investigate whether summary/RAG speedups can be improved with more training data or are inherent to the tasks",
+        "evidence": {
+          "quote": "An important area for further work is to investigate whether the speedup on these tasks can be improved from increasing the amount of summarization and RAG data seen during training, or whether the reduced performance from speculative decoding is inherent to the task.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2402.05109",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "base_decoder",
+        "type": "transformer_decoder_layers",
+        "params": [
+          {
+            "key": "weights",
+            "value": "frozen"
+          }
+        ]
+      },
+      {
+        "id": "prefix_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "additional self-attention decoder layer producing more informative hidden states for draft heads (Hydra++ only)"
+          },
+          {
+            "key": "queries_per_step",
+            "value": "once"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "hydra_heads",
+        "type": "draft_head",
+        "params": [
+          {
+            "key": "architecture",
+            "value": "MLP; input is hidden state concatenated with input embeddings of preceding candidate tokens"
+          },
+          {
+            "key": "mlp_layers",
+            "value": "1 (Hydra), 4 (Hydra++)"
+          },
+          {
+            "key": "training_objective",
+            "value": "true token (Hydra), self-distillation (Hydra++)"
+          }
+        ]
+      },
+      {
+        "id": "tree_verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "type",
+            "value": "tree-based speculative decoding with static tree topology"
+          },
+          {
+            "key": "max_tree_size",
+            "value": "100"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "base_decoder"
+      },
+      {
+        "src": "base_decoder",
+        "dst": "lm_head"
+      },
+      {
+        "src": "base_decoder",
+        "dst": "prefix_attention"
+      },
+      {
+        "src": "base_decoder",
+        "dst": "hydra_heads"
+      },
+      {
+        "src": "prefix_attention",
+        "dst": "hydra_heads"
+      },
+      {
+        "src": "embedding",
+        "dst": "hydra_heads"
+      },
+      {
+        "src": "hydra_heads",
+        "dst": "tree_verification"
+      },
+      {
+        "src": "tree_verification",
+        "dst": "base_decoder"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.05109",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

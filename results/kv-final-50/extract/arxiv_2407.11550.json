@@ -1,0 +1,323 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can head-wise adaptive budget allocation, guided by a theoretical bound on eviction loss, improve KV cache eviction quality over uniform allocation across heads?",
+      "evidence": {
+        "quote": "However, these methods typically allocate compression budgets uniformly across all attention heads, ignoring the unique attention patterns of each head.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Ada-KV",
+        "evidence": {
+          "quote": "Base on this, we propose Ada-KV, the first head-wise adaptive budget allocation strategy.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ada-SnapKV",
+        "evidence": {
+          "quote": "By integrating the Ada-KV into two state-of-the-art (SOTA) methods, SnapKV [11] and Pyramid [9, 10], we have developed two integration cases: Ada-SnapKV and Ada-Pyramid 3.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ada-Pyramid",
+        "evidence": {
+          "quote": "By integrating the Ada-KV into two state-of-the-art (SOTA) methods, SnapKV [11] and Pyramid [9, 10], we have developed two integration cases: Ada-SnapKV and Ada-Pyramid 3.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Ruler",
+        "evidence": {
+          "quote": "We conduct evaluations using two popular benchmarks: Ruler [32] and LongBench [33].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We conduct evaluations using two popular benchmarks: Ruler [32] and LongBench [33].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Needle-in-a-Haystack style retrieval and long-context QA (Ruler)",
+        "evidence": {
+          "quote": "Ruler includes 13 long-sequence tasks, primarily variations of the Needle-in-a-Haystack test, offering a range of difficulty levels for comprehensive model assessment.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Question-agnostic compression",
+        "evidence": {
+          "quote": "Furthermore, in the more challenging question-agnostic [12] scenario—where compression is applied without leveraging question-specific information, an important scenario that has been largely overlooked—Ada-KV demonstrates even greater advantages.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Average task score under cache budget",
+        "evidence": {
+          "quote": "Figure 3 presents the average scores across 13 datasets in the Ruler Benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "results": [
+      {
+        "value": "Ada-SnapKV improves SnapKV on Ruler question-agnostic Llama-3.1-8B at 80% and 20% cache from 87.59 and 44.02 to 92.67 and 53.29",
+        "evidence": {
+          "quote": "For instance, leveraging the adaptive allocation strategy, Ada-SnapKV improves SnapKV’s scores at 80% and 20% cache sizes from 87.59 and 44.02 to 92.67 and 53.29, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ada-SnapKV matches SnapKV's efficiency in memory and decoding latency at budget 1024",
+        "evidence": {
+          "quote": "As shown in Figure 6, with a fixed budget of 1024, Ada-SnapKV achieves peak memory usage and decoding latency comparable to the original SnapKV, and both significantly outperform the full cache case.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Head-wise allocation is limited to within a single layer",
+        "evidence": {
+          "quote": "However, this head-wise allocation is still limited to within single layer.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Extend head-wise allocation across layers with corresponding theoretical analysis",
+        "evidence": {
+          "quote": "In future work, we plan to extend the head-wise allocation mechanism across layers and further develop corresponding theoretical analysis to demonstrate advantages.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "head",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "20%-80% budgets on Ruler; 128-2048 per-head budgets on LongBench",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We employ two open-source base models: Llama-3.1-8B-Instruct [29] and Mistral-7Binstruct-v0.2 [30].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "We employ two open-source base models: Llama-3.1-8B-Instruct [29] and Mistral-7Binstruct-v0.2 [30].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 16000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.11550",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projections",
+            "value": "W_Q, W_K, W_V per head"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "layout",
+            "value": "flattened across heads, variable-length per head"
+          }
+        ]
+      },
+      {
+        "id": "ada_kv",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "strategy",
+            "value": "adaptive head-wise budget allocation (top-B attention weights across heads)"
+          },
+          {
+            "key": "alpha",
+            "value": "0.2"
+          },
+          {
+            "key": "observation_window",
+            "value": "32"
+          },
+          {
+            "key": "maxpool_kernel",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "id": "topk_eviction",
+        "type": "kv_eviction",
+        "params": [
+          {
+            "key": "base_methods",
+            "value": "SnapKV, Pyramid"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "impl",
+            "value": "variable-length FlashAttention with GQA"
+          }
+        ]
+      },
+      {
+        "id": "output_proj",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "projection",
+            "value": "W_O"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_embedding",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "ada_kv"
+      },
+      {
+        "src": "ada_kv",
+        "dst": "topk_eviction"
+      },
+      {
+        "src": "topk_eviction",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "output_proj"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": {
+      "family": "eviction",
+      "granularity": "head-wise (adaptive per-head budget within layer)",
+      "budget": "20%-80% of cache size; fixed 128-2048 per head",
+      "phase": "after prefilling"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "kv_cache",
+      "ada_kv",
+      "topk_eviction",
+      "attention",
+      "output_proj"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.11550",
+    "kv_memory_check": {
+      "context_len": 131072,
+      "full_cache_gb": 17.18,
+      "fraction_kept": 0.2,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

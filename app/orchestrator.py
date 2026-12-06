@@ -22,6 +22,7 @@ so the run always reaches the end. One paper failing never stops the others.
     python -m app.orchestrator --parsed-dir data/parsed                 # dev tier: Haiku for every role
     python -m app.orchestrator --parsed-dir data/parsed --tier final    # final tier: Sonnet (judge: Opus)
     python -m app.orchestrator --parsed-dir data/parsed --run-id kv-1 --redo extract
+    python -m app.orchestrator --topic spec-decoding            # a registered topic: its parsed_dir is the default
 """
 from __future__ import annotations
 
@@ -47,6 +48,7 @@ from app.verify_llm import check_datasets
 from app.facet_extract import PaperFacets, coverage_by_facet, extract_facets
 from app.schema_agent import TopicSchema, propose_schema
 from app.schemas import ArchitectureGraph, CoverageCell, GapCard, Item, ParsedPaper, PaperRecord
+from app.topics import TOPICS, Topic, find_topic
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS_DIR = ROOT / "data" / "runs"
@@ -55,6 +57,22 @@ ITEM_FIELDS = ["methods", "datasets", "tasks", "metrics", "results", "limitation
 
 # USD per 1M tokens (input, output), from docs/architecture.md (checked 2026-11-20). Re-check before reporting.
 PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+
+
+DEFAULT_TOPIC = TOPICS["kv-cache"]
+
+
+def resolve_topic(topic: Optional[str]) -> Topic:
+    """The registry entry for a slug, name or alias (app/topics.py). An empty topic means the default
+    (KV cache); an unknown string still works, as a generic topic with no KV profile whose prompts use
+    the string itself."""
+    if not topic or not topic.strip():
+        return DEFAULT_TOPIC
+    found = find_topic(topic)
+    if found:
+        return found
+    slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-") or "topic"
+    return Topic(slug=slug, name=topic.strip(), description="", field_phrase=topic.strip())
 
 
 class StageSkipped(Exception):
@@ -129,11 +147,17 @@ class RunContext:
     tier: str = "dev"
     models: dict[str, str] = field(default_factory=dict)              # role -> model id, for the manifest
     search: bool = False                       # allow network search in gap_check
+    hf_lookup: bool = False                    # architecture pass may fetch base-model configs from Hugging Face
     searches: Optional[list] = None            # gap_check search functions (default: A's S2 + OpenAlex); tests pass stubs
     concurrency: int = 4
     schema_samples: int = 1                    # >1: ask the schema agent N times, keep the consensus
     redo: set[str] = field(default_factory=set)
     status: dict[str, dict] = field(default_factory=dict)
+
+    @property
+    def topic_info(self) -> Topic:
+        """ctx.topic resolved against the topic registry (see resolve_topic)."""
+        return resolve_topic(self.topic)
 
     def metered(self, stage: str, paper_id: Optional[str] = None) -> MeteredProvider:
         role = ROLE_OF.get(stage, "extract")
@@ -260,14 +284,19 @@ def stage_schema(ctx: RunContext, papers: dict[str, ParsedPaper]) -> TopicSchema
     if not papers:
         raise StageSkipped("no papers")
     abstracts = {pid: abstract_of(p) for pid, p in papers.items()}
-    return propose_schema(ctx.topic, abstracts, ctx.metered("schema"), samples=ctx.schema_samples)
+    t = ctx.topic_info
+    return propose_schema(ctx.topic or t.name, abstracts, ctx.metered("schema"), samples=ctx.schema_samples,
+                          seed_axes=t.seed_axes)
 
 
 def stage_extract(ctx: RunContext, paper: ParsedPaper, pid: str) -> ExtractedPaper:
-    record = text_pass.run(paper, ctx.metered("extract", pid), out_dir=None)
+    topic = ctx.topic_info
+    record = text_pass.run(paper, ctx.metered("extract", pid), out_dir=None, topic=topic)
     notes = []
     try:
-        arch = arch_pass.run(paper, ctx.metered("extract_arch", pid), out_dir=None)
+        from app.extract import hf_config
+        lookup = lambda name, repo: hf_config.lookup(name, repo, allow_network=ctx.hf_lookup)
+        arch = arch_pass.run(paper, ctx.metered("extract_arch", pid), out_dir=None, lookup=lookup, topic=topic)
     except NotImplementedError:
         arch, notes = None, ["architecture pass not implemented yet"]
     return ExtractedPaper(record=record, arch=arch, notes=notes)
@@ -310,10 +339,46 @@ def stage_verify(ctx: RunContext, paper: ParsedPaper, extracted: ExtractedPaper,
                                 "dropped": v.dropped + dropped, "flags": flags})
 
 
+METHOD_SUFFIX = r"(decoding|method|algorithm|framework|approach)"
+
+
+def spelling_key(value: str, field: str = "") -> str:
+    """Comparable form of a name: letters and digits only, a bracketed part dropped ("Speculative decoding
+    (SD)", "Lookahead (Lade)"), and for methods a generic last word ("Lookahead Decoding" -> "lookahead")."""
+    import re
+    base = re.sub(r"\s*\([^)]*\)", "", value).strip() or value
+    k = re.sub(r"[^a-z0-9]+", "", base.lower())
+    if field == "methods":
+        short = re.sub(METHOD_SUFFIX + "$", "", k)
+        k = short if len(short) >= 3 else k
+    return k or value
+
+
+def unify_spellings(records: list[PaperRecord], fields=("methods", "datasets", "tasks", "metrics")) -> list[PaperRecord]:
+    """Names the synonym table doesn't know stay as each paper wrote them, so "GSM8K" and "GSM8k" were two
+    matrix rows. Across the corpus, spellings with the same `spelling_key` become one name: the most common
+    spelling, preferring one that is not all capitals (ties: alphabetical). Duplicates inside a record are merged."""
+    from collections import Counter
+    shouting = lambda v: v.isupper() and " " in v
+    out = [r.model_copy(deep=True) for r in records]
+    for f in fields:
+        counts = Counter(it.value for r in out for it in getattr(r, f))
+        best: dict[str, str] = {}
+        for value, n in sorted(counts.items(), key=lambda x: (shouting(x[0]), -x[1], x[0])):
+            best.setdefault(spelling_key(value, f), value)
+        for r in out:
+            seen = {}
+            for it in getattr(r, f):
+                it.value = best.get(spelling_key(it.value, f), it.value)
+                seen.setdefault(it.value, it)
+            setattr(r, f, list(seen.values()))
+    return out
+
+
 def stage_normalize(records: list[PaperRecord]) -> list[PaperRecord]:
     from app.normalize import synonyms
     if hasattr(synonyms, "normalize_record"):          # A's full version
-        return [synonyms.normalize_record(r) for r in records]
+        return unify_spellings([synonyms.normalize_record(r) for r in records])
     out = []
     for r in records:
         r = r.model_copy(deep=True)
@@ -321,7 +386,7 @@ def stage_normalize(records: list[PaperRecord]) -> list[PaperRecord]:
             for it in getattr(r, f):
                 it.value = synonyms.canonicalize(it.value, etype)
         out.append(r)
-    return out
+    return unify_spellings(out)
 
 
 def stage_compare(records: list[PaperRecord], facets: dict[str, PaperFacets],
@@ -372,7 +437,9 @@ def stage_baseline(ctx: RunContext, papers: dict[str, ParsedPaper]) -> list[str]
     if not hasattr(bl, "build_prompt"):
         raise StageSkipped("baseline not implemented on this branch")
     abstracts = [f"{pid}\n{abstract_of(p)}" for pid, p in sorted(papers.items())]
-    return bl.run(abstracts, ctx.metered("baseline"), out_path=ctx.run_dir / "baseline_full.json")  # keeps each gap's reason
+    t = ctx.topic_info        # the KV topic keeps the baseline's original wording
+    return bl.run(abstracts, ctx.metered("baseline"), out_path=ctx.run_dir / "baseline_full.json",  # keeps each gap's reason
+                  topic=None if t.kv_profile else t.field_phrase)
 
 
 # ---------- the run ----------
@@ -437,7 +504,7 @@ async def run(ctx: RunContext, parsed: dict[str, ParsedPaper]) -> dict:
     drops = sum(len(v.dropped) for v in verified.values())
     kept = sum(v.kept for v in verified.values())
     summary = {
-        "run_dir": str(ctx.run_dir), "topic": ctx.topic, "started": started,
+        "run_dir": str(ctx.run_dir), "topic": ctx.topic, "topic_slug": ctx.topic_info.slug, "started": started,
         "finished": datetime.now().isoformat(timespec="seconds"),
         "papers_in": len(parsed), "records_out": len(records), "cells": len(cells),
         "empty_cells": sum(1 for c in cells if not c.paper_ids), "gap_cards": len(cards),
@@ -499,22 +566,37 @@ def print_summary(s: dict) -> None:
 
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    src = ap.add_mutually_exclusive_group(required=True)
+    src = ap.add_mutually_exclusive_group()
     src.add_argument("--fixtures", action="store_true", help="offline run on fixtures/ with a replay provider")
-    src.add_argument("--parsed-dir", type=Path, help="folder of ParsedPaper JSON (A's data/parsed)")
-    ap.add_argument("--topic", default="KV cache compression")
+    src.add_argument("--parsed-dir", type=Path,
+                     help="folder of ParsedPaper JSON (default: the topic's parsed_dir in app/topics.py)")
+    ap.add_argument("--topic", default=None,
+                    help="topic slug, name or alias from app/topics.py, or any other topic string "
+                         "(default: KV cache compression)")
+    ap.add_argument("--topic-slug", choices=sorted(TOPICS), help="pick a registered topic by slug")
     ap.add_argument("--run-id", help="reuse a run folder to resume (default: timestamp)")
     ap.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--redo", nargs="*", default=[], choices=STAGES, help="ignore the cache for these stages")
     ap.add_argument("--search", action="store_true", help="let gap_check search Semantic Scholar / OpenAlex")
+    ap.add_argument("--no-hf", action="store_true",
+                    help="don't fetch base-model configs from Hugging Face (repo reference + cache only)")
     ap.add_argument("--schema-samples", type=int, default=1,
                     help="ask the schema agent N times and keep facets most samples agree on")
     ap.add_argument("--tier", choices=["dev", "final"], default="dev",
                     help="dev: Haiku for all base runs (default); final: Sonnet for the report run")
     ap.add_argument("--model", help="use this one model for every role (overrides --tier)")
     args = ap.parse_args(argv)
+    if args.topic_slug and args.topic and find_topic(args.topic) is not TOPICS[args.topic_slug]:
+        ap.error(f"--topic {args.topic!r} and --topic-slug {args.topic_slug!r} name different topics")
+    topic = TOPICS[args.topic_slug] if args.topic_slug else resolve_topic(args.topic)
+    # a registered topic is recorded by its name (find_topic maps it back); any other string as given
+    topic_str = topic.name if args.topic_slug or not args.topic or find_topic(args.topic) else args.topic.strip()
+    if not args.fixtures and args.parsed_dir is None:
+        if not topic.parsed_dir:
+            ap.error(f"--parsed-dir is required: topic {topic.name!r} has no default parsed_dir")
+        args.parsed_dir = ROOT / topic.parsed_dir
 
     from app.config import MODEL_TIERS
     models = {role: args.model for role in MODEL_TIERS[args.tier]} if args.model else dict(MODEL_TIERS[args.tier])
@@ -536,8 +618,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     run_dir = args.runs_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     ctx = RunContext(run_dir=run_dir, provider=provider, usage=UsageLog(run_dir / "usage.jsonl"),
-                     topic=args.topic, providers=providers, tier=args.tier, models=models,
-                     search=args.search, concurrency=args.concurrency, redo=set(args.redo),
+                     topic=topic_str, providers=providers, tier=args.tier, models=models,
+                     search=args.search, hf_lookup=not args.fixtures and not args.no_hf,
+                     concurrency=args.concurrency, redo=set(args.redo),
                      schema_samples=args.schema_samples)
     try:
         summary = asyncio.run(run(ctx, parsed))
@@ -547,7 +630,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     print_summary(summary)
     try:                                       # free: scores the run against the golden set for the dashboard
         from evals.run_folder_eval import evaluate_run
-        evaluate_run(run_dir)
+        # Paraphrase matching for the free-text F1 uses the judge's model (not the extractor's).
+        evaluate_run(run_dir, provider=None if args.fixtures else providers["judge"])
         print(f"Eval: {run_dir / 'evals.json'} (python -m evals.run_folder_eval {run_dir} to print it)")
     except Exception as e:                     # an eval problem must never fail a finished run
         print(f"Eval skipped: {type(e).__name__}: {e}")

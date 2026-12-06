@@ -1,0 +1,254 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a single target-independent draft model with parallel mask-token prediction accelerate speculative decoding across a family of LLMs while reducing training cost?",
+      "evidence": {
+        "quote": "In this work, we propose PARD (PARallel Draft), a novel speculative decoding method featuring target-independence and parallel token prediction.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "PARD",
+        "evidence": {
+          "quote": "We propose PARD, a novel speculative decoding method featuring target-independence and parallel token prediction.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "COnditional Drop-token (COD)",
+        "evidence": {
+          "quote": "We propose a COnditional Drop-token (COD) strategy for the effient training of PARD.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "Tasks: We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "Tasks: We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH500",
+        "evidence": {
+          "quote": "Tasks: We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpecBench",
+        "evidence": {
+          "quote": "Tasks: We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Mathematical reasoning and code generation",
+        "evidence": {
+          "quote": "We evaluate the effectiveness of PARD on mathematical reasoning and code generation tasks on benchmarks including HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2023) and SpecBench (Xia et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Tokens Per Second",
+        "evidence": {
+          "quote": "Tokens Per Second: The number of tokens generated per second in real-world scenarios.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup",
+        "evidence": {
+          "quote": "Speedup: The acceleration ratio compared to the baseline standard auto-regressive generation method.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "On LLaMA3.1-8B, PARD achieves 264.88 tokens per second, a 3.67× speedup over autoregressive inference and 1.15× faster than EAGLE-3.",
+        "evidence": {
+          "quote": "On LLaMA3.1-8B, PARD achieves 264.88 tokens per second, corresponding to a 3.67× speedup over standard autoregressive inference and 1.15× speedup over EAGLE-3.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "COD improves draft model training efficiency by 3× compared with traditional masked prediction training.",
+        "evidence": {
+          "quote": "Our experiments show that the proposed COD method improves draft model training efficiency by 3× compared with traditional masked prediction training.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PARD achieves a training efficiency that is 7× higher than EAGLE and 10× higher than EAGLE-3.",
+        "evidence": {
+          "quote": "PARD achieves a training efficiency that is 7× higher than EAGLE and 10× higher than EAGLE-3.",
+          "section": "PARD Training"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2504.18583",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "mask_tokens",
+        "type": "input",
+        "params": [
+          {
+            "key": "role",
+            "value": "placeholder tokens m0..mK-1 appended to draft input for parallel prediction"
+          },
+          {
+            "key": "shared_id",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "draft",
+        "params": [
+          {
+            "key": "base",
+            "value": "LLaMA3.2-1B"
+          },
+          {
+            "key": "training",
+            "value": "COD mask-token training"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target",
+        "params": [
+          {
+            "key": "base",
+            "value": "LLaMA3.1-8B"
+          },
+          {
+            "key": "dependence",
+            "value": "none (target-independent)"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA3.1-8B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "mask_tokens",
+        "dst": "draft_model"
+      },
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "draft_model",
+        "dst": "target_model"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA3.1-8B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2504.18583",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

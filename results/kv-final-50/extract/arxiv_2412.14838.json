@@ -1,0 +1,352 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Do different types of tasks all follow a fixed KV cache retention pattern across layers, or should the per-layer token retention adapt dynamically to the task?",
+      "evidence": {
+        "quote": "Thus, we raise a question: Do different types of tasks all follow a fixed pattern?",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DynamicKV",
+        "evidence": {
+          "quote": "Thus, we propose DynamicKV— a dynamic layer-adaptive KV cache compression method.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "StreamingLLM, H2O, SnapKV, PyramidKV (baselines)",
+        "evidence": {
+          "quote": "We evaluate the recent fixedpattern token-dropping methods, including: (1) StreamingLLM (Xiao et al., 2023), which utilizes attention sinks and rolling KV caches to retain the most recent tokens.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench (16 English datasets)",
+        "evidence": {
+          "quote": "For our comparative experiments, we use 16 English datasets from this benchmark, specifically NarrativeQA (Koˇcisk`y et al., 2018), Qasper (Dasigi et al., 2021), MultiFieldQAen, HotpotQA (Yang et al., 2018), 2WikiMultihopQA (Ho et al., 2020), MuSiQue (Trivedi et al., 2022), GovReport (Huang et al., 2021), QM- Sum (Zhong et al., 2021), MultiNews (Fabbri et al., 2019), TREC (Li and Roth, 2002), TriviaQA (Joshi et al., 2017), SAMSum (Gliwa et al., 2019), PassageCount, PassageRetrieval-en, LCC (Guo et al., 2023), and RepoBench-P (Liu et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle in a Haystack",
+        "evidence": {
+          "quote": "We evaluate the in-context retrieval capabilities of LLMs using the “Fact Retrieval Across Context Lengths” benchmark (also known as Needle In A Haystack) – a challenging dataset designed to assess whether a model can accurately extract key information from long input sequences.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context understanding: single/multi-document QA, summarization, few-shot learning, synthetic tasks, code completion",
+        "evidence": {
+          "quote": "We conduct experiments across various tasks such as Single-Document QA, Multi- Document QA, Summarization, Few-shot Learning, Synthetic tasks, and Code Completion.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack retrieval",
+        "evidence": {
+          "quote": "We evaluate the in-context retrieval capabilities of LLMs using the “Fact Retrieval Across Context Lengths” benchmark (also known as Needle In A Haystack) – a challenging dataset designed to assess whether a model can accurately extract key information from long input sequences.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "TTFT, TPOT, end-to-end latency, GPU memory usage",
+        "evidence": {
+          "quote": "The evaluation metrics are Time-to-First-Token (TTFT), Time-Per-Output-Token (TPOT), end-to-end latency, and GPU memory usage (GB).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench average score",
+        "evidence": {
+          "quote": "The evaluation metrics are the average score of LongBench across datasets.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Retains ~90% of Full KV performance with 1.7% of the KV cache on LongBench",
+        "evidence": {
+          "quote": "Our method retains only 1.7% of the KV cache size while achieving ∼90% of the Full KV cache performance on LongBench.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "At 512 cache size, DynamicKV beats best baseline by 0.43%, 0.19%, 0.69%, 0.53% across the four models",
+        "evidence": {
+          "quote": "Notably, DynamicKV exceeds the best-performing baseline by 0.43%, 0.19%, 0.69%, and 0.53% across comparable models – retaining 97%, 96%, 96%, and 89% of FullKV’s performance, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "129% higher TPOT and 56% lower latency vs FullKV",
+        "evidence": {
+          "quote": "We can observe that DynamicKV deliver 129% higher TPOT, 56% lower latency comparison with FullKV.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Surpasses SOTA by 11% on Needle-in-a-Haystack under 0.9% compression with Mistral",
+        "evidence": {
+          "quote": "Notably, even under extreme compression (0.9%), DynamicKV surpasses state-of-the-art (SOTA) methods by 11% in the Needle-in-a-Haystack test using Mistral- 7B-Instruct-v0.2.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Not validated on super-large models (e.g., 70B) or newer architectures due to limited compute",
+        "evidence": {
+          "quote": "First, given the limited computational budget, we only validate our DynamicKV on models Scaling up to super-large model sizes (e.g., 70B), and applying DynamicKV to more cutting-edge model architectures will be more convincing model architectures.",
+          "section": "limitations"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Generalization to other tasks or datasets not fully explored",
+        "evidence": {
+          "quote": "Second, although we have conducted experiments on multiple tasks including single- and multidocument QA, summarization, synthetic tasks, and code completion, the generalization ability of DynamicKV to other tasks or datasets has not been fully explored.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Prefill modifies attention score computation, limiting FlashAttention compatibility in prefill",
+        "evidence": {
+          "quote": "Although our DynamicKV modifies the computation of attention scores during the prefilling phase, which limits compatibility with FlashAttention, it remains highly efficient.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Expand DynamicKV to more diverse tasks and datasets",
+        "evidence": {
+          "quote": "Future work will focus on expanding the application scope of DynamicKV to more diverse tasks and datasets.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Find KV cache compression without increasing computation",
+        "evidence": {
+          "quote": "In the future, we hope that there is a more suitable method to perform KV cache compression without increasing the computation.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token",
+        "layer"
+      ],
+      "training_free": true,
+      "compression_ratio": "1.7% of KV cache (also 6.9% at size 512, 0.9% extreme)",
+      "base_models": [
+        {
+          "value": "LlaMA-3-8B-Instruct",
+          "evidence": {
+            "quote": "We utilize the official checkpoints of recently released models from huggingface including LlaMA-3- 8B-Instruct (Dubey et al., 2024), Qwen-2-7B- Instruct (Yang et al., 2024), Mistral-7B-Instructv0.2 (Jiang et al., 2023), and InternLM-2.5-7B- Chat-1M (Cai et al., 2024) as our base models, which support context lengths of 8k, 32k, 32k, and 1M tokens respectively.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "To this end, we adopt Mistral as the base model and extend the context length up to 32K tokens.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Qwen2-7B-Instruct",
+          "evidence": {
+            "quote": "Our experiments are based on four representative open-sourced LLMs, namely LlaMA-3- 8B-Instruct, Mistral-7B-Instruct-v0.2, Qwen2-7B- Instruct, and InternLM2.5-Chat-1M.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "InternLM-2.5-7B-Chat-1M",
+          "evidence": {
+            "quote": "Our experiments are based on four representative open-sourced LLMs, namely LlaMA-3- 8B-Instruct, Mistral-7B-Instruct-v0.2, Qwen2-7B- Instruct, and InternLM2.5-Chat-1M.",
+            "section": "appendix"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32000,
+      "phase": [
+        "prefill"
+      ]
+    },
+    "paper_id": "arxiv:2412.14838",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "prefill_scoring_window",
+            "value": "ws"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "budget",
+            "value": "512 tokens"
+          }
+        ]
+      },
+      {
+        "id": "dynamickv",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "step1",
+            "value": "Dynamic Budget Allocation"
+          },
+          {
+            "key": "step2",
+            "value": "Progressive Cache Update"
+          },
+          {
+            "key": "block_size",
+            "value": "m consecutive layers"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-3-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-3-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_tokens",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attn",
+        "dst": "dynamickv"
+      },
+      {
+        "src": "dynamickv",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attn",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-3-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 8000
+    },
+    "kv_plugin": {
+      "family": "token eviction (layer-adaptive budget allocation)",
+      "granularity": "token-level, per layer",
+      "budget": "512 tokens",
+      "phase": "prefill"
+    },
+    "reported_kv_memory_gb": 27.06,
+    "repeated_block": [
+      "attn",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2412.14838",
+    "kv_memory_check": {
+      "context_len": 8000,
+      "full_cache_gb": 1.049,
+      "fraction_kept": 0.064,
+      "expected_gb": 0.067,
+      "reported_gb": 27.06,
+      "rel_error": 0.998,
+      "status": "mismatch"
+    }
+  },
+  "notes": []
+}

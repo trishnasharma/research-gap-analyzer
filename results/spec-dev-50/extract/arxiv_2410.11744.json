@@ -1,0 +1,267 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can we find a near-optimal token tree structure for speculative decoding?",
+      "evidence": {
+        "quote": "RQ 1: How can we find a near-optimal token tree structure for speculative decoding?",
+        "section": "Introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DYSPEC",
+        "evidence": {
+          "quote": "In this paper, we propose DYSPEC, a faster speculative decoding algorithm with a novel dynamic token tree structure.",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dynamic token tree construction with greedy expansion",
+        "evidence": {
+          "quote": "Based on this, we employ a greedy strategy to dynamically expand the token tree at run time.",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Token tree construction with threshold",
+        "evidence": {
+          "quote": "In practice, we can choose an appropriate threshold C (typically around 1/n) and relax the constraint on N.",
+          "section": "Method 4.4"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "We conduct evaluations on various datasets with varying sizes and characteristics, including C4(en) (Raffel et al., 2020), OpenWebText (Gokaslan & Cohen, 2019) and CNN DailyMail (Nallapati et al., 2016).",
+          "section": "Experiments 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OpenWebText",
+        "evidence": {
+          "quote": "We conduct evaluations on various datasets with varying sizes and characteristics, including C4(en) (Raffel et al., 2020), OpenWebText (Gokaslan & Cohen, 2019) and CNN DailyMail (Nallapati et al., 2016).",
+          "section": "Experiments 5.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN DailyMail",
+        "evidence": {
+          "quote": "We conduct evaluations on various datasets with varying sizes and characteristics, including C4(en) (Raffel et al., 2020), OpenWebText (Gokaslan & Cohen, 2019) and CNN DailyMail (Nallapati et al., 2016).",
+          "section": "Experiments 5.1"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "LLM text generation / completion with speculative decoding (128-token prompt, 128-token completion)",
+        "evidence": {
+          "quote": "For a fair comparison, we follow the setting in Sequoia (Chen et al., 2024), using the first 128 tokens as the fixed prompt and generating 128 tokens as completion.",
+          "section": "Experiments 5.1"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Latency per token (seconds)",
+        "evidence": {
+          "quote": "The values in the table represent the average time taken to generate a single token in seconds, with the number of tokens accepted by the target model during a single validation in parentheses.",
+          "section": "Experiments 5.3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Number of accepted tokens per step",
+        "evidence": {
+          "quote": "The results indicate that DYSPEC consistently outperforms both Sequoia and Specinfer across various data distributions and generation temperatures, leading to a higher number of accepted tokens at each decoding step.",
+          "section": "Experiments 5.3"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "DYSPEC achieves up to a 9.1x improvement in throughput and a 9.4x reduction in latency compared to auto-regressive generation",
+        "evidence": {
+          "quote": "Set the maximum draft token tree size to 64, DYSPEC achieves up to a 9.1x improvement in throughput and a 9.4x reduction in latency compared to auto-regressive generation, while also outperforming state-of-the-art methods in consistency, as demonstrated in Table 3.",
+          "section": "Experiments 5.3"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Under high temperature setting, DYSPEC can also improve the throughput up to 6.21×",
+        "evidence": {
+          "quote": "Under high temperature setting, DYSPEC can also improve the throughput up to 6.21×, despite the increasing difficulty of speculating more than one token per step for draft model.",
+          "section": "Abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree reordering reduces attention mask blocks by up to 5.9x and attention runs up to 2.1x faster on random trees",
+        "evidence": {
+          "quote": "Our experiments with a random tree attention mask demonstrate that DYSPEC Tree Reordering can reduce the number of attention mask blocks by up to 5.9×, and the attention operation can run up to 2.1 × faster, as detailed in Table 5.",
+          "section": "Appendix C.1"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "On higher temperatures, DYSPEC demonstrates superior performance compared to Specinfer, but it does not surpass Sequoia. This is due to efficiency constraints that prevent us from implementing the full version of DYSPEC's greedy method.",
+        "evidence": {
+          "quote": "On higher temperatures, DYSPEC demonstrates superior performance compared to Specinfer, but it does not surpass Sequoia. This is due to efficiency constraints that prevent us from implementing the full version of DYSPEC's greedy method.",
+          "section": "Appendix B.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The improvement from tree reordering is not significant in end-to-end situations.",
+        "evidence": {
+          "quote": "However, this improvement is not significant in end-to-end situation.",
+          "section": "Appendix C.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Greedy expansion method struggles to align with layer-by-layer generation, since without revealing the estimated values of all tokens it is challenging to determine how many tokens should be included in the shadow layers.",
+        "evidence": {
+          "quote": "However, the greedy expansion method struggles to align with layer-by-layer generation because, without revealing the estimated values of all tokens, it is challenging to determine how many tokens should be included in the shadow layers.",
+          "section": "Method 4.3"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "We need to develop mechanisms for dynamically adjusting the threshold or create an alternative algorithm that eliminates the draft model inference overhead while preserving the token-by-token expansion mechanism.",
+        "evidence": {
+          "quote": "To maximize the potential of DYSPEC's greedy expansion method, we need to develop mechanisms for dynamically adjusting the threshold or create an alternative algorithm that eliminates the draft model inference overhead while preserving the token-by-token expansion mechanism.",
+          "section": "Appendix B.1"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The first issue requires a more advanced speculative decoding method capable of handling extremely large tree sizes.",
+        "evidence": {
+          "quote": "The first issue requires a more advanced speculative decoding method capable of handling extremely large tree sizes.",
+          "section": "Appendix C.1"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2410.11744",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "name",
+            "value": "JackFram/Llama68m"
+          }
+        ]
+      },
+      {
+        "id": "tree_construction",
+        "type": "token_tree",
+        "params": [
+          {
+            "key": "method",
+            "value": "dynamic token tree with heap-based expansion by estimated acceptance"
+          },
+          {
+            "key": "max_tree_size",
+            "value": "64"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target_model",
+        "params": [
+          {
+            "key": "name",
+            "value": "Llama2-7B"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "tree_construction"
+      },
+      {
+        "src": "tree_construction",
+        "dst": "target_model"
+      },
+      {
+        "src": "target_model",
+        "dst": "verification"
+      }
+    ],
+    "base_model": {
+      "name": "Llama2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.11744",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

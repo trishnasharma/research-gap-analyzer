@@ -1,0 +1,296 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Is using a static speculation lookahead (SL) across all speculative decoding iterations suboptimal, and can a dynamic SL be selected per iteration to reduce latency?",
+      "evidence": {
+        "quote": "In this work we show that the common practice of using the same SL for all iterations (static SL) is suboptimal.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DISCO (DynamIc SpeCulation lookahead Optimization)",
+        "evidence": {
+          "quote": "We introduce DISCO, a simple method for dynamically setting the SL value at each iteration.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "oracle SL",
+        "evidence": {
+          "quote": "This work starts by defining an oracle SL—a method that assigns each iteration its optimal SL.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "static SL-5 and static SL-opt baselines",
+        "evidence": {
+          "quote": "We compare the LLM inference latency of DISCO to both static SL (static SL-5) and dynamic heuristic SL setups (dynHeur SL; Gante, 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "dynHeur SL",
+        "evidence": {
+          "quote": "We compare the LLM inference latency of DISCO to both static SL (static SL-5) and dynamic heuristic SL setups (dynHeur SL; Gante, 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "code generation using MBPP Austin et al. [2021] and HumanEval Chen et al. [2021]; text summarization using CNN-DailyMail Nallapati et al. [2016]; and instruction-following using Alpaca.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "code generation using MBPP Austin et al. [2021] and HumanEval Chen et al. [2021]; text summarization using CNN-DailyMail Nallapati et al. [2016]; and instruction-following using Alpaca.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN-DailyMail",
+        "evidence": {
+          "quote": "text summarization using CNN-DailyMail Nallapati et al. [2016]",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "instruction-following using Alpaca.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "code generation",
+        "evidence": {
+          "quote": "We evaluate DISCO across various tasks: code generation, text summarization, and instruction following.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "text summarization",
+        "evidence": {
+          "quote": "We evaluate DISCO across various tasks: code generation, text summarization, and instruction following.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "instruction following",
+        "evidence": {
+          "quote": "We evaluate DISCO across various tasks: code generation, text summarization, and instruction following.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "latency (ms) and speedup",
+        "evidence": {
+          "quote": "Average latency results (in milliseconds) on different benchmarks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "F1 score of the classifier",
+        "evidence": {
+          "quote": "We evaluate the quality of the classifier by measuring its F1 score on the validation set.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "DISCO achieves average latency improvement of 10.3% over optimal static SL and 31.4% over dynamic heuristic baselines, preserving the same output as the target model.",
+        "evidence": {
+          "quote": "Average latency improvements of DISCO over the optimal static SL and the dynamic heuristic baselines are 10.3% and 31.4% respectively, while preserving the same output as the target model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On MBPP, DISCO achieves 1.84x speedup versus 1.64x for static SL-opt.",
+        "evidence": {
+          "quote": "DISCO (ours) 12.58 1.84x oracle 10.18 2.28x HumanEval (transfer learning) Target 23.46 1.00x",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Classifier F1 on MBPP is 95 for DISCO versus 85 for static SL.",
+        "evidence": {
+          "quote": "The F1 results obtained on the datasets are relatively high; for instance, 95% on MBPP, compared to 85% using the optimal static SL.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "F1 does not account for how well predictions align with the oracle's behavior in reducing latency.",
+        "evidence": {
+          "quote": "F1 score measures the accuracy of the classifier in predicting the speculative length (SL) but does not account for how well the predictions align with the oracle’s behavior in reducing latency.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The oracle SL shows only a relatively weak correlation with token position, and the authors did not find a clear trend.",
+        "evidence": {
+          "quote": "We hypothesized that later tokens are more predictive but eventually found only a relatively weak correlation, as Fig. 2 and Fig. 5 show.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Applying DISCO to approaches that train additional draft layers on top of the transformer decoder, which currently use static SL.",
+        "evidence": {
+          "quote": "we believe that DISCO can be beneficially applied to these approaches, we leave this research for future work.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2405.04304",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft",
+        "params": [
+          {
+            "key": "model",
+            "value": "Starcoder 168M (code tasks); Vicuna 68M (other tasks)"
+          }
+        ]
+      },
+      {
+        "id": "target_model",
+        "type": "target",
+        "params": [
+          {
+            "key": "model",
+            "value": "Starcoder 15B (code tasks); Vicuna 13B (other tasks)"
+          }
+        ]
+      },
+      {
+        "id": "sl_classifier",
+        "type": "classifier",
+        "params": [
+          {
+            "key": "architecture",
+            "value": "shallow 2-layer FFN"
+          },
+          {
+            "key": "inputs",
+            "value": "top-k draft probabilities, entropy of draft distribution, token position"
+          },
+          {
+            "key": "output",
+            "value": "confidence score compared to threshold tau"
+          }
+        ]
+      },
+      {
+        "id": "rejection_sampling_verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "scheme",
+            "value": "rejection sampling with greedy decoding"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Starcoder-15B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "sl_classifier"
+      },
+      {
+        "src": "sl_classifier",
+        "dst": "draft_model"
+      },
+      {
+        "src": "sl_classifier",
+        "dst": "target_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "rejection_sampling_verification"
+      },
+      {
+        "src": "target_model",
+        "dst": "rejection_sampling_verification"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2405.04304",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

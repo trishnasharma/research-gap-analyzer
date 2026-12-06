@@ -1,0 +1,327 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a KV cache eviction policy that retains heavy-hitter and recent tokens reduce KV cache memory while preserving LLM generation quality and improving throughput?",
+      "evidence": {
+        "quote": "Based on these insights, we propose Heavy Hitter Oracle (H2O), a KV cache eviction policy that dynamically retains a balance of recent and H2 tokens.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Heavy Hitter Oracle (H2O)",
+        "evidence": {
+          "quote": "Based on these insights, we propose Heavy Hitter Oracle (H2O), a KV cache eviction policy that dynamically retains a balance of recent and H2 tokens.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Local strategy (most recent KV only)",
+        "evidence": {
+          "quote": "Since H2O evenly assigns the caching budget to H2 and the most recent KV, except for full KV cache, we consider the \"Local\" strategy as a baseline method.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "COPA",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MathQA",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OpenBookQA",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PiQA",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RTE",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Winogrande",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSUM",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/Daily Mail",
+        "evidence": {
+          "quote": "We sample eight tasks from two popular evaluation frameworks (HELM [16] and lm-eval-harness [15]): COPA [42], MathQA [43], OpenBookQA [44], PiQA [45], RTE [46], Winogrande [47], XSUM [48], CNN/Daily Mail [49].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-content generation and summarization (XSUM, CNN/Daily Mail)",
+        "evidence": {
+          "quote": "(4) Our H2O shows consistent effectiveness in the more challenging long sequence generation tasks, XSUM, and CNN/Daily Mail.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Generation throughput (token/s)",
+        "evidence": {
+          "quote": "The evaluation metric is generation throughput, which is the number of generated tokens / (prompt time + decoding time).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Self-BELU",
+        "evidence": {
+          "quote": "We conducted a quantitative comparison via diversity metric(Self-BELU [93]).",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "H2O with 20% heavy hitters improves throughput over FlexGen, DeepSpeed, and Accelerate by up to 3x, 29x, and 29x",
+        "evidence": {
+          "quote": "H2O with a 20% budget improves the generation throughput over FlexGen, DeepSpeed, and Accelerate by up to 3×, 29×, and 29×, respectively, across both synthetic and real-world dataset.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "With the same batch size, H2O reduces latency by 1.1-1.9x compared to FlexGen",
+        "evidence": {
+          "quote": "With the same batch size, H2O can reduce the latency by 1.1 −1.9× compared to FlexGen.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "With less than 20% KV cache budget, H2O achieves comparable performance as the model with full KV embeddings",
+        "evidence": {
+          "quote": "Meanwhile, with less than 20% KV cache budget(i.e., more than 5× memory reduction), H2O achieves comparable performance as the model with full KV embeddings;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Using accumulated attention scores to evict KV embeddings can lead to a potential bias favoring the least recent tokens.",
+        "evidence": {
+          "quote": "In H2O, employing the accumulated attention score to evict KV embeddings can lead to a potential bias favoring the least recent tokens.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Implementing LLMs for generative inference remains challenging due to the immense parameter count.",
+        "evidence": {
+          "quote": "Furthermore, despite the notable advancements in throughput of our H2O, implementing LLMs for generative inference remains challenging due to the immense parameter count.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Leveraging the characteristics of H2 in MLP blocks to devise an offloading policy.",
+        "evidence": {
+          "quote": "future research efforts can be directed towards leveraging the characteristics of H2 to devise an offloading policy.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "20% budget",
+      "base_models": [
+        {
+          "value": "OPT",
+          "evidence": {
+            "quote": "Our experiments are based on three representative model families of LLMs, including the OPT [39] with model sizes, LLaMA [40], and GPT-NeoX-20B [41].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA",
+          "evidence": {
+            "quote": "Our experiments are based on three representative model families of LLMs, including the OPT [39] with model sizes, LLaMA [40], and GPT-NeoX-20B [41].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "GPT-NeoX-20B",
+          "evidence": {
+            "quote": "Our experiments are based on three representative model families of LLMs, including the OPT [39] with model sizes, LLaMA [40], and GPT-NeoX-20B [41].",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 4000000,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2306.14048",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_cache",
+            "value": "H2O heavy-hitter eviction (20% budget)"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-30B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:facebook/opt-30b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "OPT-30B",
+      "n_layers": 48,
+      "n_heads": 56,
+      "n_kv_heads": 56,
+      "head_dim": 128,
+      "hidden_size": 7168,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "heavy-hitter eviction (H2O)",
+      "granularity": "token",
+      "budget": "20%",
+      "phase": "decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn",
+      "norm"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2306.14048",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 2.819,
+      "fraction_kept": 0.2,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

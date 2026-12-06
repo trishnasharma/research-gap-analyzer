@@ -65,9 +65,9 @@ def test_redo_also_redoes_later_stages(tmp_path):
     _run(_ctx(tmp_path))
     provider = _replay()
     s = _run(_ctx(tmp_path, provider, redo={"extract"}))
-    # 4 text + 4 architecture attempts (no replay answer) + 4 verifier + 4 cards + 4 judge;
+    # 4 text + 4 architecture attempts (no replay answer) + 4 verifier + 1 limitation grouping + 4 cards + 4 judge;
     # facets and baseline stay cached
-    assert provider.calls == 20 and s["stages"]["baseline"]["status"] == "cached"
+    assert provider.calls == 21 and s["stages"]["baseline"]["status"] == "cached"
     assert s["stages"]["parse"]["cached"] == 4 and s["stages"]["facets"]["cached"] == 4
     assert s["stages"]["verify"]["done"] == 4 and s["stages"]["compare"]["status"] == "ok"
 
@@ -152,7 +152,7 @@ def test_redo_facets_only_reruns_facets_and_later(tmp_path):
     _run(_ctx(tmp_path))
     provider = _replay()
     s = _run(_ctx(tmp_path, provider, redo={"facets"}))
-    assert provider.calls == 12                         # 4 facets + 4 gap cards + 4 judge
+    assert provider.calls == 13                         # 4 facets + 1 limitation grouping + 4 gap cards + 4 judge
     assert s["stages"]["extract"]["cached"] == 4 and s["stages"]["facets"]["done"] == 4
     assert orchestrator.expand_redo({"schema"}) >= {"facets", "extract"}
 
@@ -177,3 +177,27 @@ def test_gap_check_labels_cells_and_gap_cards_use_them(tmp_path):
     cards = json.loads((tmp_path / "r1" / "synthesize.json").read_text())["output"]
     structural = [c for c in cards if c["gap_type"] == "structural"]
     assert structural and all(c["verification"] == "confirmed_empty" for c in structural)
+
+
+def test_unify_spellings_across_papers():
+    from app.schemas import Evidence, Item, PaperRecord
+    it = lambda v: Item(value=v, evidence=Evidence(quote=f"uses {v}", section="experiments"))
+    recs = [PaperRecord(paper_id="a", datasets=[it("GSM8K"), it("gsm8k")]),
+            PaperRecord(paper_id="b", datasets=[it("GSM8K")]), PaperRecord(paper_id="c", datasets=[it("GSM8k")])]
+    out = orchestrator.unify_spellings(recs)
+    assert [[d.value for d in r.datasets] for r in out] == [["GSM8K"], ["GSM8K"], ["GSM8K"]]
+    assert recs[2].datasets[0].value == "GSM8k"                      # input records untouched
+
+
+def test_unify_spellings_merges_bracketed_and_suffixed_method_names():
+    from app.schemas import Evidence, Item, PaperRecord
+    it = lambda v: Item(value=v, evidence=Evidence(quote=f"uses {v}", section="method"))
+    recs = [PaperRecord(paper_id="a", methods=[it("Lookahead"), it("Speculative decoding (SD)")]),
+            PaperRecord(paper_id="b", methods=[it("LOOKAHEAD DECODING"), it("Speculative Decoding")]),
+            PaperRecord(paper_id="c", methods=[it("Lookahead (Lade)"), it("LOOKAHEAD DECODING")])]
+    out = orchestrator.unify_spellings(recs)
+    names = {m.value for r in out for m in r.methods}
+    assert names == {"Lookahead", "Speculative Decoding"} or names == {"Lookahead", "Speculative decoding (SD)"}
+    assert [len(r.methods) for r in out] == [2, 2, 1]                 # c's two spellings became one
+    assert orchestrator.spelling_key("Greedy", "datasets") == "greedy"
+    assert orchestrator.spelling_key("SnapKV Decoding", "datasets") == "snapkvdecoding"   # suffix rule: methods only

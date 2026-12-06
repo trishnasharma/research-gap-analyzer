@@ -1,0 +1,59 @@
+{
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "baseline-v1",
+  "n_papers": 50,
+  "gaps": [
+    {
+      "claim": "Speculative decoding is evaluated mostly at batch size 1, with little study of large-batch, high-concurrency serving.",
+      "why": "Only a few papers (EAGLE-3 in SGLang, DSpark) report throughput under realistic load, so it is unclear whether the speedups hold when compute rather than memory bandwidth is the bottleneck."
+    },
+    {
+      "claim": "There is no unified, hardware-aware theory for choosing draft length, tree size, and verification budget under varying load.",
+      "why": "Dynamic-tree and adaptive-length methods (DISCO, EAGLE-2, OPT-Tree, DySpec) rely on heuristics or acceptance proxies and rarely account for batch-dependent verification cost."
+    },
+    {
+      "claim": "Lossy or judge-based verification lacks guarantees on output quality and robustness across tasks.",
+      "why": "Judge Decoding and Reward-Guided SD give up exactness for speed and are validated mainly on reasoning and math benchmarks, with no worst-case quality bounds or study of safety and calibration."
+    },
+    {
+      "claim": "Drafters need costly per-target training, and cross-model, cross-family, and cross-version transfer is underexplored.",
+      "why": "EAGLE, Medusa, and Hydra heads must be retrained for each target, and only PARD begins to address target-independence, leaving adaptation to updated or fine-tuned targets open."
+    },
+    {
+      "claim": "Online adaptation of drafters to distribution shift, including agentic and multi-turn workloads, is limited.",
+      "why": "Online SD and SuffixDecoding show promise, but there is little work on stable continual drafter updating or on combining model-based and retrieval-based drafting."
+    },
+    {
+      "claim": "Diffusion and block drafters lack a principled treatment of intra-block dependency and suffix acceptance decay.",
+      "why": "Recent work (DFlash, DDTree, Domino, DSpark) patches this with heads, trees, or semi-autoregressive modules, but no theory or comparison identifies the optimal quality-versus-parallelism design."
+    },
+    {
+      "claim": "Speculative decoding for multimodal models, such as video and vision-language models, achieves only modest speedups and is poorly benchmarked.",
+      "why": "Works like ViSpec, SpecVLM, and the LLaVA draft study address image or video token handling separately, with limited coverage of audio, long video, or multimodal reasoning outputs."
+    },
+    {
+      "claim": "Long-context and KV-cache-bound speculation is underexplored beyond a few methods.",
+      "why": "QuantSpec is nearly alone in tackling KV-cache bottlenecks for drafting, and the interaction of speculation with sparse, quantized, or evicted caches at very long context is not understood."
+    },
+    {
+      "claim": "Speculative decoding is not combined and compared with other acceleration techniques such as quantization, sparsity, early exit, and MoE routing.",
+      "why": "Orthogonality is claimed (e.g., SpecEE) but systematic joint evaluation is rare, and MoE targets with expert-loading costs during tree verification receive little analysis."
+    },
+    {
+      "claim": "Edge, device-cloud, and consumer-hardware speculation lacks standardized evaluation covering communication cost, energy, and memory.",
+      "why": "DSSD, SpecExec, and on-device ReDrafter results use differing setups, so latency, energy, and privacy trade-offs are not comparable."
+    },
+    {
+      "claim": "Benchmarks and reporting are inconsistent, with differing hardware, frameworks, temperatures, and baselines.",
+      "why": "Reported speedups range widely depending on implementation (PyTorch vs vLLM vs SGLang) and sampling temperature, making fair comparison across methods difficult."
+    },
+    {
+      "claim": "Multi-candidate and tree verification theory is mostly limited to token-level, small-k settings.",
+      "why": "Optimal transport and Markov-chain analyses (SpecTr, theoretical-limits work) do not yet cover dynamic trees, non-i.i.d. drafts, or learned drafters with realistic cost models."
+    }
+  ],
+  "input_tokens": 22853,
+  "output_tokens": 1354,
+  "cost_usd": null,
+  "latency_ms": 11593
+}

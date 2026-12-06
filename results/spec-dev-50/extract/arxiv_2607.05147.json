@@ -1,0 +1,347 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "DSpark",
+        "evidence": {
+          "quote": "We introduce DSpark, a speculative decoding framework that unifies high-throughput parallel generation with adaptive, load-aware verification.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "DFlash",
+        "evidence": {
+          "quote": "Among them, DFlash (Chen et al., 2026) is a state-of-the-art parallel drafter, which conditions its draft model on rich context features extracted from the target model (KV injection).",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Eagle3",
+        "evidence": {
+          "quote": "For draft models, we compare DSpark with two representative drafters: DFlash (Chen et al., 2026), a state-of-the-art parallel drafter, and Eagle3 (Li et al., 2026b), an autoregressive drafter based on Training-Time Test (TTT).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Sequential Temperature Scaling (STS)",
+        "evidence": {
+          "quote": "To address this, we introduce Sequential Temperature Scaling (STS).",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hardware-Aware Prefix Scheduler",
+        "evidence": {
+          "quote": "DSpark achieves this by coupling a confidence head (Section 3.2.1) that predicts prefix survival probabilities, with a hardware-aware prefix scheduler (Section 3.2.2) that dynamically determines the optimal verification lengths based on current system load.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MTP-1",
+        "evidence": {
+          "quote": "Compared to the established production baseline (MTP-1), DSpark accelerates per-user generation speeds by 60%–85% at matched throughput levels.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "Mathematical Reasoning, including GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024) and AIME25 (Zhang and Math-AI, 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MATH500",
+        "evidence": {
+          "quote": "Mathematical Reasoning, including GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024) and AIME25 (Zhang and Math-AI, 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AIME25",
+        "evidence": {
+          "quote": "Mathematical Reasoning, including GSM8K (Cobbe et al., 2021), MATH500 (Lightman et al., 2024) and AIME25 (Zhang and Math-AI, 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "Code Generation, including MBPP (Austin et al., 2021b), HumanEval (Chen et al., 2021) and Live-CodeBench (Jain et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "Code Generation, including MBPP (Austin et al., 2021b), HumanEval (Chen et al., 2021) and Live-CodeBench (Jain et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Live-CodeBench",
+        "evidence": {
+          "quote": "Code Generation, including MBPP (Austin et al., 2021b), HumanEval (Chen et al., 2021) and Live-CodeBench (Jain et al., 2025).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "Daily Chat, including MT-Bench (Zheng et al., 2023), Alpaca (Taori et al., 2023) and Arena-Hard (Li et al., 2024a, 2025b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "Daily Chat, including MT-Bench (Zheng et al., 2023), Alpaca (Taori et al., 2023) and Arena-Hard (Li et al., 2024a, 2025b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Arena-Hard",
+        "evidence": {
+          "quote": "Daily Chat, including MT-Bench (Zheng et al., 2023), Alpaca (Taori et al., 2023) and Arena-Hard (Li et al., 2024a, 2025b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "LLM inference acceleration via speculative decoding",
+        "evidence": {
+          "quote": "Speculative decoding accelerates Large Language Model (LLM) inference by decoupling draft generation from target verification.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mathematical reasoning, code generation, and daily chat generation",
+        "evidence": {
+          "quote": "On controlled offline benchmarks—spanning mathematical reasoning, code generation, and daily chat—DSpark consistently outperforms strong baselines.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accepted length (τ) per decoding round",
+        "evidence": {
+          "quote": "We report the accepted length (𝜏) per decoding round4.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Per-user generation speed (TPS) and aggregate throughput",
+        "evidence": {
+          "quote": "Figure 7 illustrates the trade-off between aggregate system throughput and per-user generation speed (interactivity).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Expected Calibration Error (ECE)",
+        "evidence": {
+          "quote": "we perform a simple 1D grid search to find the optimal temperature scalar that minimizes the Expected Calibration Error (ECE) (Naeini et al., 2015) of the cumulative product",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "DSpark improves macro-average accepted length over Eagle3 by 30.9%, 26.7%, and 30.0% on Qwen3-4B, 8B, and 14B",
+        "evidence": {
+          "quote": "Specifically, across the Qwen3-4B, 8B, and 14B models, DSpark improves the macro-average accepted length over Eagle3 by 30.9%, 26.7%, and 30.0%, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "DSpark accelerates per-user generation speeds by 60% to 85% over MTP-1 on V4-Flash at matched throughput",
+        "evidence": {
+          "quote": "At matched practical throughput levels, which provide a more stable comparison, DSpark accelerates per-user generation speeds by 60% to 85%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "DSpark still incurs a fixed draft-side cost to generate the initial γ-token block via the parallel backbone; for complex queries with low acceptance rates this upfront drafting compute is unrecoverable.",
+        "evidence": {
+          "quote": "Although the prefix scheduler minimizes wasted target-model verification, DSpark still incurs a fixed draft-side cost to generate the initial 𝛾-token block via the parallel backbone.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Difficulty-aware early exiting within the draft model to bypass full-block generation for hard requests",
+        "evidence": {
+          "quote": "Future optimizations could introduce difficulty-aware early exiting within the draft model, enabling such requests to bypass full-block generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2607.05147",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "parallel_backbone",
+        "type": "backbone",
+        "params": [
+          {
+            "key": "name",
+            "value": "DFlash"
+          },
+          {
+            "key": "layers",
+            "value": "5"
+          },
+          {
+            "key": "input",
+            "value": "anchor token plus gamma-1 mask tokens"
+          }
+        ]
+      },
+      {
+        "id": "sequential_block",
+        "type": "sequential_head",
+        "params": [
+          {
+            "key": "variant",
+            "value": "Markov head (low-rank rank r=256)"
+          },
+          {
+            "key": "alternative",
+            "value": "RNN head"
+          }
+        ]
+      },
+      {
+        "id": "confidence_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "form",
+            "value": "sigmoid linear projection over hidden state and Markov embedding"
+          }
+        ]
+      },
+      {
+        "id": "hardware_aware_prefix_scheduler",
+        "type": "scheduler",
+        "params": [
+          {
+            "key": "function",
+            "value": "prunes low-confidence suffix tokens before verification"
+          }
+        ]
+      },
+      {
+        "id": "target_verification",
+        "type": "verify",
+        "params": [
+          {
+            "key": "role",
+            "value": "verifies scheduled prefix in parallel"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen3-4B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen3-4B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "parallel_backbone"
+      },
+      {
+        "src": "parallel_backbone",
+        "dst": "sequential_block"
+      },
+      {
+        "src": "sequential_block",
+        "dst": "confidence_head"
+      },
+      {
+        "src": "confidence_head",
+        "dst": "hardware_aware_prefix_scheduler"
+      },
+      {
+        "src": "hardware_aware_prefix_scheduler",
+        "dst": "target_verification"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen3-4B",
+      "n_layers": 36,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 2560,
+      "max_context": 40960
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2607.05147",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

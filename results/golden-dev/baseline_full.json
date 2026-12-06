@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "baseline-v1",
+  "n_papers": 8,
+  "gaps": [
+    {
+      "claim": "Most KV-cache compression methods are evaluated mainly on perplexity or a narrow set of long-context benchmarks, leaving downstream reasoning, multi-turn, and generation-quality effects underexplored.",
+      "why": "Papers like H2O, SnapKV, and PyramidKV report accuracy on selected tasks, so robustness across diverse task types remains unclear."
+    },
+    {
+      "claim": "Eviction-based methods (H2O, StreamingLLM, SnapKV, PyramidKV, FastGen) permanently discard tokens, and there is limited study of recovering information that is evicted but later becomes relevant.",
+      "why": "Irreversible eviction can fail on queries that require tokens dropped earlier, and none of the surveyed papers provides a mechanism for retrieval or recovery of pruned entries."
+    },
+    {
+      "claim": "Quantization and eviction are rarely combined and jointly optimized in a principled way, despite MiniCache noting they are complementary.",
+      "why": "Each paper reports gains for one axis, so the accuracy-memory trade-off of stacked compression strategies is not characterized."
+    },
+    {
+      "claim": "Layer-wise and head-wise budget allocation (PyramidKV, FastGen) is typically heuristic, with no principled method for automatically determining per-layer or per-head budgets across models.",
+      "why": "Allocation rules are derived from profiling specific models, so their transfer to new architectures or tasks is untested."
+    },
+    {
+      "claim": "Theoretical guarantees are scarce: only H2O offers a submodular-based bound, and the others rely on empirical observations about attention patterns.",
+      "why": "Without guarantees, it is hard to know when observed attention regularities such as sinks or pyramidal funneling will break down."
+    },
+    {
+      "claim": "Evaluations of compression rarely measure end-to-end system metrics such as tail latency, memory under variable batch sizes, and interaction with continuous batching and paged attention.",
+      "why": "Reported speedups are often measured in controlled settings, which may not reflect production serving conditions."
+    },
+    {
+      "claim": "The effect of KV compression on safety, calibration, and faithfulness of LLM outputs is largely unstudied.",
+      "why": "Dropping or merging tokens could alter refusal behavior or hallucination rates, but none of the papers measures these properties."
+    },
+    {
+      "claim": "Attention-score-based importance estimates (H2O, SnapKV, PyramidKV) depend on the observation window or accumulated scores, which may be biased toward early or frequently attended tokens.",
+      "why": "Accumulated-score methods can retain positionally favored tokens and miss semantically critical content, and this bias is not systematically quantified."
+    },
+    {
+      "claim": "Compression methods are mostly validated on Llama, Mistral, and OPT families, with limited coverage of mixture-of-experts, state-space hybrids, and multimodal models beyond Mixtral in MiniCache.",
+      "why": "Architectural differences in attention and cache layout may change the applicability of the observed KV distribution patterns."
+    },
+    {
+      "claim": "Training-aware approaches that co-design models to produce compressible KV caches (e.g., via architecture changes like grouped-query attention or learned sink tokens) are underexplored relative to post-hoc training-free methods.",
+      "why": "StreamingLLM's placeholder-token idea suggests pretraining changes can help, but this direction is only briefly examined across the surveyed methods."
+    },
+    {
+      "claim": "Generalization of compression across extremely long contexts (beyond 1M tokens) and across domains such as code and scientific text is not well characterized.",
+      "why": "Reported results mostly cover LongBench and Needle-in-a-Haystack, which may not reflect the distributional shifts present in real long-document workloads."
+    }
+  ],
+  "input_tokens": 4918,
+  "output_tokens": 1235,
+  "cost_usd": null,
+  "latency_ms": 7538
+}

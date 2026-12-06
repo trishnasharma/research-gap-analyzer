@@ -1,0 +1,416 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How should 2-bit KV cache quantization be combined with adaptive KV policies to maximize inference speed under a memory budget while retaining high accuracy in long context inference?",
+      "evidence": {
+        "quote": "In this paper, we address the following question: How should 2-bit KV cache quantization techniques be combined with adaptive KV policies to maximize the inference speed of LLMs given a memory budget while retaining high model accuracy in long context inference?",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "MiniKV",
+        "evidence": {
+          "quote": "Our findings led us to develop MiniKV, which effectively compresses the KV cache through a synergistic combination of 2-bit quantization and adaptive KV to achieve minimal accuracy loss in long-context tasks while maximizing the compression ratio.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Two-pass Triton selective flash-attention kernel",
+        "evidence": {
+          "quote": "We solve this by introducing a two-pass kernel implementation.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MiniKV-Pyramid",
+        "evidence": {
+          "quote": "MiniKV-Pyramid uses 25% RW budget per layer but the HH budget is distributed across layers as described in § 3.1.3.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We choose LongBench for evaluation (Bai et al., 2023), which has been widely adopted in state-of-the-art works (Liu et al., 2024b; Hooper et al., 2024; Li et al., 2024).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "InfiniteBench",
+        "evidence": {
+          "quote": "We test the Llama3 herd of models (AI, 2024) on selected datasets from the InfiniteBench benchmark (Zhang et al., 2024a) on GH200 GPUs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Platinum GSM8K",
+        "evidence": {
+          "quote": "We evaluate the Llama3 model family (AI, 2024) on the Platinum GSM8K dataset (Vendrow et al., 2025), a reasoning-focused benchmark with short contexts (∼256 tokens).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context understanding (single/multi-doc QA, synthetic, code completion, summarization, few-shot learning)",
+        "evidence": {
+          "quote": "MiniKV achieves the pareto optimal compression strategy across all 6 major task categories on LongBench (single/multi-doc QA, LC understanding, code completion, summarization and few-shot learning).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "KV cache size reduction",
+        "evidence": {
+          "quote": "Therefore, MiniKV leads to an (1 −0.33/2.4) = 86% reduction in KV cache size.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency, throughput, peak memory",
+        "evidence": {
+          "quote": "MiniKV outperforms all its baselines in throughput, measured as the number of tokens processed per second, due to its lower latency and ability to support larger batch sizes and longer sequence lengths.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "86% KV cache compression with comparable LongBench accuracy",
+        "evidence": {
+          "quote": "The results show that MiniKV effectively achieves 86% KV cache compression while retaining comparable accuracy on LongBench, outperforming state-of-theart methods.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MiniKV-Pyramid reaches 98.5% of full model accuracy on LLaMA2-7B-chat",
+        "evidence": {
+          "quote": "For LLaMA2-7B-chat, MiniKV- Pyramid achieves an average accuracy of 34.65, obtaining 98.5% of the full model accuracy 35.19.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MiniKV processes prompts 10% longer than KIVI",
+        "evidence": {
+          "quote": "Fig. 8 (right) shows that MiniKV can process prompts 10% longer than its strongest baseline KIVI.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Combining SnapKV with KIVI severely drops performance since SnapKV tokens are more sensitive to 2-bit quantization",
+        "evidence": {
+          "quote": "However, we find that doing so leads to a severe drop in performance, with Long- Bench scores dropping from 35 to 32 points.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K reasoning requires a large adaptive budget (~90%) to match full model",
+        "evidence": {
+          "quote": "Despite its compact inputs, the task requires strong KV state retention (90% adaptive budget) for accurate reasoning, as shown in Fig. 6.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Need a more robust, generalizable approach and framework to combine eviction and quantization",
+        "evidence": {
+          "quote": "This highlights the need for a more robust and generalizable approach to combining eviction and quantization, and a framework to determine when such combinations are effective.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combine MiniKV with model compression",
+        "evidence": {
+          "quote": "While we mainly focus on KV cache optimization (which provides significant benefits on its own), MiniKV can also be combined with other optimization techniques, such as model compression (Frantar et al., 2022; Xiao et al., 2023a).",
+          "section": "limitations"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization",
+        "eviction"
+      ],
+      "granularity": [
+        "token",
+        "channel",
+        "layer"
+      ],
+      "training_free": true,
+      "compression_ratio": "2-bit with 50% cache budget; 86% KV cache reduction",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B-chat",
+          "evidence": {
+            "quote": "We compare MiniKV against state-ofthe-art public LLMs, including LLaMA2-7B-chat, LLaMA2-13B-chat (Touvron et al., 2023) and Mistral-7B-Instruct-v0.2 (Jiang et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA2-13B-chat",
+          "evidence": {
+            "quote": "We compare MiniKV against state-ofthe-art public LLMs, including LLaMA2-7B-chat, LLaMA2-13B-chat (Touvron et al., 2023) and Mistral-7B-Instruct-v0.2 (Jiang et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "We compare MiniKV against state-ofthe-art public LLMs, including LLaMA2-7B-chat, LLaMA2-13B-chat (Touvron et al., 2023) and Mistral-7B-Instruct-v0.2 (Jiang et al., 2023).",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 44000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2411.18077",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projections",
+            "value": "WQ, WK, WV"
+          }
+        ]
+      },
+      {
+        "id": "selective_flash_attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "phase",
+            "value": "prefill"
+          },
+          {
+            "key": "output",
+            "value": "XO and cumulative attention score A_cumul (two-pass Triton kernel)"
+          }
+        ]
+      },
+      {
+        "id": "heavy_hitters",
+        "type": "kv_selection",
+        "params": [
+          {
+            "key": "budget",
+            "value": "25% HH + 25% recent window"
+          },
+          {
+            "key": "policy",
+            "value": "uniform or pyramid layer allocation"
+          }
+        ]
+      },
+      {
+        "id": "quant_kv",
+        "type": "quantization",
+        "params": [
+          {
+            "key": "bits",
+            "value": "2"
+          },
+          {
+            "key": "key_quant",
+            "value": "sub-channel, group size 16"
+          },
+          {
+            "key": "value_quant",
+            "value": "per-token, group size 16"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "format",
+            "value": "packed INT32 holding INT2 values, FP16 scale/zero-point"
+          }
+        ]
+      },
+      {
+        "id": "residual_buffer",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "precision",
+            "value": "FP16"
+          },
+          {
+            "key": "residual_length",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "decode_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "phase",
+            "value": "decoding"
+          },
+          {
+            "key": "dequant",
+            "value": "fused with matmul"
+          }
+        ]
+      },
+      {
+        "id": "norm_ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-7B-chat"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/llama-2-7b-chat"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "selective_flash_attn"
+      },
+      {
+        "src": "selective_flash_attn",
+        "dst": "heavy_hitters"
+      },
+      {
+        "src": "heavy_hitters",
+        "dst": "quant_kv"
+      },
+      {
+        "src": "quant_kv",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "decode_attention"
+      },
+      {
+        "src": "residual_buffer",
+        "dst": "decode_attention"
+      },
+      {
+        "src": "decode_attention",
+        "dst": "residual_buffer"
+      },
+      {
+        "src": "decode_attention",
+        "dst": "norm_ffn"
+      },
+      {
+        "src": "norm_ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA2-7B-chat",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "hybrid of eviction (adaptive KV, heavy hitters + recent window) and 2-bit quantization",
+      "granularity": "token-level selection; sub-channel keys / per-token values, group size 16",
+      "budget": "50% cache budget (25% HH + 25% RW), INT2 quantization",
+      "phase": "prefill selection and quantization, decoding with FP16 residual buffer"
+    },
+    "reported_kv_memory_gb": 0.33,
+    "repeated_block": [
+      "qkv_proj",
+      "selective_flash_attn",
+      "heavy_hitters",
+      "quant_kv",
+      "kv_cache",
+      "decode_attention",
+      "norm_ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2411.18077",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.5,
+      "expected_gb": 1.074,
+      "reported_gb": 0.33,
+      "rel_error": 2.254,
+      "status": "mismatch"
+    }
+  },
+  "notes": []
+}

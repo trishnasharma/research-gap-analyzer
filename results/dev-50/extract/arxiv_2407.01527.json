@@ -1,0 +1,368 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How do different long context-capable approaches perform under different long context tasks?",
+      "evidence": {
+        "quote": "To fill this gap, we aim to answer the following question: How do different long context-capable approaches perform under different long context tasks?",
+        "section": "Introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "KIVI",
+        "evidence": {
+          "quote": "For quantization, we adopt KIVI (Liu et al., 2024b), INT4 pertoken quantization in FlexGen (Sheng et al., 2023); For Token dropping, we adopt StreamingLLM (Xiao et al., 2023), H2O (Zhang et al., 2024d), and InfLLM (Xiao et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "FlexGen",
+        "evidence": {
+          "quote": "FlexGen (Sheng et al., 2023) utilized groupwise quantization, achieving 4bit quantization compared to standard 16bit with minimal accuracy loss.",
+          "section": "Method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "StreamingLLM",
+        "evidence": {
+          "quote": "For Token dropping, we adopt StreamingLLM (Xiao et al., 2023), H2O (Zhang et al., 2024d), and InfLLM (Xiao et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O",
+        "evidence": {
+          "quote": "In H2O, there are two parameters for controlling the token dropping ratio: the heavy ratio and the recent ratio.",
+          "section": "Appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "InfLLM",
+        "evidence": {
+          "quote": "In our benchmark, methods that drop tokens during prefill include StreamingLLM (Xiao et al., 2023) and InfLLM (Xiao et al., 2024), where H2O (Zhang et al., 2024d) represents methods that drop tokens after prefill.",
+          "section": "Method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LLMLingua2",
+        "evidence": {
+          "quote": "For Prompt Compression, we adopt LLMLingua2 (Pan et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mamba",
+        "evidence": {
+          "quote": "For linear-time sequence models and their hybrids, we evaluated Mamba-2.8B (Gu and Dao, 2023), Mamba2-2.7b (Dao and Gu, 2024), Mamba-Chat- 2.8B (Mattern and Hohr, 2023), RWKV-5-World (Peng et al., 2023), and RecurrentGemma-2b/9b- Instruct (Botev et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mamba2",
+        "evidence": {
+          "quote": "For linear-time sequence models and their hybrids, we evaluated Mamba-2.8B (Gu and Dao, 2023), Mamba2-2.7b (Dao and Gu, 2024), Mamba-Chat- 2.8B (Mattern and Hohr, 2023), RWKV-5-World (Peng et al., 2023), and RecurrentGemma-2b/9b- Instruct (Botev et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RWKV-5-World",
+        "evidence": {
+          "quote": "For linear-time sequence models and their hybrids, we evaluated Mamba-2.8B (Gu and Dao, 2023), Mamba2-2.7b (Dao and Gu, 2024), Mamba-Chat- 2.8B (Mattern and Hohr, 2023), RWKV-5-World (Peng et al., 2023), and RecurrentGemma-2b/9b- Instruct (Botev et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RecurrentGemma",
+        "evidence": {
+          "quote": "For linear-time sequence models and their hybrids, we evaluated Mamba-2.8B (Gu and Dao, 2023), Mamba2-2.7b (Dao and Gu, 2024), Mamba-Chat- 2.8B (Mattern and Hohr, 2023), RWKV-5-World (Peng et al., 2023), and RecurrentGemma-2b/9b- Instruct (Botev et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "For categories (1)-(6), we directly adopt them from the LongBench dataset (Bai et al., 2023b).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack passkey retrieval test (Paul Graham Essays background)",
+        "evidence": {
+          "quote": "For the (7) Needle-in-a-Haystack Test, we largely follow the format of the original passkey retrieval task (Mohtashami and Jaggi, 2023) while including some modern modifications set forward by Arize-ai and the technical report of Gemini 1.5 (Reid et al., 2024).",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Single-doc QA",
+        "evidence": {
+          "quote": "(1) Single-doc QA, which tests the long context understanding ability with longer documents.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-Doc QA",
+        "evidence": {
+          "quote": "(2) Multi-Doc QA, which needs to extract and combine information from several documents to obtain the answer;",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Summarization",
+        "evidence": {
+          "quote": "(3) Summarization, which requires a global understanding of the whole context;",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Few-shot Learning",
+        "evidence": {
+          "quote": "(4) Few-shot Learning, which is a practical setting requiring long-context understanding over provided examples;",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code Completion",
+        "evidence": {
+          "quote": "(6) Code Completion, which is designed to test the model’s long-context ability in code auto-completion tasks;",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack Test",
+        "evidence": {
+          "quote": "(7) Needle-ina-Haystack Test, which involves finding specific information within a large volume of text.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Rouge-L",
+        "evidence": {
+          "quote": "Summarization tasks, such as GovReport, Multi- News, and QMSUM, involve condensing long documents into concise summaries evaluated using Rouge-L.",
+          "section": "Appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "H2O achieves perfect needle performance (100%) on Llama-3-8B-Instruct with 7-digit passkey, but drops to 35.0% at 4x compression with 64-digit passkey.",
+        "evidence": {
+          "quote": "as should we expand the passkey length to 64-digit while keeping everything else the same, H2O’s performance drops drastically (from 100% to 35.0% for 4× compression)",
+          "section": "Results and Discussion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Quantization methods such as FlexGen and KIVI tend to perform decently across all evaluated tasks.",
+        "evidence": {
+          "quote": "We find that KV cache quantization techniques like Flex- Gen (Sheng et al., 2023) and KIVI (Liu et al., 2024b) tend to perform decently across all evaluated tasks.",
+          "section": "Results and Discussion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hybrid RecurrentGemma shows good performance improvement over pure linear-time models like Mamba in all evaluated tasks.",
+        "evidence": {
+          "quote": "We observe that hybrid models like RecurrentGemma (Botev et al., 2024) can result in good performance improvement over pure linear-time sequence models like Mamba (Gu and Dao, 2023) or Mamba-Chat (Mattern and Hohr, 2023) in terms of all evaluated tasks (Table 2).",
+          "section": "Results and Discussion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "we recognize that we only benchmark on models with <10B parameters",
+        "evidence": {
+          "quote": "Specifically, we recognize that we only benchmark on models with <10B parameters2 and our tasks are more focused on long input but not long generation",
+          "section": "Limitations and Potential Risks"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "our tasks are more focused on long input but not long generation",
+        "evidence": {
+          "quote": "Specifically, we recognize that we only benchmark on models with <10B parameters2 and our tasks are more focused on long input but not long generation, with the latter also being an important, though less mature aspect of long context evaluation due to the open-ended nature of prolonged generation tasks.",
+          "section": "Limitations and Potential Risks"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "prefill-time compression methods with FA compatibility",
+        "evidence": {
+          "quote": "Therefore, we advocate future research on prefilltime compression methods with FA compatibility in mind.",
+          "section": "Challenges and Opportunities"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "explore how to efficiently combine attention layers with linear-time sequence model layers and determine the optimal number of attention layers needed",
+        "evidence": {
+          "quote": "Therefore, an important future direction is to explore how to efficiently combine attention layers with linear-time sequence model layers and determine the optimal number of attention layers needed to achieve an ideal performance-efficiency balance.",
+          "section": "Challenges and Opportunities"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization",
+        "eviction",
+        "sliding_window_sink",
+        "architectural"
+      ],
+      "granularity": [
+        "token",
+        "channel"
+      ],
+      "training_free": null,
+      "compression_ratio": "2x, 4x, 6x, 8x; KIVI-2bit, KIVI-4bit, FlexGen-4bit",
+      "base_models": [
+        {
+          "value": "Meta-Llama-3-8B-Instruct",
+          "evidence": {
+            "quote": "Table 2 highlights the per-task-category performance of different long context-capable methods on Meta-Llama-3-8B-Instruct (AI@Meta, 2024) and Mistral-7B-Instruct-v0.2 (Jiang et al., 2023a)",
+            "section": "Results and Discussion"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 20480,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.01527",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 90.3,
+    "dropped_ungrounded": 3
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_cache",
+            "value": "full precision, compressed by plug-in"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Meta-Llama-3-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:NousResearch/Meta-Llama-3-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Meta-Llama-3-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 8192
+    },
+    "kv_plugin": {
+      "family": "multiple (quantization, token dropping, prompt compression)",
+      "granularity": "per-token or per-channel (quantization); token-level (token dropping); prompt-level (prompt compression)",
+      "budget": "2x, 4x, 6x, 8x compression ratios",
+      "phase": "decoding only for quantization (KIVI, FlexGen); after prefill for H2O; during prefill for StreamingLLM and InfLLM"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn",
+      "norm"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.01527",
+    "kv_memory_check": {
+      "context_len": 8192,
+      "full_cache_gb": 1.074,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

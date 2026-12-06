@@ -1,0 +1,336 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can the KV cache be kept under a fixed memory budget, without finetuning, by exploiting the persistence of importance of pivotal tokens, while preserving model quality?",
+      "evidence": {
+        "quote": "Based on our empirical verification and theoretical analysis around this hypothesis, we propose SCIS- SORHANDS, a system that maintains the memory usage of KV cache under a fixed budget without finetuning the model.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SCISSORHANDS",
+        "evidence": {
+          "quote": "When the buffer is full, SCISSORHANDS drops stored but non-influential tokens from the cache.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SCISSORHANDS combined with 4-bit quantization",
+        "evidence": {
+          "quote": "We adopt 4-bit quantization following [7].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "C4",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hellaswag",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MathQA",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PIQA",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Winogrande",
+        "evidence": {
+          "quote": "We compare the accuracy of SCISSORHANDS-OPT against the original OPT on one language model datasets C4 [22] and a number of few-shot downstream tasks: Hellaswag [26], MathQA [27], PIQA [28], Winogrande [29].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "language modeling",
+        "evidence": {
+          "quote": "In the language modeling setting, perplexity is the lower the better.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "few-shot downstream tasks",
+        "evidence": {
+          "quote": "We evaluate the 5-shot setting and 1× denotes the original OPT model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "perplexity",
+        "evidence": {
+          "quote": "In the language modeling setting, perplexity is the lower the better.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "accuracy",
+        "evidence": {
+          "quote": "In general, SCISSORHANDS incurs no accuracy drop until 5× compression on OPT-66B.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 5× KV cache reduction without quality loss",
+        "evidence": {
+          "quote": "We validate that SCISSORHANDS reduces the inference memory usage of the KV cache by up to 5× without compromising model quality.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Compatible with 4-bit quantization without compounded errors",
+        "evidence": {
+          "quote": "Even Hellaswag is most sensitive based on Figure 3, adding quantization doesn’t introduce compounded errors.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Persistence ratio is generally over 95%",
+        "evidence": {
+          "quote": "Second, the persistence ratio is generally over 95%, with dips in the later transformer layers.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Largest model tested is OPT-66B due to limited academic server resources",
+        "evidence": {
+          "quote": "Due to the limitation of the server in academics, the largest model we can fit is OPT-66B.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Investigate the relationship between repetitive attention patterns and undesired generations such as repetition",
+        "evidence": {
+          "quote": "It may be worth investigating the relationship between repetitive attention patterns and undesired generations.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "quantization"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "up to 5×; 4-bit quantization combined at 2× compression",
+      "base_models": [
+        {
+          "value": "OPT-6B, OPT-13B, OPT-30B, OPT-66B",
+          "evidence": {
+            "quote": "Our test is performed with OPT models [23] with different datasets such as OpenBookQA [24] and Wiki- Text [25].",
+            "section": "method"
+          },
+          "confidence": "low"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2305.17118",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "heads",
+            "value": "multi-head; budget split evenly across heads in a layer"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "budget",
+            "value": "B tokens per head"
+          },
+          {
+            "key": "recent_window_r",
+            "value": "10"
+          },
+          {
+            "key": "history_window_w",
+            "value": "400"
+          },
+          {
+            "key": "drop_amount_m",
+            "value": "0.5B"
+          }
+        ]
+      },
+      {
+        "id": "scissorhands",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "criterion",
+            "value": "count of low attention scores (alpha < 1/t) over history window"
+          },
+          {
+            "key": "fine_tuning",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-6B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:KoboldAI/OPT-6B-nerys-v2"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "scissorhands"
+      },
+      {
+        "src": "scissorhands",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "OPT-6B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "token eviction (importance-based, attention-score driven)",
+      "granularity": "token-level, per attention head",
+      "budget": "up to 5x compression (fixed budget B tokens per head; more budget to later layers)",
+      "phase": "decoding (compress when buffer exceeds budget); compatible with 4-bit quantization"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2305.17118",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 1.074,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

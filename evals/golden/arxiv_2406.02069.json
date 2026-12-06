@@ -3,35 +3,592 @@
     "title": "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling",
     "arxiv": "2406.02069",
     "assigned_to": "Person A",
-    "annotator": "",
-    "date": "",
-    "paper_version": "",
+    "annotator": "Person C (AI-assisted draft, reviewed by hand)",
+    "date": "2026-12-05",
+    "paper_version": "arXiv v4",
     "role": "tuning set",
-    "status": "placeholder",
+    "status": "reviewed",
     "notes": [
-      "Placeholder: not used for scoring until status is 'reviewed'. Follow evals/LABELING_GUIDE.md and use evals/golden/arxiv_2306.14048.json as the worked example.",
-      "Pre-filled: only the proposed method (PyramidKV), marked needs_review. Fill every field from the paper, paste verbatim quotes with canonical section names, remove needs_review on confirmed items, then set status to 'reviewed' and fill annotator/date/paper_version.",
-      "Check with: python -m evals.run_eval --check-golden"
+      "Llama-3-8B-Instruct selected as first main-table backbone and memory benchmark; also Mistral-7B-Instruct and Llama-3-70B-Instruct. Paper says 17 datasets in prose but Table 1 and Appendix F list 16; label the 16 actually tabulated.",
+      "Architecture base-model numbers (layers, heads, KV heads, hidden size) match evals/hf_configs.json. Reviewed by hand by Person C on 2026-12-05; the architecture block keeps needs_review (not scored)."
     ]
   },
   "paper_id": "arxiv:2406.02069",
   "abstract_only": false,
-  "research_question": null,
+  "research_question": {
+    "value": "Can pyramidal attention information funneling enable layer-dependent KV cache compression that preserves long-context performance?",
+    "evidence": {
+      "quote": "In this study, we investigate whether attention-based information flow inside large language models (LLMs) is aggregated through noticeable patterns for long context processing.",
+      "section": "abstract"
+    }
+  },
   "methods": [
     {
       "value": "PyramidKV",
       "evidence": {
-        "quote": "",
-        "section": "method"
-      },
-      "needs_review": true
+        "quote": "we developed PyramidKV, a novel and effective KV cache compression method.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "SnapKV",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "H2O",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "StreamingLLM",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "FullKV",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "linear decay",
+      "evidence": {
+        "quote": "We conduct experiments comparing various pyramidal allocation strategies (i.e., linear decay strategy, geometric decay strategy and exponential decay strategy)",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "geometric decay",
+      "evidence": {
+        "quote": "We conduct experiments comparing various pyramidal allocation strategies (i.e., linear decay strategy, geometric decay strategy and exponential decay strategy)",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "exponential decay",
+      "evidence": {
+        "quote": "We conduct experiments comparing various pyramidal allocation strategies (i.e., linear decay strategy, geometric decay strategy and exponential decay strategy)",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "entropy-based allocation",
+      "evidence": {
+        "quote": "We also propose three adaptive allocation baselines, which are based on the entropy, Gini coefficient, and sparsity of the attention values at each layer.",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "Gini coefficient-based allocation",
+      "evidence": {
+        "quote": "We also propose three adaptive allocation baselines, which are based on the entropy, Gini coefficient, and sparsity of the attention values at each layer.",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "sparsity-based allocation",
+      "evidence": {
+        "quote": "We also propose three adaptive allocation baselines, which are based on the entropy, Gini coefficient, and sparsity of the attention values at each layer.",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "MInference",
+      "evidence": {
+        "quote": "Table 7: Comparison between PyramidKV, MInference and MInference-PyramidKV hybrid method.",
+        "section": "table"
+      }
+    },
+    {
+      "value": "MInference-PyramidKV hybrid",
+      "evidence": {
+        "quote": "Table 7: Comparison between PyramidKV, MInference and MInference-PyramidKV hybrid method.",
+        "section": "table"
+      }
+    },
+    {
+      "value": "PyramidInfer",
+      "evidence": {
+        "quote": "As shown in Table 8, our method consistently outperforms PyramidInfer",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "vanilla dense attention backend",
+      "evidence": {
+        "quote": "We present the throughput comparison between the PyramidKV vLLM implementation and the vanilla dense attention backend",
+        "section": "appendix"
+      }
     }
   ],
-  "datasets": [],
-  "tasks": [],
-  "metrics": [],
-  "results": [],
-  "limitations": [],
-  "future_work": [],
-  "architecture": null
+  "datasets": [
+    {
+      "value": "NarrativeQA",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "Qasper",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "MultiFieldQA-en",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "HotpotQA",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "2WikiMultihopQA",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "MuSiQue",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "GovReport",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "QMSum",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "MultiNews",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "TREC",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "TriviaQA",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "SAMSum",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "PassageCount",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "PassageRetrieval-en",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "LCC",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "RepoBench-P",
+      "evidence": {
+        "quote": "Table 1: Performance comparison of PyramidKV (Ours) with SnapKV (SKV), H2O, StreamingLLM (SLM) and FullKV (FKV) on LongBench",
+        "section": "table"
+      }
+    },
+    {
+      "value": "Needle-in-a-Haystack",
+      "evidence": {
+        "quote": "We conduct the \"Fact Retrieval Across Context Lengths\" (Needle In A Haystack) experiment",
+        "section": "experiments"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "single-document QA",
+      "evidence": {
+        "quote": "It includes 17 datasets covering tasks such as single-document QA (Kočiskỳ et al., 2018; Dasigi et al., 2021), multi-document QA (Yang et al., 2018; Ho et al., 2020), summarization (Huang et al., 2021; Zhong et al., 2021; Fabbri et al., 2019b), few-shot learning (Li and Roth, 2002; Gliwa et al., 2019; Joshi et al., 2017), synthetic, and code generation (Guo et al., 2023; Liu et al., 2023b).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "multi-document QA",
+      "evidence": {
+        "quote": "It includes 17 datasets covering tasks such as single-document QA (Kočiskỳ et al., 2018; Dasigi et al., 2021), multi-document QA (Yang et al., 2018; Ho et al., 2020), summarization (Huang et al., 2021; Zhong et al., 2021; Fabbri et al., 2019b), few-shot learning (Li and Roth, 2002; Gliwa et al., 2019; Joshi et al., 2017), synthetic, and code generation (Guo et al., 2023; Liu et al., 2023b).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "summarization",
+      "evidence": {
+        "quote": "It includes 17 datasets covering tasks such as single-document QA (Kočiskỳ et al., 2018; Dasigi et al., 2021), multi-document QA (Yang et al., 2018; Ho et al., 2020), summarization (Huang et al., 2021; Zhong et al., 2021; Fabbri et al., 2019b), few-shot learning (Li and Roth, 2002; Gliwa et al., 2019; Joshi et al., 2017), synthetic, and code generation (Guo et al., 2023; Liu et al., 2023b).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "few-shot learning",
+      "evidence": {
+        "quote": "It includes 17 datasets covering tasks such as single-document QA (Kočiskỳ et al., 2018; Dasigi et al., 2021), multi-document QA (Yang et al., 2018; Ho et al., 2020), summarization (Huang et al., 2021; Zhong et al., 2021; Fabbri et al., 2019b), few-shot learning (Li and Roth, 2002; Gliwa et al., 2019; Joshi et al., 2017), synthetic, and code generation (Guo et al., 2023; Liu et al., 2023b).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "synthetic tasks",
+      "evidence": {
+        "quote": "It includes 17 datasets covering tasks such as single-document QA (Kočiskỳ et al., 2018; Dasigi et al., 2021), multi-document QA (Yang et al., 2018; Ho et al., 2020), summarization (Huang et al., 2021; Zhong et al., 2021; Fabbri et al., 2019b), few-shot learning (Li and Roth, 2002; Gliwa et al., 2019; Joshi et al., 2017), synthetic, and code generation (Guo et al., 2023; Liu et al., 2023b).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "code completion",
+      "evidence": {
+        "quote": "It includes 17 datasets covering tasks such as single-document QA (Kočiskỳ et al., 2018; Dasigi et al., 2021), multi-document QA (Yang et al., 2018; Ho et al., 2020), summarization (Huang et al., 2021; Zhong et al., 2021; Fabbri et al., 2019b), few-shot learning (Li and Roth, 2002; Gliwa et al., 2019; Joshi et al., 2017), synthetic, and code generation (Guo et al., 2023; Liu et al., 2023b).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "needle retrieval",
+      "evidence": {
+        "quote": "to evaluate the in-context retrieval capabilities of LLMs when utilizing various KV cache compression methods.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "F1",
+      "evidence": {
+        "quote": "F1 for QA, Rouge-L for summarization, Acc. for synthetic and Edit Sim. for code generation.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ROUGE-L",
+      "evidence": {
+        "quote": "F1 for QA, Rouge-L for summarization, Acc. for synthetic and Edit Sim. for code generation.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "accuracy",
+      "evidence": {
+        "quote": "F1 for QA, Rouge-L for summarization, Acc. for synthetic and Edit Sim. for code generation.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Edit Similarity",
+      "evidence": {
+        "quote": "F1 for QA, Rouge-L for summarization, Acc. for synthetic and Edit Sim. for code generation.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "KV cache memory consumption",
+      "evidence": {
+        "quote": "We report the KV cache memory reduction in Table 2.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "compression ratio",
+      "evidence": {
+        "quote": "Table 2: Memory reduction effect and benchmark result by using PyramidKV.",
+        "section": "table"
+      }
+    },
+    {
+      "value": "latency",
+      "evidence": {
+        "quote": "Each cell is the latency measured in seconds.",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "throughput (tokens/s)",
+      "evidence": {
+        "quote": "We present the throughput comparison between the PyramidKV vLLM implementation and the vanilla dense attention backend",
+        "section": "appendix"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "full-cache comparable performance retaining 12% of KV cache",
+      "evidence": {
+        "quote": "Overall, PyramidKV preserves the performance with only 12% of the KV cache",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "up to 20.5 absolute accuracy improvement on TREC retaining 0.7% of KV cache",
+      "evidence": {
+        "quote": "only 0.7% of the KV cache is maintained, PyramidKV surpasses other KV cache compression techniques, achieving up to a 20.5 absolute accuracy improvement on TREC dataset.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "100.0 accuracy with 128 KV entries on Llama-3-70B-Instruct in Needle-in-a-Haystack",
+      "evidence": {
+        "quote": "retaining just 128 KV cache entries enables the LLAMA-3-70B model to achieve 100.0 Acc. performance.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "512 entries require 428M memory versus 6848M for full cache (6.3%)",
+      "evidence": {
+        "quote": "Table 2: Memory reduction effect and benchmark result by using PyramidKV.",
+        "section": "table"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "experiments limited to three base models",
+      "evidence": {
+        "quote": "Our experiments were limited to three base models",
+        "section": "limitations"
+      }
+    },
+    {
+      "value": "English-only experiments",
+      "evidence": {
+        "quote": "our research was conducted exclusively in English, with no investigations into how these findings might be transferred to other languages.",
+        "section": "limitations"
+      }
+    },
+    {
+      "value": "naive vLLM implementation causes memory fragmentation",
+      "evidence": {
+        "quote": "We find that allocating/releasing/moving/accessing very small chunks of memory may cause inefficiency and fragmentation in a naive implementation of PyramidKV at vLLM.",
+        "section": "appendix"
+      }
+    }
+  ],
+  "future_work": [
+    {
+      "value": "test broader model families",
+      "evidence": {
+        "quote": "robustness of our findings could be enhanced by testing a broader array of model families, should resources permit.",
+        "section": "limitations"
+      }
+    },
+    {
+      "value": "evaluate other languages",
+      "evidence": {
+        "quote": "Expanding the linguistic scope of our experiments could provide a more comprehensive understanding of the applicability of our results globally.",
+        "section": "limitations"
+      }
+    },
+    {
+      "value": "dynamic layer or head budgets based on real-time attention",
+      "evidence": {
+        "quote": "the retention of KV cache for each layer could be dynamically modified based on real-time analysis of the attention matrices",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "more shots in constrained-memory in-context learning",
+      "evidence": {
+        "quote": "This approach could potentially enable the use of more shots within constrained memory limits.",
+        "section": "appendix"
+      }
+    }
+  ],
+  "architecture": {
+    "paper_id": "arxiv:2406.02069",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3-8B-Instruct"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "GQA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "8"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "fp16"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "PyramidKV"
+          },
+          {
+            "key": "family",
+            "value": "eviction"
+          },
+          {
+            "key": "granularity",
+            "value": "layer / attention head / token"
+          },
+          {
+            "key": "rule",
+            "value": "linearly decreasing layer budgets; retain recent instruction tokens and highest attention-scored prompt tokens"
+          },
+          {
+            "key": "budget",
+            "value": "average 64–2048 entries per layer in main experiments"
+          },
+          {
+            "key": "phase",
+            "value": "prefill compression for decode"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
+    ],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
 }

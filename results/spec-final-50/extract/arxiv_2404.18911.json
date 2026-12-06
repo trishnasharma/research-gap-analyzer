@@ -1,0 +1,278 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a self-speculative decoding framework that shares a shallow sub-network of the target LLM, plus a lightweight adapter and early-exit drafting, speed up inference with far fewer extra parameters than prior self-drafting methods?",
+      "evidence": {
+        "quote": "Drawing inspiration from early exiting, we propose a novel self-speculative decoding framework Kangaroo, which uses a fixed shallow sub-network as a self-draft model, with the remaining layers serving as the larger target model.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Kangaroo",
+        "evidence": {
+          "quote": "We propose a novel self-speculative decoding framework based on a double early-exit mechanism, named Kangaroo.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lookahead (baseline)",
+        "evidence": {
+          "quote": "We select three self-drafting speculative decoding approaches for comparison, i.e., Lookahead [18], Medusa [17] and REST [16].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Spec-Bench",
+        "evidence": {
+          "quote": "For fail comparison, we benchmark the performance of the selected self-drafting methods with the recently proposed Spec-Bench [14].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "For Kangaroo, we train the adapter network for 10 epochs with the AdamW [36] optimizer on the ShareGPT dataset following Medusa [17].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Spec-Bench subtasks: translation, QA, summarization, math reasoning, RAG, MT-Bench",
+        "evidence": {
+          "quote": "Size Method Translation QA Summarization Math RAG MT Bench Avg.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Walltime speedup ratio",
+        "evidence": {
+          "quote": "We utilize the compression rate and the walltime speedup ratio metric.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Consistent token acceptance rate (CTAR)",
+        "evidence": {
+          "quote": "Thus, we propose a new evaluation metric called consistent token acceptance rate:",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 1.68× speedup on Spec-Bench with 88.7% fewer additional parameters than Medusa-1 (67M vs 591M)",
+        "evidence": {
+          "quote": "Under single-sequence verification, Kangaroo achieves speedups up to 1.68× on Spec-Bench, outperforming Medusa-1 with 88.7% fewer additional parameters (67M compared to 591M).",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fixed-step drafting (η=0) gives max compression rate but sub-optimal walltime speedup",
+        "evidence": {
+          "quote": "The fixed step strategy (η = 0) achieves the maximum compression rate, however, leading to sub-optimal end-to-end walltime speedup.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2404.18911",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "shallow_subnetwork",
+        "type": "transformer_layers",
+        "params": [
+          {
+            "key": "exit_layer_l",
+            "value": "2 for Vicuna-7B, 3 for Vicuna-13B"
+          },
+          {
+            "key": "frozen",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "adapter_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kind",
+            "value": "multi-head attention"
+          },
+          {
+            "key": "trainable",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "adapter_input_norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "trainable",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "adapter_post_norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "trainable",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "lm_head_draft",
+        "type": "head",
+        "params": [
+          {
+            "key": "shared",
+            "value": "reuses target LM Head"
+          }
+        ]
+      },
+      {
+        "id": "early_exit_check",
+        "type": "early_exit",
+        "params": [
+          {
+            "key": "threshold_eta",
+            "value": "0.6"
+          },
+          {
+            "key": "max_draft_steps_gamma",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "id": "remaining_layers",
+        "type": "transformer_layers",
+        "params": [
+          {
+            "key": "role",
+            "value": "verification of drafted tokens in parallel, layers l onward"
+          },
+          {
+            "key": "frozen",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "frozen",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "shallow_subnetwork"
+      },
+      {
+        "src": "shallow_subnetwork",
+        "dst": "adapter_input_norm"
+      },
+      {
+        "src": "adapter_input_norm",
+        "dst": "adapter_attention"
+      },
+      {
+        "src": "adapter_attention",
+        "dst": "adapter_post_norm"
+      },
+      {
+        "src": "adapter_post_norm",
+        "dst": "lm_head_draft"
+      },
+      {
+        "src": "lm_head_draft",
+        "dst": "early_exit_check"
+      },
+      {
+        "src": "shallow_subnetwork",
+        "dst": "remaining_layers"
+      },
+      {
+        "src": "remaining_layers",
+        "dst": "lm_head"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": 67000000,
+    "paper_id": "arxiv:2404.18911",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,371 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can the KV cache size be reduced at inference time, without fine-tuning and without losing accuracy, by retaining only key tokens identified with a novel score function?",
+      "evidence": {
+        "quote": "This paper introduces “Keyformer”, an innovative inference-time approach, to mitigate the challenges associated with KV cache size.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Keyformer",
+        "evidence": {
+          "quote": "Keyformer retains only the key tokens in the KV cache by identifying these crucial tokens using a novel score function.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Gumbel softmax-based score function with dynamic temperature",
+        "evidence": {
+          "quote": "We highlight its key functionalities in discarding tokens based on sparsification, using a mixture of recent and key tokens, and introducing a novel Gumbel softmax-based score function for key tokens identification.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "CNN/DailyMail",
+        "evidence": {
+          "quote": "We conducted evaluations on two representative text generation tasks: summarization, utilizing the CNN/DailyMail (See et al., 2017) and GovReport (Huang et al., 2021b) datasets, and conversation, employing the SODA dataset (Kim et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GovReport",
+        "evidence": {
+          "quote": "We conducted evaluations on two representative text generation tasks: summarization, utilizing the CNN/DailyMail (See et al., 2017) and GovReport (Huang et al., 2021b) datasets, and conversation, employing the SODA dataset (Kim et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SODA",
+        "evidence": {
+          "quote": "We conducted evaluations on two representative text generation tasks: summarization, utilizing the CNN/DailyMail (See et al., 2017) and GovReport (Huang et al., 2021b) datasets, and conversation, employing the SODA dataset (Kim et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PIQA, Winogrande, OpenBookQA, COPA (lm-eval-harness)",
+        "evidence": {
+          "quote": "Additionally, we evaluated four tasks from the lmeval-harness (Gao et al., 2021) framework: PIQA (Bisk et al., 2020), Winogrande (Sakaguchi et al., 2021), Open- BookQA (Mihaylov et al., 2018), and COPA (Roemmele et al., 2011).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Summarization",
+        "evidence": {
+          "quote": "Our assessment uses a variety of tasks, with an emphasis on summarization and conversation tasks involving extended contexts.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Conversation",
+        "evidence": {
+          "quote": "Our assessment uses a variety of tasks, with an emphasis on summarization and conversation tasks involving extended contexts.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Few-shot evaluation (lm-eval-harness)",
+        "evidence": {
+          "quote": "We performed few-shot experiments using four tasks from the lm-eval-harness framework and pre-trained models to evaluate Keyformer’s performance under varying numbers of shots during inference.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "ROUGE-1/2/L",
+        "evidence": {
+          "quote": "To assess the impact of KV cache reduction on text generation quality, we relied on the ROUGE score (Lin, 2004), a widely-used metric for evaluating fluency and coherence.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Inference latency and generation throughput",
+        "evidence": {
+          "quote": "To assess the performance advantages of Keyformer with reduced KV cache, we considered two critical inference metrics: inference latency and generation throughput for the target models.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "2.1x latency reduction and 2.4x throughput improvement while preserving accuracy",
+        "evidence": {
+          "quote": "We show that Keyformer reduces inference latency by 2.1× and improves token generation throughput by 2.4×, while preserving the model’s accuracy.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context summarization: Keyformer holds 99% accuracy at 50% KV cache",
+        "evidence": {
+          "quote": "Notably, even with a 50% KV cache size, Keyformer maintains the desired 99% accuracy threshold, while H2O shows significantly lower accuracy at the same KV cache size.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [
+      {
+        "value": "Evaluate Keyformer with MQA/GQA models and integrate Keyformer softmax into the attention block during training",
+        "evidence": {
+          "quote": "While the detailed evaluation of Keyformer with these models is deferred to future work, it is worth noting that Keyformer can still be applied on top of MQA or GQA-based models.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "50% KV cache reduction",
+      "base_models": [
+        {
+          "value": "GPT-J",
+          "evidence": {
+            "quote": "We evaluate Keyformer on multiple models, including GPT- J (Wang & Komatsuzaki, 2021), Cerebras-GPT (Dey et al., 2023), and MPT (Team et al., 2023), across various tasks like summarization and conversation for long sequences.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Cerebras-GPT",
+          "evidence": {
+            "quote": "We evaluate Keyformer on multiple models, including GPT- J (Wang & Komatsuzaki, 2021), Cerebras-GPT (Dey et al., 2023), and MPT (Team et al., 2023), across various tasks like summarization and conversation for long sequences.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "MPT",
+          "evidence": {
+            "quote": "We evaluate Keyformer on multiple models, including GPT- J (Wang & Komatsuzaki, 2021), Cerebras-GPT (Dey et al., 2023), and MPT (Team et al., 2023), across various tasks like summarization and conversation for long sequences.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 8192,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2403.09054",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 94.7,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projections",
+            "value": "Q, K, V"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "contents",
+            "value": "k tokens: w recent + (k-w) key tokens"
+          }
+        ]
+      },
+      {
+        "id": "logits",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "unnormalized logits QK^T/sqrt(d_k)"
+          }
+        ]
+      },
+      {
+        "id": "gumbel_noise",
+        "type": "keyformer_plugin",
+        "params": [
+          {
+            "key": "distribution",
+            "value": "Gumbel noise added to logits"
+          }
+        ]
+      },
+      {
+        "id": "score_fn",
+        "type": "keyformer_plugin",
+        "params": [
+          {
+            "key": "function",
+            "value": "Gumbel softmax with temperature tau, tau_init=1, tau_end=2, accumulated per layer and head"
+          }
+        ]
+      },
+      {
+        "id": "topk",
+        "type": "keyformer_plugin",
+        "params": [
+          {
+            "key": "selection",
+            "value": "top-(k-w) tokens from n-w window plus w recent tokens"
+          }
+        ]
+      },
+      {
+        "id": "softmax",
+        "type": "norm",
+        "params": [
+          {
+            "key": "op",
+            "value": "softmax"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "output",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "GPT-J-6B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:EleutherAI/gpt-j-6b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "logits"
+      },
+      {
+        "src": "logits",
+        "dst": "gumbel_noise"
+      },
+      {
+        "src": "gumbel_noise",
+        "dst": "score_fn"
+      },
+      {
+        "src": "score_fn",
+        "dst": "topk"
+      },
+      {
+        "src": "topk",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "logits",
+        "dst": "softmax"
+      },
+      {
+        "src": "softmax",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "output"
+      }
+    ],
+    "base_model": {
+      "name": "GPT-J-6B",
+      "n_layers": 28,
+      "n_heads": 16,
+      "n_kv_heads": 16,
+      "head_dim": 256,
+      "hidden_size": 4096,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "eviction (key token selection with recent window)",
+      "granularity": "token-level, per layer and head",
+      "budget": "50%-90% of prompt length (e.g., 50% KV cache, 70% to match full attention accuracy)",
+      "phase": "prompt processing and token generation (decoding)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "kv_cache",
+      "logits",
+      "gumbel_noise",
+      "score_fn",
+      "topk",
+      "softmax",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE (GPT-J), learnable position embeddings (Cerebras-GPT), ALiBi (MPT)",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2403.09054",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 0.94,
+      "fraction_kept": 0.5,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

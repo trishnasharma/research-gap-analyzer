@@ -1,0 +1,338 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can removing feature prediction constraints and fusing multi-layer features let the EAGLE draft model benefit from scaling training data and accelerate LLM inference more?",
+      "evidence": {
+        "quote": "However, we observe that scaling up data provides limited improvements for EAGLE.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "EAGLE-3",
+        "evidence": {
+          "quote": "In this paper, we introduce EAGLE-3, which abandons feature prediction in favor of direct token prediction and replaces reliance on top-layer features with multi-layer feature fusion via a technique named training-time test.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "training-time test",
+        "evidence": {
+          "quote": "We name this technique as training-time test.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EAGLE-2",
+        "evidence": {
+          "quote": "EAGLE-2 (Li et al., 2024b) approximates the acceptance rate using the confidence of the draft model and dynamically generates the draft tree based on this, performing pruning of the draft tree at the end of the drafting stage.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "standard speculative sampling",
+        "evidence": {
+          "quote": "We compare EAGLE-3 with recent lossless speculative sampling methods, including standard speculative sampling (Leviathan et al., 2023; Chen et al., 2023; Gante, 2023), PLD (Saxena, 2023), Medusa (Cai",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-bench",
+        "evidence": {
+          "quote": "we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), and CNN/Daily Mail (Nallapati et al., 2016) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), and CNN/Daily Mail (Nallapati et al., 2016) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), and CNN/Daily Mail (Nallapati et al., 2016) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), and CNN/Daily Mail (Nallapati et al., 2016) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/Daily Mail",
+        "evidence": {
+          "quote": "we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), and CNN/Daily Mail (Nallapati et al., 2016) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "multi-turn conversation",
+        "evidence": {
+          "quote": "For multi-turn conversation, code genera- How can I How can I",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "code generation",
+        "evidence": {
+          "quote": "Due to the presence of many fixed templates in code generation tasks, generating drafts is the easiest, which is why EAGLE-3 performs best on HumanEval",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "mathematical reasoning",
+        "evidence": {
+          "quote": "tion, mathematical reasoning, instruction following, and summarization„ we chose the MT-bench",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "summarization",
+        "evidence": {
+          "quote": "tion, mathematical reasoning, instruction following, and summarization„ we chose the MT-bench",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup Ratio",
+        "evidence": {
+          "quote": "Speedup Ratio: The actual test speedup ratio relative to vanilla autoregressive decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average Acceptance Length τ",
+        "evidence": {
+          "quote": "Average Acceptance Length τ: The average number of tokens generated per draftingverification cycle, which corresponds to the number of tokens accepted from the draft.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Acceptance Rate n-α",
+        "evidence": {
+          "quote": "Acceptance Rate n-α: The proportion of draft tokens accepted, which directly reflects the draft model's approximation to the target model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "EAGLE-3 achieves a speedup ratio up to 6.5x, with about 1.4x improvement over EAGLE-2.",
+        "evidence": {
+          "quote": "The results show that EAGLE-3 achieves a speedup ratio up to 6.5x, with about 1.4x improvement over EAGLE-2.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "In the SGLang framework, EAGLE-3 achieves a 1.38x throughput improvement at a batch size of 64.",
+        "evidence": {
+          "quote": "In the SGLang framework, EAGLE- 3 achieves a 1.38x throughput improvement at a batch size of 64.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EAGLE reduces throughput at a batch size of 24, whereas EAGLE-3 still achieves a 38% throughput improvement at a batch size of 64.",
+        "evidence": {
+          "quote": "EAGLE reduces throughput at a batch size of 24, whereas EAGLE-3 still achieves a 38% throughput improvement at a batch size of 64.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EAGLE-3 achieves a speedup ratio of up to 6.5x and an average acceptance length of up to 7.5 on HumanEval.",
+        "evidence": {
+          "quote": "EAGLE-3 performs best on HumanEval, achieving a speedup ratio of up to 6.5x and an average acceptance length of up to 7.5.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Due to the GPU constraint, the authors are unable to test EAGLE-3 on the 405B and 671B models.",
+        "evidence": {
+          "quote": "Due to the GPU constraint, we are unable to test EAGLE-3 on the 405B and 671B models.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Methods like Medusa relax acceptance conditions under non-greedy settings, which do not guarantee lossless acceleration.",
+        "evidence": {
+          "quote": "Methods like Medusa relax acceptance conditions under non-greedy settings, which do not guarantee lossless acceleration.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "We expect larger data size would lead to further improved speedup ratio.",
+        "evidence": {
+          "quote": "We expect larger data size would lead to further improved speedup ratio.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2503.01840",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "low_level_feature",
+        "type": "feature_fusion",
+        "params": [
+          {
+            "key": "source",
+            "value": "low, middle, and high-level target-model features concatenated (3k) and reduced by FC to k"
+          }
+        ]
+      },
+      {
+        "id": "fc_fusion",
+        "type": "fc",
+        "params": [
+          {
+            "key": "input_dim",
+            "value": "3k"
+          },
+          {
+            "key": "output_dim",
+            "value": "k"
+          }
+        ]
+      },
+      {
+        "id": "draft_fc_input",
+        "type": "fc",
+        "params": [
+          {
+            "key": "role",
+            "value": "concatenates fused feature with token embedding (or previous draft output a) and reduces to k"
+          }
+        ]
+      },
+      {
+        "id": "draft_decoder_layer",
+        "type": "attention",
+        "params": [
+          {
+            "key": "layers",
+            "value": "1"
+          },
+          {
+            "key": "role",
+            "value": "single Transformer decoder layer draft model with training-time test attention masks"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "samples draft token from draft output a"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-Instruct 3.1 8B"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "draft_fc_input"
+      },
+      {
+        "src": "low_level_feature",
+        "dst": "draft_fc_input"
+      },
+      {
+        "src": "fc_fusion",
+        "dst": "low_level_feature"
+      },
+      {
+        "src": "draft_fc_input",
+        "dst": "draft_decoder_layer"
+      },
+      {
+        "src": "draft_decoder_layer",
+        "dst": "lm_head"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2503.01840",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

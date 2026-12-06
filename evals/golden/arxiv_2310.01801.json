@@ -3,35 +3,438 @@
     "title": "Model Tells You What to Discard: Adaptive KV Cache Compression for LLMs",
     "arxiv": "2310.01801",
     "assigned_to": "Person A",
-    "annotator": "",
-    "date": "",
-    "paper_version": "",
+    "annotator": "Person C (AI-assisted draft, reviewed by hand)",
+    "date": "2026-12-05",
+    "paper_version": "arXiv v4",
     "role": "HELD OUT: never look at pipeline output for this paper while tuning prompts",
-    "status": "placeholder",
+    "status": "reviewed",
     "notes": [
-      "Placeholder: not used for scoring until status is 'reviewed'. Follow evals/LABELING_GUIDE.md and use evals/golden/arxiv_2306.14048.json as the worked example.",
-      "Pre-filled: only the proposed method (FastGen), marked needs_review. Fill every field from the paper, paste verbatim quotes with canonical section names, remove needs_review on confirmed items, then set status to 'reviewed' and fill annotator/date/paper_version.",
-      "Check with: python -m evals.run_eval --check-golden"
+      "Llama 1-7B selected as latency benchmark; quality experiments also use 13B, 30B, 65B and instruction-tuned variants. H2O and Scissorhands are explicitly represented by the same Frequency+Local baseline. LIMA and Open Assistant are fine-tuning data, not evaluation datasets.",
+      "Architecture base-model numbers (layers, heads, KV heads, hidden size) match evals/hf_configs.json. Reviewed by hand by Person C on 2026-12-05; the architecture block keeps needs_review (not scored)."
     ]
   },
   "paper_id": "arxiv:2310.01801",
   "abstract_only": false,
-  "research_question": null,
+  "research_question": {
+    "value": "Can attention-head-specific KV cache compression reduce inference memory while preserving generation quality?",
+    "evidence": {
+      "quote": "In this study, we introduce adaptive KV cache compression, a plug-and-play method that reduces the memory footprint of generative inference for Large Language Models (LLMs).",
+      "section": "abstract"
+    }
+  },
   "methods": [
     {
       "value": "FastGen",
       "evidence": {
-        "quote": "",
-        "section": "method"
-      },
-      "needs_review": true
+        "quote": "propose FastGen, which constructs the KV cache in an adaptive manner",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Full cache",
+      "evidence": {
+        "quote": "Aside from full-cache models, we also include non-adaptive KV cache methods for comparison.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Frequency+Local",
+      "evidence": {
+        "quote": "Performance of Adaptive KV Cache (FastGen) and Fixed KV Cache (Frequency+Local;",
+        "section": "figure"
+      }
+    },
+    {
+      "value": "Local",
+      "evidence": {
+        "quote": "their standalone non-adaptive deployment yields suboptimal performance",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "Frequency",
+      "evidence": {
+        "quote": "their standalone non-adaptive deployment yields suboptimal performance",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "H2O",
+      "evidence": {
+        "quote": "H2 O method (Zhang et al., 2023) and the Scissorhands method (Liu et al., 2023a).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Scissorhands",
+      "evidence": {
+        "quote": "H2 O method (Zhang et al., 2023) and the Scissorhands method (Liu et al., 2023a).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Hugging Face Accelerate",
+      "evidence": {
+        "quote": "For the full-cache baseline, we adopt the widely used Hugging Face Accelerate (HF) (Gugger et al., 2022), denoted as HF in Table 2.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "DeepSpeed",
+      "evidence": {
+        "quote": "We include the Deepspeed performance for fair comparison, denoted as DS in Table 2.",
+        "section": "experiments"
+      }
     }
   ],
-  "datasets": [],
-  "tasks": [],
-  "metrics": [],
-  "results": [],
-  "limitations": [],
-  "future_work": [],
-  "architecture": null
+  "datasets": [
+    {
+      "value": "HumanEval",
+      "evidence": {
+        "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017)",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "GSM8k",
+      "evidence": {
+        "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017)",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "NQ",
+      "evidence": {
+        "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017)",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "TQA",
+      "evidence": {
+        "quote": "For Llama 1, we choose 4 different tasks, including HumanEval (Chen et al., 2021), GSM8k (Cobbe et al., 2021), NQ (Kwiatkowski et al., 2019) and TQA (Kembhavi et al., 2017)",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "AlpacaEval",
+      "evidence": {
+        "quote": "instruction tuning benchmark AlpacaEval (Li et al., 2023), which consists of 805 question prompts from diverse domains.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "code generation",
+      "evidence": {
+        "quote": "abilities on different domains (code, math, question answering and reading comprehension).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "mathematical reasoning",
+      "evidence": {
+        "quote": "abilities on different domains (code, math, question answering and reading comprehension).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "question answering",
+      "evidence": {
+        "quote": "abilities on different domains (code, math, question answering and reading comprehension).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "reading comprehension",
+      "evidence": {
+        "quote": "abilities on different domains (code, math, question answering and reading comprehension).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "instruction following",
+      "evidence": {
+        "quote": "instruction tuning benchmark AlpacaEval",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "F1",
+      "evidence": {
+        "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Pass@1",
+      "evidence": {
+        "quote": "We calculate F1 scores for GSM8k, NQ and TQA, and use the code execution Pass@1 rate for HumanEval.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "win rate",
+      "evidence": {
+        "quote": "We then calculate the win rate of FastGen over Full Cache.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "KV cache memory footprint",
+      "evidence": {
+        "quote": "We report the KV cache memory footprint reduction in Table 1.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "end-to-end latency",
+      "evidence": {
+        "quote": "the total duration in seconds, measured from the start of prompt encoding, until the end of generation as the end-to-end latency.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "profiling time",
+      "evidence": {
+        "quote": "we compare the profiling time with the total generation time across different generation lengths.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "pruned KV cache ratio",
+      "evidence": {
+        "quote": "We examine changes in pruned KV cache and win rate while fixing the targeted recovery ratio T",
+        "section": "appendix"
+      }
+    },
+    {
+      "value": "decoding time per token",
+      "evidence": {
+        "quote": "Table 3: Profiling time of Llama 1-65B.",
+        "section": "table"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "44.9% pruning on Llama 1-65B vs 16.9% on Llama 1-7B at approximately 45% win rate",
+      "evidence": {
+        "quote": "achieving a 45% win rate, FastGen can get as much as 44.9% pruned ratio on Llama 1-65B, compared to 16.9% pruned ratio on Llama 1-7B.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "50% cache compression on 30B surpasses non-adaptive methods at 15% compression",
+      "evidence": {
+        "quote": "For 30B models, FastGen (50% cache compressed) surpasses all non-adaptive KV compression methods (15% cache compressed) .",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "up to 55% latency reduction vs Hugging Face Accelerate at 16K generation length",
+      "evidence": {
+        "quote": "achieve up to 55.0% latency reduction over HF with FastGen at a generation length of 16k.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "profiling overhead at most 0.35% of generation time",
+      "evidence": {
+        "quote": "duration, up to 0.35% in our tested cases.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "0.78% extra memory for cumulative attention scores",
+      "evidence": {
+        "quote": "the memory overhead is 1/128=0.78% compared to storing KV cache only",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "GQA not integrated; experiments use original MHA",
+      "evidence": {
+        "quote": "Instead, we use the original multi-head attention architecture in this study and leave the integration of grouped-query attention to future work.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "future_work": [
+    {
+      "value": "combine with quantization and distillation",
+      "evidence": {
+        "quote": "Areas for future explorations include combining FastGen with other model compression techniques, such as quantization and distillation, and other efficient attention architectures, such as grouped-query attention.",
+        "section": "conclusion"
+      }
+    },
+    {
+      "value": "integrate grouped-query attention",
+      "evidence": {
+        "quote": "Areas for future explorations include combining FastGen with other model compression techniques, such as quantization and distillation, and other efficient attention architectures, such as grouped-query attention.",
+        "section": "conclusion"
+      }
+    },
+    {
+      "value": "optimize sparsity kernel",
+      "evidence": {
+        "quote": "much room to further improve FastGen by polishing the sparsity kernel.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "architecture": {
+    "paper_id": "arxiv:2310.01801",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-7B"
+          },
+          {
+            "key": "hidden_size",
+            "value": "4096"
+          }
+        ]
+      },
+      {
+        "id": "attn",
+        "type": "attention",
+        "params": [
+          {
+            "key": "variant",
+            "value": "MHA"
+          },
+          {
+            "key": "num_heads",
+            "value": "32"
+          },
+          {
+            "key": "num_kv_heads",
+            "value": "32"
+          },
+          {
+            "key": "head_dim",
+            "value": "128"
+          }
+        ]
+      },
+      {
+        "id": "kv",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "dtype",
+            "value": "fp16"
+          }
+        ]
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": [
+          {
+            "key": "variant",
+            "value": "RMSNorm"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "variant",
+            "value": "SwiGLU"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "type": "lm_head",
+        "params": []
+      },
+      {
+        "id": "method",
+        "type": "kv_method",
+        "params": [
+          {
+            "key": "name",
+            "value": "FastGen"
+          },
+          {
+            "key": "family",
+            "value": "eviction"
+          },
+          {
+            "key": "granularity",
+            "value": "attention head / token"
+          },
+          {
+            "key": "rule",
+            "value": "profile attention heads; choose cheapest policy meeting attention recovery threshold; retain special, punctuation, frequent or local tokens, or full cache"
+          },
+          {
+            "key": "budget",
+            "value": "recovery threshold T; locality and frequency ratios 0.3"
+          },
+          {
+            "key": "phase",
+            "value": "prefill profiling and decode"
+          },
+          {
+            "key": "training_free",
+            "value": "yes"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "emb",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "kv"
+      },
+      {
+        "src": "kv",
+        "dst": "attn"
+      },
+      {
+        "src": "attn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      },
+      {
+        "src": "method",
+        "dst": "kv"
+      }
+    ],
+    "repeated_block": [
+      "attn",
+      "kv",
+      "norm",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE"
+  }
 }

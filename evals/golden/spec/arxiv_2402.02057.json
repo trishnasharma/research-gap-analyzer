@@ -1,0 +1,282 @@
+{
+  "_meta": {
+    "title": "Break the Sequential Dependency of LLM Inference Using Lookahead Decoding",
+    "arxiv": "2402.02057",
+    "assigned_to": "TBD (speculative decoding)",
+    "annotator": "Person C (AI-assisted draft, from paper text; not reviewed)",
+    "date": "2026-12-06",
+    "paper_version": "not checked",
+    "role": "HELD OUT: never look at pipeline output for this paper",
+    "status": "draft",
+    "notes": [
+      "Drafted by Claude (Person C's session) from the parsed paper text only, without looking at any pipeline output for this paper; every quote machine-checked against data/topics/spec-decoding/parsed with quote_check. NOT reviewed against the PDF yet.",
+      "Speculative decoding topic: the KV-specific architecture fields (kv_cache, kv_method) do not apply. The architecture block only names the main target model; layer and head numbers are left for the reviewer (Hugging Face config.json).",
+      "Models: LLaMA-2-Chat 7B/13B/70B, CodeLlama 7B/13B/34B (and -Instruct, -Python). LLaMA-2-7B-Chat is used for the ablation and quality study, so it is the architecture model here.",
+      "Lookahead parallelism (LP) is the paper's own distributed method; TP and PP are baselines. No future work is stated, so future_work is empty.",
+      "architecture: no draft model: a lookahead branch generates n-grams (Jacobi iteration) and a verification branch checks them, both in the target model's same forward pass."
+    ]
+  },
+  "paper_id": "arxiv:2402.02057",
+  "abstract_only": false,
+  "research_question": {
+    "value": "Can LLM decoding be parallelized exactly, without a draft model or data store, by trading extra per-step FLOPs for fewer decoding steps?",
+    "evidence": {
+      "quote": "In this paper, we introduce LOOKAHEAD DECODING, an exact, parallel decoding algorithm that accelerates LLM decoding without needing auxiliary models or data stores.",
+      "section": "abstract"
+    }
+  },
+  "methods": [
+    {
+      "value": "Lookahead decoding",
+      "evidence": {
+        "quote": "In this paper, we introduce LOOKAHEAD DECODING, an exact, parallel decoding algorithm that accelerates LLM decoding without needing auxiliary models or data stores.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Greedy search (HuggingFace)",
+      "evidence": {
+        "quote": "Our primary baseline is HuggingFace’s implementation of greedy search",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "FlashAttention",
+      "evidence": {
+        "quote": "Additionally, we employ FlashAttention",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Tensor parallelism (DeepSpeed)",
+      "evidence": {
+        "quote": "In distributed settings, we evaluate LP against TP (supported by deepspeed (Aminabadi et al., 2022)) and PP (supported by accelerate (Gugger et al., 2022)).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Pipeline parallelism (Accelerate)",
+      "evidence": {
+        "quote": "In distributed settings, we evaluate LP against TP (supported by deepspeed (Aminabadi et al., 2022)) and PP (supported by accelerate (Gugger et al., 2022)).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Prompt lookup",
+      "evidence": {
+        "quote": "We use the implementation in transformers v4.37 of prompt lookup as a baseline",
+        "section": "experiments"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "value": "MT-Bench",
+      "evidence": {
+        "quote": "MT-Bench (Zheng et al., 2023) is a diverse set of multi-turn questions with many unique tokens.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "GSM8K",
+      "evidence": {
+        "quote": "GSM8K (Cobbe et al., 2021) contains a set of math questions, in which we use the first 1k questions.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "HumanEval",
+      "evidence": {
+        "quote": "HumanEval (Chen et al., 2021) covers both code completion and infilling tasks.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "MBPP",
+      "evidence": {
+        "quote": "We also test on MBPP (Austin et al., 2021) dataset for instruction-based code generation",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ClassEval",
+      "evidence": {
+        "quote": "on ClassEval (Du et al., 2023) for class-level code completion",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "XSum",
+      "evidence": {
+        "quote": "we validate the effectiveness of sampling (§3.2) on XSum (Narayan et al., 2018) and CNN/Daily Mail (See et al., 2017) datasets",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "CNN/Daily Mail",
+      "evidence": {
+        "quote": "we validate the effectiveness of sampling (§3.2) on XSum (Narayan et al., 2018) and CNN/Daily Mail (See et al., 2017) datasets",
+        "section": "experiments"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "Multi-turn conversation",
+      "evidence": {
+        "quote": "MT-Bench (Zheng et al., 2023) is a diverse set of multi-turn questions with many unique tokens.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Math reasoning",
+      "evidence": {
+        "quote": "GSM8K (Cobbe et al., 2021) contains a set of math questions",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Code completion",
+      "evidence": {
+        "quote": "HumanEval (Chen et al., 2021) covers both code completion and infilling tasks.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Code infilling",
+      "evidence": {
+        "quote": "HumanEval (Chen et al., 2021) covers both code completion and infilling tasks.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Instruction-based code generation",
+      "evidence": {
+        "quote": "We also test on MBPP (Austin et al., 2021) dataset for instruction-based code generation",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Summarization",
+      "evidence": {
+        "quote": "on summarization datasets (Chen et al., 2023; Leviathan et al., 2023)",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Speedup",
+      "evidence": {
+        "quote": "Across various datasets, LOOKAHEAD DECODING demonstrates a 1.5x-2.3x speedup.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Throughput",
+      "evidence": {
+        "quote": "We measure the throughput of single batch inference against these baseline settings",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Compression ratio (S)",
+      "evidence": {
+        "quote": "We show the speedups against autoregressive decoding and the compression ratio (S).",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ROUGE",
+      "evidence": {
+        "quote": "which is evaluated in rouge-1, rouge- 2, and rouge-L (Lin, 2004)",
+        "section": "experiments"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "Up to 1.8x speedup on MT-bench and 4x with strong scaling on multiple GPUs in code completion",
+      "evidence": {
+        "quote": "Our implementation of LOOKAHEAD DECODING can speed up autoregressive decoding by up to 1.8x on MT-bench and 4x with strong scaling on multiple GPUs in code completion tasks.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "1.5x-2.3x speedup across datasets on one GPU, best on code completion",
+      "evidence": {
+        "quote": "Across various datasets, LOOKAHEAD DECODING demonstrates a 1.5x-2.3x speedup.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "FlashAttention speeds up the PyTorch implementation of lookahead decoding by 20%",
+      "evidence": {
+        "quote": "FlashAttention speeds up the PyTorch implementation of LOOKAHEAD DECODING by 20%.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Same ROUGE quality as autoregressive decoding on summarization, with 1.46x-1.60x speedups",
+      "evidence": {
+        "quote": "while achieving 1.46x-1.60x speedups compared with autoregressive decoding",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Smaller models get higher speedups than larger ones",
+      "evidence": {
+        "quote": "Besides, smaller models also exhibit a higher speedup when compared to larger models.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "Requires extra computation (per-step FLOPs)",
+      "evidence": {
+        "quote": "The main limitation of LOOKAHEAD DECOD- ING is that it requires extra computations.",
+        "section": "limitations"
+      }
+    },
+    {
+      "value": "May slow down in compute-bound settings such as large-batch serving",
+      "evidence": {
+        "quote": "Running in compute-bound environments (e.g., serving with a large batch size) may cause slowdowns.",
+        "section": "limitations"
+      }
+    },
+    {
+      "value": "Lower speedup on GPUs with less FLOPs (RTX 3090)",
+      "evidence": {
+        "quote": "lower speedup is observed when the GPU’s cap FLOPs is smaller (e.g., on RTX 3090 GPUs)",
+        "section": "limitations"
+      }
+    },
+    {
+      "value": "Diminishing returns: per-step FLOPs must grow exponentially for a linear reduction in steps",
+      "evidence": {
+        "quote": "Hence, the setting in Tab. 4 faces a diminishing return.",
+        "section": "limitations"
+      }
+    }
+  ],
+  "future_work": [],
+  "architecture": {
+    "paper_id": "arxiv:2402.02057",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-7B-Chat"
+          }
+        ]
+      }
+    ],
+    "edges": []
+  }
+}

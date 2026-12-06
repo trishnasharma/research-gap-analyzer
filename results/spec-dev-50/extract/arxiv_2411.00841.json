@@ -1,0 +1,180 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "Speculative Decoding",
+        "evidence": {
+          "quote": "Specifically, Speculative Decoding Chen et al. [2023a], Leviathan et al. [2023] designs btp˜xtq :“ mint1, qtp˜xtq ptp˜xtqu and distribution Ptp¨q :“ rqt ´ pts`p¨q (see Algorithm 1 and Figure 1).",
+          "section": "Preliminaries"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Batch Speculative Decoding",
+        "evidence": {
+          "quote": "Furthermore, we consider a batch version of Speculative Decoding (Algorithm 4) that utilizes multiple draft sequences.",
+          "section": "Introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Decoding-OPT",
+        "evidence": {
+          "quote": "We call the first method Decoding-UNO and the latter one Decoding-OPT.",
+          "section": "Experiment"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Decoding-UNO",
+        "evidence": {
+          "quote": "We call the first method Decoding-UNO and the latter one Decoding-OPT.",
+          "section": "Experiment"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Alpaca-Farm-Eval",
+        "evidence": {
+          "quote": "We test 200 prompts from Alpaca-Farm-Eval Dataset Dubois et al. [2023] with 500 responses/comparisons per prompt.",
+          "section": "Experiment"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Text generation with LLM decoding evaluated by win rate against baseline decoding",
+        "evidence": {
+          "quote": "Concretely, for each prompt, we let Decoding-UNO and Decoding-OPT to generate responses independently, and use score models to compare whose generation has higher quality.",
+          "section": "Experiment"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "WinRate",
+        "evidence": {
+          "quote": "Instead of TV distance, we measure the quality via WinRate in our experiment.",
+          "section": "Experiment"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Expected number of rejections and inference acceleration rate T/E[N_rej]",
+        "evidence": {
+          "quote": "In general, the accelerate rate for SD is T{ řT n“1 ErTVppn, qnqp¨|x1:n´1qs.",
+          "section": "Analysis on Efficiency and Optimality for Speculative Decoding"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Decoding-OPT achieves better WinRate than Decoding-UNO across epsilon values (e.g., 53% vs 47% at epsilon=0.1 with RM-Mistral-7B)",
+        "evidence": {
+          "quote": "Table 1 shows that Decoding-OPT achieves better performance than Decoding-UNO across different choice of ϵ’s.",
+          "section": "Experiment"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Simulated acceleration rate of 3.05 (50/16.41) for standard speculative decoding with T=50",
+        "evidence": {
+          "quote": "In this example, the acceleration rate is 50{16.41 “ 3.05.",
+          "section": "Analysis on Efficiency and Optimality for Speculative Decoding"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Batch algorithms do not come with optimality guarantees, leaving batch optimality an open problem.",
+        "evidence": {
+          "quote": "Unlike their non-batch counterparts, our batch algorithm studies do not come with optimality guarantees.",
+          "section": "Discussions"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Total variation is only one metric for measuring distribution bias; other distances are left for future study.",
+        "evidence": {
+          "quote": "We mention TV distance is only one metric for measuring distribution bias.",
+          "section": "Analysis on the Optimal Rejection-Distribution Bias Tradeoff"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Study the optimal batch algorithm and its rejection rates.",
+        "evidence": {
+          "quote": "Consequently, the pursuit of batch optimality remains an open field.",
+          "section": "Discussions"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Extending Speculative Decoding to search engines and recommendation systems.",
+        "evidence": {
+          "quote": "It holds potential for wider applications such as search engines and recommendation systems, where it can be employed to quickly generate and refine search outcomes or content suggestions, enhancing the overall efficiency and user experience of these systems.",
+          "section": "Discussions"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2411.00841",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Not specified in the method section"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2411.00841",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

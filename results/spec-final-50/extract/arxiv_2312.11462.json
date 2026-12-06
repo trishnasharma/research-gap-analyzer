@@ -1,0 +1,306 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative decoding be made faster by removing autoregressive neural drafting and by allocating drafting time according to token importance, while preserving the target model's output distribution?",
+      "evidence": {
+        "quote": "To further improve LLM inference, we introduce Cascade Speculative Drafting (CS Drafting), a speculative execution algorithm that incorporates two types of cascades.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Cascade Speculative Drafting (CS Drafting)",
+        "evidence": {
+          "quote": "In this section, we introduce our proposed method, Cascade Speculative Drafting (CS Drafting), a speculative execution algorithm that incorporates two types of cascades: vertical cascade and horizontal cascade.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Vertical Cascade",
+        "evidence": {
+          "quote": "We refer to this recursive speculative approach as Vertical Cascade.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Horizontal Cascade",
+        "evidence": {
+          "quote": "Inspired by this observation, we designed Horizontal Cascade, an approach that improves time allocation by draft token allocation.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Max-Gram (MaG)",
+        "evidence": {
+          "quote": "In light of this observation, we designed the Max-Gram (MaG) algorithm.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "GSM8K [7] is a dataset comprising 8,500 high-quality, linguistically diverse, grade-school math word problems.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MMLU",
+        "evidence": {
+          "quote": "MMLU [10], or Massive Multitask Language Understanding, is a benchmark for testing how well large language models grasp knowledge.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Grade-school math word problem solving with zero-shot chain-of-thought",
+        "evidence": {
+          "quote": "It focuses on multi-step reasoning with problems that are typically solvable using basic arithmetic in 2 to 8 steps.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multitask knowledge question answering",
+        "evidence": {
+          "quote": "It encompasses 57 diverse subjects, ranging from elementary science to advanced law.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Standardized walltime improvement (SWI)",
+        "evidence": {
+          "quote": "Under this assumption, the value of SWI is the speedup of the speculative method over autoregressive generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Walltime (tokens per second)",
+        "evidence": {
+          "quote": "In our experiment, walltime is measured in the form of the number of tokens generated per second on our GPU.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "CS Drafting gives up to 44% additional speedup on GSM8K and 81% on MMLU over the fastest speculative decoding setup.",
+        "evidence": {
+          "quote": "For GSM8K, CS Drafting achieved a maximum additional speedup of 44% over the fastest speculative algorithm; for MMLU, the maximum additional speedup improvement over speculative decoding is 81%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CS Drafting with tree attention exceeds Medusa on Vicuna-7B.",
+        "evidence": {
+          "quote": "Moreover, CS Drafting exceeds Medusa when combined with tree attention [15, 3].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Removing the horizontal cascade lowers throughput on GSM8K with Vicuna-7B from 56.16 to 53.55 tokens/s.",
+        "evidence": {
+          "quote": "On GSM8K, with Vicuna-7B and K00 = 1, this results in a performance drop from 56.16 to 53.55.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Outcomes might differ on systems with different hardware configurations.",
+        "evidence": {
+          "quote": "However, it is possible, though unlikely, that the outcome might differ on a system with different hardware configurations.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Explore more advanced combinations of CS Drafting with other efficient speculative decoding designs.",
+        "evidence": {
+          "quote": "We leave the exploration of more advanced combinations as future work.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2312.11462",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_model",
+        "type": "target_llm",
+        "params": [
+          {
+            "key": "model",
+            "value": "FLAN-T5-XXL"
+          },
+          {
+            "key": "role",
+            "value": "target model that reviews drafts (no lenience applied)"
+          }
+        ]
+      },
+      {
+        "id": "draft_large",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "FLAN-T5-BASE (FLAN-T5 experiments); 68M Vicuna-tokenizer model (Vicuna-7B experiments)"
+          },
+          {
+            "key": "role",
+            "value": "reviewing draft model; generates first draft tokens in horizontal cascade"
+          }
+        ]
+      },
+      {
+        "id": "draft_small",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "FLAN-T5-SMALL"
+          },
+          {
+            "key": "role",
+            "value": "smaller reviewing draft model in vertical cascade"
+          }
+        ]
+      },
+      {
+        "id": "max_gram",
+        "type": "statistical_draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "Max-Gram (MaG) with Wikipedia bigram fallback"
+          },
+          {
+            "key": "role",
+            "value": "smallest draft model, no autoregressive neural generation"
+          }
+        ]
+      },
+      {
+        "id": "vertical_cascade",
+        "type": "verification_step",
+        "params": [
+          {
+            "key": "description",
+            "value": "recursive review: each larger draft model reviews the smaller one, lenience applied between draft models"
+          }
+        ]
+      },
+      {
+        "id": "horizontal_cascade",
+        "type": "draft_allocation",
+        "params": [
+          {
+            "key": "description",
+            "value": "largest draft model drafts the first tokens, progressively smaller models draft later tokens, ending with MaG"
+          }
+        ]
+      },
+      {
+        "id": "tree_attention",
+        "type": "optional_module",
+        "params": [
+          {
+            "key": "description",
+            "value": "tree attention as in Medusa, used with Vicuna-7B"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "FLAN-T5-XXL"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "max_gram",
+        "dst": "draft_small"
+      },
+      {
+        "src": "draft_small",
+        "dst": "draft_large"
+      },
+      {
+        "src": "draft_large",
+        "dst": "target_model"
+      },
+      {
+        "src": "vertical_cascade",
+        "dst": "target_model"
+      },
+      {
+        "src": "horizontal_cascade",
+        "dst": "draft_large"
+      },
+      {
+        "src": "tree_attention",
+        "dst": "target_model"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2312.11462",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

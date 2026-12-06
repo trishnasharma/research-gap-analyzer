@@ -1,0 +1,319 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a small and a large model collaborate, with the small model running autoregressively and the large model refining its predictions non-autoregressively, to reduce LLM text generation latency without training or architecture changes?",
+      "evidence": {
+        "quote": "To address this, we propose Big Little Decoder (BiLD), a framework that can improve inference efficiency and latency for a wide range of text generation applications.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Big Little Decoder (BiLD)",
+        "evidence": {
+          "quote": "The BiLD framework contains two models with different sizes that collaboratively generate text.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fallback policy",
+        "evidence": {
+          "quote": "If the maximum prediction probability is lower than a certain threshold αF B, then the small model’s prediction is regarded to be not confident enough, and we fallback to the large model to generate the next token.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Rollback policy",
+        "evidence": {
+          "quote": "If such m exists, we regard the small model’s previous prediction ym to be inaccurate, and we rollback all predictions that follow, i.e., ym through yn, since they are all dependent on the wrong prediction.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Model prediction alignment",
+        "evidence": {
+          "quote": "Subsequently, we fine-tune the small model using the calibration examples (xcal, ycal) ∈(Xcal, Ycal).",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "IWSLT 2017 De-En",
+        "evidence": {
+          "quote": "we have selected IWSLT 2017 De-En [3] and WMT 2014 De-En [1] for machine translation benchmarks and XSUM [43] and CNN/DailyMail [21] for summarization benchmarks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WMT 2014 De-En",
+        "evidence": {
+          "quote": "we have selected IWSLT 2017 De-En [3] and WMT 2014 De-En [1] for machine translation benchmarks and XSUM [43] and CNN/DailyMail [21] for summarization benchmarks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSUM",
+        "evidence": {
+          "quote": "we have selected IWSLT 2017 De-En [3] and WMT 2014 De-En [1] for machine translation benchmarks and XSUM [43] and CNN/DailyMail [21] for summarization benchmarks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/DailyMail",
+        "evidence": {
+          "quote": "we have selected IWSLT 2017 De-En [3] and WMT 2014 De-En [1] for machine translation benchmarks and XSUM [43] and CNN/DailyMail [21] for summarization benchmarks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Machine translation",
+        "evidence": {
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Summarization",
+        "evidence": {
+          "quote": "we apply BiLD to various text generation scenarios encompassing machine translation on IWSLT 2017 De-En and WMT 2014 De-En, and summarization on XSUM and CNN/DailyMail.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "BLEU",
+        "evidence": {
+          "quote": "We report BLEU for machine translation and ROUGE-L for summarization as performance metrics.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ROUGE-L",
+        "evidence": {
+          "quote": "We report BLEU for machine translation and ROUGE-L for summarization as performance metrics.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Normalized end-to-end latency / speedup",
+        "evidence": {
+          "quote": "The main results are illustrated in Figure 4, which shows the trade-off between text generation quality and average end-to-end latency per example, normalized by the vanilla inference latency of the pure large baseline models.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 1.85x speedup without quality degradation and 2.12x allowing ~1 point degradation on a T4 GPU.",
+        "evidence": {
+          "quote": "Compared to the full autoregressive execution, BiLD achieved a speedup of up to 1.85× without generation quality degradation and 2.12× allowing ∼1 point degradation on an NVIDIA T4 GPU (Section 4.2).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BiLD outperforms rejection-sampling speculative sampling on IWSLT and XSUM.",
+        "evidence": {
+          "quote": "Across all experiments, BiLD consistently outperforms speculative decoding.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Both policies are critical; ablations show significant degradation without either.",
+        "evidence": {
+          "quote": "Taken together, these results highlight that both policies are critical components of BiLD.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Rollback may incur extra latency from duplicated computation of reverted tokens.",
+        "evidence": {
+          "quote": "Rollback may incur additional latency due to the need for duplicated computation for the reverted tokens.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2302.07863",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "small_model",
+        "type": "decoder_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "draft; autoregressive small model (e.g. mT5-small / T5-small)"
+          },
+          {
+            "key": "size",
+            "value": "~20x smaller than large model"
+          }
+        ]
+      },
+      {
+        "id": "fallback_policy",
+        "type": "policy",
+        "params": [
+          {
+            "key": "rule",
+            "value": "if max_y p_S(y|y_1:n-1) < alpha_FB then hand over to large model"
+          }
+        ]
+      },
+      {
+        "id": "large_model",
+        "type": "decoder_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "verifier; non-autoregressive parallel pass over all generated tokens (e.g. mT5-large / T5-large)"
+          }
+        ]
+      },
+      {
+        "id": "rollback_policy",
+        "type": "policy",
+        "params": [
+          {
+            "key": "rule",
+            "value": "find smallest m with d(p_S, p_L) > alpha_RB, roll back y_m..y_n and replace y_m with large model prediction"
+          },
+          {
+            "key": "distance",
+            "value": "cross-entropy between small model hard label and large model soft label"
+          }
+        ]
+      },
+      {
+        "id": "output_token",
+        "type": "head",
+        "params": [
+          {
+            "key": "description",
+            "value": "next token sampled from small or large model distribution"
+          }
+        ]
+      },
+      {
+        "id": "prediction_alignment",
+        "type": "training",
+        "params": [
+          {
+            "key": "description",
+            "value": "fine-tune small model on large model generated outputs for a calibration dataset"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "mT5-large"
+          },
+          {
+            "key": "config_source",
+            "value": "none"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "-"
+          },
+          {
+            "key": "missing",
+            "value": "head_dim,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "input_tokens",
+        "dst": "small_model"
+      },
+      {
+        "src": "small_model",
+        "dst": "fallback_policy"
+      },
+      {
+        "src": "fallback_policy",
+        "dst": "output_token"
+      },
+      {
+        "src": "fallback_policy",
+        "dst": "large_model"
+      },
+      {
+        "src": "input_tokens",
+        "dst": "large_model"
+      },
+      {
+        "src": "large_model",
+        "dst": "rollback_policy"
+      },
+      {
+        "src": "small_model",
+        "dst": "rollback_policy"
+      },
+      {
+        "src": "rollback_policy",
+        "dst": "output_token"
+      },
+      {
+        "src": "large_model",
+        "dst": "prediction_alignment"
+      },
+      {
+        "src": "prediction_alignment",
+        "dst": "small_model"
+      }
+    ],
+    "base_model": null,
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2302.07863",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

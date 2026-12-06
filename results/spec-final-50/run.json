@@ -1,0 +1,11 @@
+{
+  "tier": "final",
+  "models": {
+    "extract": "claude-sonnet-5-5",
+    "verify": "claude-haiku-5-5",
+    "schema": "claude-sonnet-5-5",
+    "synthesize": "claude-sonnet-5-5",
+    "judge": "claude-opus-5-5"
+  },
+  "topic": "Speculative decoding"
+}

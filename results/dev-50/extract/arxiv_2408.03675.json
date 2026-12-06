@@ -1,0 +1,293 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Whether a single-eviction, proxy-token-plus-random eviction framework can maintain long-context and short-context task performance under limited KV cache budgets better than prior greedy eviction methods.",
+      "evidence": {
+        "quote": "Due to NACL’s efficiency, we combine more accurate attention score statistics in PROXY-TOKENS EVICTION with the diversified random eviction strategy of RANDOM EVICTION, aiming to alleviate the issue of attention bias and enhance the robustness in maintaining pivotal tokens for long-context modeling tasks.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "NACL",
+        "evidence": {
+          "quote": "In this paper, we propose NACL, a general framework for long-context KV cache eviction that achieves more optimal and efficient eviction in a single operation during the encoding phase.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PROXY-TOKENS EVICTION",
+        "evidence": {
+          "quote": "Based on the above formulation, we present PROXY-TOKENS EVICTION which exploits the global statistics of attention scores gathered from proxy tokens for eviction.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RANDOM EVICTION",
+        "evidence": {
+          "quote": "RANDOM EVICTION randomly samples tokens to evict from the probability distribution in PROXY-TOKENS EVICTION with different seed on attention heads and layers.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "PiQA",
+        "evidence": {
+          "quote": "To evaluate the few-shot learning ability, we sample seven tasks from the popular benchmark (lm-eval-harness (Gao et al., 2021)): PiQA (Bisk et al., 2020), COPA (Roemmele et al., 2011), OpenBookQA (Mihaylov et al., 2018), Winogrande (Sakaguchi et al., 2021), SciQA (Welbl et al., 2017), ARC-E and ARC- C (Clark et al., 2018).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "In the long text scenario, we took seven tasks from Longbench (Bai et al., 2023): PassageRetrieval-Zh, PassageRetrieval-En, RepoBench-P (Liu et al., 2023a), HotpotQA (Yang et al., 2018), NarrativeQA (Koˇcisk`y et al., 2018), TriviaQA (Joshi et al., 2017), QMSum (Zhong et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Few-shot short-text evaluation (multiple-choice QA and commonsense reasoning)",
+        "evidence": {
+          "quote": "To evaluate the few-shot learning ability, we sample seven tasks from the popular benchmark (lm-eval-harness (Gao et al., 2021))",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-text modeling tasks (passage retrieval, multi-document QA, summarization, code completion)",
+        "evidence": {
+          "quote": "In the long text scenario, we took seven tasks from Longbench (Bai et al., 2023)",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Average accuracy",
+        "evidence": {
+          "quote": "In the 5-shot setting, NACL achieved an average score of 63.8% points, nearly matching the full cache performance of 64.6% points and significantly outperforming H2O by 3.5% points.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Perplexity on OpenBookQA",
+        "evidence": {
+          "quote": "We report perplexity computed on the OpenBookQA dataset as a measure of the model’s generation ability in generalized domains.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "NACL (20% budget) achieves 63.8 average short-text accuracy in 5-shot vs. 64.6 full cache and 60.3 for H2O (20%)",
+        "evidence": {
+          "quote": "In the 5-shot setting, NACL achieved an average score of 63.8% points, nearly matching the full cache performance of 64.6% points and significantly outperforming H2O by 3.5% points.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "NACL (30%) long-text average 31.0 vs. full cache 31.5; NACL (20%) achieves 30.8",
+        "evidence": {
+          "quote": "In HotpotQA and QMSum, NACL (30%) even surpassed the performance without KV cache eviction by 0.2% and 0.9% points, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Reduces KV cache by up to 5× with over 95% performance maintenance",
+        "evidence": {
+          "quote": "reducing KV Cache by up to 5× with over 95% performance maintenance.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Method has not been extensively tested across various large-scale language models, especially for different lengths and even ultra-long texts.",
+        "evidence": {
+          "quote": "First, due to constraints on resources, our method has not been extensively tested across various large-scale language models, especially for different lengths and even ultra-long texts.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Selection of proxy tokens primarily relies on observations and experience; adaptive determination is challenging.",
+        "evidence": {
+          "quote": "yet the selection of proxy tokens primarily relies on observations and experience.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Determining proxy tokens from the model adaptively and accurately is worthy of further research.",
+        "evidence": {
+          "quote": "Determining proxy tokens from the model adaptively and accurately presents a challenge, which we deem worthy of further research.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token",
+        "head",
+        "layer"
+      ],
+      "training_free": true,
+      "compression_ratio": "10%-30% KV cache budget; reduction up to 5x",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B-base",
+          "evidence": {
+            "quote": "We use the family of decoderonly Transformers: LLaMA2-7B-base, LLaMA2- 7B-Chat (Touvron et al., 2023) to evaluate the effectiveness of NACL.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA2-7B-Chat",
+          "evidence": {
+            "quote": "We use the family of decoderonly Transformers: LLaMA2-7B-base, LLaMA2- 7B-Chat (Touvron et al., 2023) to evaluate the effectiveness of NACL.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 128000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2408.03675",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_eviction",
+            "value": "NACL proxy-token + random head-wise eviction"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": []
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-7B-Chat"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/llama-2-7b-chat"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA2-7B-Chat",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "attention-score-based eviction (hybrid proxy-token and random)",
+      "granularity": "per-head",
+      "budget": "20%",
+      "phase": "encoding-phase eviction once plus periodic eviction every m generation steps"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2408.03675",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.2,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

@@ -33,8 +33,10 @@ def build_prompt(abstracts: list[str], topic: str = "KV-cache compression for LL
 
 
 def run(abstracts: list[str], provider: LLMProvider, *, effort: str = "medium",
-        out_path: Optional[Path] = Path("data/baseline/baseline.json")) -> list[str]:
-    parsed, usage = provider.extract(SYSTEM, build_prompt(abstracts), BaselineGaps, effort=effort)
+        out_path: Optional[Path] = Path("data/baseline/baseline.json"), topic: Optional[str] = None) -> list[str]:
+    """topic: the field the papers are on (default: build_prompt's KV-cache wording)."""
+    prompt = build_prompt(abstracts, topic) if topic else build_prompt(abstracts)
+    parsed, usage = provider.extract(SYSTEM, prompt, BaselineGaps, effort=effort)
     if out_path:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps({

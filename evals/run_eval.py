@@ -33,13 +33,16 @@ def _read(path: Path):
 
 
 def is_placeholder(gold: dict) -> bool:
-    return str(gold.get("_meta", {}).get("status", "")).startswith("placeholder")
+    """True for golden files not scored yet: any _meta.status other than "reviewed" ("placeholder",
+    "draft", ...). A file without a status (older format, tests) counts as reviewed."""
+    status = str(gold.get("_meta", {}).get("status", "")).strip().lower()
+    return bool(status) and status != "reviewed"
 
 
 def load_golden(golden_dir: Path = GOLDEN_DIR, include_placeholders: bool = False) -> dict[str, dict]:
     """paper_id -> raw golden dict (raw, so needs_review flags survive). Validates each as PaperRecord.
-    Placeholder files (_meta.status = "placeholder", not labeled yet) are left out unless asked for,
-    so they never count as ground truth."""
+    Files not reviewed by a person yet (_meta.status "placeholder" or "draft") are left out unless
+    asked for, so they never count as ground truth."""
     out = {}
     for path in sorted(golden_dir.glob("*.json")):
         data = _read(path)
@@ -97,8 +100,9 @@ def check_quotes(gold: dict, parsed_dir: Path = PARSED_DIR) -> list[str]:
 
 
 def evaluate(preds: dict[str, PaperRecord], golden: dict[str, dict], fuzzy=None,
-             threshold: float = metrics.FUZZY_THRESHOLD, skip_needs_review: bool = False):
-    """Returns (aggregated counts per field, golden ids with no prediction)."""
+             threshold: float = metrics.FUZZY_THRESHOLD, skip_needs_review: bool = False, matcher=None):
+    """Returns (aggregated counts per field, golden ids with no prediction).
+    matcher: an evals.semantic_match.SemanticMatcher; adds paraphrase matches on the free-text fields."""
     per_paper, missing = [], []
     empty = PaperRecord(paper_id="")
     for pid, gold in golden.items():
@@ -106,7 +110,11 @@ def evaluate(preds: dict[str, PaperRecord], golden: dict[str, dict], fuzzy=None,
         if pred is None:
             missing.append(pid)
             pred = empty                          # every gold value becomes a false negative
-        per_paper.append(metrics.field_prf(pred, gold, fuzzy, threshold, skip_needs_review))
+        semantic = None
+        if matcher is not None and pred is not empty:
+            from evals.semantic_match import values_for
+            semantic = matcher.match(values_for(pred), values_for(gold, skip_needs_review))
+        per_paper.append(metrics.field_prf(pred, gold, fuzzy, threshold, skip_needs_review, semantic))
     return metrics.aggregate(per_paper), missing
 
 
@@ -146,10 +154,10 @@ def main(argv: list[str] | None = None) -> int:
     golden = load_golden(args.golden)
     todo = [g for g in load_golden(args.golden, include_placeholders=True).values() if is_placeholder(g)]
     print(f"Golden set: {len(golden)} labeled paper(s) in {args.golden}"
-          + (f"; {len(todo)} placeholder(s) not scored yet" if todo else ""))
+          + (f"; {len(todo)} not reviewed yet, not scored" if todo else ""))
     for g in todo:
         m = g.get("_meta", {})
-        print(f"  - {g['paper_id']} ({m.get('title', '')[:50]}): assigned to {m.get('assigned_to', '?')}")
+        print(f"  - {g['paper_id']} ({m.get('title', '')[:50]}): {m.get('status')}, assigned to {m.get('assigned_to', '?')}")
     for pid, gold in golden.items():
         flagged, total = needs_review_count(gold)
         if flagged:

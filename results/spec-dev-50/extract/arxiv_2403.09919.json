@@ -1,0 +1,319 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "Recurrent Drafter (ReDrafter)",
+        "evidence": {
+          "quote": "We present Recurrent Drafter (ReDrafter), an advanced speculative decoding approach that achieves state-of-the-art speedup for large language models (LLMs) inference.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "dynamic tree attention",
+        "evidence": {
+          "quote": "We refer this mechanism as “dynamic tree attention”.",
+          "section": "3.3 DYNAMIC TREE ATTENTION"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "knowledge distillation from the LLM for draft model training",
+        "evidence": {
+          "quote": "ReDrafter applies knowledge distillation (Xia et al., 2023; Miao et al., 2023; Liu et al., 2023; Zhou et al., 2023) from LLMs, improving inference time efficiency by investing more resource in training time.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "beam search over RNN draft model candidates",
+        "evidence": {
+          "quote": "The draft model triggers the beam search algorithm during inference.",
+          "section": "3.2 BEAM SEARCH"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "on MT-Bench (Zheng et al., 2024) and Alpaca (Dubois et al., 2024).",
+          "section": "4.1 PYTORCH BENCHMARK"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AlpacaEval",
+        "evidence": {
+          "quote": "Speedup and Tokens/Step on MT-Bench and AlpacaEval.",
+          "section": "4.1 PYTORCH BENCHMARK"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "LLM inference acceleration via speculative decoding",
+        "evidence": {
+          "quote": "We present Recurrent Drafter (ReDrafter), an advanced speculative decoding approach that achieves state-of-the-art speedup for large language models (LLMs) inference.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup relative to auto-regressive decoding",
+        "evidence": {
+          "quote": "For each method, we report speedups relative to auto-regressive decoding, as well as the average number of tokens accepted by LLM per generation step (Tokens/Step) on MT-Bench (Zheng et al., 2024) and Alpaca (Dubois et al., 2024).",
+          "section": "4.1 PYTORCH BENCHMARK"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tokens per step",
+        "evidence": {
+          "quote": "the average number of tokens accepted by LLM per generation step (Tokens/Step)",
+          "section": "4.1 PYTORCH BENCHMARK"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tokens per second per request (TPS) and system throughput (TPS×BSZ)",
+        "evidence": {
+          "quote": "We measured tokens-per-second per request (TPS) to assess latency (the inverse of latency) and tokens-per-second per request multiplied by batch size (TPS×BSZ) to evaluate overall system throughput.",
+          "section": "4.3.1 BEAM WIDTH AND BATCH SIZE"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "ReDrafter achieves up to 2.8x speedup on MT-Bench with Vicuna on Nvidia H100 GPUs in PyTorch",
+        "evidence": {
+          "quote": "ReDrafter accelerates Vicuna inference in MT-Bench by up to 2.8x with a PyTorch implementation on Nvidia H100 GPUs.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to 2.3x speedup on Apple Silicon Metal GPUs with MLX",
+        "evidence": {
+          "quote": "achieving up to 2.3x speedup.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dynamic tree attention reduces the number of draft tokens by 30% to 60%",
+        "evidence": {
+          "quote": "As shown in Figure 6 (left), dynamic tree attention effectively reduces the number of draft tokens by 30% to 60%.",
+          "section": "4.3.2 DYNAMIC TREE ATTENTION"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Distillation yields roughly 10% increase in speedup and accepted tokens per step on Vicuna 7B",
+        "evidence": {
+          "quote": "Table 4 shows that distillation lead to an approximate 10% increase in the speedup and the average accepted tokens per step.",
+          "section": "4.3.3 KNOWLEDGE DISTILLATION"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On MT-Bench, ReDrafter attains 2.61x speedup on Vicuna 33B, slightly lower than EAGLE's 2.80x",
+        "evidence": {
+          "quote": "For 33B, ReDrafter achieves the highest Tokens/Step, though its speedup is slightly lower than EAGLE’s.",
+          "section": "4.1 PYTORCH BENCHMARK"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Speedup gains are not consistent; optimizing implementation is needed to ensure consistent performance gains and less overhead",
+        "evidence": {
+          "quote": "we identify areas for further improvement, such as enhancing draft model training through more advanced distillation techniques, and optimizing implementation to ensure consistent performance gains and less overhead.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "For larger models on-device, compression techniques like quantization may be necessary to achieve acceptable latency",
+        "evidence": {
+          "quote": "However, for larger models, compression techniques like quantization may be necessary to achieve acceptable latency.",
+          "section": "4.2 MLX-BASED ON DEVICE INFERENCE"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "There is a gap between Tokens/Second and speedup arising from speculative decoding overhead",
+        "evidence": {
+          "quote": "There’s a gap between Tokens/Second and speedup, which is anticipated and arises from the overhead associated with the speculative decoding process.",
+          "section": "4.1 PYTORCH BENCHMARK"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "More advanced distillation techniques for draft model training",
+        "evidence": {
+          "quote": "such as enhancing draft model training through more advanced distillation techniques",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Optimizing implementation to reduce overhead",
+        "evidence": {
+          "quote": "and optimizing implementation to ensure consistent performance gains and less overhead. We leave those to future work.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2403.09919",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "transformer_layers",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "last_hidden_state",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "draft_rnn",
+        "type": "rnn",
+        "params": [
+          {
+            "key": "layers",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "draft_mlp",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "skip_connections",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "draft_softmax_head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "beam_search",
+        "type": "decoding",
+        "params": []
+      },
+      {
+        "id": "dynamic_tree_attention",
+        "type": "attention",
+        "params": []
+      },
+      {
+        "id": "llm_verification",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "transformer_layers",
+        "dst": "last_hidden_state"
+      },
+      {
+        "src": "last_hidden_state",
+        "dst": "draft_rnn"
+      },
+      {
+        "src": "embedding",
+        "dst": "draft_rnn"
+      },
+      {
+        "src": "draft_rnn",
+        "dst": "draft_mlp"
+      },
+      {
+        "src": "draft_mlp",
+        "dst": "draft_softmax_head"
+      },
+      {
+        "src": "draft_softmax_head",
+        "dst": "beam_search"
+      },
+      {
+        "src": "beam_search",
+        "dst": "dynamic_tree_attention"
+      },
+      {
+        "src": "dynamic_tree_attention",
+        "dst": "llm_verification"
+      },
+      {
+        "src": "llm_verification",
+        "dst": "transformer_layers"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2403.09919",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

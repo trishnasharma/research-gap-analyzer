@@ -1,0 +1,352 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can we adapt speculative decoding verification to recognize correct but non-aligned replies?",
+      "evidence": {
+        "quote": "We thus ask the following question: Can we adapt verification to recognize correct, but non-aligned replies?",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Judge Decoding",
+        "evidence": {
+          "quote": "We carefully design a dataset to elicit the same capability in the target model by training a compact module on top of the embeddings to produce \"judgements\" of the current continuation.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Standard speculative decoding (standard SD verification)",
+        "evidence": {
+          "quote": "In standard SD, the target model accepts a candidate token if it assigns the same or higher probability given the context, otherwise a biased coin is flipped.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Top-K verification",
+        "evidence": {
+          "quote": "In particular, we investigate top-K verification, where a candidate token ci is accepted, if it is among the K highest valued probabilities pi produced by token ci−1.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "We now evaluate our verification method on standard benchmarks in the SD literature, including GSM8K (Cobbe et al., 2021), HumanEval (Chen et al., 2021) and MT-Bench (Zheng et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "We now evaluate our verification method on standard benchmarks in the SD literature, including GSM8K (Cobbe et al., 2021), HumanEval (Chen et al., 2021) and MT-Bench (Zheng et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "We now evaluate our verification method on standard benchmarks in the SD literature, including GSM8K (Cobbe et al., 2021), HumanEval (Chen et al., 2021) and MT-Bench (Zheng et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ARC",
+        "evidence": {
+          "quote": "we further include multiple-choice benchmarks ARC (Clark et al., 2018) and MMLU (Hendrycks et al., 2021), which are atypical tasks for standard SD",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MMLU",
+        "evidence": {
+          "quote": "we further include multiple-choice benchmarks ARC (Clark et al., 2018) and MMLU (Hendrycks et al., 2021), which are atypical tasks for standard SD",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Accelerating autoregressive LLM generation (speculative decoding)",
+        "evidence": {
+          "quote": "Speculative decoding has been proposed as a technique to accelerate autoregressive generation, leveraging a fast draft model to propose candidate tokens, which are then verified in parallel based on their likelihood under the target model.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup over standard decoding",
+        "evidence": {
+          "quote": "Average acceptance length (m∗) and speedup factor over standard decoding in HuggingFace and gpt-fast for batch size 1.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tokens per second",
+        "evidence": {
+          "quote": "We report generation tokens/s for gpt-fast for 512 input and output tokens, quantized to 8-bit.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average number of accepted tokens",
+        "evidence": {
+          "quote": "In both cases, the average number of accepted tokens is significantly higher for our method across datasets",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "8B/405B-Judge achieves a speedup of 9× over Llama-405B while maintaining its quality on a large range of benchmarks.",
+        "evidence": {
+          "quote": "We showcase our strategy on the Llama-3.1 family, where our 8b/405B-Judge achieves a speedup of 9× over Llama-405B, while maintaining its quality on a large range of benchmarks.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Judge decoding almost exactly preserves target performance for all benchmarks.",
+        "evidence": {
+          "quote": "We observe that judge decoding almost exactly preserves target performance for all benchmarks, showing hence that up to ∼20 tokens can be accepted on average from modern draft models without loss of quality.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On out-of-distribution HumanEval, accuracy drops from 86.6 to 80.4% but remains above the draft model's 71.3%.",
+        "evidence": {
+          "quote": "While we do observe a drop in performance from 86.6 to 80.4%, the performance is still significantly better than the draft model at 71.3%",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "8B/405B-Judge reaches 129.3 tokens/s in gpt-fast.",
+        "evidence": {
+          "quote": "Our 8B/405B-Judge, however, accepts close to 20 tokens at a time and thereby achieves a 9.7× speed-up in HuggingFace and unprecedented 129 tokens/s in gpt-fast.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Loss of the mathematical guarantee to match target quality.",
+        "evidence": {
+          "quote": "An obvious limitation is the loss of the mathematical guarantee to match target quality.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The draft model needs to be of high quality; self-speculation and small drafters are not ideal.",
+        "evidence": {
+          "quote": "The draft model needs to be of high-quality, otherwise our approach naturally does not prove beneficial and too many tokens end up being rejected.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Target model must be of sufficient size, so speedups for smaller models such as Llama-8B are harder to achieve.",
+        "evidence": {
+          "quote": "Similarly, the target model needs to be of sufficient size to be able to provide accurate judgements. Speedups for smaller models such as Llama-8B are hence tougher to achieve.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "New tasks require careful annotation of data to maintain quality; otherwise performance is lost.",
+        "evidence": {
+          "quote": "On the other hand, our strategy in its current version does not present a silver bullet; novel tasks require the careful annotation of similar data to maintain quality, otherwise performance is lost.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Safety risk: the target could accept safety-critical tokens through the judge if the draft has safety issues.",
+        "evidence": {
+          "quote": "If the draft model has safety issues, the target model could potentially accept safety-critical tokens through the judge, even if the target would otherwise never produce such outputs.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Further improving the judge decoding strategy to enable more speedups.",
+        "evidence": {
+          "quote": "Future work can hopefully build upon our contributions, further improving our judge decoding strategy to enable more speedups.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2501.19309",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "draft_model",
+        "type": "draft",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B"
+          },
+          {
+            "key": "role",
+            "value": "proposes M candidate tokens by greedy decoding"
+          }
+        ]
+      },
+      {
+        "id": "target_blocks",
+        "type": "transformer",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-405B"
+          },
+          {
+            "key": "role",
+            "value": "parallel verification forward pass over candidate tokens; weights frozen"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "standard softmax logits used for standard SD acceptance"
+          }
+        ]
+      },
+      {
+        "id": "judge_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "type",
+            "value": "linear logistic head f_judge with sigmoid"
+          },
+          {
+            "key": "trainable_params",
+            "value": "16.4k"
+          },
+          {
+            "key": "accept_threshold",
+            "value": "delta=0.5"
+          },
+          {
+            "key": "training",
+            "value": "weighted cross entropy on about 30k tokens, under 1.5 hours"
+          }
+        ]
+      },
+      {
+        "id": "accept_or",
+        "type": "verification",
+        "params": [
+          {
+            "key": "rule",
+            "value": "z = z_stand OR z_judge"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-405B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:nvidia/Llama-3.1-405B-Instruct-NVFP4"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "draft_model",
+        "dst": "target_blocks"
+      },
+      {
+        "src": "target_blocks",
+        "dst": "target_embedding"
+      },
+      {
+        "src": "target_embedding",
+        "dst": "lm_head"
+      },
+      {
+        "src": "target_embedding",
+        "dst": "judge_head"
+      },
+      {
+        "src": "lm_head",
+        "dst": "accept_or"
+      },
+      {
+        "src": "judge_head",
+        "dst": "accept_or"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-405B",
+      "n_layers": 126,
+      "n_heads": 128,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 16384,
+      "max_context": 131072
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "target_blocks"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2501.19309",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

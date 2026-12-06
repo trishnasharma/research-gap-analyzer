@@ -1,0 +1,320 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a tree-structured, training-free KV cache compression method, motivated by wavelet analysis of token contributions, give smooth cache eviction that avoids regional bias and works in both prefilling and decoding?",
+      "evidence": {
+        "quote": "Motivated by this observation, we propose TreeKV, an intuitive, training-free method that employs a tree structure for smooth cache compression.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "TreeKV",
+        "evidence": {
+          "quote": "Based on the insights, we propose TreeKV, an intuitive, training-free approach that employs a tree structure for smooth cache compression.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TreeKV Select Left Token (ablation)",
+        "evidence": {
+          "quote": "3) TreeKV Select Left Token, a variant of TreeKV that prioritizes the leftmost tokens without using attention scores.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "PG19",
+        "evidence": {
+          "quote": "We report perplexity on two datasets: PG19 test set [Rae et al., 2019] and OpenWebText2.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "OpenWebText2",
+        "evidence": {
+          "quote": "We report perplexity on two datasets: PG19 test set [Rae et al., 2019] and OpenWebText2.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We conduct experiments on long context understanding tasks using the Longbench [Bai et al., 2023] benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Language modeling",
+        "evidence": {
+          "quote": "The language modeling task assesses LLMs' ability to predict the next token from the preceding context.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long context understanding",
+        "evidence": {
+          "quote": "We conduct experiments on long context understanding tasks using the Longbench [Bai et al., 2023] benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "We report perplexity on two datasets: PG19 test set [Rae et al., 2019] and OpenWebText2.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "TreeKV beats the second-best TOVA by 3.6% on PG19 and 1.1% on OpenWebText2 at 16k context with up to 16x KV cache reduction",
+        "evidence": {
+          "quote": "Our method shows the most significant improvement across all the longest length, surpassing the second-best TOVA by 3.6% and 1.1% on the PG19 and OpenWebText2 datasets respectively, with 16k context length and up to 16x reduction in KV cache.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On LongBench, average improvement of 0.74 over H2O and 0.48 over SnapKV",
+        "evidence": {
+          "quote": "Overall, our model achieved an average improvement of 0.74 over H2O and 0.48 over SnapKV, demonstrating its superior capacity to retain and recall relevant information from extended text.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "TreeKV underperforms SnapKV on Multi-Doc QA and Summarization at cache size 2k, and does not surpass full attention",
+        "evidence": {
+          "quote": "TreeKV underperforms SnapKV in Multi-Doc QA and Summarization tasks at cache size 2k.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Limit the tree height to balance early and recent token retention",
+        "evidence": {
+          "quote": "Since TreeKV algorithmically prioritizes recent tokens when the cache size is limited, we hypothesize that limiting the tree height to balance early and recent token retention could mitigate this issue, which will explore in future.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "merging"
+      ],
+      "granularity": [
+        "token",
+        "block"
+      ],
+      "training_free": true,
+      "compression_ratio": "16x cache reduction on language modeling; 6% budget on LongBench",
+      "base_models": [
+        {
+          "value": "Llama-2-7B",
+          "evidence": {
+            "quote": "For language modeling task, we use Llama-2-7B [Touvron et al., 2023] pre-trained with 4K context length as base model considering its popularity and outstanding performance.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-3.2-1B-Instruct",
+          "evidence": {
+            "quote": "We employ Llama-3.2-1B-Instruct as our base models.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 10000000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2501.04987",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "projections",
+            "value": "W_Q, W_K, W_V"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "max_size_c",
+            "value": "1024 (language modeling)"
+          },
+          {
+            "key": "composition",
+            "value": "4 initial + 508 recent + 512 method-selected tokens"
+          }
+        ]
+      },
+      {
+        "id": "treekv",
+        "type": "kv_compression",
+        "params": [
+          {
+            "key": "importance_score",
+            "value": "averaged attention weight"
+          },
+          {
+            "key": "eviction_scope",
+            "value": "{idx, idx+1}, idx cycles through cache"
+          },
+          {
+            "key": "prefill_granularity",
+            "value": "block of size b"
+          },
+          {
+            "key": "observation_window",
+            "value": "last block of prompt"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "softmax",
+            "value": "softmax(qK^T/sqrt(d))"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "treekv"
+      },
+      {
+        "src": "treekv",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "eviction (attention-score-based, tree-structured)",
+      "granularity": "token-level in decoding; block-level in prefilling",
+      "budget": "1024 tokens (language modeling); 2048 and 8192 (LongBench)",
+      "phase": "prefilling and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "kv_cache",
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "Positions re-assigned after KV eviction (following StreamingLLM)",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2501.04987",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.25,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

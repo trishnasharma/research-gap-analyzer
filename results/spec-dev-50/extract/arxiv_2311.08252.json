@@ -1,0 +1,334 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can retrieval from a datastore replace a parametric draft model in speculative decoding to accelerate LLM generation without training?",
+      "evidence": {
+        "quote": "Unlike previous methods that rely on a draft language model for speculative decoding, REST harnesses the power of retrieval to generate draft tokens.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Retrieval-Based Speculative Decoding (REST)",
+        "evidence": {
+          "quote": "We develop a retrieve-based approach, called Retrieval-Based Speculative Decoding (REST) (Figure 1).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Trie-based draft token selection",
+        "evidence": {
+          "quote": "We select draft tokens from the retrieved result S using a Trie.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree attention verification",
+        "evidence": {
+          "quote": "This attention strategy is also known as tree attention (Cai et al., 2023; Miao et al., 2023; Spector and Re, 2023).",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "HumanEval is a dataset that includes 164 human-written Python programming problems.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "On the other hand, MT- Bench contains 80 multi-turn questions designed to emulate real-world multi-turn dialogues.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The Stack (Python pretraining code) used as datastore",
+        "evidence": {
+          "quote": "For CodeLlama, we construct a datastore using a portion of the Python pretraining code from The Stack (Kocetkov et al., 2022).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "UltraChat used as datastore",
+        "evidence": {
+          "quote": "for Vicuna, we construct a datastore using data derived from Ultra- Chat (Ding et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Code generation (HumanEval)",
+        "evidence": {
+          "quote": "The goal for the models is to generate code solutions using provided docstrings as prompts.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-turn dialogue generation (MT-Bench)",
+        "evidence": {
+          "quote": "MT- Bench contains 80 multi-turn questions designed to emulate real-world multi-turn dialogues.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean Token Time",
+        "evidence": {
+          "quote": "The first metric we use is Mean Token Time, which is the average generation time of one token for the LLM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean Generated Length",
+        "evidence": {
+          "quote": "Another metric, Mean Generated Length, is calculated as the ratio of the length of the generated tokens to the number of forward steps taken by the original LLM.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup",
+        "evidence": {
+          "quote": "REST achieves a significant speedup of 1.62× to 2.36× on code or text generation.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "REST achieves 2.36x speedup for CodeLlama 7B on HumanEval with greedy sampling",
+        "evidence": {
+          "quote": "REST (Greedy) 11.82 ms/token 2.36×",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "REST accelerates Vicuna 7B and 13B on MT-Bench by 1.62x to 1.77x",
+        "evidence": {
+          "quote": "The MT-Bench benchmark also reveals a speedup for https://chat.openai.com/ 0 5 10 15 20 25 Datastore Size (GB) 12.0 12.5 13.0 13.5 14.0 14.5 15.0 2.0 2.1 2.2 2.3 2.4 2.5 2.6 Figure 2: Generation speed of REST with different sizes of the datastore (CodeLlama 7B on HumanEval). Vicuna when using our method, with a factor ranging from 1.62× to 1.77×.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup is significantly greater on HumanEval than MT-Bench, suggesting domain-dependent effectiveness",
+        "evidence": {
+          "quote": "Specifically, the speedup achieved with REST is significantly greater in the HumanEval benchmark than in the MT-Bench benchmark, suggesting that the effectiveness of REST may vary depending on the specific domain.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Larger datastores improve speedup",
+        "evidence": {
+          "quote": "In table 4 and table 5, we can see that using a larger datastore brings better speedup rates.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Performance is directly influenced by the accuracy and completeness of the datastore",
+        "evidence": {
+          "quote": "it is important to acknowledge that the performance of REST is directly influenced by the accuracy and completeness of the datastore.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lack of in-context abilities, e.g., retrieving personalized variable names",
+        "evidence": {
+          "quote": "Lack of in-context abilities.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "REST does not claim to outperform speculative decoding under all circumstances",
+        "evidence": {
+          "quote": "Since speculative decoding may achieve better results with a more powerful draft LM that aligns with the LLM, we do not claim that REST can outperform speculative decoding under all circumstances.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup with nucleus sampling is lower than with greedy sampling",
+        "evidence": {
+          "quote": "Note that the speedup of nucleus sampling is not as good as that of greedy sampling.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combine REST with vanilla speculative decoding to enhance the small LM generation speed",
+        "evidence": {
+          "quote": "This combination can enhance the generation speed of the small LM. We leave this for future work.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Explore large-scale retrieval",
+        "evidence": {
+          "quote": "We would like to explore largescale retrieval in the next step.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Explore methods to minimize datastore size without compromising performance",
+        "evidence": {
+          "quote": "For situations where disk storage is limited, we will also explore methods of minimizing the size of the datastore without compromising performance.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2311.08252",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "datastore",
+        "type": "retrieval",
+        "params": [
+          {
+            "key": "source",
+            "value": "Python code from The Stack (about 27GB)"
+          }
+        ]
+      },
+      {
+        "id": "suffix_match_retrieval",
+        "type": "retrieval",
+        "params": [
+          {
+            "key": "method",
+            "value": "exact suffix match via suffix array, n_max=16"
+          }
+        ]
+      },
+      {
+        "id": "trie_draft_selection",
+        "type": "draft",
+        "params": [
+          {
+            "key": "max_draft_tokens",
+            "value": "64"
+          },
+          {
+            "key": "max_continuation_len",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "llm_tree_verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "attention",
+            "value": "tree attention mask"
+          }
+        ]
+      },
+      {
+        "id": "greedy_or_nucleus_acceptance",
+        "type": "acceptance",
+        "params": [
+          {
+            "key": "rule",
+            "value": "accept draft tokens matching LLM-sampled tokens up to first mismatch"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "CodeLlama-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:codellama/CodeLlama-7b-hf"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "datastore",
+        "dst": "suffix_match_retrieval"
+      },
+      {
+        "src": "suffix_match_retrieval",
+        "dst": "trie_draft_selection"
+      },
+      {
+        "src": "trie_draft_selection",
+        "dst": "llm_tree_verification"
+      },
+      {
+        "src": "llm_tree_verification",
+        "dst": "greedy_or_nucleus_acceptance"
+      }
+    ],
+    "base_model": {
+      "name": "CodeLlama-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 16384
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2311.08252",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

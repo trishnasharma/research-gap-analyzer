@@ -1,0 +1,336 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can a KV caching algorithm use structured contextual information (local heavy hitters in a beehive-structured sparse cache) to reduce cache memory and speed up inference while keeping accuracy on long-context tasks?",
+      "evidence": {
+        "quote": "In this paper, we propose BUZZ, a novel KV caching algorithm that leverages structured contextual information to minimize cache memory usage while enhancing inference speed.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "BUZZ",
+        "evidence": {
+          "quote": "BUZZ employs a beehive-structured sparse cache, incorporating a sliding window to capture recent information and dynamically segmenting historical tokens into chunks to prioritize important tokens in local neighborhoods.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BUZZ with log n",
+        "evidence": {
+          "quote": "To address this issue, we have optimized the function with log n[33] to obtain the BUZZ with logn model.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "CNN/Daily Mail",
+        "evidence": {
+          "quote": "We use a total of 4 datasets which focus on long-context tasks, including CNN Daily [35], XSUM [36], Wikitext [37], and 10-document-QA [38].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "XSUM",
+        "evidence": {
+          "quote": "We use a total of 4 datasets which focus on long-context tasks, including CNN Daily [35], XSUM [36], Wikitext [37], and 10-document-QA [38].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Wikitext",
+        "evidence": {
+          "quote": "We use a total of 4 datasets which focus on long-context tasks, including CNN Daily [35], XSUM [36], Wikitext [37], and 10-document-QA [38].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "10-document-QA",
+        "evidence": {
+          "quote": "We use a total of 4 datasets which focus on long-context tasks, including CNN Daily [35], XSUM [36], Wikitext [37], and 10-document-QA [38].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "summarization",
+        "evidence": {
+          "quote": "Summarization tasks are crucial for evaluating a language model’s ability to distill long articles into concise, coherent summaries while preserving essential information.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "multi-document question answering",
+        "evidence": {
+          "quote": "In our evaluation, we used the multi-documents QA dataset [38], where each task includes 10 contextual documents of similar size and a question, with the correct answer located in a controlled position within one of the documents.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "ROUGE-1, ROUGE-2, ROUGE-L, perplexity, Self-BLEU, EM accuracy",
+        "evidence": {
+          "quote": "To comprehensively assess BUZZ’s performance on long-text tasks, we evaluated it across different metrics, such as ROUGE-1, ROUGE-2, ROUGE-L, perplexity, Self-BLEU, and EM accuracy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "2.5× cache reduction with over 99% accuracy in summarization; 7.69% better than SOTA in multi-document QA",
+        "evidence": {
+          "quote": "Our results demonstrate that BUZZ (1) reduces cache memory usage by 2.5× in LLM inference while maintaining over 99% accuracy in long-text summarization, and (2) surpasses state-of-the-art performance in multi-document question answering by 7.69% under the same memory limit, where full cache methods encounter out-of-memory issues.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BUZZ reaches 99% accuracy baseline with about 40% of the original cache",
+        "evidence": {
+          "quote": "Notably, BUZZ reaches and even exceeds the 99% accuracy baseline with only about 40% of the original cache size.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Log n real-time latency not empirically demonstrated due to limited compute",
+        "evidence": {
+          "quote": "we have not yet empirically demonstrated log n real-time latency due to limited computational resources.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Parallelize and optimize BUZZ to achieve log n latency in practice",
+        "evidence": {
+          "quote": "In future work, we aim to parallelize computations within the BUZZ algorithm and optimize its implementation to achieve log n latency in practice.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Combine BUZZ with quantization and other inference acceleration methods",
+        "evidence": {
+          "quote": "we could carry out in-depth performance analysis of BUZZ in conjunction with other inference acceleration methods to achieve further performance improvements.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "sliding_window_sink"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "2.5× cache reduction (about 40% cache budget)",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B",
+          "evidence": {
+            "quote": "By default, we all use LLaMA2-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama2-13B",
+          "evidence": {
+            "quote": "We also validate that BUZZ outperforms other alternative methods on Llama2-13B, and the detailed results are available in Appendix C.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2410.23079",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "heads",
+            "value": "single head considered"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": []
+      },
+      {
+        "id": "buzz_sink",
+        "type": "kv_eviction",
+        "params": [
+          {
+            "key": "sink_tokens_k",
+            "value": "1-5"
+          }
+        ]
+      },
+      {
+        "id": "buzz_beehive",
+        "type": "kv_eviction",
+        "params": [
+          {
+            "key": "stride_s",
+            "value": "segments of s tokens; keep local max for new tokens"
+          },
+          {
+            "key": "old_stride",
+            "value": "floor((s+1)/2) interval sampling"
+          },
+          {
+            "key": "threshold_T",
+            "value": "buffer before eviction"
+          }
+        ]
+      },
+      {
+        "id": "buzz_window",
+        "type": "kv_eviction",
+        "params": [
+          {
+            "key": "sliding_window_w",
+            "value": "recent tokens"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "buzz_sink"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "buzz_beehive"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "buzz_window"
+      },
+      {
+        "src": "buzz_sink",
+        "dst": "attention"
+      },
+      {
+        "src": "buzz_beehive",
+        "dst": "attention"
+      },
+      {
+        "src": "buzz_window",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction",
+      "granularity": "token (segment-wise local heavy-hitter sampling with sink tokens and sliding window)",
+      "budget": "10%-60% of full cache",
+      "phase": "decoding (and prefilling for long inputs)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2410.23079",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

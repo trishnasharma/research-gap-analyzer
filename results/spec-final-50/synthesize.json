@@ -1,0 +1,522 @@
+{
+  "output": [
+    {
+      "gap_id": "gap-02",
+      "claim": "In this corpus, several speculative decoding papers report that their speedup shrinks as batch size grows (SpecInfer, a paper with a batch-size table at 2401.15077, and 2402.05109) or restrict evaluation to single-query or small-batch settings (2402.13720, 2309.08168, 2401.10774), leaving efficient speculative decoding under large-batch serving as an open problem.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2305.09781",
+          "quote": "Note that SpecInfer’s performance improvement over existing systems reduces as the batch size (i.e., number of concurrent requests) increases."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "In addition, we can refer to FlashAttention (Dao, 2023) and vLLM (Kwon et al., 2023) and similar works to further adapt our technique for batched decoding."
+        },
+        {
+          "paper_id": "arxiv:2401.10774",
+          "quote": "Yet, we want to emphasize that the ideas presented in our paper can be generalized to larger batch-size settings, which are now supported by libraries like TensorRT and Huggingface TGI following our paper."
+        },
+        {
+          "paper_id": "arxiv:2401.15077",
+          "quote": "As demonstrated in Table 7, the speedup ratio diminishes with increasing batch size."
+        },
+        {
+          "paper_id": "arxiv:2402.05109",
+          "quote": "While we find that all speculative decoding techniques outperform standard autoregressive decoding for all batch sizes examined, the relative improvement of speculative decoding decreases as the batch size increases."
+        },
+        {
+          "paper_id": "arxiv:2402.13720",
+          "quote": "We only focus on the single query scenario."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "Fairly feasible: the evidence names vLLM, FlashAttention, TensorRT and Hugging Face TGI as batched serving stacks, but the evidence does not state code, model or benchmark availability or compute needs, so these would need checking per paper.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-04",
+      "claim": "In this corpus, several papers on speculative decoding (6 evidence items from 5 papers) state a shared open problem: the extra arithmetic and verification compute from larger draft trees, larger budgets, or compute-bound serving (e.g. large batch sizes) can erase or reverse the latency gains, and no method here removes this overhead.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2211.17192",
+          "quote": "One limitation of speculative execution in general, and of speculative decoding in particular, is that latency is improved through increased concurrency at the cost of an increased number of arithmetic operations."
+        },
+        {
+          "paper_id": "arxiv:2401.10774",
+          "quote": "While a more complex tree can improve acceleration, it does so at the cost of speed due to intensive matrix multiplications for linear layers and self-attention."
+        },
+        {
+          "paper_id": "arxiv:2402.02057",
+          "quote": "Running in compute-bound environments (e.g., serving with a large batch size) may cause slowdowns."
+        },
+        {
+          "paper_id": "arxiv:2402.02057",
+          "quote": "Hence, the setting in Tab. 4 faces a diminishing return."
+        },
+        {
+          "paper_id": "arxiv:2406.17276",
+          "quote": "A tree with 500 nodes costs a large amount of computation time for LLaMA-2-70B with A100-PCIE-40GB GPUs, thus being unable to speed up decoding in our practice."
+        },
+        {
+          "paper_id": "arxiv:2401.06706",
+          "quote": "Lastly, despite a higher block efficiency, the 32budget group demonstrates a lower speedup than the 16-budget group."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "Investigating this is feasible with open speculative decoding methods and standard LLM benchmarks, by sweeping tree size, budget and batch size on GPUs (e.g. A100s, with 70B models needing multi-GPU or large-memory setups); the evidence does not itself confirm code or model availability.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-06",
+      "claim": "Several papers in this corpus (SpecInfer, SpecExec, PEARL, and others) state as an open problem that their speculative decoding techniques are orthogonal to other LLM acceleration methods and should be combined with them, but this combination is left to future work.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2305.09781",
+          "quote": "SpecInfer’s techniques are orthogonal and can be combined with these systems to accelerate generative LLM computation, which we believe is a promising avenue for future work."
+        },
+        {
+          "paper_id": "arxiv:2312.11462",
+          "quote": "We leave the exploration of more advanced combinations as future work."
+        },
+        {
+          "paper_id": "arxiv:2406.02532",
+          "quote": "Achieving that goal relies on combining our approach with orthogonal performance improvements proposed in prior work, which is beyond the scope of this paper."
+        },
+        {
+          "paper_id": "arxiv:2408.11850",
+          "quote": "For future research, we aim to integrate PEARL with existing accelerated inference methods to explore more efficient and resource-friendly acceleration approaches for LLM inference."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "Plausibly feasible, since the combinations are described as orthogonal and the evidence names no blocker, but the evidence does not give specific benchmarks, code availability, or compute requirements, so these would need to be checked per paper.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-08",
+      "claim": "In this corpus, several papers state that draft token trees for speculative decoding are built with static structures or fixed heuristics, and that dynamic or adaptive tree expansion remains an open problem or future work.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2305.09781",
+          "quote": "We acknowledge that dynamically expanding a token tree from an SSM is an opening research problem beyond the scope of this paper, which we leave as future work."
+        },
+        {
+          "paper_id": "arxiv:2408.08696",
+          "quote": "In constructing the draft tree, we use a static tree structure."
+        },
+        {
+          "paper_id": "arxiv:2408.08696",
+          "quote": "However, a dynamic tree could be employed instead."
+        },
+        {
+          "paper_id": "arxiv:2410.11744",
+          "quote": "To maximize the potential of DYSPEC’s greedy expansion method, we need to develop mechanisms for dynamically adjusting the threshold or create an alternative algorithm that eliminates the draft model inference overhead while preserving the token-by-token expansion mechanism."
+        },
+        {
+          "paper_id": "arxiv:2510.04147",
+          "quote": "Future work includes exploring adaptive verification trees and extending the self-speculative principle to other non-AR generation paradigms."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "Feasibility is not established by the evidence: the quotes say nothing about benchmark, code or model availability or compute, though dynamic expansion is described as a modification to existing tree-based drafting and verification setups.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-12",
+      "claim": "Across several papers in this corpus, the quality, coverage and domain match of the draft model's training or fine-tuning data is stated as a limit on speculative decoding acceptance and speedup, and the papers call for broader or higher-quality draft training data and better draft optimization.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2406.16858",
+          "quote": "Medusa, Hydra, EAGLE, and EAGLE-2 have lower average acceptance lengths on QA (Natural Questions) and summarization (CNN/DM) tasks compared to other tasks, whereas standard speculative sampling does not show this reduction."
+        },
+        {
+          "paper_id": "arxiv:2406.16858",
+          "quote": "This suggests the potential benefits of expanding the draft model’s training data."
+        },
+        {
+          "paper_id": "arxiv:2401.06706",
+          "quote": "Fine-tuning, however, shows domain-specific limitations, yielding less enhancement in baseline acceptance on the WMT dataset compared to the Alpaca dataset."
+        },
+        {
+          "paper_id": "arxiv:2508.16201",
+          "quote": "As the technology for training lightweight Vid-LLMs is still in its early stages and lacks suitable candidates, we believe future work can explore more draft model optimization techniques (Li et al., 2024d; Du et al., 2024) to address this limitation."
+        },
+        {
+          "paper_id": "arxiv:2509.15235",
+          "quote": "We identify two primary avenues for improvement: first, curating higher-quality multimodal training datasets with greater conversational depth to enhance the draft model’s predictive accuracy; second, optimizing vision encoder architectures, potentially via dynamic patch reduction or neural compression, to reduce visual processing overhead."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "Moderately feasible: the work needs draft-model training or fine-tuning on additional data, and the quoted evidence names Natural Questions, CNN/DM, WMT and Alpaca as evaluation or fine-tuning sets, but the evidence does not say whether code and models are released or what compute is required.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-14",
+      "claim": "In this corpus, several papers state as an open problem that their methods, evaluated only on text or on a single model structure (e.g. decoder-only), have not yet been extended to other modalities (images, audio, video) or other target models.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2211.17192",
+          "quote": "We tested speculative decoding only in the text modality, but it might work well in other domains (e.g. images) which would be interesting to experiment with."
+        },
+        {
+          "paper_id": "arxiv:2402.13720",
+          "quote": "We only focus on decoder-only model structure in the experiment."
+        },
+        {
+          "paper_id": "arxiv:2404.08856",
+          "quote": "Our work can be extended to other target models such as BLIP-2 [10], MiniGPT- 4 [22] and OpenFlamingo [1], and other modalities such as audio [4] which are also bottlenecked by autoregressive generation."
+        },
+        {
+          "paper_id": "arxiv:2509.15235",
+          "quote": "Developing a dedicated framework optimized for video data remains a promising direction for future work."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.8,
+      "feasibility": "The evidence names candidate target models (BLIP-2, MiniGPT-4, OpenFlamingo) and modalities, but it gives no information about benchmarks, code availability or compute, so feasibility cannot be judged from it beyond the fact that these models exist.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-10",
+      "claim": "In this corpus, several papers state that their results (e.g., speedups and optimal budgets) may depend on the hardware platform and implementation, and that this hardware/framework dependence remains untested across different systems.",
+      "gap_type": "stated",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2312.11462",
+          "quote": "However, it is possible, though unlikely, that the outcome might differ on a system with different hardware configurations."
+        },
+        {
+          "paper_id": "arxiv:2604.12989",
+          "quote": "Note that the optimal budget can shift across hardware platforms and implementations."
+        },
+        {
+          "paper_id": "arxiv:2605.29707",
+          "quote": "Moreover, the practical speedup can vary across hardware platforms due to differences in memory bandwidth, compute capability, and kernel efficiency."
+        },
+        {
+          "paper_id": "arxiv:2605.29707",
+          "quote": "As a result, further platform-specific optimization may be needed for deployment in different environments."
+        },
+        {
+          "paper_id": "arxiv:2605.29707",
+          "quote": "Our current implementation is mainly adapted to SGLang, and its compatibility with other serving frameworks remains to be systematically evaluated."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.75,
+      "feasibility": "Fairly feasible: it requires re-running existing methods on several hardware platforms and serving frameworks and comparing speedups, but the evidence does not state whether the benchmarks, code or models are available, and compute needs would depend on the number of platforms tested.",
+      "cells": [],
+      "verification": "stated",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-01",
+      "claim": "In this corpus, no paper evaluates Medusa decoding on GSM8K, even though Medusa is described in some papers and GSM8K is used as a benchmark in others.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2402.05109",
+          "quote": "Medusa decoding (Cai et al., 2024) is a particular configuration of the techniques listed above."
+        },
+        {
+          "paper_id": "arxiv:2408.08696",
+          "quote": "Medusa adds multiple additional LM heads in the final layer to predict draft tokens."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "For GSM8K, we evaluate on base model CodeLLaMA-13B and CodeLLaMA- 13B-Instruct and report the problem-solving accuracy of 1318 questions in the test set."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "Feasible: GSM8K is a standard benchmark with a 1318-question test set and is supported by the LM Evaluation Harness, and Medusa is an existing method that adds extra LM heads for drafting; compute needs and code or model availability are not stated in the evidence.",
+      "cells": [
+        [
+          "Medusa",
+          "GSM8K"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-03",
+      "claim": "In this corpus, no paper evaluates speculative decoding analyzed through a Markov chain abstraction on GSM8K, although the Markov chain formalization of decoding and speculative decoding appear in some papers and GSM8K is used as a benchmark in others.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2411.00841",
+          "quote": "We formalize the decoding problem through the Markov Chain abstraction that establishes the theoretical setup."
+        },
+        {
+          "paper_id": "arxiv:2211.17192",
+          "quote": "A decoding mechanism we call speculative decoding that can accelerate decoding from autoregressive models, without any change to the model architectures, training regimes and output distributions."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "For GSM8K, we evaluate on base model CodeLLaMA-13B and CodeLLaMA- 13B-Instruct and report the problem-solving accuracy of 1318 questions in the test set."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "GSM8K is a public benchmark available through the LM Evaluation Harness (1318 test questions), and speculative decoding implementations exist, so a small-scale check with existing models should be low compute, though the evidence does not state that code for the Markov chain analysis is released.",
+      "cells": [
+        [
+          "Speculative Decoding (theoretical analysis via Markov chain abstraction)",
+          "GSM8K"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-05",
+      "claim": "In this corpus, no paper evaluates Medusa decoding on HumanEval, even though Medusa is described in some papers and HumanEval is used as a benchmark in others.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2402.05109",
+          "quote": "Medusa decoding (Cai et al., 2024) is a particular configuration of the techniques listed above."
+        },
+        {
+          "paper_id": "arxiv:2408.08696",
+          "quote": "Medusa adds multiple additional LM heads in the final layer to predict draft tokens."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "The datasets include CNN/Daily Mail (CNN/DM), Extreme Summarization (XSum), and HumanEval."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "Likely feasible: HumanEval is a standard benchmark available through the LM Evaluation Harness, and Medusa is a published method with additional LM heads for drafting, though the evidence does not state code or model availability or compute needs.",
+      "cells": [
+        [
+          "Medusa",
+          "HumanEval"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-07",
+      "claim": "In this corpus, no paper evaluates speculative decoding with a theoretical analysis via Markov chain abstraction on HumanEval, even though the Markov chain formalization and speculative decoding appear in some papers and HumanEval is used in others.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2411.00841",
+          "quote": "We formalize the decoding problem through the Markov Chain abstraction that establishes the theoretical setup."
+        },
+        {
+          "paper_id": "arxiv:2211.17192",
+          "quote": "A decoding mechanism we call speculative decoding that can accelerate decoding from autoregressive models, without any change to the model architectures, training regimes and output distributions."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "The datasets include CNN/Daily Mail (CNN/DM), Extreme Summarization (XSum), and HumanEval."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "HumanEval is a public benchmark available through the LM Evaluation Harness, and the evidence shows speculative decoding has been run on it in other papers, so checking the Markov chain analysis against HumanEval should need only modest compute, though the evidence does not state code or model availability for the Markov chain work.",
+      "cells": [
+        [
+          "Speculative Decoding (theoretical analysis via Markov chain abstraction)",
+          "HumanEval"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-09",
+      "claim": "In this corpus, no paper evaluates REST (Retrieval-Based Speculative Decoding) on GSM8K, even though REST is used in two papers and GSM8K is used in 21.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2408.08696",
+          "quote": "REST builds the retrieval library from existing training datasets, requiring large storage and considerable retrieval time."
+        },
+        {
+          "paper_id": "arxiv:2311.08252",
+          "quote": "We develop a retrieve-based approach, called Retrieval-Based Speculative Decoding (REST) (Figure 1)."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "For GSM8K, we evaluate on base model CodeLLaMA-13B and CodeLLaMA- 13B-Instruct and report the problem-solving accuracy of 1318 questions in the test set."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "Likely feasible: GSM8K is a public benchmark with a 1318-question test set that is evaluated in the corpus with standard harnesses, and REST is a retrieval-based speculative decoding method, but the evidence does not state code or model availability or compute needs. Building REST's retrieval library from training data is noted to need large storage and considerable retrieval time.",
+      "cells": [
+        [
+          "REST",
+          "GSM8K"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-11",
+      "claim": "In this corpus, no paper evaluates SpecInfer on HumanEval, even though SpecInfer is introduced or used as a baseline in some papers and HumanEval is used as an evaluation benchmark in others.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2305.09781",
+          "quote": "This paper introduces SpecInfer, a system that accelerates generative large language model (LLM) serving with treebased speculative inference and verification."
+        },
+        {
+          "paper_id": "arxiv:2406.02532",
+          "quote": "Therefore, as our baseline, we choose the SpecInfer algorithm that shares the large token budget across multiple stems in a tree."
+        },
+        {
+          "paper_id": "arxiv:2506.00413",
+          "quote": "We operate using the LM Evaluation Harness [12] standard implementation of benchmarks with a few modifications and evaluate on GSM8K [7], GPQA [34], and MATH [16], and HumanEval [5]."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "The datasets include CNN/Daily Mail (CNN/DM), Extreme Summarization (XSum), and HumanEval."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "Likely feasible: the evidence shows SpecInfer is a published system (arxiv:2305.09781) already used as a baseline, and HumanEval is a standard benchmark available through the LM Evaluation Harness; the evidence does not state code or model availability or compute needs, though speculative decoding evaluations on HumanEval appear to run on standard LLM serving setups.",
+      "cells": [
+        [
+          "SpecInfer",
+          "HumanEval"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-13",
+      "claim": "In this corpus, no paper evaluates speculative sampling on MT-Bench, even though speculative sampling is described in two papers and MT-Bench is used as an evaluation benchmark in others.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2211.17192",
+          "quote": "With a novel sampling method, speculative sampling, we maximize the probability of these speculative tasks to Fast Inference from Transformers via Speculative Decoding Figure 1."
+        },
+        {
+          "paper_id": "arxiv:2302.01318",
+          "quote": "We present speculative sampling, an algorithm for accelerating transformer decoding by enabling the generation of multiple tokens from each transformer call."
+        },
+        {
+          "paper_id": "arxiv:2309.08168",
+          "quote": "For MTbench, our base model is LLaMA-2-13B-Chat, and we use its program script to ask GPT-4 to give a score of 10 points for each round using their prompt templates and report the average score for a total of 160 answers for two turns of 80 questions."
+        },
+        {
+          "paper_id": "arxiv:2604.12989",
+          "quote": "Our benchmark suite spans reasoning tasks such as MATH-500 [17], GSM8K [18], AIME 2024, and AIME 2025; code tasks such as HumanEval [19], MBPP [20], LiveCodeBench [21], and SWE-bench Lite [22]; and general instruction and dialogue tasks such as MT-Bench [23] and Alpaca [24]."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "The evidence shows MT-Bench is scored with GPT-4 as judge on 80 questions over two turns (160 answers) with LLaMA-2-13B-Chat as a base model, so the benchmark looks usable. Code, model availability and compute for speculative sampling are not stated in the evidence.",
+      "cells": [
+        [
+          "Speculative sampling",
+          "MT-Bench"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    },
+    {
+      "gap_id": "gap-15",
+      "claim": "In this corpus, no paper evaluates Lookahead decoding (Lade) on the Alpaca instruction-following benchmark, even though Lookahead is used as a baseline or method in some papers and Alpaca is used as an evaluation set in others.",
+      "gap_type": "structural",
+      "evidence": [
+        {
+          "paper_id": "arxiv:2408.08696",
+          "quote": "Lookahead (Lade) constructs an n-gram retrieval library through additional n-gram generation during decoding, consuming significant computational resources."
+        },
+        {
+          "paper_id": "arxiv:2402.13720",
+          "quote": "The baselines of our experiments are vanilla autoregressive decoding, speculative decoding (Leviathan et al., 2023; Chen et al., 2023a), and lookahead decoding (Fu et al., 2023)."
+        },
+        {
+          "paper_id": "arxiv:2604.12989",
+          "quote": "Our benchmark suite spans reasoning tasks such as MATH-500 [17], GSM8K [18], AIME 2024, and AIME 2025; code tasks such as HumanEval [19], MBPP [20], LiveCodeBench [21], and SWE-bench Lite [22]; and general instruction and dialogue tasks such as MT-Bench [23] and Alpaca [24]."
+        },
+        {
+          "paper_id": "arxiv:2405.04304",
+          "quote": "We evaluate our method on four datasets spanning three tasks: code generation using MBPP Austin et al. [2021] and HumanEval Chen et al. [2021]; text summarization using CNN-DailyMail Nallapati et al. [2016]; and instruction-following using Alpaca."
+        }
+      ],
+      "contradicting_paper_ids": [],
+      "confidence": 0.6,
+      "feasibility": "Likely feasible: the evidence shows Lookahead decoding is already used as a baseline in existing work and Alpaca is a standard instruction-following dataset used in other papers; compute needs are not stated, but Lade's extra n-gram generation during decoding is described as computationally costly.",
+      "cells": [
+        [
+          "Lookahead (Lade)",
+          "Alpaca"
+        ]
+      ],
+      "verification": "unverified",
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "gapcard-v2"
+    }
+  ]
+}

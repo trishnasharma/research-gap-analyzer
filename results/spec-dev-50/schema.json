@@ -1,0 +1,406 @@
+{
+  "output": {
+    "topic": "Speculative decoding",
+    "facets": [
+      {
+        "name": "draft_source",
+        "description": "What produces the draft tokens: a separate small model, extra heads on the target, retrieval or n-gram lookup, a subset of the target's own layers, or a diffusion model.",
+        "value_type": "category",
+        "unit": null,
+        "multi": true,
+        "allowed_values": [
+          {
+            "value": "separate_small_model",
+            "paper_ids": [
+              "arxiv:2211.17192",
+              "arxiv:2302.01318",
+              "arxiv:2302.07863",
+              "arxiv:2305.09781",
+              "arxiv:2310.07177",
+              "arxiv:2310.08461",
+              "arxiv:2310.15141",
+              "arxiv:2402.12374",
+              "arxiv:2402.13720",
+              "arxiv:2404.08856",
+              "arxiv:2406.02532",
+              "arxiv:2406.17276",
+              "arxiv:2408.11850",
+              "arxiv:2411.00841",
+              "arxiv:2501.19309",
+              "arxiv:2501.19324",
+              "arxiv:2507.12000",
+              "arxiv:2508.16201",
+              "arxiv:2509.15235",
+              "arxiv:2605.29707",
+              "arxiv:2607.05147"
+            ]
+          },
+          {
+            "value": "extra_heads",
+            "paper_ids": [
+              "arxiv:1811.03115",
+              "arxiv:2401.10774",
+              "arxiv:2401.15077",
+              "arxiv:2402.02082",
+              "arxiv:2402.05109",
+              "arxiv:2402.11131",
+              "arxiv:2403.09919",
+              "arxiv:2406.16858",
+              "arxiv:2503.01840",
+              "arxiv:2504.18583"
+            ]
+          },
+          {
+            "value": "retrieval_or_ngram",
+            "paper_ids": [
+              "arxiv:2311.08252",
+              "arxiv:2402.02057",
+              "arxiv:2408.08696",
+              "arxiv:2411.04975"
+            ]
+          },
+          {
+            "value": "self_draft_layers",
+            "paper_ids": [
+              "arxiv:2309.08168",
+              "arxiv:2404.16710",
+              "arxiv:2404.18911",
+              "arxiv:2406.03853",
+              "arxiv:2410.06916",
+              "arxiv:2502.10424",
+              "arxiv:2504.08850"
+            ]
+          },
+          {
+            "value": "diffusion_model",
+            "paper_ids": [
+              "arxiv:2506.00413",
+              "arxiv:2510.02358",
+              "arxiv:2510.04147",
+              "arxiv:2604.12989"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:1811.03115",
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2302.07863",
+          "arxiv:2305.09781",
+          "arxiv:2309.08168",
+          "arxiv:2310.07177",
+          "arxiv:2310.08461",
+          "arxiv:2310.15141",
+          "arxiv:2311.08252",
+          "arxiv:2401.10774",
+          "arxiv:2401.15077",
+          "arxiv:2402.02057",
+          "arxiv:2402.02082",
+          "arxiv:2402.05109",
+          "arxiv:2402.11131",
+          "arxiv:2402.12374",
+          "arxiv:2402.13720",
+          "arxiv:2403.09919",
+          "arxiv:2404.08856",
+          "arxiv:2404.16710",
+          "arxiv:2404.18911",
+          "arxiv:2405.04304",
+          "arxiv:2406.02532",
+          "arxiv:2406.03853",
+          "arxiv:2406.16858",
+          "arxiv:2406.17276",
+          "arxiv:2408.08696",
+          "arxiv:2408.11850",
+          "arxiv:2410.06916",
+          "arxiv:2410.11744",
+          "arxiv:2411.00841",
+          "arxiv:2411.04975",
+          "arxiv:2501.19309",
+          "arxiv:2501.19324",
+          "arxiv:2502.10424",
+          "arxiv:2503.01840",
+          "arxiv:2504.08850",
+          "arxiv:2504.18583",
+          "arxiv:2506.00413",
+          "arxiv:2507.12000",
+          "arxiv:2508.16201",
+          "arxiv:2509.15235",
+          "arxiv:2510.02358",
+          "arxiv:2510.04147",
+          "arxiv:2604.12989",
+          "arxiv:2605.29707",
+          "arxiv:2607.05147"
+        ]
+      },
+      {
+        "name": "verification_structure",
+        "description": "How drafted tokens are checked against the target model: a single chain, a tree of candidates, or a batch of multiple candidate sequences.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "chain",
+            "paper_ids": [
+              "arxiv:1811.03115",
+              "arxiv:2211.17192",
+              "arxiv:2302.01318",
+              "arxiv:2302.07863",
+              "arxiv:2310.08461",
+              "arxiv:2310.15141",
+              "arxiv:2404.18911",
+              "arxiv:2411.04975"
+            ]
+          },
+          {
+            "value": "tree",
+            "paper_ids": [
+              "arxiv:2305.09781",
+              "arxiv:2401.10774",
+              "arxiv:2402.02057",
+              "arxiv:2402.05109",
+              "arxiv:2402.12374",
+              "arxiv:2403.09919",
+              "arxiv:2406.02532",
+              "arxiv:2406.16858",
+              "arxiv:2406.17276",
+              "arxiv:2408.08696",
+              "arxiv:2410.11744",
+              "arxiv:2510.04147",
+              "arxiv:2604.12989"
+            ]
+          },
+          {
+            "value": "multi_candidate_batch",
+            "paper_ids": [
+              "arxiv:2310.07177",
+              "arxiv:2310.15141",
+              "arxiv:2401.06706"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:1811.03115",
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2302.07863",
+          "arxiv:2305.09781",
+          "arxiv:2310.07177",
+          "arxiv:2310.08461",
+          "arxiv:2310.15141",
+          "arxiv:2401.06706",
+          "arxiv:2401.10774",
+          "arxiv:2402.02057",
+          "arxiv:2402.05109",
+          "arxiv:2402.12374",
+          "arxiv:2403.09919",
+          "arxiv:2404.18911",
+          "arxiv:2406.02532",
+          "arxiv:2406.16858",
+          "arxiv:2406.17276",
+          "arxiv:2408.08696",
+          "arxiv:2410.11744",
+          "arxiv:2411.04975",
+          "arxiv:2510.04147",
+          "arxiv:2604.12989"
+        ]
+      },
+      {
+        "name": "training_requirement",
+        "description": "Whether the drafting component needs any training, and if so whether it is distilled from the target or trained directly.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "training_free",
+            "paper_ids": [
+              "arxiv:2211.17192",
+              "arxiv:2302.01318",
+              "arxiv:2309.08168",
+              "arxiv:2311.08252",
+              "arxiv:2402.02057",
+              "arxiv:2408.08696",
+              "arxiv:2410.06916",
+              "arxiv:2508.16201",
+              "arxiv:2510.02358",
+              "arxiv:2604.12989"
+            ]
+          },
+          {
+            "value": "distilled_draft",
+            "paper_ids": [
+              "arxiv:2310.07177",
+              "arxiv:2310.08461",
+              "arxiv:2403.09919",
+              "arxiv:2404.16710"
+            ]
+          },
+          {
+            "value": "trained_draft",
+            "paper_ids": [
+              "arxiv:1811.03115",
+              "arxiv:2401.10774",
+              "arxiv:2401.15077",
+              "arxiv:2402.02082",
+              "arxiv:2402.05109",
+              "arxiv:2402.11131",
+              "arxiv:2404.18911",
+              "arxiv:2406.16858",
+              "arxiv:2501.19309",
+              "arxiv:2503.01840",
+              "arxiv:2504.18583",
+              "arxiv:2509.15235",
+              "arxiv:2605.29707",
+              "arxiv:2607.05147"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:1811.03115",
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2309.08168",
+          "arxiv:2310.07177",
+          "arxiv:2310.08461",
+          "arxiv:2311.08252",
+          "arxiv:2401.10774",
+          "arxiv:2401.15077",
+          "arxiv:2402.02057",
+          "arxiv:2402.02082",
+          "arxiv:2402.05109",
+          "arxiv:2402.11131",
+          "arxiv:2403.09919",
+          "arxiv:2404.16710",
+          "arxiv:2404.18911",
+          "arxiv:2406.16858",
+          "arxiv:2408.08696",
+          "arxiv:2410.06916",
+          "arxiv:2501.19309",
+          "arxiv:2503.01840",
+          "arxiv:2504.18583",
+          "arxiv:2508.16201",
+          "arxiv:2509.15235",
+          "arxiv:2510.02358",
+          "arxiv:2604.12989",
+          "arxiv:2605.29707",
+          "arxiv:2607.05147"
+        ]
+      },
+      {
+        "name": "distribution_guarantee",
+        "description": "Whether the output distribution is exactly preserved relative to the target model, or the verification is relaxed to trade quality for speed.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "lossless_exact",
+            "paper_ids": [
+              "arxiv:2211.17192",
+              "arxiv:2302.01318",
+              "arxiv:2309.08168",
+              "arxiv:2310.08461",
+              "arxiv:2310.15141",
+              "arxiv:2401.10774",
+              "arxiv:2402.05109",
+              "arxiv:2402.12374",
+              "arxiv:2404.16710",
+              "arxiv:2406.03853",
+              "arxiv:2406.16858",
+              "arxiv:2408.08696",
+              "arxiv:2410.06916",
+              "arxiv:2502.10424",
+              "arxiv:2510.04147",
+              "arxiv:2604.12989"
+            ]
+          },
+          {
+            "value": "lossy_or_relaxed",
+            "paper_ids": [
+              "arxiv:1811.03115",
+              "arxiv:2310.08461",
+              "arxiv:2501.19309",
+              "arxiv:2501.19324"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:1811.03115",
+          "arxiv:2211.17192",
+          "arxiv:2302.01318",
+          "arxiv:2309.08168",
+          "arxiv:2310.08461",
+          "arxiv:2310.15141",
+          "arxiv:2401.10774",
+          "arxiv:2402.05109",
+          "arxiv:2402.12374",
+          "arxiv:2404.16710",
+          "arxiv:2406.03853",
+          "arxiv:2406.16858",
+          "arxiv:2408.08696",
+          "arxiv:2410.06916",
+          "arxiv:2501.19309",
+          "arxiv:2501.19324",
+          "arxiv:2502.10424",
+          "arxiv:2510.04147",
+          "arxiv:2604.12989"
+        ]
+      },
+      {
+        "name": "deployment_setting",
+        "description": "The hardware or serving environment the paper targets or evaluates on.",
+        "value_type": "category",
+        "unit": null,
+        "multi": false,
+        "allowed_values": [
+          {
+            "value": "datacenter_gpu_serving",
+            "paper_ids": [
+              "arxiv:2305.09781",
+              "arxiv:2401.10774",
+              "arxiv:2402.12374",
+              "arxiv:2411.04975",
+              "arxiv:2503.01840",
+              "arxiv:2504.08850",
+              "arxiv:2605.29707",
+              "arxiv:2607.05147"
+            ]
+          },
+          {
+            "value": "consumer_or_offloaded",
+            "paper_ids": [
+              "arxiv:2402.12374",
+              "arxiv:2406.02532"
+            ]
+          },
+          {
+            "value": "on_device_or_edge",
+            "paper_ids": [
+              "arxiv:2403.09919",
+              "arxiv:2502.10424",
+              "arxiv:2507.12000"
+            ]
+          }
+        ],
+        "paper_ids": [
+          "arxiv:2305.09781",
+          "arxiv:2401.10774",
+          "arxiv:2402.12374",
+          "arxiv:2403.09919",
+          "arxiv:2406.02532",
+          "arxiv:2411.04975",
+          "arxiv:2502.10424",
+          "arxiv:2503.01840",
+          "arxiv:2504.08850",
+          "arxiv:2507.12000",
+          "arxiv:2605.29707",
+          "arxiv:2607.05147"
+        ]
+      }
+    ],
+    "n_papers": 50,
+    "samples": 1,
+    "validation_notes": []
+  }
+}

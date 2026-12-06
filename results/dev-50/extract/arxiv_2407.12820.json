@@ -1,0 +1,377 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can embedding retrieval techniques, specifically Product Quantization, be used to manage KVCache so that long-context LLM inference maintains model quality while ensuring low serving latency?",
+      "evidence": {
+        "quote": "We propose PQCache, which employs Product Quantization (PQ) to manage KVCache, maintaining model quality while ensuring low serving latency.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "PQCache",
+        "evidence": {
+          "quote": "We propose PQCache, which employs Product Quantization (PQ) to manage KVCache, maintaining model quality while ensuring low serving latency.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O",
+        "evidence": {
+          "quote": "H2O [112] uses accumulative attention scores to determine which key-values pairs to retain.",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SnapKV",
+        "evidence": {
+          "quote": "SnapKV [52] analyzes the attention scores from the prompt's last segment to identify important tokens and employs pooling to preserve their surrounding information.",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PyramidKV",
+        "evidence": {
+          "quote": "PyramidKV [14] improves over SnapKV by allocating more budget to lower layers and less to higher layers.",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SPARQ",
+        "evidence": {
+          "quote": "SPARQ [79] selects dimensions with the largest magnitudes in query tensors, and retrieves these dimensions from all tokens' keys to determine the top-𝑘tokens for attention.",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "InfLLM",
+        "evidence": {
+          "quote": "InfLLM [99] organizes tensors into blocks and uses representative tokens to identify important blocks for attention.",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We evaluate PQCache on two multitask benchmarks for long context inference: LongBench [10] and InfiniteBench [111].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "InfiniteBench",
+        "evidence": {
+          "quote": "We evaluate PQCache on two multitask benchmarks for long context inference: LongBench [10] and InfiniteBench [111].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "We also experiment on two additional tasks: the Needle-in-a-Haystack [49] and the GSM8k Chain-of-Thought (CoT) reasoning [94].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8k",
+        "evidence": {
+          "quote": "We also experiment on two additional tasks: the Needle-in-a-Haystack [49] and the GSM8k Chain-of-Thought (CoT) reasoning [94].",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context question answering, summarization, few-shot learning, multiple choice, and retrieval",
+        "evidence": {
+          "quote": "The evaluation tasks encompass question answering, summarization, few-shot learning, multiple choice, and retrieval.",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Score (accuracy, Rouge-L, or F1-score)",
+        "evidence": {
+          "quote": "Each task employs a specific evaluation metric, such as accuracy, Rouge-L, or F1-score, which we simply call \"score\".",
+          "section": "Experimental Setup"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Time To Second Token (TT2T)",
+        "evidence": {
+          "quote": "Therefore, instead of evaluating Time To First Token (TTFT), we use Time To Second Token (TT2T) to assess system optimization.",
+          "section": "Efficiency"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Time Per Output Token (TPOT)",
+        "evidence": {
+          "quote": "Time Per Output Token (TPOT) measures the time of each decoding step.",
+          "section": "Efficiency"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "PQCache improves InfiniteBench scores by 4.60% over existing methods using 1/10 tokens.",
+        "evidence": {
+          "quote": "Compared to the baselines, PQCache performs the best and achieves an improvement of +1.50% using 1/5 #tokens and +4.60% using 1/10 #tokens.",
+          "section": "Model Performance"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PQCache achieves results comparable to Oracle on InfiniteBench, with average difference less than 1.71%.",
+        "evidence": {
+          "quote": "PQCache achieves results comparable to Oracle, with an average difference of less than 1.71%.",
+          "section": "Model Performance"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Block-level GPU cache decreases TPOT by 26.3% and 32.8% for 4K and 8K cache sizes.",
+        "evidence": {
+          "quote": "Compared to the no-cache setting, the current block-level cache significantly reduces TPOT, decreasing time by 26.3% and 32.8% for 4K and 8K cache sizes, respectively.",
+          "section": "Cache Performance"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Existing KVCache dropping methods rely on assumptions that tokens with low initial weights will not become important later, which the authors state often fails in real-world tasks.",
+        "evidence": {
+          "quote": "However, the assumption often fails in real-world tasks, as tokens with initially low weights may gain importance in later steps and influence subsequent outputs [23, 50, 102].",
+          "section": "Introduction"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "The authors note that PQCache currently clusters once for PQ construction, which may not capture new information from output tokens in scenarios with longer outputs.",
+        "evidence": {
+          "quote": "At present, PQCache clusters once for PQ construction, which is suitable for most LLM inference scenarios with relatively short output sequences.",
+          "section": "Discussion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Periodically reconstruct PQ for longer output sequences to incorporate new information from output tokens.",
+        "evidence": {
+          "quote": "A straightforward solution is to periodically reconstruct PQ to update the information.",
+          "section": "Discussion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Explore other retrieval techniques such as IVF and HNSW for more efficient LLM inference.",
+        "evidence": {
+          "quote": "Other retrieval techniques, such as IVF [48] and HNSW [62], along with recent advancements, could potentially contribute to more efficient LLM inference.",
+          "section": "Discussion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Extend PQCache to incorporate disk storage as another memory hierarchy level.",
+        "evidence": {
+          "quote": "it can also be extended to incorporate disk storage — thereby adding another level to the memory hierarchy — to accommodate environments with limited resources in the future.",
+          "section": "Related Work"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "offloading",
+        "quantization"
+      ],
+      "granularity": [
+        "token",
+        "block"
+      ],
+      "training_free": null,
+      "compression_ratio": "1/5 or 1/10 of tokens in selective attention; PQ with m=2, b=6 (LongBench) and m=4, b=8 (InfiniteBench)",
+      "base_models": [
+        {
+          "value": "Llama-3.1-8B",
+          "evidence": {
+            "quote": "We conduct experiments using two representative open-source LLMs: Llama-\n3.1-8B [26] and Mistral-7B-Instruct-v0.2 [45], which support context lengths of 128K and 32K, respectively.",
+            "section": "Experimental Setup"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "We conduct experiments using two representative open-source LLMs: Llama-\n3.1-8B [26] and Mistral-7B-Instruct-v0.2 [45], which support context lengths of 128K and 32K, respectively.",
+            "section": "Experimental Setup"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama-3.1-70B",
+          "evidence": {
+            "quote": "we conduct additional experiments using the Llama-3.1-70B model, with the results presented in Table 6.",
+            "section": "Results on Larger Model"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 131072,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.12820",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "gqa",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "location",
+            "value": "GPU local/initial tokens and CPU middle tokens"
+          }
+        ]
+      },
+      {
+        "id": "pq_index",
+        "type": "retrieval",
+        "params": [
+          {
+            "key": "method",
+            "value": "product quantization"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "pq_index"
+      },
+      {
+        "src": "pq_index",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 128000
+    },
+    "kv_plugin": {
+      "family": "offloading with selective attention (product quantization retrieval)",
+      "granularity": "token-level top-k retrieval with block-level GPU cache",
+      "budget": "1/5 or 1/10 of tokens",
+      "phase": "decoding (prefill builds PQ structures)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.12820",
+    "kv_memory_check": {
+      "context_len": 128000,
+      "full_cache_gb": 16.777,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

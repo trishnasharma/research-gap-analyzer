@@ -1,0 +1,212 @@
+{
+  "_meta": {
+    "title": "MEDUSA: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+    "arxiv": "2401.10774",
+    "assigned_to": "TBD (speculative decoding)",
+    "annotator": "Person C (AI-assisted draft, from paper text; not reviewed)",
+    "date": "2026-12-06",
+    "paper_version": "not checked",
+    "role": "HELD OUT: never look at pipeline output for this paper",
+    "status": "draft",
+    "notes": [
+      "Drafted by Claude (Person C's session) from the parsed paper text only, without looking at any pipeline output for this paper; every quote machine-checked against data/topics/spec-decoding/parsed with quote_check. NOT reviewed against the PDF yet.",
+      "Speculative decoding topic: the KV-specific architecture fields (kv_cache, kv_method) do not apply. The architecture block only names the main target model; layer and head numbers are left for the reviewer (Hugging Face config.json).",
+      "Backbones: Vicuna-7B/13B (v1.5, from Llama-2) for MEDUSA-1 vs MEDUSA-2; Vicuna-33B and Zephyr-7B for self-distillation.",
+      "Medusa has no separate limitations section; the batch-size-1 focus is stated in the Discussion (parsed as 'results'). No future work is stated, so future_work is empty.",
+      "architecture: extra decoding heads on the backbone's last hidden state predict several next tokens; tree attention verifies the candidates in one forward pass."
+    ]
+  },
+  "paper_id": "arxiv:2401.10774",
+  "abstract_only": false,
+  "research_question": {
+    "value": "How can LLM decoding be accelerated without a separate draft model, by adding decoding heads that predict several tokens in parallel?",
+    "evidence": {
+      "quote": "In this paper, we present MEDUSA, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel.",
+      "section": "abstract"
+    }
+  },
+  "methods": [
+    {
+      "value": "Medusa",
+      "evidence": {
+        "quote": "In this paper, we present MEDUSA, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Medusa-1",
+      "evidence": {
+        "quote": "MEDUSA-1: MEDUSA is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Medusa-2",
+      "evidence": {
+        "quote": "MEDUSA-2: MEDUSA is fine-tuned together with the backbone LLM",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Speculative decoding",
+      "evidence": {
+        "quote": "In our study, we also applied speculative decoding (Chen et al., 2023; Leviathan et al., 2022) to the Vicuna lineup using opensource draft models",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Typical acceptance",
+      "evidence": {
+        "quote": "a typical acceptance scheme to boost the acceptance rate while maintaining generation quality",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Self-distillation",
+      "evidence": {
+        "quote": "a self-distillation to handle situations where no training data is available",
+        "section": "abstract"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "value": "MT-Bench",
+      "evidence": {
+        "quote": "The evaluation is conducted on MT-Bench (Zheng et al., 2023), a multi-turn, conversational-format benchmark.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ShareGPT",
+      "evidence": {
+        "quote": "we use the ShareGPT dataset to train the MEDUSA heads on the 7B and 13B models for 2 epochs",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "UltraChat",
+      "evidence": {
+        "quote": "We use ShareGPT (ShareGPT, 2023) and UltraChat (Ding et al., 2023) as the seed datasets",
+        "section": "experiments"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "Multi-turn conversation",
+      "evidence": {
+        "quote": "The evaluation is conducted on MT-Bench (Zheng et al., 2023), a multi-turn, conversational-format benchmark.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Wall-time speedup",
+      "evidence": {
+        "quote": "MEDUSA-1 achieves more than 2× wall-time speedup compared to the baseline implementation",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Acceleration rate",
+      "evidence": {
+        "quote": "comparing various MEDUSA-2 models in terms of their acceleration rate, overhead, and quality on MT-Bench",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Overhead",
+      "evidence": {
+        "quote": "comparing various MEDUSA-2 models in terms of their acceleration rate, overhead, and quality on MT-Bench",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "MT-Bench quality score (GPT-4 judge)",
+      "evidence": {
+        "quote": "with GPT-4 acting as the evaluator to assign performance scores ranging from 0 to 10",
+        "section": "experiments"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "Medusa-1: over 2.2x speedup without losing generation quality; Medusa-2: 2.3-2.8x",
+      "evidence": {
+        "quote": "Our experiments demonstrate that MEDUSA-1 can achieve over 2.2× speedup without compromising generation quality, while MEDUSA-2 further improves the speedup to 2.3- 2.8×.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Vicuna-7B: Medusa-1 2.18x, Medusa-2 2.83x",
+      "evidence": {
+        "quote": "MEDUSA-1 shows a 2.18× speedup, while MEDUSA-2 further improves this to a 2.83×.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Vicuna-13B: Medusa-1 2.33x, Medusa-2 2.83x",
+      "evidence": {
+        "quote": "When applied to the larger 13B model, MEDUSA-1 results in a 2.33× speed increase, while MEDUSA-2 maintains a similar performance gain of 2.83× over the baseline.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Coding category gets a 3.29x speedup (Vicuna-7B, Medusa-2)",
+      "evidence": {
+        "quote": "We observe that the coding category benefits from a 3.29× speedup",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Direct fine-tuning with Medusa heads degrades generation quality, unlike Medusa-2",
+      "evidence": {
+        "quote": "In contrast, direct fine-tuning the model with the MEDUSA heads results in degraded generation quality.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "Evaluated with batch size 1 only",
+      "evidence": {
+        "quote": "In the paper, we focus on the setting with batch size 1 for simplicity.",
+        "section": "results"
+      }
+    },
+    {
+      "value": "Medusa-2 needs a special training recipe to preserve the model's capabilities",
+      "evidence": {
+        "quote": "needing a special training recipe that preserves the model’s capabilities",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Larger trees lower speed because of compute-bound overhead",
+      "evidence": {
+        "quote": "While a more complex tree can improve acceleration, it does so at the cost of speed due to intensive matrix multiplications for linear layers and self-attention.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "future_work": [],
+  "architecture": {
+    "paper_id": "arxiv:2401.10774",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          }
+        ]
+      }
+    ],
+    "edges": []
+  }
+}

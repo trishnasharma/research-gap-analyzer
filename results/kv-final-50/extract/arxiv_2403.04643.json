@@ -1,0 +1,324 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a direct quantization method for the KV cache avoid the drawbacks of attention-based eviction while achieving leading compression with little accuracy loss?",
+      "evidence": {
+        "quote": "Naturally, it leads to the question: is there a direct quantization method that can avoid the drawbacks mentioned above, while achieving leading performance?",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "QAQ (Quality Adaptive Quantization)",
+        "evidence": {
+          "quote": "In this paper, we propose QAQ, a quality adaptive quantization scheme for KV cache in LLMs.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Attention window",
+        "evidence": {
+          "quote": "In our design, we propose the attention window as the solution, which stores the maximum value from the previous n attention scores for each token, addressing the exceptional cases mentioned above.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Outlier handling via mixed-precision (sparse full-precision storage)",
+        "evidence": {
+          "quote": "Specifically, we keep outliers unquantized and store them in a sparse matrix at full precision.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "HellaSwag",
+        "evidence": {
+          "quote": "We compare the accuracy of QAQ-LLaMA against the original LLaMA on a number of downstream tasks: HellaSwag [Zellers et al., 2019], MathQA [Amini et al., 2019], PIQA [Bisk et al., 2020].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MathQA",
+        "evidence": {
+          "quote": "We compare the accuracy of QAQ-LLaMA against the original LLaMA on a number of downstream tasks: HellaSwag [Zellers et al., 2019], MathQA [Amini et al., 2019], PIQA [Bisk et al., 2020].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PIQA",
+        "evidence": {
+          "quote": "We compare the accuracy of QAQ-LLaMA against the original LLaMA on a number of downstream tasks: HellaSwag [Zellers et al., 2019], MathQA [Amini et al., 2019], PIQA [Bisk et al., 2020].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [],
+    "metrics": [
+      {
+        "value": "Accuracy and KV cache compression ratio",
+        "evidence": {
+          "quote": "We present the experimental evaluation results depicting the variations in accuracy and compression ratio for QAQ in Figure 3.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to ~10x KV cache compression with negligible performance impact",
+        "evidence": {
+          "quote": "Our method demonstrates memory reduction of 10× in the KV cache with neglectable loss of accuracy.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "1.6-1.8x improvement in lossless compression ratio over SOTA",
+        "evidence": {
+          "quote": "It is evident that QAQ achieves a notable 1.6 −1.8× improvement in lossless compression ratio",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Not handling outliers lowers accuracy by 12%-26%, while handling them costs only 4% compression overhead",
+        "evidence": {
+          "quote": "In cases where outliers are not handled separately, the model’s performance on downstream tasks experiences a significant decline of 12% −26%.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "up to ~10x",
+      "base_models": [
+        {
+          "value": "LLaMA 2-7B",
+          "evidence": {
+            "quote": "Our experiments are based on a representative LLM model family, LLaMA 2 with model sizes ranging from 7 billion and 13 billion.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA 2-13B",
+          "evidence": {
+            "quote": "Our experiments are based on a representative LLM model family, LLaMA 2 with model sizes ranging from 7 billion and 13 billion.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": null,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2403.04643",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "positional_encoding",
+            "value": "not stated"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "storage",
+            "value": "quantized per-token, mixed precision"
+          }
+        ]
+      },
+      {
+        "id": "qaq_quantizer",
+        "type": "kv_quantization",
+        "params": [
+          {
+            "key": "key_value_strategy",
+            "value": "separate bit allocation for key cache and value cache"
+          },
+          {
+            "key": "outlier_ratio",
+            "value": "1%"
+          },
+          {
+            "key": "attention_window",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "outlier_store",
+        "type": "sparse_matrix",
+        "params": [
+          {
+            "key": "precision",
+            "value": "full precision outliers"
+          }
+        ]
+      },
+      {
+        "id": "attention_window",
+        "type": "attention_score_predictor",
+        "params": [
+          {
+            "key": "window_size",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "cpu_cache",
+        "type": "cpu_memory_buffer",
+        "params": [
+          {
+            "key": "content",
+            "value": "unquantized new KV for requantization"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA 2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "qaq_quantizer"
+      },
+      {
+        "src": "attention",
+        "dst": "attention_window"
+      },
+      {
+        "src": "attention_window",
+        "dst": "qaq_quantizer"
+      },
+      {
+        "src": "qaq_quantizer",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "qaq_quantizer",
+        "dst": "outlier_store"
+      },
+      {
+        "src": "attention",
+        "dst": "cpu_cache"
+      },
+      {
+        "src": "cpu_cache",
+        "dst": "qaq_quantizer"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA 2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "per-token, separate key and value bit-widths, outliers kept in sparse full-precision",
+      "budget": "up to ~10x compression of KV cache; outliers 1%, attention window 5",
+      "phase": "decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "kv_cache",
+      "qaq_quantizer",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2403.04643",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

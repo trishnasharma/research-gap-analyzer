@@ -1,0 +1,312 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can speculative decoding be done in a single target model, without an auxiliary draft model, by fine-tuning for future n-gram prediction, while keeping speedups and quality and using far fewer extra parameters than Medusa?",
+      "evidence": {
+        "quote": "We propose Speculative Streaming, a single-model speculative decoding method that fuses drafting into the target model by changing the fine-tuning objective from next token prediction to future n-gram prediction.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "Speculative Streaming",
+        "evidence": {
+          "quote": "In this paper, we proposed Speculative Streaming, a method to accelerate decoding of large language models.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Multi-stream attention (MSA) layers",
+        "evidence": {
+          "quote": "We refer to layers incorporating the attention mechanism in Equation (1) as MHA layers while layers incorporating speculative stream attention Equation (2) are referred to as MSA layers.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Parallel tree draft pruning",
+        "evidence": {
+          "quote": "We mitigate this problem by introducing a parallel tree draft pruning layer, which prunes some of the tokens from the input tree draft based on transition probability between parent and immediate child tokens.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Medusa (baseline)",
+        "evidence": {
+          "quote": "We compare our method with the standard draft-target speculative decoding ((Leviathan et al., 2023)) and single-model speculative decoding framework, Medusa (Cai et al., 2023).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Two-model draft-target speculative decoding (baseline)",
+        "evidence": {
+          "quote": "For the standard draft-target approach, we use OPT-125m, the smallest configuration of available open-source OPT models as the draft model.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "DialogSum",
+        "evidence": {
+          "quote": "We use the Dialogsum (Chen et al., 2021) dataset for Text Summarization, the sql-create-context dataset built from WikiSQL (Zhong et al., 2017) and SPIDER (Yu et al., 2018) for Structured Queries, and e2e-nlg dataset (Duˇsek et al., 2020) for Meaning Representation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "sql-create-context (WikiSQL, SPIDER)",
+        "evidence": {
+          "quote": "We use the Dialogsum (Chen et al., 2021) dataset for Text Summarization, the sql-create-context dataset built from WikiSQL (Zhong et al., 2017) and SPIDER (Yu et al., 2018) for Structured Queries, and e2e-nlg dataset (Duˇsek et al., 2020) for Meaning Representation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "e2e-nlg",
+        "evidence": {
+          "quote": "We use the Dialogsum (Chen et al., 2021) dataset for Text Summarization, the sql-create-context dataset built from WikiSQL (Zhong et al., 2017) and SPIDER (Yu et al., 2018) for Structured Queries, and e2e-nlg dataset (Duˇsek et al., 2020) for Meaning Representation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Structured Queries, Text Summarization, and Meaning Representation",
+        "evidence": {
+          "quote": "We test our methods on a diverse set of applications that are vital to on-device AI assistants, namely Structured Queries, Text Summarization, and Meaning Representation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Wall-time speedup",
+        "evidence": {
+          "quote": "We report wall-time speedups and generation quality metrics on test split using a batch size of 1 on a single Nvidia A100-80G GPU.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Exact Match accuracy and Rouge1/RougeLSum",
+        "evidence": {
+          "quote": "We use Exact Match (EM) accuracy metric for the structured query task and Rouge1/RougeLSum metrics for the Dialog Summarization and Meaning Representation tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Call reduction (CR) ratio",
+        "evidence": {
+          "quote": "CR ratio denotes acceleration agnostic target model call reduction ratio.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "1.8-3.1X decoding speedup without sacrificing generation quality",
+        "evidence": {
+          "quote": "Speculative Streaming speeds up decoding by 1.8 - 3.1X in a diverse set of tasks, such as Summarization, Structured Queries, and Meaning Representation, without sacrificing generation quality.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On-par/higher speedups than Medusa with ~10000X fewer extra parameters",
+        "evidence": {
+          "quote": "It achieves on-par/higher speed-ups than Medusa-style architectures while using ∼10000X fewer extra parameters, making it well-suited for resource-constrained devices.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lower walltime latency than two-model speculative decoding despite more target calls",
+        "evidence": {
+          "quote": "Although calls to target model using our approach are higher than draft-model-based speculative decoding, it does not incur auto-regressive drafting overhead, achieving better latency on OPT-1.3b and OPT-6.7b models.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Hard matching used for verification; wall-time latencies use unoptimized open-source models",
+        "evidence": {
+          "quote": "Lastly, we use “hard“ matching criteria for verification of speculative draft.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [],
+    "kv": null,
+    "paper_id": "arxiv:2402.11131",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "lower_layers",
+        "type": "attention",
+        "params": [
+          {
+            "key": "layers",
+            "value": "first N-Ns transformer layers with standard MHA, main stream only"
+          },
+          {
+            "key": "lora_rank",
+            "value": "32"
+          }
+        ]
+      },
+      {
+        "id": "pruning_layer",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "role",
+            "value": "parallel tree draft pruning via early exit, inserted just before speculative stream insertion"
+          },
+          {
+            "key": "low_rank_transform_rank",
+            "value": "8"
+          },
+          {
+            "key": "head",
+            "value": "reuses original LM head"
+          }
+        ]
+      },
+      {
+        "id": "msa_layers",
+        "type": "attention",
+        "params": [
+          {
+            "key": "layers",
+            "value": "top Ns layers replaced by multi-stream attention (MSA)"
+          },
+          {
+            "key": "Ns_over_N",
+            "value": "1/6 for structured query, 1/2 for summarization and meaning representation"
+          },
+          {
+            "key": "kv_caching",
+            "value": "no extra KV stored for speculative streams"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "role",
+            "value": "main stream predicts y_t, speculative stream j predicts y_{t+j}"
+          }
+        ]
+      },
+      {
+        "id": "tree_draft",
+        "type": "verification",
+        "params": [
+          {
+            "key": "role",
+            "value": "top-k tokens per speculative stream form tree draft, verified in the next forward pass with additive attention mask"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "OPT-1.3B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:facebook/opt-1.3b"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "tokenizer",
+        "dst": "lower_layers"
+      },
+      {
+        "src": "lower_layers",
+        "dst": "pruning_layer"
+      },
+      {
+        "src": "lower_layers",
+        "dst": "stream_init"
+      },
+      {
+        "src": "pruning_layer",
+        "dst": "msa_layers"
+      },
+      {
+        "src": "stream_init",
+        "dst": "msa_layers"
+      },
+      {
+        "src": "msa_layers",
+        "dst": "lm_head"
+      },
+      {
+        "src": "lm_head",
+        "dst": "tree_draft"
+      },
+      {
+        "src": "tree_draft",
+        "dst": "tokenizer"
+      }
+    ],
+    "base_model": {
+      "name": "OPT-1.3B",
+      "n_layers": 24,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 64,
+      "hidden_size": 2048,
+      "max_context": 2048
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "lower_layers",
+      "msa_layers"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.11131",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

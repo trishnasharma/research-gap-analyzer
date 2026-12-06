@@ -1,0 +1,227 @@
+{
+  "_meta": {
+    "title": "SpecInfer: Accelerating Large Language Model Serving with Tree-based Speculative Inference and Verification",
+    "arxiv": "2305.09781",
+    "assigned_to": "TBD (speculative decoding)",
+    "annotator": "Person C (AI-assisted draft, from paper text; not reviewed)",
+    "date": "2026-12-06",
+    "paper_version": "not checked",
+    "role": "HELD OUT: never look at pipeline output for this paper",
+    "status": "draft",
+    "notes": [
+      "Drafted by Claude (Person C's session) from the parsed paper text only, without looking at any pipeline output for this paper; every quote machine-checked against data/topics/spec-decoding/parsed with quote_check. NOT reviewed against the PDF yet.",
+      "Speculative decoding topic: the KV-specific architecture fields (kv_cache, kv_method) do not apply. The architecture block only names the main target model; layer and head numbers are left for the reviewer (Hugging Face config.json).",
+      "LLMs: LLaMA-7B, OPT-13B, OPT-30B, LLaMA-65B; SSMs: LLaMA-68M, OPT-125M. Architecture model picked as LLaMA-65B (largest in the distributed results); the reviewer may prefer LLaMA-7B.",
+      "The five datasets are only used for their prompts, but results are reported for each (Table 2), so all five are labeled.",
+      "architecture: small speculative models (SSMs: LLaMA-68M, OPT-125M) build a token tree; the LLM verifies the whole tree in parallel with tree-based parallel decoding."
+    ]
+  },
+  "paper_id": "arxiv:2305.09781",
+  "abstract_only": false,
+  "research_question": {
+    "value": "How can generative LLM serving be accelerated by verifying a tree of candidate token sequences, proposed by small speculative models, in parallel while preserving model quality?",
+    "evidence": {
+      "quote": "This paper introduces SpecInfer, a system that accelerates generative large language model (LLM) serving with treebased speculative inference and verification.",
+      "section": "abstract"
+    }
+  },
+  "methods": [
+    {
+      "value": "SpecInfer",
+      "evidence": {
+        "quote": "This paper introduces SpecInfer, a system that accelerates generative large language model (LLM) serving with treebased speculative inference and verification.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "vLLM",
+      "evidence": {
+        "quote": "We compare the end-to-end distributed LLM inference performance among SpecInfer, vLLM [24], HuggingFace Text Generation Inference (TGI) [18], and FasterTransformer [32]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "HuggingFace TGI",
+      "evidence": {
+        "quote": "We compare the end-to-end distributed LLM inference performance among SpecInfer, vLLM [24], HuggingFace Text Generation Inference (TGI) [18], and FasterTransformer [32]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "FasterTransformer",
+      "evidence": {
+        "quote": "We compare the end-to-end distributed LLM inference performance among SpecInfer, vLLM [24], HuggingFace Text Generation Inference (TGI) [18], and FasterTransformer [32]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "FlexGen",
+      "evidence": {
+        "quote": "We compare the end-to-end offloading-based LLM inference performance between SpecInfer and FlexGen [39]",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Sequence-based speculative inference",
+      "evidence": {
+        "quote": "Second, SpecInfer with sequence-based speculative inference serves as a reference for existing speculative inference system",
+        "section": "experiments"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "value": "Chatbot Instruction Prompts (CIP)",
+      "evidence": {
+        "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "ChatGPT Prompts (CP)",
+      "evidence": {
+        "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "WebQA",
+      "evidence": {
+        "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Alpaca",
+      "evidence": {
+        "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "PIQA",
+      "evidence": {
+        "quote": "We evaluate SpecInfer on five datasets: Chatbot Instruction Prompts (CIP) [34], ChatGPT Prompts (CP) [30], WebQA [1], Alpaca [36, 45], and PIQA [2].",
+        "section": "experiments"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "value": "Distributed LLM inference",
+      "evidence": {
+        "quote": "SpecInfer outperforms existing LLM serving systems by 1.5-2.8× for distributed LLM inference",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Offloading-based LLM inference",
+      "evidence": {
+        "quote": "Another important application of SpecInfer is offloadingbased LLM inference",
+        "section": "experiments"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Per-token latency",
+      "evidence": {
+        "quote": "For each prompt, we let all systems generate up to 128 new tokens and report the average per-token latency in Figure 7.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Average number of verified tokens per decoding step",
+      "evidence": {
+        "quote": "Average number of tokens verified by SpecInfer in a decoding step.",
+        "section": "experiments"
+      }
+    }
+  ],
+  "results": [
+    {
+      "value": "1.5-2.8x faster than existing serving systems for distributed inference; 2.6-3.5x for offloading-based inference",
+      "evidence": {
+        "quote": "SpecInfer outperforms existing LLM serving systems by 1.5-2.8× for distributed LLM inference and by 2.6-3.5× for offloading-based LLM inference, while preserving the same generative performance.",
+        "section": "abstract"
+      }
+    },
+    {
+      "value": "Tree-based approach reduces latency 1.2-1.5x vs sequence-based speculative inference",
+      "evidence": {
+        "quote": "Compared to sequence-based speculative inference, SpecInfer’s tree-based approach further reduces LLM serving latency by 1.2-1.5×.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Offloading: 2.6-3.5x lower per-token latency than FlexGen",
+      "evidence": {
+        "quote": "Compared to FlexGen, SpecInfer reduces the per-token latency by 2.6-3.5×.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Token trees reduce LLM decoding steps 1.2-1.5x (greedy) and 1.3-1.4x (stochastic)",
+      "evidence": {
+        "quote": "leveraging token trees can reduce LLM decoding steps by 1.2-1.5× for greedy decoding and by 1.3-1.4× for stochastic decoding",
+        "section": "experiments"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "value": "Improvement over existing systems shrinks as batch size grows",
+      "evidence": {
+        "quote": "Note that SpecInfer’s performance improvement over existing systems reduces as the batch size (i.e., number of concurrent requests) increases.",
+        "section": "experiments"
+      }
+    },
+    {
+      "value": "Larger token trees add verification overhead",
+      "evidence": {
+        "quote": "A larger token tree width reduces the LLM decoding steps to process a request at the cost of increased verification",
+        "section": "experiments"
+      }
+    }
+  ],
+  "future_work": [
+    {
+      "value": "Dynamically expanding a token tree from an SSM",
+      "evidence": {
+        "quote": "We acknowledge that dynamically expanding a token tree from an SSM is an opening research problem beyond the scope of this paper, which we leave as future work.",
+        "section": "method"
+      }
+    },
+    {
+      "value": "Ensemble methods to combine outputs of multiple SSMs",
+      "evidence": {
+        "quote": "that can be used to combine the outputs from multiple SSMs, and we leave the exploration as future work.",
+        "section": "method"
+      }
+    },
+    {
+      "value": "Combine SpecInfer with other LLM serving systems",
+      "evidence": {
+        "quote": "SpecInfer’s techniques are orthogonal and can be combined with these systems to accelerate generative LLM computation, which we believe is a promising avenue for future work.",
+        "section": "related_work"
+      }
+    }
+  ],
+  "architecture": {
+    "paper_id": "arxiv:2305.09781",
+    "needs_review": true,
+    "nodes": [
+      {
+        "id": "emb",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-65B"
+          }
+        ]
+      }
+    ],
+    "edges": []
+  }
+}

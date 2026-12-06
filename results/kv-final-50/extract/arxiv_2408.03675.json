@@ -1,0 +1,325 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How to perform more accurate and robust long-context KV cache eviction in a single operation during encoding, mitigating attention bias of local accumulated-score statistics, evaluated on realistic short- and long-text tasks",
+      "evidence": {
+        "quote": "To fill the gap, we propose NACL, a general and effective KV cache eviction framework to unleash the power of LLMs for long-context modeling with limited memory budgets.",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "NACL",
+        "evidence": {
+          "quote": "We introduce NACL, a novel approach that combines PROXY-TOKENS EVICTION and RAN- DOM EVICTION for KV cache eviction strategies, significantly reducing memory usage during model inference without the need for training.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PROXY-TOKENS EVICTION",
+        "evidence": {
+          "quote": "Based on the above formulation, we present PROXY-TOKENS EVICTION which exploits the global statistics of attention scores gathered from proxy tokens for eviction.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RANDOM EVICTION",
+        "evidence": {
+          "quote": "Thus, we incorporate RANDOM EVICTION, a random eviction policy, into PROXY-TOKENS EVICTION.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Baselines: Attention Sink, H2O, MSRNN, Scissorhands",
+        "evidence": {
+          "quote": "We consider four representative eviction methods:",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "lm-eval-harness short tasks (PiQA, COPA, OpenBookQA, Winogrande, SciQ, ARC-E, ARC-C)",
+        "evidence": {
+          "quote": "To evaluate the few-shot learning ability, we sample seven tasks from the popular benchmark (lm-eval-harness (Gao et al., 2021)):",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench (PassageRetrieval-Zh/En, RepoBench-P, HotpotQA, NarrativeQA, TriviaQA, QMSum)",
+        "evidence": {
+          "quote": "In the long text scenario, we took seven tasks from Longbench (Bai et al., 2023):",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Few-shot short-text tasks and long-text tasks including passkey retrieval and QA",
+        "evidence": {
+          "quote": "evaluated them on both short- and long-text modeling tasks from lmeval-harness (Gao et al., 2021) and LongBench (Bai et al., 2023).",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Average accuracy and perplexity (on OpenBookQA)",
+        "evidence": {
+          "quote": "We report perplexity computed on the OpenBookQA dataset as a measure of the model’s generation ability in generalized domains.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "At 20% budget in 5-shot, NACL averages 63.8 vs 64.6 full cache, beating H2O by 3.5 points",
+        "evidence": {
+          "quote": "In the 5-shot setting, NACL achieved an average score of 63.8% points, nearly matching the full cache performance of 64.6% points and significantly outperforming H2O by 3.5% points.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On long text, 80% memory reduction with only 0.7 point average accuracy drop",
+        "evidence": {
+          "quote": "NACL achieves 80% memory usage reduction with only mere 0.7% point decrease with respect to the average accuracy in Tab. 2.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Random eviction gives a 9% point gain in ablation",
+        "evidence": {
+          "quote": "As shown in Tab. 3, RANDOM EVICTION obtained a performance gain of 9% points.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Not extensively tested across large-scale models and ultra-long texts",
+        "evidence": {
+          "quote": "First, due to constraints on resources, our method has not been extensively tested across various large-scale language models, especially for different lengths and even ultra-long texts.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Proxy token selection relies on observation and experience",
+        "evidence": {
+          "quote": "In addition, we introduced the utilization of proxy tokens in PROXY-TOKENS EVICTION for identifying pivotal tokens, yet the selection of proxy tokens primarily relies on observations and experience.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Adaptively and accurately determining proxy tokens from the model",
+        "evidence": {
+          "quote": "Determining proxy tokens from the model adaptively and accurately presents a challenge, which we deem worthy of further research.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token",
+        "head",
+        "layer"
+      ],
+      "training_free": true,
+      "compression_ratio": "up to 5x (10-20% budget)",
+      "base_models": [
+        {
+          "value": "LLaMA2-7B-base",
+          "evidence": {
+            "quote": "We use the family of decoderonly Transformers: LLaMA2-7B-base, LLaMA2- 7B-Chat (Touvron et al., 2023) to evaluate the effectiveness of NACL.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA2-7B-Chat",
+          "evidence": {
+            "quote": "We use the family of decoderonly Transformers: LLaMA2-7B-base, LLaMA2- 7B-Chat (Touvron et al., 2023) to evaluate the effectiveness of NACL.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 131072,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2408.03675",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "heads",
+            "value": "head-wise eviction, each head uses its own strategy"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "budget",
+            "value": "C = Cp + Cr"
+          }
+        ]
+      },
+      {
+        "id": "proxy_eviction",
+        "type": "eviction",
+        "params": [
+          {
+            "key": "policy",
+            "value": "Proxy-Tokens Eviction (sum of softmax attention of proxy tokens, ~10% budget)"
+          }
+        ]
+      },
+      {
+        "id": "random_eviction",
+        "type": "eviction",
+        "params": [
+          {
+            "key": "policy",
+            "value": "Random Eviction sampled from softmax of attention scores (budget Cr)"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA2-7B-base"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Vishal24/llama2-7B-base"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "n_heads,n_layers"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_kv_heads"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "proxy_eviction"
+      },
+      {
+        "src": "attention",
+        "dst": "random_eviction"
+      },
+      {
+        "src": "proxy_eviction",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "random_eviction",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA2-7B-base",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 2048
+    },
+    "kv_plugin": {
+      "family": "eviction",
+      "granularity": "head-wise token-level",
+      "budget": "20% (also 10%, 30%)",
+      "phase": "encoding (one-time eviction) and generation (every m steps)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "kv_cache",
+      "proxy_eviction",
+      "random_eviction",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2408.03675",
+    "kv_memory_check": {
+      "context_len": 2048,
+      "full_cache_gb": 1.074,
+      "fraction_kept": 0.2,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

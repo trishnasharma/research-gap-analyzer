@@ -13,8 +13,7 @@
   "papers": 50,
   "grounded_pct": 94.0,
   "gap_cards": 11,
-  "cost_usd": 0.48,
-  "human_steps": 0
+  "cost_usd": 0.471
  },
  "matrices": {
   "technique_x_context": [

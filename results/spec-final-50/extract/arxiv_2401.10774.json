@@ -1,0 +1,350 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can adding extra decoding heads to an LLM, with tree-based attention verification, accelerate inference without needing a separate draft model while preserving generation quality?",
+      "evidence": {
+        "quote": "In this paper, we present MEDUSA, an efficient method that augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "MEDUSA-1 (frozen backbone)",
+        "evidence": {
+          "quote": "MEDUSA-1: MEDUSA is directly fine-tuned on top of a frozen backbone LLM, enabling lossless inference acceleration.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MEDUSA-2 (joint training)",
+        "evidence": {
+          "quote": "MEDUSA-2: MEDUSA is fine-tuned together with the backbone LLM, enabling better prediction accuracy of MEDUSA heads and higher speedup but needing a special training recipe that preserves the model’s capabilities.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree attention",
+        "evidence": {
+          "quote": "To strike a balance, we employ a tree-structured attention mechanism to process multiple candidates concurrently.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Typical acceptance scheme",
+        "evidence": {
+          "quote": "Thus, we propose employing a typical acceptance scheme to select plausible candidates rather than using rejection sampling.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Self-distillation",
+        "evidence": {
+          "quote": "To tackle this issue, we propose an automated selfdistillation pipeline to use the model itself to generate the training dataset for MEDUSA heads, which matches the output distribution of the model.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Optimized sparse tree construction",
+        "evidence": {
+          "quote": "Therefore, we can greedily add nodes to the tree by choosing the node that is connected to the current tree and has the highest accuracy.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-Bench",
+        "evidence": {
+          "quote": "The evaluation is conducted on MT-Bench (Zheng et al., 2023), a multi-turn, conversational-format benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ShareGPT",
+        "evidence": {
+          "quote": "In this section, we use the ShareGPT dataset to train the MEDUSA heads on the 7B and 13B models for 2 epochs.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "UltraChat",
+        "evidence": {
+          "quote": "We use ShareGPT (ShareGPT, 2023) and UltraChat (Ding et al., 2023) as the seed datasets and collect a dataset at about 100k samples for both cases.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AlpacaEval",
+        "evidence": {
+          "quote": "We conduct further experiments on the AlpacaEval (Li et al., 2023) dataset.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multi-turn conversational generation (chat)",
+        "evidence": {
+          "quote": "The evaluation is conducted on MT-Bench (Zheng et al., 2023), a multi-turn, conversational-format benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup (wall-time)",
+        "evidence": {
+          "quote": "Speedup: This refers to the wall-time acceleration rate.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "Acceleration rate (average tokens decoded per step)",
+        "evidence": {
+          "quote": "Acceleration rate: This refers to the average number of tokens decoded per decoding step.",
+          "section": "appendix"
+        },
+        "confidence": "low"
+      },
+      {
+        "value": "MT-Bench quality score judged by GPT-4",
+        "evidence": {
+          "quote": "Quality is obtained by evaluating models on MT-Bench using GPT-4 as the judge (higher the better).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "MEDUSA-1 gives over 2.2x speedup and MEDUSA-2 gives 2.3-2.8x",
+        "evidence": {
+          "quote": "Our experiments demonstrate that MEDUSA-1 can achieve over 2.2× speedup without compromising generation quality, while MEDUSA-2 further improves the speedup to 2.3- 2.8×.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "On Vicuna-7B, MEDUSA-1 gets 2.18x and MEDUSA-2 gets 2.83x",
+        "evidence": {
+          "quote": "MEDUSA-1 shows a 2.18× speedup, while MEDUSA-2 further improves this to a 2.83×.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Direct fine-tuning with the heads degrades quality, whereas two-stage MEDUSA-2 preserves it",
+        "evidence": {
+          "quote": "In contrast, direct fine-tuning the model with the MEDUSA heads results in degraded generation quality.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Larger trees increase acceleration rate but reduce speed due to compute-bound overhead",
+        "evidence": {
+          "quote": "While a more complex tree can improve acceleration, it does so at the cost of speed due to intensive matrix multiplications for linear layers and self-attention.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Self-distilled models have weaker speedup due to a quality-speed trade-off",
+        "evidence": {
+          "quote": "MEDUSA-2 shows significant speed improvement over all the models, while models trained with self-distillation (Zephyr-7B, Vicuna-13/33B) have weaker speedup due to the trade-off between preserving quality and boosting speed.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Generalize to larger batch sizes",
+        "evidence": {
+          "quote": "Yet, we want to emphasize that the ideas presented in our paper can be generalized to larger batch-size settings, which are now supported by libraries like TensorRT and Huggingface TGI following our paper.",
+          "section": "results"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2401.10774",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "transformer_blocks",
+        "type": "transformer_block",
+        "params": [
+          {
+            "key": "attention",
+            "value": "causal self-attention (tree attention mask at decoding)"
+          }
+        ]
+      },
+      {
+        "id": "final_hidden",
+        "type": "norm",
+        "params": [
+          {
+            "key": "description",
+            "value": "last hidden state h_t"
+          }
+        ]
+      },
+      {
+        "id": "lm_head",
+        "type": "head",
+        "params": [
+          {
+            "key": "predicts",
+            "value": "token t+1 (p^(0))"
+          }
+        ]
+      },
+      {
+        "id": "medusa_heads",
+        "type": "medusa_heads",
+        "params": [
+          {
+            "key": "num_heads",
+            "value": "K (five recommended at most)"
+          },
+          {
+            "key": "structure",
+            "value": "single-layer FFN with residual: softmax(W2 (SiLU(W1 h_t) + h_t))"
+          },
+          {
+            "key": "init",
+            "value": "W2 from original LM head, W1 zero"
+          },
+          {
+            "key": "predicts",
+            "value": "k-th head predicts token t+k+1"
+          }
+        ]
+      },
+      {
+        "id": "tree_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "candidates",
+            "value": "Cartesian product of top-s_k predictions per head"
+          },
+          {
+            "key": "mask",
+            "value": "tree-structured mask, positional indices adjusted"
+          }
+        ]
+      },
+      {
+        "id": "acceptance",
+        "type": "verification",
+        "params": [
+          {
+            "key": "scheme",
+            "value": "rejection sampling or typical acceptance"
+          },
+          {
+            "key": "criterion",
+            "value": "p_orig > min(epsilon, delta*exp(-H))"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "transformer_blocks"
+      },
+      {
+        "src": "transformer_blocks",
+        "dst": "final_hidden"
+      },
+      {
+        "src": "final_hidden",
+        "dst": "lm_head"
+      },
+      {
+        "src": "final_hidden",
+        "dst": "medusa_heads"
+      },
+      {
+        "src": "lm_head",
+        "dst": "tree_attention"
+      },
+      {
+        "src": "medusa_heads",
+        "dst": "tree_attention"
+      },
+      {
+        "src": "tree_attention",
+        "dst": "acceptance"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "transformer_blocks"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2401.10774",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

@@ -1,0 +1,305 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can KV cache be quantized to 2 bits without tuning while preserving accuracy and improving memory and throughput?",
+      "evidence": {
+        "quote": "A straightforward and effective solution to reduce KV cache size is quantization, which decreases the total bytes taken by KV cache.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "KIVI",
+        "evidence": {
+          "quote": "From this analysis, we developed a tuning-free 2bit KV cache quantization algorithm named KIVI.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "CoQA",
+        "evidence": {
+          "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+          "section": "Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TruthfulQA",
+        "evidence": {
+          "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+          "section": "Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+          "section": "Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "For LongBench, we chose tasks from four subgroups.",
+          "section": "Settings"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-haystack (NIAH)",
+        "evidence": {
+          "quote": "We also consider the needle-in-a-haystack 1The closed-end tasks such as MMLU are not ideal to evaluate KIVI since they only involve one decoding step and directly fetch the output logits, which is not suitable for studying the impact of compressed KV cache.",
+          "section": "Settings"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context generation and reasoning evaluation of quantized KV cache",
+        "evidence": {
+          "quote": "Tasks. As we analyzed in Section 2, the KV cache size grows larger with a longer context.",
+          "section": "Settings"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Exact match accuracy, BLEU, ROUGE, F1, classification and similarity scores",
+        "evidence": {
+          "quote": "For LM-eval, we adopt CoQA (Exact match accuracy), TruthfulQA (BLEU score), and GSM8K (Exact match accuracy).",
+          "section": "Settings"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "KIVI enables up to 4× larger batch size and 2.35× to 3.47× throughput on Llama-2-7B.",
+        "evidence": {
+          "quote": "As shown in Figure 5, with similar maximum memory usage, KIVI enables up to 4× larger batch size and gives 2.35× ∼3.47× larger throughput.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "KIVI-2 achieves almost the same quality with 2.6x less peak memory for Llama-2-7B.",
+        "evidence": {
+          "quote": "KIVI can efficiently compress KV cache to 2bit and bring 2.6× peak memory usage reduction for Llama-2-7B, with little to no accuracy drop.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Falcon-7B with multi-query attention needs 4bit KIVI to maintain accuracy, while 2bit may have a large accuracy drop.",
+        "evidence": {
+          "quote": "Thus, in Table 3, 4bit KIVI is needed to maintain the accuracy, while 2bit KIVI may have a large accuracy drop in this case.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fake 2bit quantization significantly worsens GSM8K, which the full-precision sliding window mitigates.",
+        "evidence": {
+          "quote": "We also note that for hard generation tasks such as GSM8K, the fake “2bit (K per-channel, V per-token)” quantization results are significantly worse than the full precision counterparts.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Further optimize the implementation to reduce the overhead of quantization process during the prefill and decoding phase.",
+        "evidence": {
+          "quote": "In the future, we will further optimize the implementation to reduce the overhead of quantization process during the prefill and decoding phase.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Fuse the KV cache quantization process with previous operations to greatly increase speed-up.",
+        "evidence": {
+          "quote": "We also note that this speed-up can be greatly increased if we further fuse the KV cache quantization process with previous operations. We leave it as one of future work.",
+          "section": "Experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "quantization"
+      ],
+      "granularity": [
+        "channel",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "2-bit",
+      "base_models": [
+        {
+          "value": "Llama-2-7B",
+          "evidence": {
+            "quote": "KIVI can efficiently compress KV cache to 2bit and bring 2.6× peak memory usage reduction for Llama-2-7B, with little to no accuracy drop.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Falcon-7B",
+          "evidence": {
+            "quote": "We evaluate KIVI using three popular model families: Llama/Llama-2 (Touvron et al., 2023a;b), Falcon (Penedo et al., 2023) and Mistral (Jiang et al., 2023).",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B",
+          "evidence": {
+            "quote": "We evaluate KIVI using three popular model families: Llama/Llama-2 (Touvron et al., 2023a;b), Falcon (Penedo et al., 2023) and Mistral (Jiang et al., 2023).",
+            "section": "Settings"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2402.02750",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 94.7,
+    "dropped_ungrounded": 1
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "attention_type",
+            "value": "multi-head (Llama, Mistral); multi-query (Falcon)"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "key_cache",
+            "value": "per-channel 2bit quantized groups (G=32) plus full-precision residual (R=128)"
+          },
+          {
+            "key": "value_cache",
+            "value": "per-token 2bit quantized plus full-precision residual queue (R=128)"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "quantization",
+      "granularity": "key per-channel, value per-token (group size 32)",
+      "budget": "2bit",
+      "phase": "both prefill and decoding (prefill passes exact KV to next layers; only quantized KV retained)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn",
+      "norm"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2402.02750",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

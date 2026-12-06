@@ -1,0 +1,273 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "RazorAttention",
+        "evidence": {
+          "quote": "Therefore, we propose RazorAttention, a training-free KV cache compression algorithm, which maintains a full cache for these crucial retrieval heads and discards the remote tokens in non-retrieval heads.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "compensation token",
+        "evidence": {
+          "quote": "Furthermore, we introduce a novel mechanism involving a “compensation token” to further recover the information in the dropped tokens.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "The selected models are evaluated on Longbench [10] and Needle In A Haystack [9] to demonstrate their capabilities in long-context circumstances.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle In A Haystack",
+        "evidence": {
+          "quote": "The selected models are evaluated on Longbench [10] and Needle In A Haystack [9] to demonstrate their capabilities in long-context circumstances.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "long-context language modeling and retrieval",
+        "evidence": {
+          "quote": "Extensive evaluations across a diverse set of large language models (LLMs) demonstrate that RazorAttention achieves a reduction in KV cache size by over 70% without noticeable impacts on performance.",
+          "section": "abstract"
+        },
+        "confidence": "low"
+      }
+    ],
+    "metrics": [],
+    "results": [
+      {
+        "value": "RazorAttention reduces KV cache size by over 70% without noticeable impacts on performance",
+        "evidence": {
+          "quote": "Extensive evaluations across a diverse set of large language models (LLMs) demonstrate that RazorAttention achieves a reduction in KV cache size by over 70% without noticeable impacts on performance.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Only about 15% of heads in RoPE models are retrieval heads; dropping remote tokens in retrieval heads causes a 16% accuracy drop while non-retrieval drop causes 1.5%",
+        "evidence": {
+          "quote": "Notably, only about 15% of the heads, which we term as retrieval heads, are capable of effectively utilizing long-range information while the rest heads only focus on the local context.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The first question is why attention heads in LLMs behave so differently and how retrieval heads operate under lengthy inputs.",
+        "evidence": {
+          "quote": "The first question is why attention heads in LLMs behave so differently and how retrieval heads operate under lengthy inputs.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Achieving a higher compression ratio remains a challenge; the 70% reduction could be further improved.",
+        "evidence": {
+          "quote": "Although we have successfully reduced the KV cache by 70%, we believe this number can be further RazorAttention: Efficient KV Cache Compression Through Retrieval Heads A PREPRINT improved.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The optimal configuration on other models might be different, requiring more or fewer retrieval heads.",
+        "evidence": {
+          "quote": "Moreover, although we have tested our algorithm on several models, the optimal configuration on other models might be different, meaning that we might need more or less retrieval heads under different cases.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Continue investigating why attention heads behave differently and how retrieval heads operate under lengthy inputs.",
+        "evidence": {
+          "quote": "These topics are quite important and we will keep investigating them in the future work.",
+          "section": "limitations"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "merging"
+      ],
+      "granularity": [
+        "head",
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": "over 70% KV cache reduction (approx. 3X)",
+      "base_models": [
+        {
+          "value": "Qwen1.5-7B",
+          "evidence": {
+            "quote": "We use Qwen1.5-7B and Qwen1.5-72B for testing since they are RoPE models with a context length of 32K.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama3-8B",
+          "evidence": {
+            "quote": "We also include Llama3-8B to validate the performance of RazorAttention on GQA models.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Baichuan2-13B",
+          "evidence": {
+            "quote": "We choose Baichuan2-13B to demonstrate the effectiveness of RazorAttention on ALiBi models.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Llama2-7B-80K",
+          "evidence": {
+            "quote": "We use Llama2-7B-80K from [8] since the context length of this model is 80K.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 80000,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2407.15891",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "head_split",
+            "value": "retrieval heads (echo top-1%, induction top-14%) keep full KV cache; non-retrieval heads keep recent tokens, sink tokens and one compensation token"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "policy",
+            "value": "RazorAttention compression"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen1.5-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen1.5-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen1.5-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 32768
+    },
+    "kv_plugin": {
+      "family": "retrieval-head-aware KV cache compression",
+      "granularity": "per attention head",
+      "budget": "3.125x compression (buffer max(4000, N/5))",
+      "phase": "decoding (after prefill, applied to non-retrieval heads)"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2407.15891",
+    "kv_memory_check": {
+      "context_len": 32768,
+      "full_cache_gb": 17.18,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

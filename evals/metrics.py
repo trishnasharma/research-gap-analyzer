@@ -57,15 +57,28 @@ def similarity(a: str, b: str) -> float:
     return max(char, tok)
 
 
+def dedup(values: Iterable[str]) -> list[str]:
+    """Original values, one per normalized form, in first-seen order. Indices into this list are the
+    indices match_values uses (e.g. for `extra` pairs from the semantic matcher)."""
+    seen, out = set(), []
+    for v in values:
+        if v and v.strip() and (k := normalize(v)) not in seen:
+            seen.add(k)
+            out.append(v)
+    return out
+
+
 def match_values(pred: Iterable[str], gold: Iterable[str], fuzzy: bool = False,
-                 threshold: float = FUZZY_THRESHOLD) -> tuple[list[tuple[str, str]], list[str], list[str]]:
+                 threshold: float = FUZZY_THRESHOLD,
+                 extra: Optional[list[tuple[int, int]]] = None) -> tuple[list[tuple[str, str]], list[str], list[str]]:
     """Greedy one-to-one matching on normalized values (best pairs first).
 
     Returns (matched (pred, gold) pairs, unmatched predictions, unmatched gold values).
-    Duplicates after normalization count once.
+    Duplicates after normalization count once. `extra` (pred index, gold index) pairs, indices into
+    dedup(pred) / dedup(gold), are added afterwards for items still unmatched (paraphrase matches).
     """
-    p = list(dict.fromkeys(normalize(v) for v in pred if v and v.strip()))
-    g = list(dict.fromkeys(normalize(v) for v in gold if v and v.strip()))
+    p = [normalize(v) for v in dedup(pred)]
+    g = [normalize(v) for v in dedup(gold)]
     cands = []
     for i, pv in enumerate(p):
         for j, gv in enumerate(g):
@@ -76,6 +89,11 @@ def match_values(pred: Iterable[str], gold: Iterable[str], fuzzy: bool = False,
     used_p, used_g, pairs = set(), set(), []
     for _, i, j in cands:
         if i not in used_p and j not in used_g:
+            used_p.add(i)
+            used_g.add(j)
+            pairs.append((p[i], g[j]))
+    for i, j in extra or []:
+        if 0 <= i < len(p) and 0 <= j < len(g) and i not in used_p and j not in used_g:
             used_p.add(i)
             used_g.add(j)
             pairs.append((p[i], g[j]))
@@ -121,18 +139,21 @@ def _values(record: PaperRecord | dict, field: str, skip_needs_review: bool = Fa
 
 
 def field_prf(pred: PaperRecord | dict, gold: PaperRecord | dict, fuzzy: Optional[bool] = None,
-              threshold: float = FUZZY_THRESHOLD, skip_needs_review: bool = False) -> dict[str, Counts]:
+              threshold: float = FUZZY_THRESHOLD, skip_needs_review: bool = False,
+              semantic: Optional[dict[str, list[tuple[int, int]]]] = None) -> dict[str, Counts]:
     """TP / FP / FN per field for one paper.
 
     fuzzy=None (default): exact normalized match for name fields, fuzzy for free-text fields.
     fuzzy=True / False forces one mode for every field.
+    semantic: field -> (pred index, gold index) paraphrase pairs from evals.semantic_match, added after
+    the exact/fuzzy pass.
     Gold may be the raw JSON dict (so `needs_review` items can be skipped).
     """
     out = {}
     for field in FIELDS:
         use_fuzzy = (field in FREE_TEXT_FIELDS) if fuzzy is None else fuzzy
         pairs, fp, fn = match_values(_values(pred, field), _values(gold, field, skip_needs_review),
-                                     use_fuzzy, threshold)
+                                     use_fuzzy, threshold, (semantic or {}).get(field))
         out[field] = Counts(len(pairs), len(fp), len(fn))
     return out
 

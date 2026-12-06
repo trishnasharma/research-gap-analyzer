@@ -1,0 +1,316 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a context-aware dynamic draft tree, built from the draft model's confidence scores as acceptance-rate estimates, speed up lossless speculative sampling beyond EAGLE's static draft tree?",
+      "evidence": {
+        "quote": "Interestingly, we found that the acceptance rate of draft tokens is also context-dependent.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "EAGLE-2",
+        "evidence": {
+          "quote": "In this paper, building upon EAGLE, we propose EAGLE-2, which introduces a new technique of context-aware dynamic draft tree into drafting modeling.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EAGLE",
+        "evidence": {
+          "quote": "EAGLE (Li et al., 2024b) is an improvement over speculative sampling.",
+          "section": "related_work"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Standard speculative sampling (SpS)",
+        "evidence": {
+          "quote": "We compare EAGLE-2 with recent lossless speculative sampling methods, including standard speculative sampling (Leviathan et al., 2023; Chen et al., 2023a; Joao Gante, 2023), PLD (Saxena, 2023), Medusa (Cai et al., 2024), Lookahead (Fu et al., 2023), Hydra (Ankner et al., 2024), and EAGLE (Li et al., 2024b).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "MT-bench",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "HumanEval",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Alpaca",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CNN/Daily Mail",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Natural Questions",
+        "evidence": {
+          "quote": "For multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering tasks, we chose the MT-bench (Zheng et al., 2023), HumanEval (Chen et al., 2021), GSM8K (Cobbe et al., 2021), Alpaca (Taori et al., 2023), CNN/Daily Mail (Nallapati et al., 2016), and Natural Questions (Kwiatkowski et al., 2019) datasets, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, question answering",
+        "evidence": {
+          "quote": "We conducted comprehensive and extensive tests on six tasks: multi-turn conversation, code generation, mathematical reasoning, instruction following, summarization, and question answering.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup ratio",
+        "evidence": {
+          "quote": "Speedup Ratio: The actual test speedup ratio relative to vanilla autoregressive decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Average acceptance length τ",
+        "evidence": {
+          "quote": "Average Acceptance Length τ: The average number of tokens generated per drafting-verification cycle, which corresponds to the number of tokens accepted from the draft.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "EAGLE-2 achieves speedup ratios of 3.05x-4.26x, 20%-40% faster than EAGLE-1.",
+        "evidence": {
+          "quote": "We conducted extensive evaluations on three series of LLMs and six tasks, with EAGLE-2 achieving speedup ratios 3.05x- 4.26x, which is 20%-40% faster than EAGLE-1.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Draft model confidence is well calibrated with acceptance rate.",
+        "evidence": {
+          "quote": "Draft tokens with confidence score below 0.05 have an acceptance rate of approximately 0.04, while those with confidence score above 0.95 have an acceptance rate of about 0.98.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "EAGLE-2 had the highest speedup and longest acceptance length across all datasets and LLMs.",
+        "evidence": {
+          "quote": "Across all datasets and LLMs we tested, EAGLE-2 achieved the highest speedup ratios.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ablations show both value-based expansion and reranking improve speedup and acceptance length.",
+        "evidence": {
+          "quote": "As shown in Table 3, reranking improved both the average acceptance length and the speedup ratio.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Draft models trained only on SFT data give lower acceptance on knowledge-heavy QA and summarization tasks.",
+        "evidence": {
+          "quote": "Medusa, Hydra, EAGLE, and EAGLE-2 have lower average acceptance lengths on QA (Natural Questions) and summarization (CNN/DM) tasks compared to other tasks, whereas standard speculative sampling does not show this reduction.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Expand the draft model's training data.",
+        "evidence": {
+          "quote": "This suggests the potential benefits of expanding the draft model’s training data.",
+          "section": "experiments"
+        },
+        "confidence": "low"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2406.16858",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "target_llm",
+        "type": "transformer_decoder",
+        "params": [
+          {
+            "key": "role",
+            "value": "original LLM used for verification"
+          }
+        ]
+      },
+      {
+        "id": "draft_model",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "role",
+            "value": "EAGLE draft model, unchanged in training and inference"
+          },
+          {
+            "key": "input",
+            "value": "tokens in the current draft tree layer"
+          }
+        ]
+      },
+      {
+        "id": "expansion",
+        "type": "dynamic_tree_expansion",
+        "params": [
+          {
+            "key": "selection",
+            "value": "top-k nodes by value (product of confidence scores along the path)"
+          }
+        ]
+      },
+      {
+        "id": "reranking",
+        "type": "rerank",
+        "params": [
+          {
+            "key": "selection",
+            "value": "top-m nodes by value over all draft tokens"
+          }
+        ]
+      },
+      {
+        "id": "flatten_mask",
+        "type": "tree_attention_mask",
+        "params": [
+          {
+            "key": "function",
+            "value": "flatten selected tokens to 1D and build attention mask so each token sees only its ancestors"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "verification",
+        "params": [
+          {
+            "key": "role",
+            "value": "original LLM verifies draft tokens in one forward pass"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna 7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "target_llm",
+        "dst": "draft_model"
+      },
+      {
+        "src": "draft_model",
+        "dst": "expansion"
+      },
+      {
+        "src": "expansion",
+        "dst": "draft_model"
+      },
+      {
+        "src": "expansion",
+        "dst": "reranking"
+      },
+      {
+        "src": "reranking",
+        "dst": "flatten_mask"
+      },
+      {
+        "src": "flatten_mask",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "target_llm"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna 7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2406.16858",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

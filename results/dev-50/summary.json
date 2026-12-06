@@ -1,0 +1,111 @@
+{
+  "run_dir": "C:\\WSL\\Columbia\\gap-analyzer\\data\\runs\\dev-50",
+  "topic": "KV cache compression",
+  "topic_slug": "kv-cache",
+  "started": "2026-12-05T19:06:43",
+  "finished": "2026-12-05T19:08:52",
+  "papers_in": 50,
+  "records_out": 50,
+  "cells": 13206,
+  "empty_cells": 12429,
+  "gap_cards": 15,
+  "matrices": {
+    "technique_x_dataset": 13206,
+    "technique_x_context": 710,
+    "technique_x_base_model": 12354,
+    "technique_x_compression_approach": 568,
+    "technique_x_retention_granularity": 710,
+    "technique_x_memory_budget_regime": 426,
+    "technique_x_tuning_requirement": 284,
+    "technique_x_evaluation_benchmark_focus": 284
+  },
+  "verifier_flags": 0,
+  "baseline_gaps": 9,
+  "facets": [
+    "compression_approach",
+    "retention_granularity",
+    "memory_budget_regime",
+    "tuning_requirement",
+    "evaluation_benchmark_focus"
+  ],
+  "facet_coverage": {
+    "compression_approach": 1.0,
+    "evaluation_benchmark_focus": 1.0,
+    "memory_budget_regime": 0.94,
+    "retention_granularity": 0.92,
+    "tuning_requirement": 0.96
+  },
+  "facet_items_dropped": 2,
+  "grounded_pct": 99.8,
+  "items_dropped": 2,
+  "stages": {
+    "parse": {
+      "status": "ok",
+      "done": 0,
+      "cached": 50,
+      "failed": 0,
+      "seconds": 0.05
+    },
+    "schema": {
+      "status": "cached"
+    },
+    "extract": {
+      "status": "ok",
+      "done": 0,
+      "cached": 50,
+      "failed": 0,
+      "seconds": 0.03
+    },
+    "verify": {
+      "status": "ok",
+      "done": 0,
+      "cached": 50,
+      "failed": 0,
+      "seconds": 0.04
+    },
+    "facets": {
+      "status": "ok",
+      "done": 0,
+      "cached": 50,
+      "failed": 0,
+      "seconds": 0.09
+    },
+    "normalize": {
+      "status": "ok",
+      "seconds": 0.07
+    },
+    "compare": {
+      "status": "ok",
+      "seconds": 0.46
+    },
+    "gap_check": {
+      "status": "skipped",
+      "reason": "network search off (pass --search)"
+    },
+    "synthesize": {
+      "status": "ok",
+      "seconds": 84.95
+    },
+    "judge": {
+      "status": "ok",
+      "seconds": 42.81
+    },
+    "baseline": {
+      "status": "cached"
+    }
+  },
+  "tier": "dev",
+  "models": {
+    "extract": "claude-haiku-5-5",
+    "verify": "claude-haiku-5-5",
+    "schema": "claude-haiku-5-5",
+    "synthesize": "claude-haiku-5-5",
+    "judge": "claude-sonnet-5-5"
+  },
+  "usage": {
+    "calls": 36,
+    "input_tokens": 47448,
+    "output_tokens": 17716,
+    "cost_usd": 0.0643
+  }
+}

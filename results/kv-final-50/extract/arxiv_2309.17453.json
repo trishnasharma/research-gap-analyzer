@@ -1,0 +1,261 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can an LLM be deployed for infinite-length streaming inputs without sacrificing efficiency and performance?",
+      "evidence": {
+        "quote": "In this paper, we first introduce the concept of LLM streaming applications and ask the question: Can we deploy an LLM for infinite-length inputs without sacrificing efficiency and performance?",
+        "section": "introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "StreamingLLM",
+        "evidence": {
+          "quote": "Based on the above insights, we propose StreamingLLM, a simple and efficient framework that enables LLMs trained with a finite attention window to work on text of infinite length without finetuning.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Pre-training with a learnable sink token",
+        "evidence": {
+          "quote": "Specifically, we suggest that an extra learnable token at the beginning of all training samples can serve as a designated attention sink.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "PG19",
+        "evidence": {
+          "quote": "We firstly evaluate StreamingLLM’s language modeling perplexity using the concatenated PG19 (Rae et al., 2020) test set, which contains 100 long books.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "StreamEval",
+        "evidence": {
+          "quote": "Highlighting a more fitting scenario for StreamingLLM, we introduce a dataset, StreamEval, inspired by the LongEval (Li et al., 2023) benchmark.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-text language modeling",
+        "evidence": {
+          "quote": "We firstly evaluate StreamingLLM’s language modeling perplexity using the concatenated PG19 (Rae et al., 2020) test set, which contains 100 long books.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity",
+        "evidence": {
+          "quote": "Perplexities are measured using the Llama-2-13B model on the first book (65K tokens) in the PG-19 test set.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "Up to 22.2x per-token speedup over sliding window with recomputation",
+        "evidence": {
+          "quote": "Thus, StreamingLLM achieves an impressive speedup, reaching up to 22.2× per token.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Does not extend context window or long-term memory; unsuitable for long-document tasks",
+        "evidence": {
+          "quote": "Consequently, StreamingLLM is not suitable for tasks that demand long-term memory and extensive data dependency, such as long document question-answering (QA) and summarization.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Improve models' ability to utilize extensive contexts",
+        "evidence": {
+          "quote": "Future research efforts should target enhancing these models’ capabilities to utilize extensive contexts better.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "sliding_window_sink",
+        "eviction"
+      ],
+      "granularity": [
+        "token"
+      ],
+      "training_free": true,
+      "compression_ratio": null,
+      "base_models": [
+        {
+          "value": "Llama-2-[7,13,70]B",
+          "evidence": {
+            "quote": "With StreamingLLM, models including Llama-2-[7, 13, 70]B, MPT-[7, 30]B, Falcon-[7, 40]B, and Pythia- [2.9,6.9,12]B can reliably model 4 million tokens, and potentially even more.",
+            "section": "introduction"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 4000000,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2309.17453",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "note",
+            "value": "keys cached before rotary transformation"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "parts",
+            "value": "attention sinks (4 initial tokens) + rolling KV cache of recent tokens"
+          }
+        ]
+      },
+      {
+        "id": "pos_in_cache",
+        "type": "positional_encoding",
+        "params": [
+          {
+            "key": "positions",
+            "value": "assigned relative to positions within the cache, not original text"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "softmax",
+            "value": "over sink tokens + recent tokens"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "pos_in_cache"
+      },
+      {
+        "src": "pos_in_cache",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "eviction (attention sinks + sliding window)",
+      "granularity": "token",
+      "budget": "4 initial sink tokens + recent tokens (e.g. 4+2044, 4+4092 cache)",
+      "phase": "decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "kv_cache",
+      "pos_in_cache",
+      "attention",
+      "ffn"
+    ],
+    "num_layers": null,
+    "pos_encoding": "RoPE / ALiBi (positions assigned within the cache)",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2309.17453",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

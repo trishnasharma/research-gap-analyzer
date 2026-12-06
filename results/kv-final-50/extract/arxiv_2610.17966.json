@@ -1,0 +1,361 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can low-rank KV cache compression preserve attention behavior and allocate ranks across heads under an explicit global budget under aggressive compression?",
+      "evidence": {
+        "quote": "We propose BELT, a low-rank KV cache compression framework.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "BELT: attention-distribution KL-based key objective with closed-form weighted SVD and learned global rank allocator",
+        "evidence": {
+          "quote": "A learned global rank allocator uses differentiable soft selection during training and hard selection at deployment to meet a user-specified component budget.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "BELT combined with Palu-Q and STAR-Q quantization",
+        "evidence": {
+          "quote": "We integrate Palu [9] and STAR-KV [10].",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "For long-context evaluation, we additionally test on LongBench [37] and RULER [38], covering diverse document-level and structured tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "RULER",
+        "evidence": {
+          "quote": "For long-context evaluation, we additionally test on LongBench [37] and RULER [38], covering diverse document-level and structured tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WikiText-2 and C4",
+        "evidence": {
+          "quote": "For accuracy, we measure perplexity on WikiText-2 [34] and C4 [35], and zero-shot accuracy on six tasks via LM-Evaluation-Harness [36].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Perplexity and zero-shot commonsense evaluation",
+        "evidence": {
+          "quote": "For accuracy, we measure perplexity on WikiText-2 [34] and C4 [35], and zero-shot accuracy on six tasks via LM-Evaluation-Harness [36].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context evaluation",
+        "evidence": {
+          "quote": "For long-context evaluation, we additionally test on LongBench [37] and RULER [38], covering diverse document-level and structured tasks.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Perplexity, zero-shot accuracy, LongBench/RULER average score, throughput, KV compression ratio",
+        "evidence": {
+          "quote": "We additionally evaluate perplexity, zero-shot accuracy, and the contributions of the compression bases and rank allocation; combined with 3-bit KV quantization, BELT reaches 17.8× KV cache compression within 2 points of the uncompressed zero-shot accuracy.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "At 70% compression on Qwen3-32B BELT beats the strongest baseline by 23.3 LongBench points and 13.8 RULER points",
+        "evidence": {
+          "quote": "At 70% KV cache compression on Qwen3-32B, BELT improves the average score over the strongest evaluated baseline by 23.3 points on LongBench and 13.8 points on RULER.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Up to 3.26× decoding throughput and 87% lower KV memory on LLaMA-2-7B with quantization",
+        "evidence": {
+          "quote": "System-level measurements show up to 3.26× higher decoding throughput and 87% lower KV cache memory than full-cache inference on LLaMA-2-7B with KV quantization.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "Approximation guarantees are only verified at returned solutions, not uniformly over rank-constrained candidates",
+        "evidence": {
+          "quote": "They do not establish a uniform approximation guarantee over all rank-constrained candidates.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hard allocation optimality is not established",
+        "evidence": {
+          "quote": "Nor does exact budget satisfaction establish optimality of the learned hard allocation.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "low_rank",
+        "quantization"
+      ],
+      "granularity": [
+        "head",
+        "channel"
+      ],
+      "training_free": false,
+      "compression_ratio": "up to 70% low-rank; 17.8× with 3-bit quantization",
+      "base_models": [
+        {
+          "value": "LLaMA-2-7B",
+          "evidence": {
+            "quote": "We evaluate on four LLMs: LLaMA-2-7B [31], LLaMA-3.1-8B-Instruct [32], Qwen3-32B [33], and MPT-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LLaMA-3.1-8B-Instruct",
+          "evidence": {
+            "quote": "We evaluate on four LLMs: LLaMA-2-7B [31], LLaMA-3.1-8B-Instruct [32], Qwen3-32B [33], and MPT-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Qwen3-32B",
+          "evidence": {
+            "quote": "We evaluate on four LLMs: LLaMA-2-7B [31], LLaMA-3.1-8B-Instruct [32], Qwen3-32B [33], and MPT-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "MPT-7B",
+          "evidence": {
+            "quote": "We evaluate on four LLMs: LLaMA-2-7B [31], LLaMA-3.1-8B-Instruct [32], Qwen3-32B [33], and MPT-7B.",
+            "section": "experiments"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 131072,
+      "phase": [
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2610.17966",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "qkv_proj",
+        "type": "attention",
+        "params": [
+          {
+            "key": "note",
+            "value": "W_K and W_V decomposed into low-rank W_down and W_up per head"
+          }
+        ]
+      },
+      {
+        "id": "belt_down",
+        "type": "low_rank_projection",
+        "params": [
+          {
+            "key": "role",
+            "value": "W_down (L^-1 U Sigma^1/2) compresses hidden state to rank r_i per head"
+          },
+          {
+            "key": "rank_allocation",
+            "value": "learned global allocation across heads and layers"
+          }
+        ]
+      },
+      {
+        "id": "kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "content",
+            "value": "low-rank compressed K/V latents"
+          }
+        ]
+      },
+      {
+        "id": "quant",
+        "type": "quantizer",
+        "params": [
+          {
+            "key": "method",
+            "value": "Palu-Q or STAR-Q with orthogonal transform (optional)"
+          }
+        ]
+      },
+      {
+        "id": "belt_up",
+        "type": "low_rank_projection",
+        "params": [
+          {
+            "key": "role",
+            "value": "W_up reconstructs keys/values"
+          }
+        ]
+      },
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "softmax attention with output projection W_O"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-2-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-2-7B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context,n_layers"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "qkv_proj"
+      },
+      {
+        "src": "qkv_proj",
+        "dst": "belt_down"
+      },
+      {
+        "src": "belt_down",
+        "dst": "quant"
+      },
+      {
+        "src": "quant",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "belt_down",
+        "dst": "kv_cache"
+      },
+      {
+        "src": "kv_cache",
+        "dst": "belt_up"
+      },
+      {
+        "src": "belt_up",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-2-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": {
+      "family": "low-rank decomposition (with optional quantization)",
+      "granularity": "per head key/value projections with learned global rank allocation across heads and layers",
+      "budget": "50% and 70% KV cache compression",
+      "phase": "offline decomposition with calibration; applied at prefill and decoding"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "qkv_proj",
+      "belt_down",
+      "kv_cache",
+      "belt_up",
+      "attention",
+      "ffn"
+    ],
+    "num_layers": 32,
+    "pos_encoding": "RoPE",
+    "reported_param_count": null,
+    "paper_id": "arxiv:2610.17966",
+    "kv_memory_check": {
+      "context_len": 4096,
+      "full_cache_gb": 2.147,
+      "fraction_kept": 0.5,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

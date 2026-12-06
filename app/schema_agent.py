@@ -17,7 +17,7 @@ The facet types (FacetSpec, FacetValue, TopicSchema) live in app/schemas.py (sch
 from __future__ import annotations
 
 import re
-from typing import Literal, Optional
+from typing import Literal, Optional, Sequence
 
 from pydantic import BaseModel, Field
 
@@ -57,17 +57,42 @@ def _snake(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
-def build_prompt(topic: str, abstracts: dict[str, str], max_chars: int = MAX_ABSTRACT_CHARS) -> str:
+def build_prompt(topic: str, abstracts: dict[str, str], max_chars: int = MAX_ABSTRACT_CHARS,
+                 seed_axes: Sequence[str] = ()) -> str:
     parts = [f"Topic: {topic}", f"Papers: {len(abstracts)}", ""]
+    if seed_axes:
+        parts[2:2] = ["Suggested starting axes (a hint only: keep, rename, split, merge or drop them, and add "
+                      "others, according to what the abstracts support):",
+                      *[f"- {a}" for a in seed_axes]]
+        parts.append("")
     for pid in sorted(abstracts):
         text = " ".join(abstracts[pid].split())[:max_chars]
         parts.append(f"[{pid}]\n{text}\n")
     return "\n".join(parts)
 
 
+def resolve_ids(cited: list[str], paper_ids: set[str]) -> list[str]:
+    """Map ids the model wrote to the input's ids: exact match, or the same id with/without the source
+    prefix ("2306.14048" -> "arxiv:2306.14048") when exactly one input id matches. Unknown ids are kept as
+    they are, so the caller can report them."""
+    by_bare: dict[str, list[str]] = {}
+    for pid in paper_ids:
+        by_bare.setdefault(pid.split(":", 1)[-1].strip().lower(), []).append(pid)
+    out = []
+    for c in cited:
+        c = c.strip().strip("[]")
+        matches = [c] if c in paper_ids else by_bare.get(c.split(":", 1)[-1].strip().lower(), [])
+        out.append(matches[0] if len(matches) == 1 else c)
+    return out
+
+
 def validate(proposed: list[FacetSpec], paper_ids: set[str]) -> tuple[list[FacetSpec], list[str]]:
     """Keep only facets the input supports. Returns (facets, notes on what was dropped or fixed)."""
     kept, notes, seen = [], [], set()
+    proposed = [f.model_copy(update={
+        "paper_ids": resolve_ids(f.paper_ids, paper_ids),
+        "allowed_values": [v.model_copy(update={"paper_ids": resolve_ids(v.paper_ids, paper_ids)})
+                           for v in f.allowed_values]}) for f in proposed]
     for f in proposed:
         name = _snake(f.name)
         if name in RESERVED:
@@ -139,12 +164,15 @@ def consensus(samples: list[list[FacetSpec]], min_votes: Optional[int] = None) -
 
 
 def propose_schema(topic: str, abstracts: dict[str, str], provider: LLMProvider,
-                   samples: int = 1, min_votes: Optional[int] = None) -> TopicSchema:
-    """Ask the provider `samples` times, validate each answer, keep the consensus."""
+                   samples: int = 1, min_votes: Optional[int] = None,
+                   seed_axes: Sequence[str] = ()) -> TopicSchema:
+    """Ask the provider `samples` times, validate each answer, keep the consensus.
+    seed_axes (e.g. app.topics.Topic.seed_axes) are shown as suggested starting axes; the agent may change
+    them, and its facets go through the same checks either way."""
     if not abstracts:
         raise ValueError("no abstracts to build a schema from")
     ids = set(abstracts)
-    prompt = build_prompt(topic, abstracts)
+    prompt = build_prompt(topic, abstracts, seed_axes=seed_axes)
     validated, notes = [], []
     for i in range(samples):
         proposed, _usage = provider.extract(SYSTEM, prompt, ProposedSchema)

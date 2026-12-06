@@ -1,0 +1,335 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How to avoid isolated token importance measurement and preserve semantic information in the KV cache during compression?",
+      "evidence": {
+        "quote": "This motivates us to rethink the following question: How to avoid isolated token importance measurement and preserve the semantic information in KV cache?",
+        "section": "Introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "ChunkKV",
+        "evidence": {
+          "quote": "We introduce ChunkKV, which fundamentally reimagines KV cache compression by treating semantic chunks - rather than isolated tokens - as basic compression units.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Layer-wise index reuse",
+        "evidence": {
+          "quote": "Based on the above findings of the KV cache index, we propose a training-free layer-wise index reuse method to further reduce the additional cost of KV cache compression, which reuses compressed token indices across multiple layers.",
+          "section": "Layer-Wise Index Reuse"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We use LongBench [25] to assess the performance of ChunkKV on tasks involving longcontext inputs.",
+          "section": "Long-Context Benchmark"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-In-A-HayStack (NIAH)",
+        "evidence": {
+          "quote": "We use NIAH [26] to evaluate the long-context retrieval capability of LLMs.",
+          "section": "Long-Context Benchmark"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "GSM8K",
+        "evidence": {
+          "quote": "In the in-context learning scenario, we evaluated multiple KV cache compression methods for GSM8K [27], which contains more than 1,000 arithmetic questions",
+          "section": "In-Context Learning"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "JailbreakV",
+        "evidence": {
+          "quote": "In this section, we evaluate the performance of ChunkKV on the JailbreakV benchmark [28], which is a safety Jailbreak benchmark for language models.",
+          "section": "In-Context Learning"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Many-Shot GSM8K",
+        "evidence": {
+          "quote": "Following Agarwal et al. [42], we consider manyshot GSM8K as a long-context reasoning scenario",
+          "section": "In-Context Learning"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context understanding (LongBench)",
+        "evidence": {
+          "quote": "LongBench is a meticulously designed benchmark suite that tests the capabilities of language models in handling extended documents and complex information sequences.",
+          "section": "Long-Context Benchmark"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Long-context retrieval (Needle-In-A-HayStack)",
+        "evidence": {
+          "quote": "NIAH requires retrieval capability, while LongBench is a meticulously designed benchmark suite",
+          "section": "Long-Context Benchmark"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Arithmetic reasoning (GSM8K)",
+        "evidence": {
+          "quote": "The consistent superior performance of ChunkKV in both models underscores its effectiveness in maintaining crucial contextual information for complex arithmetic reasoning tasks",
+          "section": "In-Context Learning"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Accuracy / performance gap relative to FullKV",
+        "evidence": {
+          "quote": "Tables 6 present the performance gap (in percentage) between each method and the FullKV baseline, where negative values indicate performance degradation compared to FullKV.",
+          "section": "Long-Context Benchmark"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Latency and throughput",
+        "evidence": {
+          "quote": "We evaluated the latency and throughput of ChunkKV compared to FullKV using LLaMA3-8B-Instruct on an A40 GPU.",
+          "section": "Index Reuse"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "ChunkKV_reuse delivers up to a 26.5% throughput improvement over FullKV.",
+        "evidence": {
+          "quote": "with ChunkKV_reuse delivering up to a 26.5% improvement over FullKV.",
+          "section": "Index Reuse"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "ChunkKV achieves 73.8% NIAH accuracy versus 58.9% for SnapKV on LLaMA-3-8B-Instruct at KV cache size 128 under 8k context.",
+        "evidence": {
+          "quote": "(a) ChunkKV, accuracy 73.8% (b) PyramidKV, accuracy 65.1% (c) SnapKV, accuracy 58.9% (d) StreamingLLM, accuracy 23.7%",
+          "section": "In-Context Learning"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The chunk-based design may be less suitable for tasks requiring absolute semantic fidelity, such as legal or biomedical document analysis.",
+        "evidence": {
+          "quote": "This approach may be less suitable for tasks requiring absolute semantic fidelity, where every single token can be critical.",
+          "section": "Limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Current implementation relies on fixed-size chunks; adaptive boundaries could improve semantic integrity but add latency.",
+        "evidence": {
+          "quote": "Finally, our current implementation relies on fixed-size chunks for computational efficiency.",
+          "section": "Limitations"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Adaptively determining chunk boundaries based on linguistic cues such as sentence endings.",
+        "evidence": {
+          "quote": "adaptively determining chunk boundaries based on linguistic cues (e.g., sentence endings) could potentially improve semantic integrity further",
+          "section": "Limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Dynamically adapting compression granularity based on task requirements.",
+        "evidence": {
+          "quote": "The ideal approach might involve dynamically adapting the compression granularity based on the perceived task requirements.",
+          "section": "Limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Analyzing how KV cache sparsity influences in-context learning theoretically.",
+        "evidence": {
+          "quote": "We left this as the future work to analyze how KV cache sparsity influences the in-context learning.",
+          "section": "Theoretical Understanding"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": {
+      "technique_family": [
+        "eviction",
+        "sliding_window_sink"
+      ],
+      "granularity": [
+        "block"
+      ],
+      "training_free": true,
+      "compression_ratio": "10% budget (also 20%, 30%)",
+      "base_models": [
+        {
+          "value": "LLaMA-3-8B-Instruct",
+          "evidence": {
+            "quote": "And also different models including DeepSeek-R1-Distill-Llama-8B [29],LLaMA-3-8B-Instruct [30], Mistral-7B-Instruct [31], and Qwen2-7B-Instruct [32].",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct",
+          "evidence": {
+            "quote": "And also different models including DeepSeek-R1-Distill-Llama-8B [29],LLaMA-3-8B-Instruct [30], Mistral-7B-Instruct [31], and Qwen2-7B-Instruct [32].",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Qwen2-7B-Instruct",
+          "evidence": {
+            "quote": "And also different models including DeepSeek-R1-Distill-Llama-8B [29],LLaMA-3-8B-Instruct [30], Mistral-7B-Instruct [31], and Qwen2-7B-Instruct [32].",
+            "section": "Introduction"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "DeepSeek-R1-Distill-Llama-8B",
+          "evidence": {
+            "quote": "we also include multistep reasoning LLM DeepSeek-R1-Distill-Llama-8B [29] to evaluate the performance of ChunkKV.",
+            "section": "Experiment Results"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 32000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2502.00299",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "kv_cache",
+            "value": "full KV cache of keys and values"
+          },
+          {
+            "key": "plugin",
+            "value": "ChunkKV chunk-level top-k KV selection with observe window"
+          }
+        ]
+      },
+      {
+        "id": "ffn",
+        "type": "ffn",
+        "params": []
+      },
+      {
+        "id": "norm",
+        "type": "norm",
+        "params": []
+      },
+      {
+        "id": "head",
+        "type": "head",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LLaMA-3-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "reference:Llama-3-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "embedding",
+        "dst": "attention"
+      },
+      {
+        "src": "attention",
+        "dst": "ffn"
+      },
+      {
+        "src": "ffn",
+        "dst": "norm"
+      },
+      {
+        "src": "norm",
+        "dst": "head"
+      }
+    ],
+    "base_model": {
+      "name": "LLaMA-3-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": null
+    },
+    "kv_plugin": {
+      "family": "chunk-level token eviction",
+      "granularity": "chunk of 10 tokens",
+      "budget": "10%",
+      "phase": "prefill"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "attention",
+      "ffn",
+      "norm"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2502.00299",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

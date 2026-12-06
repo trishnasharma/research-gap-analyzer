@@ -1,0 +1,15 @@
+{
+  "output": [
+    "Most speculative decoding evaluations report speedups on a narrow set of benchmarks (MT-Bench, CNN/DM, Spec-Bench, code) and single hardware setups, leaving generalization across languages, long-form reasoning, and multimodal tasks under-tested.",
+    "There is no unified theoretical model that jointly predicts acceptance rate, draft cost, and verifier batch cost to choose draft length or tree shape a priori for a given hardware and model pair.",
+    "Work on serving under high concurrency (continuous batching, mixed request loads, SLO constraints) is sparse compared with single-sequence latency studies.",
+    "Acceptance-rate criteria for lossless verification are still strict; relaxed or semantic acceptance schemes (typical acceptance, judge-based verification, RSD) trade off exact distribution preservation with speed, but their quality impact is rarely characterized systematically.",
+    "Training-free and self-speculative methods (LayerSkip, SWIFT, Token Recycling, Ouroboros, QuantSpec) are compared mainly against each other and against trained heads, with little analysis of when layer skipping or recycled tokens fail on distribution shift.",
+    "Drafter training-data design (on-policy vs off-policy data, distillation divergence choice, data scaling for draft heads) lacks a consistent empirical understanding across architectures.",
+    "Speculative decoding for multimodal and vision-language models is underexplored, with only a few methods (ViSpec, SPECVLM, LLaVA draft studies) and mostly on modest or task-specific setups.",
+    "Extension of speculative decoding to diffusion language models and non-autoregressive generators is only beginning, with unclear interaction between parallel denoising and draft verification.",
+    "Energy, memory, and cost efficiency are rarely reported alongside latency and throughput, even though speculative methods add drafter compute and KV cache overhead.",
+    "Edge and device-cloud collaborative speculative decoding lacks rigorous treatment of network latency, bandwidth variability, and privacy trade-offs.",
+    "Reproducibility and fair comparison are hampered by inconsistent baselines, hardware, temperature settings, and inference frameworks across papers."
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Can a pretrained diffusion language model serve as a training-free drafter producing multi-token drafts in a single forward pass for speculative decoding, while handling bidirectional conditioning and preset draft length?",
+      "evidence": {
+        "quote": "We revisit the drafting stage and present DiffuSpec, a training-free drop-in framework that uses a pretrained diffusion language model (DLM) to produce multi-token drafts in a single forward pass, while remaining compatible with standard AR verifiers.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "DiffuSpec",
+        "evidence": {
+          "quote": "To address these two issues, we present DiffuSpec, a training-free drop-in speculative decoding framework that uses a pretrained DLM as the drafter.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Causal-consistency path search (CPS)",
+        "evidence": {
+          "quote": "We then run left-to-right beam search (beam B) on the pruned lattice until EOS is placed.",
+          "section": "method"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Adaptive draft-length (ADL) controller",
+        "evidence": {
+          "quote": "Controller. With guardrails kmin ≤kt+1 ≤kmax, we adopt a one-line O(1) policy: kt+1 = clip  ˜Lgen t + δ 1{˜Lacc t ≥˜Lgen t }  , kmin, kmax  , (11) where clip(z, a, b) = min{max{z, a}, b} and δ > 0 is a small growth increment that activates when the verifier keeps up, namely when the accepted length matches the generated length on average.",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "Spec-Bench (MT-Bench, WMT-style translation, CNN/DailyMail, Natural Questions, GSM8K, DPR over Wikipedia)",
+        "evidence": {
+          "quote": "We follow the Spec-Bench protocol (Xia et al., 2024) and span six task families: Multiturn Conversation (MT; Zheng et al., 2023), Machine Translation (Trans), Summarization (Sum; Nallapati et al., 2016), Open-domain QA (QA; Kwiatkowski et al., 2019), Mathematical Reasoning (Math; Cobbe et al., 2021), and Retrieval-Augmented Generation (RAG; Karpukhin et al., 2020).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multi-turn conversation, translation, summarization, open-domain QA, math reasoning, RAG",
+        "evidence": {
+          "quote": "We follow the Spec-Bench protocol (Xia et al., 2024) and span six task families: Multiturn Conversation (MT; Zheng et al., 2023), Machine Translation (Trans), Summarization (Sum; Nallapati et al., 2016), Open-domain QA (QA; Kwiatkowski et al., 2019), Mathematical Reasoning (Math; Cobbe et al., 2021), and Retrieval-Augmented Generation (RAG; Karpukhin et al., 2020).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean Accepted Tokens (MAT)",
+        "evidence": {
+          "quote": "We report (i) Mean Accepted Tokens (MAT), the expected length of consecutively accepted prefixes per speculative step, averaged over all steps and examples; and (ii) Speedup, defined as end-to-end throughput relative to the AR-greedy baseline on the same target model and hardware.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup vs AR-greedy",
+        "evidence": {
+          "quote": "We report (i) Mean Accepted Tokens (MAT), the expected length of consecutively accepted prefixes per speculative step, averaged over all steps and examples; and (ii) Speedup, defined as end-to-end throughput relative to the AR-greedy baseline on the same target model and hardware.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "DiffuSpec achieves best training-free average: Mean-MAT 6.99 and Mean-Speedup 3.08x, up to 3x wall-clock speedup",
+        "evidence": {
+          "quote": "Tab. 1 shows that, on Spec-Bench, DiffuSpec achieves the best trainingfree average with Mean-MAT 6.99 and Mean-Speedup 3.08×.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "CPS contributes most acceptance gains; ADL translates into speedup",
+        "evidence": {
+          "quote": "Compared to the plain system (6.05 / 2.69×), CPS-only raises MAT by +0.90 and speedup by +0.29×, whereas ADL-only adds +0.38 MAT and +0.04×, respectively.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "More DLM refinement steps raise MAT but cut speedup",
+        "evidence": {
+          "quote": "Increasing the number of DLM refinement steps S improves proposal quality and acceptance (Mean-MAT 6.99 →7.33 from S=1 to 10; Fig. 7a), but substantially reduces throughput (Mean-Speedup 3.08× →0.93×), so we fix S=1.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [],
+    "future_work": [
+      {
+        "value": "System-level acceleration of DLM drafting, better proposal selection, richer adaptive control",
+        "evidence": {
+          "quote": "For future work, we highlight three directions: (i) system-level acceleration for DLM drafting (e.g., KV-cache–style reuse and fused kernels); (ii) stronger proposal selection via improved causal proxies or verifier-aware scoring to further increase acceptance; and (iii) richer adaptive control that jointly tunes draft length and search/pruning breadth online.",
+          "section": "conclusion"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2510.02358",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "dlm_drafter",
+        "type": "diffusion_drafter",
+        "params": [
+          {
+            "key": "model",
+            "value": "Dream-7B"
+          },
+          {
+            "key": "attention",
+            "value": "bidirectional"
+          },
+          {
+            "key": "refinement_steps",
+            "value": "1"
+          },
+          {
+            "key": "training",
+            "value": "training-free"
+          }
+        ]
+      },
+      {
+        "id": "cps",
+        "type": "causal_consistency_path_search",
+        "params": [
+          {
+            "key": "beam_size",
+            "value": "3"
+          },
+          {
+            "key": "mass_threshold_tau",
+            "value": "0.8"
+          },
+          {
+            "key": "M_max",
+            "value": "15"
+          },
+          {
+            "key": "lambda",
+            "value": "0.5"
+          },
+          {
+            "key": "causal_proxy",
+            "value": "3-gram KenLM"
+          }
+        ]
+      },
+      {
+        "id": "verifier",
+        "type": "target_lm_verification",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen2.5-32B"
+          },
+          {
+            "key": "decoding",
+            "value": "greedy"
+          }
+        ]
+      },
+      {
+        "id": "adl",
+        "type": "adaptive_draft_length_controller",
+        "params": [
+          {
+            "key": "k_min",
+            "value": "20"
+          },
+          {
+            "key": "k_max",
+            "value": "30"
+          },
+          {
+            "key": "delta",
+            "value": "10"
+          },
+          {
+            "key": "ema_rho",
+            "value": "0.5"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Qwen2.5-32B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:Qwen/Qwen2.5-32B"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "prefix",
+        "dst": "dlm_drafter"
+      },
+      {
+        "src": "dlm_drafter",
+        "dst": "cps"
+      },
+      {
+        "src": "cps",
+        "dst": "verifier"
+      },
+      {
+        "src": "verifier",
+        "dst": "adl"
+      },
+      {
+        "src": "dlm_drafter",
+        "dst": "adl"
+      },
+      {
+        "src": "adl",
+        "dst": "dlm_drafter"
+      }
+    ],
+    "base_model": {
+      "name": "Qwen2.5-32B",
+      "n_layers": 64,
+      "n_heads": 40,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 5120,
+      "max_context": 131072
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2510.02358",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

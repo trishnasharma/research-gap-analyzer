@@ -1,0 +1,359 @@
+{
+  "record": {
+    "research_question": {
+      "value": "How can speculative decoding be made faster and adaptive for agentic LLM workloads with long, repetitive, predictable token sequences?",
+      "evidence": {
+        "quote": "To address this gap, we introduce SuffixDecoding, a novel method that utilizes efficient suffix trees to cache long token sequences from prompts and previous outputs.",
+        "section": "abstract"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SuffixDecoding",
+        "evidence": {
+          "quote": "To address these limitations, we introduce SuffixDecoding (Fig 1), a model-free speculative decoding method for repetitive, agent-driven workloads.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hybrid SuffixDecoding + EAGLE-3",
+        "evidence": {
+          "quote": "Otherwise, we use a fall-back speculation method, such as EAGLE-3 [Li et al., 2025a].",
+          "section": "method"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "SWE-Bench",
+        "evidence": {
+          "quote": "For agentic applications, we trace requests from two real applications: OpenHands [Wang et al., 2024c] on SWE-Bench [Jimenez et al., 2024] (a GitHub issue resolution benchmark), and AgenticSQL, a proprietary multi-agent SQL generation workflow (Fig. 3).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "AgenticSQL",
+        "evidence": {
+          "quote": "For agentic applications, we trace requests from two real applications: OpenHands [Wang et al., 2024c] on SWE-Bench [Jimenez et al., 2024] (a GitHub issue resolution benchmark), and AgenticSQL, a proprietary multi-agent SQL generation workflow (Fig. 3).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Spec-Bench",
+        "evidence": {
+          "quote": "For non-agentic workloads, we use Spec-Bench, consisting of openended, single-turn tasks across 13 categories, in- Spec-Bench AgenticSQL SWE-Bench",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "WildChat",
+        "evidence": {
+          "quote": "Although SuffixDecoding is designed for agentic workloads with long repeated token sequences, it is also interesting to evaluate it using more open-ended workloads like WildChat (openended chat) [Zhao et al., 2024] and Magicoder (code-oriented chat) [Wei et al., 2023].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Magicoder",
+        "evidence": {
+          "quote": "Although SuffixDecoding is designed for agentic workloads with long repeated token sequences, it is also interesting to evaluate it using more open-ended workloads like WildChat (openended chat) [Zhao et al., 2024] and Magicoder (code-oriented chat) [Wei et al., 2023].",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SpiderSQL",
+        "evidence": {
+          "quote": "To evaluate this scenario, we run SuffixDecoding trained on WildChat outputs, and begin to send it inputs from SpiderSQL, which represents a very sudden distribution shift.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Agentic workloads: software engineering (SWE-Bench) and multi-agent SQL generation (AgenticSQL)",
+        "evidence": {
+          "quote": "We evaluate SuffixDecoding on two practical agent-driven workloads: SWE-Bench, an LLM-based software engineering benchmark, and AgenticSQL, a proprietary multi-agent pipeline application for SQL generation.",
+          "section": "introduction"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Speedup over vanilla decoding (time-per-output-token ratio)",
+        "evidence": {
+          "quote": "Speedup is measured as the ratio of wall-clock time-per-output-token relative to vanilla decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Mean accepted tokens per step",
+        "evidence": {
+          "quote": "SuffixDecoding’s superior performance in agentic workloads can be attributed to its consistently higher mean accepted tokens per decoding step.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "5.3x speedup on AgenticSQL, 2.8x over EAGLE-2/3, 1.9x over Token Recycling",
+        "evidence": {
+          "quote": "In AgenticSQL, SuffixDecoding obtains a mean speedup of 5.3× over vanilla decoding, a 2.8× improvement over EAGLE-2/3, and 1.9× higher than Token Recycling.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "End-to-end SWE-Bench: 1.8–4.5x speedup over vanilla, outperforming PLD by 1.3–3x",
+        "evidence": {
+          "quote": "In this end-to-end scenario, SuffixDecoding outperforms PLD by 1.3–3×, leading to a Figure 6: End-to-end task-completion time of the OpenHands agent on SWE-Bench Verified.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hybrid reaches 2.5x on Spec-Bench, beating EAGLE-3 (2.4x) and Token Recycling (2.2x)",
+        "evidence": {
+          "quote": "The Hybrid approach obtains a mean speedup of 2.5× over vanilla decoding, outperforming the 2.4× speedup from standalone EAGLE-3 and the 2.2× speedup from Token Recycling.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "SuffixDecoding alone underperforms model-based methods on less repetitive non-agentic workloads",
+        "evidence": {
+          "quote": "On non-agentic workloads such as Spec-Bench (which includes open-ended single-turn tasks and 8 MT-Bench categories), SuffixDecoding alone is outperformed by EAGLE-2/3 and Token Recycling, as expected for less repetitive scenarios.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Scoring may pick the per-request tree when the global tree was better",
+        "evidence": {
+          "quote": "The small degradations on the enrich and extract steps suggest that, when both trees are present, SuffixDecoding may sometimes choose a speculation tree from the per-request suffix tree when the global suffix tree may have been the better choice.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Improve the speculation tree scoring mechanism",
+        "evidence": {
+          "quote": "Improvements to SuffixDecoding’s speculation tree scoring mechanism may help bridge this gap.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Integrate with batch-level speculation control such as TurboSpec",
+        "evidence": {
+          "quote": "These are interesting and important directions for future work.",
+          "section": "appendix"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2411.04975",
+    "abstract_only": false,
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "base_llm",
+        "type": "transformer_decoder",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B-Instruct"
+          }
+        ]
+      },
+      {
+        "id": "global_suffix_tree",
+        "type": "suffix_tree",
+        "params": [
+          {
+            "key": "source",
+            "value": "outputs of prior requests"
+          },
+          {
+            "key": "memory",
+            "value": "CPU"
+          },
+          {
+            "key": "construction",
+            "value": "offline O(n) or online after request completion"
+          }
+        ]
+      },
+      {
+        "id": "per_request_suffix_tree",
+        "type": "suffix_tree",
+        "params": [
+          {
+            "key": "source",
+            "value": "prompt and output of current request"
+          },
+          {
+            "key": "construction",
+            "value": "online (Ukkonen)"
+          }
+        ]
+      },
+      {
+        "id": "pattern_match",
+        "type": "pattern_matching",
+        "params": [
+          {
+            "key": "pattern_length",
+            "value": "p in 1..P"
+          }
+        ]
+      },
+      {
+        "id": "spec_tree_expansion",
+        "type": "speculation_tree_expansion",
+        "params": [
+          {
+            "key": "MAX_SPEC",
+            "value": "alpha*p"
+          },
+          {
+            "key": "alpha_range",
+            "value": "1-4"
+          },
+          {
+            "key": "expansion",
+            "value": "greedy by D(N)"
+          }
+        ]
+      },
+      {
+        "id": "tree_scoring",
+        "type": "speculation_tree_scoring",
+        "params": [
+          {
+            "key": "score",
+            "value": "sum of D(N)"
+          }
+        ]
+      },
+      {
+        "id": "fallback_speculator",
+        "type": "draft_model",
+        "params": [
+          {
+            "key": "model",
+            "value": "EAGLE-3"
+          },
+          {
+            "key": "threshold",
+            "value": "tau"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "type": "tree_verification",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:unsloth/Llama-3.1-8B-Instruct"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "global_suffix_tree",
+        "dst": "pattern_match"
+      },
+      {
+        "src": "per_request_suffix_tree",
+        "dst": "pattern_match"
+      },
+      {
+        "src": "pattern_match",
+        "dst": "spec_tree_expansion"
+      },
+      {
+        "src": "spec_tree_expansion",
+        "dst": "tree_scoring"
+      },
+      {
+        "src": "tree_scoring",
+        "dst": "verification"
+      },
+      {
+        "src": "tree_scoring",
+        "dst": "fallback_speculator"
+      },
+      {
+        "src": "fallback_speculator",
+        "dst": "verification"
+      },
+      {
+        "src": "verification",
+        "dst": "base_llm"
+      },
+      {
+        "src": "base_llm",
+        "dst": "per_request_suffix_tree"
+      }
+    ],
+    "base_model": {
+      "name": "Llama-3.1-8B-Instruct",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 131072
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2411.04975",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

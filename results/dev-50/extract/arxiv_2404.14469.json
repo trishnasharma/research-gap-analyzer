@@ -1,0 +1,417 @@
+{
+  "record": {
+    "research_question": {
+      "value": "Whether attention allocation patterns of prompt tokens can be identified from an observation window before generation, enabling fine-tuning-free KV cache compression for long prompts",
+      "evidence": {
+        "quote": "Thus, LLMs knows what you are looking for before generation.",
+        "section": "Introduction"
+      },
+      "confidence": "high"
+    },
+    "methods": [
+      {
+        "value": "SnapKV",
+        "evidence": {
+          "quote": "To address this problem, this paper introduces SnapKV, an innovative and fine-tuning-free approach that efficiently minimizes KV cache size while still delivering comparable performance in real-world applications.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "H2O",
+        "evidence": {
+          "quote": "We compare SnapKV and H2O on the LongBench dataset to further demonstrate the performance of SnapKV.",
+          "section": "Experiments on LongBench"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Medusa",
+        "evidence": {
+          "quote": "Our investigation incorporates SnapKV with Medusa [35]3, a cutting-edge parallel decoding framework that utilizes multiple classifiers and tree attention mechanisms for drafting tokens, subsequently",
+          "section": "Case Study: Compatibility with Parallel Decoding"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "LongBench",
+        "evidence": {
+          "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets, spanning single and multi-document QA, summarization, few-shot learning, synthetic tasks, and code completion.",
+          "section": "Experiments on LongBench"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Needle-in-a-Haystack",
+        "evidence": {
+          "quote": "The Needle-in-a-Haystack test [18] challenges the model to accurately retrieve information from a specific sentence (\"needle\") concealed within an extensive document (the \"haystack\"), with the sentence placed at a random location.",
+          "section": "Needle-in-a-Haystack"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "LongEval-Lines",
+        "evidence": {
+          "quote": "Our evaluation utilizes the modified LongEval-Lines benchmark [19], incorporating randomly generated pairs and averaged scores.",
+          "section": "Ablation Study of Effectiveness of Pooling"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Ultrachat",
+        "evidence": {
+          "quote": "Our analysis utilizes samples from Ultrachat [11], a multi-turns, high-quality instruction dataset consisting of 1.4 million dialogues.",
+          "section": "Observations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "QMSum",
+        "evidence": {
+          "quote": "we analyze its hit rate on multiple long documents QA datasets including QMSum [12], a query-based multi-domain meeting summarization;",
+          "section": "Robustness Analysis of Hit Rate"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "bioasq",
+        "evidence": {
+          "quote": "To evaluate SnapKV’s impact on RAG, we ran tests on bioasq [21], multi-hop question answering with HotpotQA [22], and an internal benchmark on tool use, which further demonstrated its effectiveness.",
+          "section": "Experiments on Command-R"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "QASPER",
+        "evidence": {
+          "quote": "The experiments utilized a subset of the QASPER [37], with a fixed prompt instructing the LLM to summarize the paper.",
+          "section": "Case Study: Compatibility with Parallel Decoding"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Long-context question answering and summarization",
+        "evidence": {
+          "quote": "We evaluate SnapKV on these four models using LongBench [17], a multi-task benchmark designed to rigorously evaluate long context understanding capabilities across various datasets, spanning single and multi-document QA, summarization, few-shot learning, synthetic tasks, and code completion.",
+          "section": "Experiments on LongBench"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Retrieval augmented generation (RAG)",
+        "evidence": {
+          "quote": "We assess SnapKV’s effectiveness in RAG tasks, which are more intricate than synthetic long-context tasks like Needle-in-a-Haystack and closer to real use cases compared to tasks like NarrativeQA.",
+          "section": "Retrieval Augmented Generation (RAG)"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Decoding latency (ms/token)",
+        "evidence": {
+          "quote": "Figure 7: Decoding latency comparison of baseline implementation and SnapKV optimized solutions on various batch sizes.",
+          "section": "Decoding Speed and Memory Bound"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Hit rate",
+        "evidence": {
+          "quote": "The hit rate, H, is the number of important features successfully selected by the previous voting process over the total number of important features.",
+          "section": "SnapKV"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "F1 score",
+        "evidence": {
+          "quote": "We measured the model’s performance by calculating the F1-score when the model successfully retrieved the ground truth documents.",
+          "section": "Retrieval Augmented Generation (RAG)"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "SnapKV achieves a 3.6x speedup in decoding at 16k tokens with batch size 2 and extends the OOM limit from 16k to 131k input tokens (about 8.2x improvement) compared to baseline.",
+        "evidence": {
+          "quote": "Specifically, SnapKV achieves a consistent decoding speed with a 3.6x increase in generation speed and an 8.2x enhancement in memory efficiency compared to the baseline when processing inputs of 16K tokens.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SnapKV retains Command-R performance on Needle-in-a-Haystack with -0.5% difference at 128k length and 32x KV cache compression.",
+        "evidence": {
+          "quote": "As seen in Table 2, applying SnapKV to Command-R shows no degradation in performance, even with a 128k sequence length resulting in 32x compression of KV cache.",
+          "section": "Needle-in-a-Haystack"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SnapKV achieves approximately 98.8% of Command-R's RAG citation performance.",
+        "evidence": {
+          "quote": "As observed in Table 3, SnapKV demonstrates a remarkable ability to retain nearly 98.8% of Command-R’s performance.",
+          "section": "Retrieval Augmented Generation (RAG)"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SnapKV with Medusa achieved a 1.3x speedup over Medusa and 2.2x over native decoding for 10k-length sequences.",
+        "evidence": {
+          "quote": "which achieved a 1.3x speedup for sequences with 10k length compared to Medusa and a 2.2x speedup compared to the native decoding.",
+          "section": "Case Study: Compatibility with Parallel Decoding"
+        },
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "SnapKV's scope is primarily confined to the generative aspect of models, specifically targeting the KV cache during the generation.",
+        "evidence": {
+          "quote": "Despite its strengths, SnapKV’s scope is primarily confined to the generative aspect of models, specifically targeting the KV cache during the generation.",
+          "section": "Discussions"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SnapKV cannot extend a model's long context capability if the model inherently struggles with long contexts or exhibits poor performance.",
+        "evidence": {
+          "quote": "This limitation implies that SnapKV cannot extend a model’s long context capability if the model inherently struggles with long contexts or exhibits poor performance.",
+          "section": "Discussions"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "SnapKV's design does not cover the processing of the prompt inference, which limits its effectiveness in scenarios where the system cannot handle prompts of extensive length.",
+        "evidence": {
+          "quote": "Additionally, SnapKV’s design does not cover the processing of the prompt inference, which limits its effectiveness in scenarios where the system cannot handle prompts of extensive length.",
+          "section": "Discussions"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [],
+    "kv": {
+      "technique_family": [
+        "eviction"
+      ],
+      "granularity": [
+        "token",
+        "head"
+      ],
+      "training_free": true,
+      "compression_ratio": "KV cache limited to fixed budgets such as 1024, 2048, 4096 tokens; up to 380x compression in Needle-in-a-Haystack",
+      "base_models": [
+        {
+          "value": "LWM-Text-Chat-1M",
+          "evidence": {
+            "quote": "LWM-Text-Chat-1M [16] is a 7B instruction-fine-tuned model with up to one million context length.",
+            "section": "Benchmarks on LWM-Text-Chat-1M"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Mistral-7B-Instruct-v0.2",
+          "evidence": {
+            "quote": "We configured the model to consistently generate 512 tokens, facilitating a direct comparison with the prompting stage.",
+            "section": "Discussion of Generation Time Speedup"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "Command-R",
+          "evidence": {
+            "quote": "Further, we dive into a comprehensive examination of the Command-R [2] model, another leading open-source model in the field.",
+            "section": "Experiments"
+          },
+          "confidence": "high"
+        },
+        {
+          "value": "LongChat-7b-v1.5-32k",
+          "evidence": {
+            "quote": "We choose LWM-Text-Chat-1M with 1 million context length, LongChat-7b-v1.5-32k, Mistral-7B-Instruct-v0.2, Mixtral-8x7B-Instruct-v0.1 with 32k context length as our baselines.",
+            "section": "Experiments on LongBench"
+          },
+          "confidence": "high"
+        }
+      ],
+      "max_context_tested": 380000,
+      "phase": [
+        "prefill",
+        "decode"
+      ]
+    },
+    "paper_id": "arxiv:2404.14469",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "prompt_kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "role",
+            "value": "full prompt keys and values after prefill"
+          }
+        ]
+      },
+      {
+        "id": "observation_window",
+        "type": "attention",
+        "params": [
+          {
+            "key": "size",
+            "value": "16 to 64 tokens (last segment of prompt)"
+          }
+        ]
+      },
+      {
+        "id": "voting",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "sum attention weights over observation queries and heads"
+          }
+        ]
+      },
+      {
+        "id": "pooling_cluster",
+        "type": "ffn",
+        "params": [
+          {
+            "key": "op",
+            "value": "1D max pooling, kernel size 5 to 13, stride 1"
+          }
+        ]
+      },
+      {
+        "id": "topk_select",
+        "type": "attention",
+        "params": [
+          {
+            "key": "op",
+            "value": "per-head top-k indices over prefix positions"
+          }
+        ]
+      },
+      {
+        "id": "compressed_kv_cache",
+        "type": "kv_cache",
+        "params": [
+          {
+            "key": "budget",
+            "value": "1024 to 4096 prompt tokens"
+          }
+        ]
+      },
+      {
+        "id": "decode_attention",
+        "type": "attention",
+        "params": [
+          {
+            "key": "role",
+            "value": "generation-phase attention over compressed prompt KV plus new tokens"
+          }
+        ]
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "LWM-Text-Chat-1M"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:LargeWorldModel/LWM-Text-Chat-1M"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "max_context"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "prompt_kv_cache",
+        "dst": "observation_window"
+      },
+      {
+        "src": "observation_window",
+        "dst": "voting"
+      },
+      {
+        "src": "voting",
+        "dst": "pooling_cluster"
+      },
+      {
+        "src": "pooling_cluster",
+        "dst": "topk_select"
+      },
+      {
+        "src": "topk_select",
+        "dst": "compressed_kv_cache"
+      },
+      {
+        "src": "observation_window",
+        "dst": "compressed_kv_cache"
+      },
+      {
+        "src": "compressed_kv_cache",
+        "dst": "decode_attention"
+      }
+    ],
+    "base_model": {
+      "name": "LWM-Text-Chat-1M",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 1000000
+    },
+    "kv_plugin": {
+      "family": "observation-window attention voting (SnapKV)",
+      "granularity": "per-head token selection with 1D pooling clustering",
+      "budget": "1024 prompt KV tokens (also 2048, 4096)",
+      "phase": "prefill: compress prompt KV before generation, then keep constant size"
+    },
+    "reported_kv_memory_gb": null,
+    "repeated_block": [
+      "voting",
+      "pooling_cluster",
+      "topk_select"
+    ],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": 7000000000,
+    "paper_id": "arxiv:2404.14469",
+    "kv_memory_check": {
+      "context_len": 1000000,
+      "full_cache_gb": 524.288,
+      "fraction_kept": null,
+      "status": "skipped",
+      "reason": "no reported memory or unparseable budget"
+    }
+  },
+  "notes": []
+}

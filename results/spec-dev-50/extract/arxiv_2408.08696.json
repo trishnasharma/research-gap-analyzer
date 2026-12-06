@@ -1,0 +1,283 @@
+{
+  "record": {
+    "research_question": null,
+    "methods": [
+      {
+        "value": "Token Recycling",
+        "evidence": {
+          "quote": "we propose Token Recycling. It stores candidate tokens in an adjacency matrix and employs a breadth-first-search (BFS)-like algorithm to construct a draft tree, which is then validated through tree attention.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Medusa-1 (training-based speculative decoding baseline)",
+        "evidence": {
+          "quote": "Medusa adds multiple additional LM heads in the final layer to predict draft tokens. We 1The largest model of Code Llama is 34B, for consistency and convenience in our comparisons, we refer to it as 33B. #Para Method SpecBench MBPP MT Trans Sum QA Math RAG MAT Ts/s Speed MAT Ts/s Speed 7B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 54.30 1.00 1.00 56.15 1.00 Lade 1.42 1.12 1.21 1.21 1.52 1.13 1.64 69.03 1.27 1.66 79.16 1.41 PLD 1.53 0.98 2.36 1.10 1.50 1.74 1.75 83.30 1.53 1.39 66.65 1.19 REST 1.37 1.05 1.12 1.42 1.06 1.30 1.84 66.29 1.22 2.08 87.08 1.55 Medusa 1.90 1.57 1.48 1.58 1.87 1.45 2.31 89.41 1.65 - - - TR 2.17 1.90 1.94 1.95 2.40 1.78 2.70 110.06 2.03 2.93 131.20 2.34 13B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 39.41 1.00 1.00 41.31 1.00 Lade 1.29 1.06 1.16 1.12 1.48 1.09 1.63 47.50 1.21 1.73 56.87 1.38 PLD 1.45 1.01 2.10 1.02 1.55 1.65 1.67 57.01 1.45 1.48 52.20 1.26 REST 1.51 1.14 1.31 1.50 1.17 1.50 1.82 53.34 1.35 2.05 70.13 1.70 Medusa 1.94 1.66 1.57 1.62 1.98 1.53 2.39 67.92 1.72 - - - TR 1.98 1.77 1.89 1.75 2.21 1.73 2.72 74.57 1.89 3.08 93.42 2.26 33B AR 1.00 1.00 1.00 1.00 1.00 1.00 1.00 18.44 1.00 1.00 19.44 1.00 Lade 1.32 1.09 1.20 1.17 1.55 1.14 1.61 23.03 1.25 1.70 29.22 1.50 PLD 1.43 1.06 1.94 1.08 1.55 1.41 1.55 25.89 1.40 1.41 25.89 1.33 REST 1.63 1.27 1.42 1.61 1.29 1.57 1.81 26.99 1.46 2.10 36.85 1.90 Medusa 1.98 1.75 1.63 1.68 2.09 1.61 2.32 33.11 1.80 - - - TR 1.95 1.75 1.92 1.77 2.24 1.78 2.63 35.16 1.91 3.05 45.43 2.34 Table 1: Performance of different methods on SpecBench (Vicuna) and on MBPP (Code Llama) across all parameter sizes. Speed is the displayed metric for categories of SpecBench. MBPP results exclude Medusa as it lacks a Code Llama variant. Medusa involves training while others are training-free. Bold represents the highest performance. focus on losses Medusa-1 since Medusa-2 is lossy.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Lookahead (Lade)",
+        "evidence": {
+          "quote": "Lookahead (Lade) constructs an n-gram retrieval library through additional n-gram generation during decoding, consuming significant computational resources.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "PLD",
+        "evidence": {
+          "quote": "PLD treats previous content as the retrieval library, which is constrained and cannot introduce new tokens or new token combinations.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "REST",
+        "evidence": {
+          "quote": "REST builds the retrieval library from existing training datasets, requiring large storage and considerable retrieval time.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tree attention",
+        "evidence": {
+          "quote": "Tree attention modifies the attention mask to verify multiple draft sequences simultaneously.",
+          "section": "background"
+        },
+        "confidence": "high"
+      }
+    ],
+    "datasets": [
+      {
+        "value": "SpecBench",
+        "evidence": {
+          "quote": "We conduct experiments on SpecBench (Xia et al., 2024) and MBPP (Austin et al., 2021).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "MBPP",
+        "evidence": {
+          "quote": "MBPP is a widely used dataset in code generation, which has a growing demand for efficient generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "tasks": [
+      {
+        "value": "Multi-turn Conversation, Translation, Summarization, Question Answering, Mathematical Reasoning, Retrieval-Augmented Generation",
+        "evidence": {
+          "quote": "SpecBench is a comprehensive benchmark encompassing diverse scenarios including Multi-turn Conversation (MT), Translation (Trans), Summarization (Sum), Question Answering (QA), Mathematical Reasoning (Math), and Retrieval- Augmented Generation (RAG).",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Code generation",
+        "evidence": {
+          "quote": "MBPP is a widely used dataset in code generation, which has a growing demand for efficient generation.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "Mean Accepted Token (MAT)",
+        "evidence": {
+          "quote": "Mean Accepted Token (MAT) (Xia et al., 2024) represents the average number of tokens confirmed in a single decoding step;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Tokens per Second (Ts/s)",
+        "evidence": {
+          "quote": "Tokens per Second (Ts/s) measures the number of tokens processed per second;",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Speedup ratio",
+        "evidence": {
+          "quote": "Speedup ratio compares the performance relative to HuggingFace’s implementation of AR decoding.",
+          "section": "experiments"
+        },
+        "confidence": "high"
+      }
+    ],
+    "results": [
+      {
+        "value": "TR achieves approximately 2x speedup across all sizes of LLMs and outperforms existing train-free methods by about 30% on SpecBench",
+        "evidence": {
+          "quote": "Token Recycling requires <2MB of additional storage and achieves approximately 2x speedup across all sizes of LLMs. It significantly outperforms existing train-free methods by 30% and even a widely recognized training method by 25%.",
+          "section": "abstract"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TR provides approximately 2.3x speedup on MBPP across all model scales",
+        "evidence": {
+          "quote": "TR provides approximately 2.3x speedup across all model scales, achieving the SOTA performance.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "TR outperforms Eagle1 and reaches 91.23% of Eagle2 acceleration while using 0.39% of Eagle2 memory",
+        "evidence": {
+          "quote": "Moreover, TR achieves 91.23% of the acceleration performance of Eagle2 while only requiring 0.39% Preprocess (1.6%) Retrieval (1.6%) Update (1.5%) Verify (5.2%) Model Forward (90.1%) Figure 5: Time allocation for each operation when LLMs respond to a query.",
+          "section": "results"
+        },
+        "confidence": "low"
+      }
+    ],
+    "limitations": [
+      {
+        "value": "The draft tree uses a static tree structure; a dynamic tree could be employed instead, which would add complexity but could better adapt to each decoding step.",
+        "evidence": {
+          "quote": "In constructing the draft tree, we use a static tree structure. However, a dynamic tree could be employed instead.",
+          "section": "limitations"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "The matrix stores candidate tokens only for adjacent steps, so longer sequences weaken connections between distant tokens, limiting the benefit of increased depth.",
+        "evidence": {
+          "quote": "Because the matrix stores candidate tokens for only adjacent steps, longer sequences weaken the connections between distant tokens.",
+          "section": "results"
+        },
+        "confidence": "high"
+      },
+      {
+        "value": "Only top-k candidate tokens are stored, so at higher sampling temperatures the probability of selecting tokens outside the top-k increases, causing slight degradation.",
+        "evidence": {
+          "quote": "This is likely due to we only store the top-k candidate tokens.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "future_work": [
+      {
+        "value": "Combining TR with dynamic trees is a promising direction for further improvement.",
+        "evidence": {
+          "quote": "This highlights the remarkable effectiveness and efficiency of TR and shows potential for further improvement when combine TR with dynamic trees.",
+          "section": "results"
+        },
+        "confidence": "high"
+      }
+    ],
+    "kv": null,
+    "paper_id": "arxiv:2408.08696",
+    "abstract_only": false,
+    "model": "claude-haiku-5-5",
+    "prompt_version": "text-v1+spec-decoding",
+    "schema_version": "1.1",
+    "grounded_pct": 100.0,
+    "dropped_ungrounded": 0
+  },
+  "arch": {
+    "nodes": [
+      {
+        "id": "adjacency_matrix",
+        "type": "retrieval_store",
+        "params": [
+          {
+            "key": "k",
+            "value": "8"
+          },
+          {
+            "key": "storage",
+            "value": "<2MB"
+          }
+        ]
+      },
+      {
+        "id": "draft_tree",
+        "type": "tree_structure",
+        "params": [
+          {
+            "key": "construction",
+            "value": "BFS-like static imbalanced tree from adjacency matrix"
+          }
+        ]
+      },
+      {
+        "id": "tree_attention_verification",
+        "type": "verification",
+        "params": []
+      },
+      {
+        "id": "base_llm_blocks",
+        "type": "transformer_decoder",
+        "params": []
+      },
+      {
+        "id": "base_model",
+        "type": "embedding",
+        "params": [
+          {
+            "key": "model",
+            "value": "Vicuna-7B"
+          },
+          {
+            "key": "config_source",
+            "value": "huggingface:lmsys/vicuna-7b-v1.5"
+          },
+          {
+            "key": "stated_in_paper",
+            "value": "-"
+          },
+          {
+            "key": "from_config",
+            "value": "head_dim,hidden_size,max_context,n_heads,n_kv_heads,n_layers"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "adjacency_matrix",
+        "dst": "draft_tree"
+      },
+      {
+        "src": "draft_tree",
+        "dst": "tree_attention_verification"
+      },
+      {
+        "src": "tree_attention_verification",
+        "dst": "base_llm_blocks"
+      },
+      {
+        "src": "tree_attention_verification",
+        "dst": "adjacency_matrix"
+      }
+    ],
+    "base_model": {
+      "name": "Vicuna-7B",
+      "n_layers": 32,
+      "n_heads": 32,
+      "n_kv_heads": 32,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "max_context": 4096
+    },
+    "kv_plugin": null,
+    "reported_kv_memory_gb": null,
+    "repeated_block": [],
+    "num_layers": null,
+    "pos_encoding": null,
+    "reported_param_count": null,
+    "paper_id": "arxiv:2408.08696",
+    "kv_memory_check": null
+  },
+  "notes": []
+}

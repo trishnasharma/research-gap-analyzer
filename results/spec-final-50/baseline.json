@@ -1,0 +1,16 @@
+{
+  "output": [
+    "Speculative decoding is evaluated mostly at batch size 1, with little study of large-batch, high-concurrency serving.",
+    "There is no unified, hardware-aware theory for choosing draft length, tree size, and verification budget under varying load.",
+    "Lossy or judge-based verification lacks guarantees on output quality and robustness across tasks.",
+    "Drafters need costly per-target training, and cross-model, cross-family, and cross-version transfer is underexplored.",
+    "Online adaptation of drafters to distribution shift, including agentic and multi-turn workloads, is limited.",
+    "Diffusion and block drafters lack a principled treatment of intra-block dependency and suffix acceptance decay.",
+    "Speculative decoding for multimodal models, such as video and vision-language models, achieves only modest speedups and is poorly benchmarked.",
+    "Long-context and KV-cache-bound speculation is underexplored beyond a few methods.",
+    "Speculative decoding is not combined and compared with other acceleration techniques such as quantization, sparsity, early exit, and MoE routing.",
+    "Edge, device-cloud, and consumer-hardware speculation lacks standardized evaluation covering communication cost, energy, and memory.",
+    "Benchmarks and reporting are inconsistent, with differing hardware, frameworks, temperatures, and baselines.",
+    "Multi-candidate and tree verification theory is mostly limited to token-level, small-k settings."
+  ]
+}
