@@ -8,9 +8,29 @@ from app.schemas import ArchitectureGraph
 from ui import arch_3d, arch_viz
 
 
-def _method_name(g: ArchitectureGraph) -> str:
+def _method_name(g: ArchitectureGraph, techniques: dict[str, str] | None = None) -> str:
+    """The technique's name: the graph's kv_method node, else the paper's main method from the text pass,
+    else the paper id."""
     m = arch_viz.node_by_type(g, "kv_method")
-    return arch_viz.params(m).get("name", g.paper_id) if m else g.paper_id
+    if m and arch_viz.params(m).get("name"):
+        return arch_viz.params(m)["name"]
+    technique = (techniques or {}).get(g.paper_id)
+    return short_name(technique) if technique else g.paper_id
+
+
+def short_name(name: str, limit: int = 40) -> str:
+    """Dropdown-sized technique name: drop text after a colon and long bracketed explanations."""
+    name = name.split(":")[0].strip()
+    if "(" in name and len(name) > limit:
+        name = name.split("(")[0].strip() or name
+    return name if len(name) <= limit else name[: limit - 1].rstrip() + "…"
+
+
+def dropdown_labels(graphs: list[ArchitectureGraph], techniques: dict[str, str] | None = None) -> dict[str, ArchitectureGraph]:
+    """'Technique · base model' for each graph; the arXiv id is added only where two labels would clash."""
+    base = [f"{_method_name(g, techniques)} · {_model_name(g)}" for g in graphs]
+    return {(f"{b} ({g.paper_id.removeprefix('arxiv:')})" if base.count(b) > 1 else b): g
+            for b, g in zip(base, graphs)}
 
 
 def _model_name(g: ArchitectureGraph) -> str:
@@ -40,10 +60,11 @@ def _view_3d(graphs: list[ArchitectureGraph], key: str) -> None:
     st.dataframe(pd.DataFrame(summary), hide_index=True, use_container_width=True)
 
 
-def render(graphs: list[ArchitectureGraph] | None = None) -> None:
+def render(graphs: list[ArchitectureGraph] | None = None, techniques: dict[str, str] | None = None) -> None:
+    """techniques: paper id -> the paper's main technique (first extracted method), used to label graphs."""
     sample = not graphs
     graphs = graphs or fixtures.arch_graphs_kv()
-    labels = {f"{_method_name(g)} ({_model_name(g)})": g for g in graphs}
+    labels = dropdown_labels(graphs, techniques)
 
     st.caption(
         "Sample graphs drawn by hand to preview the view (fixtures/)." if sample else
@@ -54,7 +75,7 @@ def render(graphs: list[ArchitectureGraph] | None = None) -> None:
     mode = st.radio("View", ["Single paper", "Compare two papers"], horizontal=True)
 
     if mode == "Single paper":
-        choice = st.selectbox("Paper", list(labels))
+        choice = st.selectbox("Technique", list(labels))
         g = labels[choice]
         tab_3d, tab_dot = st.tabs(["3D model", "Diagram and details"])
         with tab_3d:
@@ -64,20 +85,20 @@ def render(graphs: list[ArchitectureGraph] | None = None) -> None:
             with col_diagram:
                 st.graphviz_chart(arch_viz.to_dot(g), use_container_width=True)
             with col_info:
-                st.markdown(f"**Paper:** `{g.paper_id}`")
+                st.markdown(f"**Technique:** {_method_name(g, techniques)} · **Paper:** `{g.paper_id}`")
                 method = arch_viz.node_by_type(g, "kv_method")
                 if method:
                     st.dataframe(
                         pd.DataFrame(arch_viz.params(method).items(), columns=["setting", "value"]),
                         hide_index=True, use_container_width=True,
                     )
-                _memory_panel([g])
+                _memory_panel([g], techniques)
                 _config_check(g)
     else:
         c1, c2 = st.columns(2)
         names = list(labels)
-        a_name = c1.selectbox("Paper A", names, index=0)
-        b_name = c2.selectbox("Paper B", names, index=min(1, len(names) - 1))
+        a_name = c1.selectbox("Technique A", names, index=0)
+        b_name = c2.selectbox("Technique B", names, index=min(1, len(names) - 1))
         a, b = labels[a_name], labels[b_name]
         tab_3d, tab_dot = st.tabs(["3D side by side", "Diagrams and differences"])
         with tab_3d:
@@ -94,10 +115,10 @@ def render(graphs: list[ArchitectureGraph] | None = None) -> None:
                 st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
             else:
                 st.info("No differences found.")
-            _memory_panel([a, b])
+            _memory_panel([a, b], techniques)
 
 
-def _memory_panel(graphs: list[ArchitectureGraph]) -> None:
+def _memory_panel(graphs: list[ArchitectureGraph], techniques: dict[str, str] | None = None) -> None:
     st.markdown("**KV-cache memory (batch 1, fp16)**")
     seq_len = st.select_slider(
         "Context length (tokens)", options=[4096, 8192, 16384, 32768, 65536, 131072],
@@ -105,7 +126,7 @@ def _memory_panel(graphs: list[ArchitectureGraph]) -> None:
     )
     data = []
     for g in graphs:
-        name = _method_name(g)
+        name = _method_name(g, techniques)
         full = arch_viz.base_kv_bytes(g, seq_len)
         comp = arch_viz.compressed_kv_bytes(g, seq_len)
         if full is not None:

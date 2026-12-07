@@ -74,3 +74,16 @@ def test_verdict_counts_marks_unjudged_cards():
     counts = verdict_counts(d.cards, judge)
     assert sum(counts.values()) == len(d.cards)
     assert verdict_counts(d.cards, {}) == {"not judged": len(d.cards)}
+
+
+def test_architecture_dropdown_uses_technique_names():
+    from app.schemas import ArchitectureGraph, ArchNode, ArchParam
+    from ui.views.architecture import dropdown_labels, short_name
+    emb = lambda m: ArchNode(id="e", type="embedding", params=[ArchParam(key="model", value=m)])
+    gs = [ArchitectureGraph(paper_id=f"arxiv:{i}", nodes=[emb("Llama-2-7B")]) for i in ("1", "2", "3")]
+    labels = dropdown_labels(gs, {"arxiv:1": "H2O", "arxiv:2": "KIVI", "arxiv:3": "KIVI"})
+    assert list(labels) == ["H2O · Llama-2-7B", "KIVI · Llama-2-7B (2)", "KIVI · Llama-2-7B (3)"]
+    assert list(dropdown_labels(gs[:1])) == ["arxiv:1 · Llama-2-7B"]               # no record: paper id
+    assert short_name("DySpec: dynamic token tree construction") == "DySpec"
+    assert short_name("ZSMerge (head-level budget allocation, residual merging, compensated scoring)") == "ZSMerge"
+    assert short_name("Big Little Decoder (BiLD)") == "Big Little Decoder (BiLD)"
