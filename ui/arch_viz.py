@@ -162,6 +162,10 @@ def kv_cache_bytes(num_layers: int, num_kv_heads: int, head_dim: int, seq_len: i
 
 
 def base_kv_bytes(graph: ArchitectureGraph, seq_len: int) -> Optional[float]:
+    """Full fp16 KV cache: from the base_model config (real runs), else the attention node (sample graphs)."""
+    b = graph.base_model
+    if b and b.n_layers and b.n_kv_heads and b.head_dim:
+        return kv_cache_bytes(b.n_layers, b.n_kv_heads, b.head_dim, seq_len)
     attn = node_by_type(graph, "attention")
     if not attn or not graph.num_layers:
         return None
@@ -179,9 +183,9 @@ def compressed_kv_bytes(graph: ArchitectureGraph, seq_len: int) -> Optional[floa
     """
     full = base_kv_bytes(graph, seq_len)
     method = node_by_type(graph, "kv_method")
-    if full is None or not method:
+    budget = params(method).get("budget", "") if method else ((graph.kv_plugin.budget or "") if graph.kv_plugin else "")
+    if full is None or not budget:
         return None
-    budget = params(method).get("budget", "")
     pct = re.search(r"(\d+(?:\.\d+)?)\s*%", budget)
     if pct:
         return full * float(pct.group(1)) / 100

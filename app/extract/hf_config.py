@@ -43,8 +43,14 @@ Fetch = Callable[[str], Optional[dict]]
 SIZE = re.compile(r"\d+(\.\d+)?\s*[bm](?![a-z])|\d+x\d+b", re.I)      # "7B", "6.7b", "125M", "8x7B"
 
 
+# "Llama 1-7B", "LLaMA-1 7B", "LLaMA v1-13B" all mean the first LLaMA, stored as "LLaMA-7B" etc. The
+# separator after the 1 is required, so "LLaMA 13B" keeps its 13.
+LLAMA_V1 = re.compile(r"(llama)[\s_-]*v?1(?=[\s_-]+\d)", re.I)
+
+
 def key(name: str) -> str:
-    """Comparable form of a model name: 'Llama-2-7b-hf' == 'llama 2 7B'."""
+    """Comparable form of a model name: 'Llama-2-7b-hf' == 'llama 2 7B', 'Llama 1-7B' == 'LLaMA-7B'."""
+    name = LLAMA_V1.sub(r"\1", name)
     return re.sub(r"[^a-z0-9.]", "", name.lower().replace("-hf", "").replace("_", ""))
 
 

@@ -48,6 +48,29 @@ class ModelSpec:
     method: dict = field(default_factory=dict)     # name, family, granularity, budget, rule
 
 
+NEEDED = {"layers": "layers", "heads": "attention heads", "kv_heads": "KV heads", "head_dim": "head size"}
+
+
+def _dims(g: ArchitectureGraph, config: Optional[dict] = None) -> tuple[dict, str]:
+    """(model dimensions, model name) from the graph's base_model, else its nodes + the HF config."""
+    if g.base_model:
+        b = g.base_model
+        d = {"layers": b.n_layers, "hidden": b.hidden_size or b.n_heads * b.head_dim, "heads": b.n_heads,
+             "kv_heads": b.n_kv_heads, "head_dim": b.head_dim, "intermediate": None, "vocab": None}
+        return d, b.name
+    e = arch_viz.node_by_type(g, "embedding")
+    return arch_viz.tensor_dims(g, config), (arch_viz.params(e).get("model", "") if e else "")
+
+
+def missing_dims(g: ArchitectureGraph, config: Optional[dict] = None) -> list[str]:
+    """Which of the numbers the 3D view needs are missing, in words ([] = it can be drawn)."""
+    d, _ = _dims(g, config)
+    out = [label for k, label in NEEDED.items() if not d.get(k)]
+    if not out and not d.get("hidden"):
+        out.append("hidden size")
+    return out
+
+
 def spec_from_graph(g: ArchitectureGraph, config: Optional[dict] = None) -> Optional[ModelSpec]:
     """From the sample graphs (node params + HF config) or from B's architecture pass (base_model + kv_plugin)."""
     method: dict = {}
@@ -56,16 +79,8 @@ def spec_from_graph(g: ArchitectureGraph, config: Optional[dict] = None) -> Opti
         method = arch_viz.params(m)
     elif g.kv_plugin:
         method = {k: v for k, v in g.kv_plugin.model_dump().items() if v}
-    if g.base_model:
-        b = g.base_model
-        d = {"layers": b.n_layers, "hidden": b.hidden_size or b.n_heads * b.head_dim, "heads": b.n_heads,
-             "kv_heads": b.n_kv_heads, "head_dim": b.head_dim, "intermediate": None, "vocab": None}
-        model = b.name
-    else:
-        d = arch_viz.tensor_dims(g, config)
-        e = arch_viz.node_by_type(g, "embedding")
-        model = arch_viz.params(e).get("model", "?") if e else "?"
-    if not all(d.get(k) for k in ("layers", "hidden", "heads", "kv_heads", "head_dim")):
+    d, model = _dims(g, config)
+    if missing_dims(g, config):
         return None
     name = method.get("name") or g.paper_id
     return ModelSpec(label=f"{name} ({model})", layers=d["layers"], hidden=d["hidden"], heads=d["heads"],
