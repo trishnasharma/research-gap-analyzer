@@ -91,15 +91,15 @@ else:
                f" · finished {landing.fmt_date(data.info.get('finished'))}")
 
 overview.kpi_row(data)
-tab_cov, tab_arch, tab_gaps, tab_res, tab_log = st.tabs(
-    ["Coverage", "Architectures", "Gap cards", "Results", "Run log"])
+tab_cov, tab_gaps, tab_arch, tab_res, tab_log = st.tabs(
+    ["Coverage", "Gap cards", "Architectures", "Results", "Run log"])
 
 with tab_cov:
     overview.coverage_panel(data)
 with tab_arch:
     run_topic = find_topic(data.info.get("topic"))
     if data.graphs:
-        architecture.render(data.graphs)
+        architecture.render(data.graphs, {r.paper_id: r.methods[0].value for r in data.records if r.methods})
     elif data.is_dummy or (run_topic and run_topic.kv_profile):
         st.caption("This source has no architecture graphs yet; showing the sample KV-cache models from fixtures/.")
         architecture.render()
