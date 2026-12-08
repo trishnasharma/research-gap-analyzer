@@ -4,7 +4,8 @@ import plotly.express as px
 import streamlit as st
 
 from app import fixtures
-from app.schemas import ArchitectureGraph
+from app.extract import hf_config
+from app.schemas import ArchitectureGraph, BaseModelConfig
 from ui import arch_3d, arch_viz
 
 
@@ -40,12 +41,48 @@ def _model_name(g: ArchitectureGraph) -> str:
     return arch_viz.params(e).get("model", "?") if e else "?"
 
 
-def _view_3d(graphs: list[ArchitectureGraph], key: str) -> None:
+NO_MODEL = {"", "?", "-", "none", "unknown", "unspecified", "n/a"}
+
+
+def with_config(g: ArchitectureGraph) -> ArchitectureGraph:
+    """Fill in a missing base_model from the stored Hugging Face configs (no network), so graphs extracted
+    before a name-matching fix (e.g. 'Llama 1-7B' = LLaMA-7B) still get their numbers."""
+    if g.base_model:
+        return g
+    name = _model_name(g)
+    found = hf_config.lookup(name) if name.strip().lower() not in NO_MODEL else None
+    if not found:
+        return g
+    fields = found[1]
+    if not all(fields.get(k) for k in ("n_layers", "n_heads", "n_kv_heads", "head_dim")):
+        return g
+    return g.model_copy(update={"base_model": BaseModelConfig(name=name, **fields)})
+
+
+def why_not_3d(g: ArchitectureGraph, techniques: dict[str, str] | None = None) -> str | None:
+    """Why this graph can't be drawn in 3D, in plain words; None if it can."""
+    configs = fixtures.hf_configs()
+    model = _model_name(g)
+    missing = arch_3d.missing_dims(g, configs.get(model))
+    if not missing:
+        return None
+    tech = _method_name(g, techniques)
+    if model.strip().lower() in NO_MODEL:
+        return f"**{tech}**: the paper doesn't name one base model, so there are no layer or head numbers to draw."
+    what = "no layer or head numbers" if len(missing) >= 4 else "missing " + ", ".join(missing)
+    return (f"**{tech}** on **{model}**: {what}. The paper doesn't state them, and none of the stored "
+            "Hugging Face configs matches this model.")
+
+
+def _view_3d(graphs: list[ArchitectureGraph], key: str, techniques: dict[str, str] | None = None) -> None:
     """Rotatable 3D model(s), to one scale, with each method's effect on the KV cache."""
     configs = fixtures.hf_configs()
     specs = [arch_3d.spec_from_graph(g, configs.get(_model_name(g))) for g in graphs]
     if not all(specs):
-        st.info("Not enough numbers (layers, heads, KV heads, head dim) to draw this model in 3D.")
+        reasons = [r for g in graphs if (r := why_not_3d(g, techniques))]
+        st.info("\n\n".join(["Can't draw this in 3D, because the base model's size is unknown."] + reasons))
+        st.caption("Closed models (e.g. PaLM, Chinchilla) have no public config. For a public model, add its "
+                   "config.json to evals/hf_configs.json. The diagram tab still shows the extracted graph.")
         return
     c1, c2, _ = st.columns([2, 2, 1])
     seq_len = c1.select_slider("Context length (tokens)", options=[4096, 8192, 16384, 32768, 65536, 131072],
@@ -63,7 +100,7 @@ def _view_3d(graphs: list[ArchitectureGraph], key: str) -> None:
 def render(graphs: list[ArchitectureGraph] | None = None, techniques: dict[str, str] | None = None) -> None:
     """techniques: paper id -> the paper's main technique (first extracted method), used to label graphs."""
     sample = not graphs
-    graphs = graphs or fixtures.arch_graphs_kv()
+    graphs = [with_config(g) for g in (graphs or fixtures.arch_graphs_kv())]
     labels = dropdown_labels(graphs, techniques)
 
     st.caption(
@@ -79,7 +116,7 @@ def render(graphs: list[ArchitectureGraph] | None = None, techniques: dict[str, 
         g = labels[choice]
         tab_3d, tab_dot = st.tabs(["3D model", "Diagram and details"])
         with tab_3d:
-            _view_3d([g], f"one_{g.paper_id}")
+            _view_3d([g], f"one_{g.paper_id}", techniques)
         with tab_dot:
             col_diagram, col_info = st.columns([3, 2])
             with col_diagram:
@@ -102,7 +139,7 @@ def render(graphs: list[ArchitectureGraph] | None = None, techniques: dict[str, 
         a, b = labels[a_name], labels[b_name]
         tab_3d, tab_dot = st.tabs(["3D side by side", "Diagrams and differences"])
         with tab_3d:
-            _view_3d([a, b], f"cmp_{a.paper_id}_{b.paper_id}")
+            _view_3d([a, b], f"cmp_{a.paper_id}_{b.paper_id}", techniques)
         with tab_dot:
             rows, hl_a, hl_b = arch_viz.diff_graphs(a, b)
             d1, d2 = st.columns(2)
@@ -134,7 +171,9 @@ def _memory_panel(graphs: list[ArchitectureGraph], techniques: dict[str, str] | 
         if comp is not None:
             data.append({"paper": name, "cache": "compressed (est.)", "GB": comp / 1024**3})
     if not data:
-        st.info("Not enough numbers extracted to estimate memory.")
+        names = ", ".join(_method_name(g, techniques) for g in graphs)
+        st.info(f"No memory estimate for {names}: it needs the base model's layers, KV heads and head size, "
+                "and they were not found (see the 3D tab for why).")
         return
     fig = px.bar(pd.DataFrame(data), x="paper", y="GB", color="cache", barmode="group", height=260)
     fig.update_layout(margin=dict(l=0, r=0, t=10, b=0), legend_title_text="")

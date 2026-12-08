@@ -87,3 +87,34 @@ def test_architecture_dropdown_uses_technique_names():
     assert short_name("DySpec: dynamic token tree construction") == "DySpec"
     assert short_name("ZSMerge (head-level budget allocation, residual merging, compensated scoring)") == "ZSMerge"
     assert short_name("Big Little Decoder (BiLD)") == "Big Little Decoder (BiLD)"
+
+
+def test_llama_1_names_find_the_stored_llama_7b_config():
+    from app.extract.hf_config import key, lookup
+    assert key("Llama 1-7B") == key("LLaMA-1 7B") == key("LLaMA-7B")
+    assert key("LLaMA 13B") == key("LLaMA-13B") != key("LLaMA-3B")         # the 13 is not a version
+    assert key("Llama-2-7b-hf") == key("Llama-2-7B")
+    assert lookup("Llama 1-7B")[0] == "reference:LLaMA-7B"
+
+
+def test_3d_message_says_why_a_model_cannot_be_drawn():
+    from app.schemas import ArchitectureGraph, ArchNode, ArchParam
+    from ui.views.architecture import why_not_3d, with_config
+    emb = lambda m: ArchNode(id="base_model", type="embedding", params=[ArchParam(key="model", value=m)])
+    fastgen = with_config(ArchitectureGraph(paper_id="arxiv:2310.01801", nodes=[emb("Llama 1-7B")]))
+    assert fastgen.base_model and fastgen.base_model.n_layers == 32 and why_not_3d(fastgen) is None
+    palm = ArchitectureGraph(paper_id="arxiv:2310.15141", nodes=[emb("PaLM-2-Bison")])
+    msg = why_not_3d(with_config(palm), {"arxiv:2310.15141": "SpecTr"})
+    assert "SpecTr" in msg and "PaLM-2-Bison" in msg and "no layer or head numbers" in msg
+    none = ArchitectureGraph(paper_id="arxiv:1", nodes=[emb("unspecified")])
+    assert "doesn't name one base model" in why_not_3d(with_config(none))
+
+
+def test_memory_estimate_uses_the_base_model_config():
+    from app.schemas import ArchitectureGraph, BaseModelConfig, KVPlugin
+    from ui import arch_viz
+    g = ArchitectureGraph(paper_id="arxiv:1", kv_plugin=KVPlugin(budget="20% of tokens"),
+                          base_model=BaseModelConfig(name="Llama-2-7B", n_layers=32, n_heads=32, n_kv_heads=32, head_dim=128))
+    full = arch_viz.base_kv_bytes(g, 4096)
+    assert full == 2 * 32 * 32 * 128 * 4096 * 2                        # K and V, fp16: 2 GiB
+    assert arch_viz.compressed_kv_bytes(g, 4096) == full * 0.2
