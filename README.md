@@ -1,83 +1,175 @@
 # Research Gap Analyzer
 
-Give it a research topic. It collects the papers, extracts what each one did (methods, datasets, architectures, limitations) with quotes as evidence, builds a **method × dataset coverage matrix**, **verifies** whether empty cells are real gaps or just retrieval misses, and produces **gap cards** backed by cited evidence. It also turns paper architectures into **diagrams you can compare**.
+Give it a set of papers on one research topic. It reads every paper, maps **which methods were tested on which benchmarks**, and writes **gap cards**: candidate research gaps, each backed by quotes from the papers.
 
 COMS 6998 (LLM-Based Generative AI) final project, Columbia University, Fall 2026.
 
-**Demo topic:** KV-cache compression for LLM inference (2023–2026).
+**Want to see it quickly?** Follow [Set up locally](#set-up-locally). The dashboard opens with our real results on 100 papers. No API key is needed.
 
-> **Research question:** given the same papers, does structured extraction + coverage analysis produce candidate gaps that experts rate as more useful, specific and better evidenced than a single-prompt LLM?
+## The problem
 
-## Quick start
+Finding a research gap means reading dozens of papers and remembering what each one did *not* try. Asking an LLM for gaps in a single prompt is fast, but the answer comes without evidence, so it is hard to check.
+
+Our approach: extract structured facts from each paper first, keep only facts whose quote can be found in the paper, then look for gaps across those facts.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Papers<br/>arXiv PDFs] --> B[Extract<br/>methods, datasets,<br/>limitations, architecture]
+    B --> C[Verify<br/>is every quote<br/>in the paper?]
+    C --> D[Compare<br/>method × benchmark<br/>coverage matrix]
+    D --> E[Gap cards<br/>claim + quotes]
+    E --> F[Judge<br/>a different model<br/>checks each card]
+    F --> G[Dashboard]
+```
+
+| Step | What happens | Uses an LLM? | Code |
+|------|--------------|:---:|------|
+| 1. Collect | Download papers and split them into sections | No | `app/ingest/`, `app/parse/` |
+| 2. Plan | Choose the comparison axes for the topic | Yes | `app/schema_agent.py` |
+| 3. Extract | Read one paper at a time; every fact carries a quote | Yes | `app/extract/`, `app/facet_extract.py` |
+| 4. Verify | Drop facts whose quote is not in the paper; a second check looks at datasets | Both | `app/extract/quote_check.py`, `app/verify_llm.py` |
+| 5. Compare | Merge spelling variants and build the coverage matrices | No | `app/normalize/`, `app/analyze/` |
+| 6. Find gaps | Turn empty cells and shared limitations into gap cards | Yes | `app/synthesize/` |
+| 7. Judge | A different model checks each card against its quotes | Yes | `app/judge.py` |
+
+One orchestrator (`app/orchestrator.py`) runs steps 2–7 with no human input. It saves every step, so an interrupted run picks up where it stopped. It also runs a **single-prompt baseline** on the same papers for comparison.
+
+## Results
+
+We ran the full pipeline on two topics with 50 papers each. Haiku and Sonnet are the models that read the papers.
+
+| | KV cache compression (Sonnet) | Speculative decoding (Sonnet) | Speculative decoding (Haiku) |
+|---|:---:|:---:|:---:|
+| Run folder in [`results/`](results) | `kv-final-50` | `spec-final-50` | `spec-dev-50` |
+| Facts whose quote was found in the paper | 99.5% | 99.7% | 99.5% |
+| Gap cards | 15 | 15 | 15 |
+| Judge: supported / partly / unsupported | 8 / 7 / 0 | 14 / 1 / 0 | 9 / 6 / 0 |
+| Time | 7.7 min | 7.0 min | 6.9 min |
+| Cost | $7.41 | $6.69 | $0.45 |
+
+Time and cost for the Haiku run are for its first full pass.
+
+**Extraction accuracy:** against 8 hand-labeled KV cache papers, F1 is 0.47 with Haiku and 0.41 with Sonnet when paraphrases count as matches (0.26 and 0.22 with exact wording). Sonnet costs 12–15 times more per paper and showed no clear gain on this small sample.
+
+Full numbers: [docs/notes/performance.md](docs/notes/performance.md).
+
+## Set up locally
+
+You need **Python 3.10 or newer** and **git**. No GPU, database or Docker is required.
+
+**1. Get the code**
 
 ```bash
+git clone https://github.com/trishnasharma/research-gap-analyzer.git
+cd research-gap-analyzer
+```
+
+**2. Create and activate a virtual environment**
+
+Windows (PowerShell):
+
+```powershell
 python -m venv .venv
-# Windows: .venv\Scripts\activate   macOS/Linux: source .venv/bin/activate
+.venv\Scripts\Activate.ps1
+```
+
+macOS / Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**3. Install**
+
+```bash
+python -m pip install --upgrade pip
 pip install -e ".[dev]"
-cp .env.example .env          # add your API keys
-pytest -q                     # runs on sample data, no keys needed
-streamlit run ui/streamlit_app.py   # dashboard on sample data
-docker compose up -d          # Postgres+pgvector and GROBID, when you need them
 ```
 
-## Pipeline
+Don't skip the pip upgrade: the version that ships with some Python 3.10 installs is too old and stops with a "setup.py not found" error.
 
-| Step | Module | Owner |
-|------|--------|-------|
-| 1 Ingest (Semantic Scholar, arXiv) | `app/ingest/` | A |
-| 2 Parse (GROBID sections, figures) | `app/parse/` | A |
-| 3 Extract (LLM → JSON with quotes; architecture graph) | `app/extract/` | B |
-| 4 Normalize names | `app/normalize/` | A |
-| 5 Coverage matrix | `app/analyze/coverage.py` | B |
-| 6 Verify empty cells | `app/analyze/verify_cells.py` | A |
-| 7 Gap cards + baseline | `app/synthesize/` | B |
-| Evals | `evals/` | C |
-| Dashboard | `ui/` | C |
-
-### Running the whole pipeline
-
-The orchestrator runs every step in order with no human step, saves each step's output under `data/runs/<run-id>/`, and resumes where it stopped ([design](docs/agent-design.md)).
+**4. Open the dashboard**
 
 ```bash
-python -m app.orchestrator --fixtures                              # offline, no API key, no cost
-python -m app.orchestrator --parsed-dir data/parsed --limit 2      # smoke test on 2 papers (Haiku)
-python -m app.orchestrator --parsed-dir data/parsed                # dev run (Haiku)
-python -m app.orchestrator --parsed-dir data/parsed --tier final   # final run for the report (Sonnet)
+streamlit run ui/streamlit_app.py
 ```
 
-### Dashboard
+It opens at http://localhost:8501. Pick a topic to see its latest run. Older runs are in the sidebar.
+
+| Tab | What it shows |
+|-----|---------------|
+| Coverage | Which methods were tested where; click a cell for its papers and quotes |
+| Gap cards | Each candidate gap with its evidence and the judge's verdict |
+| Architectures | Model diagrams, side-by-side comparison, a 3D view and memory estimates |
+| Results | Evaluation metrics for the run |
+| Run log | Time, tokens and cost of each step |
+
+**5. Check the install (optional)**
 
 ```bash
-streamlit run ui/streamlit_app.py      # opens http://localhost:8501
+pytest -q                                                    # tests: no network or API key
+python -m app.orchestrator --fixtures --run-id offline-demo  # full pipeline on sample data, free
 ```
 
-The sidebar picks the data: **Dummy data (preview)** shows the full interface with made-up numbers
-(clearly marked), and every finished run folder in `data/runs/` appears by name. A free run to look at:
-`python -m app.orchestrator --fixtures --run-id fixtures-demo`. Tabs: Coverage (any matrix, click a
-cell for its papers and quotes, gap card alongside), Architectures, Gap cards, Results, Run log.
+## Run it on real papers
 
-## Models
+This step calls the Claude API and **costs money**. Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Never commit `.env`.
 
-All LLM calls go to the **Claude API** (Anthropic) through `app/providers/`, using `ANTHROPIC_API_KEY` from `.env`. No GPU is needed; only the API calls cost money. The model for each pipeline role is set per run tier in [`app/config.py`](app/config.py) (`MODEL_TIERS`) and can be changed in `.env` without touching code.
+```bash
+# Download and parse the papers (free)
+python -m app.ingest.run --limit 2
 
-| Role | `--tier dev` (default: development and base runs) | `--tier final` (the run in the report) |
-|------|-----------|-------------|
-| Schema agent, extraction, gap cards | Claude Haiku 5.5 (`claude-haiku-5-5`) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
-| Verifier's second opinion | Claude Haiku 5.5 | Claude Haiku 5.5 (a different model from the extractor) |
-| Judge (checks gap cards against their quotes) | Claude Sonnet 5.5 | Claude Opus 5.5 (`claude-opus-5-5`); never the model that wrote the cards |
+# Try 2 papers first
+python -m app.orchestrator --parsed-dir data/parsed --limit 2
 
-`.env` keys: `DEV_MODEL`, `FINAL_MODEL`, `FINAL_JUDGE_MODEL`. `--model <id>` forces one model for every role. Each run records its tier and models in `data/runs/<run-id>/run.json`, and a run folder can't be reused with different models.
+# All 50 papers
+python -m app.ingest.run
+python -m app.orchestrator --parsed-dir data/parsed                # Haiku, about $0.50
+python -m app.orchestrator --parsed-dir data/parsed --tier final   # Sonnet, about $7
+```
 
-Rough cost for 50 papers (prices as of 2026-12, per million tokens: Haiku 5.5 $0.10 in / $0.50 out, Sonnet 5.5 $2 / $10, Opus 5.5 $4 / $20): a dev run is well under $1, a final run about $5–7, plus the cost of the judge. The run summary and `usage.jsonl` show the actual tokens and cost of every run.
+For the second topic:
 
-Shared contracts: [`app/schemas.py`](app/schemas.py) (data types) and [`app/db/init.sql`](app/db/init.sql) (tables). Design: [`docs/architecture.md`](docs/architecture.md). How we work: [`docs/WORKFLOW.md`](docs/WORKFLOW.md). Who does what: [`docs/ROLES.md`](docs/ROLES.md).
+```bash
+python -m app.ingest.run --seeds data/seed_ids_spec.txt --data-dir data/topics/spec-decoding
+python -m app.orchestrator --topic spec-decoding
+```
 
-## Status
+Runs are saved in `data/runs/<run-id>/` and appear in the dashboard.
 
-| Milestone | Target | Status |
-|-----------|--------|--------|
-| M0 Kickoff: topic, schemas, repo | Fri 11/21 | 🟡 |
-| M1 Data flows: ingest + extraction + dashboard on samples | Tue 11/25 | ⬜ |
-| M2 Full pipeline on real papers + baseline | Sat 11/29 | ⬜ |
-| M3 Verification + evals | Tue 12/2 | ⬜ |
-| M4 Freeze: results, README, report | Wed 12/3 | ⬜ |
+- **Another topic:** add an entry in [`app/topics.py`](app/topics.py) and a list of arXiv ids.
+- **Models:** set per role in [`app/config.py`](app/config.py), or override them in `.env`.
+- **Better PDF parsing (optional):** `docker compose up -d grobid` starts GROBID. Without it, the built-in PyMuPDF parser is used.
+
+## Limitations
+
+- **A gap means "not found in these 50 papers".** The wider literature search (`--search`) was off in the reported runs, so treat cards as leads to check.
+- **The labeled set is small:** 8 papers, all on KV cache compression. The speculative decoding labels are unreviewed drafts and are not used in any score.
+- **No human rating yet.** We have not measured whether experts prefer our gap cards to the single-prompt baseline.
+- **The model a paper builds on is often ambiguous.** It matched our label in 5 of 8 papers with Sonnet and 4 of 8 with Haiku.
+
+## Repository layout
+
+```
+app/        the pipeline
+ui/         Streamlit dashboard
+evals/      metrics, hand-labeled papers, labeling guide
+results/    saved runs behind the numbers above
+fixtures/   sample data for tests and the offline run
+tests/      test suite
+docs/       design documents and notes
+data/       seed paper lists (downloads and new runs land here, not in git)
+```
+
+More detail: [pipeline design](docs/agent-design.md), [system architecture](docs/architecture.md), [evaluation](evals/README.md), [how gap cards are made](docs/notes/gap-cards.md).
+
+## Team
+
+| Member | Main area |
+|--------|-----------|
+| Jianchen Lyu | Paper collection, parsing, name merging, gap verification, labeling |
+| Divanshu | Extraction, coverage matrix, gap cards, baseline |
+| Trishna Sharma | Orchestrator, schema agent, verifier and judge, evaluation, dashboard |
