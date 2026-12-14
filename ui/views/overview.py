@@ -2,6 +2,8 @@
 
 Matches the demo mock-up: one screen goes from a field of papers to a specific, cited gap.
 """
+import textwrap
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -19,6 +21,11 @@ def order_columns(cols: list[str]) -> list[str]:
     if cols and all(c in CONTEXT_BUCKETS for c in cols):
         return sorted(cols, key=CONTEXT_BUCKETS.index)
     return cols
+
+
+def wrap_label(name: str, width: int = 28, max_lines: int = 3) -> str:
+    """A heatmap axis label broken over lines, cut with "…" after max_lines. Hover shows the full name."""
+    return "<br>".join(textwrap.wrap(name, width, max_lines=max_lines, placeholder=" …")) or name
 
 
 def _fmt(v, pattern="{}", missing="—"):
@@ -107,6 +114,9 @@ def coverage_panel(data: RunData) -> None:
             fig = px.imshow(m, text_auto=True, color_continuous_scale="Blues", aspect="auto")
             fig.update_layout(xaxis_title=None, yaxis_title=None, coloraxis_showscale=False,
                               margin=dict(l=0, r=0, t=10, b=0), height=80 + 45 * len(m))
+            fig.update_yaxes(tickvals=rows, ticktext=[wrap_label(r) for r in rows])
+            if len(cols) <= TOP_COLS:            # every column named; more than that and plotly thins them out
+                fig.update_xaxes(tickvals=cols, ticktext=[wrap_label(c, 18) for c in cols])
             st.plotly_chart(fig, use_container_width=True)
             parts = ([] if show_all else [f"{len(rows)} rows"]) + ([] if show_all_cols else [f"{len(cols)} columns"])
             note = f"Showing the {' and '.join(parts)} used by the most papers. " if parts else ""
