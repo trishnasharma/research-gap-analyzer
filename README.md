@@ -172,5 +172,5 @@ More detail: [troubleshooting](docs/troubleshooting.md), [pipeline design](docs/
 | Member | Main area |
 |--------|-----------|
 | Jianchen Lyu | Paper collection, parsing, name merging, gap verification, labeling |
-| Divanshu | Extraction, coverage matrix, gap cards, baseline |
+| Divanshu Maheshwari | Extraction, coverage matrix, gap cards, baseline |
 | Trishna Sharma | Orchestrator, schema agent, verifier and judge, evaluation, dashboard |
