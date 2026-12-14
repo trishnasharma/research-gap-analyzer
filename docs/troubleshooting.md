@@ -17,7 +17,7 @@ Find the message you see, then try the fix. Run commands from the repository roo
 |---|---|---|
 | `Port 8501 is not available` | Another program, often an older dashboard, is using the port | `streamlit run ui/streamlit_app.py --server.port 8502` |
 | Old content or a `TypeError` after a `git pull` | The running dashboard still has the old code in memory | Stop it with Ctrl+C and start it again |
-| A new run is missing | The list has not refreshed, or the run did not finish | Open the topic and click **Reload runs** in the sidebar, and check that `data/runs/<run-id>/summary.json` exists |
+| A new run is missing | The list has not refreshed, or the run did not finish | Refresh the browser page, and check that `data/runs/<run-id>/summary.json` exists |
 | The 3D view says numbers are missing | The paper and the saved model configs do not give enough detail to draw it | Nothing to fix; pick another technique |
 
 ## Running the pipeline on real papers
