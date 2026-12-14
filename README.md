@@ -51,7 +51,7 @@ We ran the full pipeline on two topics with 50 papers each. Haiku and Sonnet are
 
 Time and cost for the Haiku run are for its first full pass.
 
-**Extraction accuracy:** against 8 hand-labeled KV cache papers, F1 is 0.47 with Haiku and 0.41 with Sonnet when paraphrases count as matches (0.26 and 0.22 with exact wording). Sonnet costs 12–15 times more per paper and showed no clear gain on this small sample.
+**Extraction accuracy:** against 8 labeled KV cache papers (labels drafted by Claude, then reviewed by hand), F1 is 0.47 with Haiku and 0.41 with Sonnet when paraphrases count as matches (0.26 and 0.22 with exact wording). Sonnet costs 12–15 times more per paper and showed no clear gain on this small sample.
 
 Full numbers: [docs/notes/performance.md](docs/notes/performance.md).
 
@@ -148,7 +148,8 @@ Runs are saved in `data/runs/<run-id>/` and appear in the dashboard.
 
 ## Limitations
 
-- **A gap means "not found in these 50 papers".** The wider literature search (`--search`) was off in the reported runs, so treat cards as leads to check.
+- **"No paper tests X on Y" cards are often wrong.** We checked the 13 such cards from the two Sonnet runs against the papers, and 8 were contradicted by another paper in the same set. Extraction often misses methods that a paper uses only as comparison baselines, so an empty cell can mean a missed fact. The judge cannot catch this, because it sees only the quotes on the card.
+- **The search covers only the 50 papers of each topic.** The wider literature search (`--search`) was off in the reported runs. Treat every card as a lead to check.
 - **The labeled set is small:** 8 papers, all on KV cache compression. The speculative decoding labels are unreviewed drafts and are not used in any score.
 - **The model a paper builds on is often ambiguous.** It matched our label in 5 of 8 papers with Sonnet and 4 of 8 with Haiku.
 
@@ -157,7 +158,7 @@ Runs are saved in `data/runs/<run-id>/` and appear in the dashboard.
 ```
 app/        the pipeline
 ui/         Streamlit dashboard
-evals/      analysis scripts, metrics, hand-labeled papers, labeling guide
+evals/      analysis scripts, metrics, labeled papers, labeling guide
 results/    saved runs behind the numbers above
 fixtures/   sample data for tests and the offline run
 tests/      test suite
