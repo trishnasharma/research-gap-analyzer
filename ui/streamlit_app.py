@@ -45,10 +45,6 @@ if "topic" not in st.session_state:
     st.session_state.topic = _from_query()
 
 groups = runs_by_topic()
-with st.sidebar:
-    if st.button("Reload runs"):
-        st.rerun()
-
 slug = st.session_state.topic
 if slug is None:
     picked = landing.render(groups)
@@ -58,6 +54,10 @@ if slug is None:
         st.caption(f"No runs in {RUNS_DIR.relative_to(RUNS_DIR.parent.parent)} yet. A free offline run: "
                    "`python -m app.orchestrator --fixtures`")
     st.stop()
+
+with st.sidebar:
+    if st.button("Reload runs"):
+        st.rerun()
 
 topic = TOPICS.get(slug)
 head, back = st.columns([5, 1], vertical_alignment="center")

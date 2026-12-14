@@ -55,6 +55,8 @@ Time and cost for the Haiku run are for its first full pass.
 
 Full numbers: [docs/notes/performance.md](docs/notes/performance.md).
 
+**Analysis scripts** are in the [`evals/`](evals) folder. They compute the scores above: extraction accuracy, paraphrase matching, architecture checks and per-run summaries. See [evals/README.md](evals/README.md) for what each one does.
+
 ## Set up locally
 
 You need **Python 3.10 or newer** and **git**. No GPU, database or Docker is required.
@@ -155,7 +157,7 @@ Runs are saved in `data/runs/<run-id>/` and appear in the dashboard.
 ```
 app/        the pipeline
 ui/         Streamlit dashboard
-evals/      metrics, hand-labeled papers, labeling guide
+evals/      analysis scripts, metrics, hand-labeled papers, labeling guide
 results/    saved runs behind the numbers above
 fixtures/   sample data for tests and the offline run
 tests/      test suite
