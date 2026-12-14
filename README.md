@@ -103,7 +103,7 @@ It opens at http://localhost:8501. Pick a topic to see its latest run. Older run
 
 | Tab | What it shows |
 |-----|---------------|
-| Coverage | Which methods were tested where; click a cell for its papers and quotes |
+| Coverage | Which methods were tested where; choose a row and column to see the papers and quotes |
 | Gap cards | Each candidate gap with its evidence and the judge's verdict |
 | Architectures | Model diagrams, side-by-side comparison, a 3D view and memory estimates |
 | Results | Evaluation metrics for the run |
