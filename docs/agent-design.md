@@ -151,7 +151,7 @@ and records tokens / cost / time per call.
 
 ## 6. Validation (humans, once)
 
-Golden set: 8 papers hand-labeled per `evals/LABELING_GUIDE.md`, 2 of them held out from all prompt
+Golden set: 8 papers labeled per `evals/LABELING_GUIDE.md` (drafted by Claude, reviewed by hand), 2 of them held out from all prompt
 tuning. Reported numbers:
 
 - extraction F1 per field, **with vs. without the verifier** (shows what ④ buys)

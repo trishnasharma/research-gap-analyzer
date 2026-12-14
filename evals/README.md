@@ -2,7 +2,7 @@
 
 | Eval | Compares | Metric |
 |------|----------|--------|
-| Extraction (`run_eval.py`, `metrics.py`) | Extracted facts vs. 8 hand-labeled KV cache papers in `golden/` ([labeling guide](LABELING_GUIDE.md)) | precision, recall and F1 per field |
+| Extraction (`run_eval.py`, `metrics.py`) | Extracted facts vs. 8 KV cache papers in `golden/`, labels drafted by Claude and reviewed by hand ([labeling guide](LABELING_GUIDE.md)) | precision, recall and F1 per field |
 | Paraphrase-aware extraction (`semantic_match.py`) | The same facts, counting different wordings of one statement as a match | F1 per field |
 | Architecture (`run_folder_eval.py`) | Base models and their numbers vs. our labels and the Hugging Face configs in `hf_configs.json` | share that match |
 | Quotes (`app/extract/quote_check.py`) | Each fact's quote vs. the paper's text | % of quotes found |
