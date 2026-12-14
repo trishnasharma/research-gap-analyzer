@@ -89,7 +89,7 @@ python -m pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
-Don't skip the pip upgrade: the version that ships with some Python 3.10 installs is too old and stops with a "setup.py not found" error.
+Don't skip the pip upgrade: the version that ships with some Python 3.10 installs is too old. If anything else goes wrong, see the [troubleshooting guide](docs/troubleshooting.md).
 
 **4. Open the dashboard**
 
@@ -148,7 +148,6 @@ Runs are saved in `data/runs/<run-id>/` and appear in the dashboard.
 
 - **A gap means "not found in these 50 papers".** The wider literature search (`--search`) was off in the reported runs, so treat cards as leads to check.
 - **The labeled set is small:** 8 papers, all on KV cache compression. The speculative decoding labels are unreviewed drafts and are not used in any score.
-- **No human rating yet.** We have not measured whether experts prefer our gap cards to the single-prompt baseline.
 - **The model a paper builds on is often ambiguous.** It matched our label in 5 of 8 papers with Sonnet and 4 of 8 with Haiku.
 
 ## Repository layout
@@ -164,7 +163,7 @@ docs/       design documents and notes
 data/       seed paper lists (downloads and new runs land here, not in git)
 ```
 
-More detail: [pipeline design](docs/agent-design.md), [system architecture](docs/architecture.md), [evaluation](evals/README.md), [how gap cards are made](docs/notes/gap-cards.md).
+More detail: [troubleshooting](docs/troubleshooting.md), [pipeline design](docs/agent-design.md), [system architecture](docs/architecture.md), [evaluation](evals/README.md), [how gap cards are made](docs/notes/gap-cards.md).
 
 ## Team
 

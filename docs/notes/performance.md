@@ -3,7 +3,7 @@
 How long each stage takes, what it costs, and how good the output is, measured on the real runs from
 2026-12-05. Every number below is read from a run folder in `results/` (exported from `data/runs/`):
 `summary.json` (stage times), `usage.jsonl` (one line per LLM call: tokens, latency, cost) and
-`evals.json` (quality metrics). Re-score a run with `python -m evals.run_folder_eval results/<run>`.
+`evals.json` (quality metrics). Runs are scored once, when they finish.
 
 | Run | Topic | Papers | What it is |
 |---|---|---|---|

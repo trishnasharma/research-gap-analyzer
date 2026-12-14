@@ -38,5 +38,4 @@ Status as of 12/2. Details: [notes/a.md](notes/a.md).
 - [ ] M2 Architecture ground truth from Hugging Face configs + eval
 - [ ] M2 Architecture diagram + diff view
 - [ ] M3 Gap card view with evidence + verification labels
-- [ ] M3 Peer rating form (ours vs. baseline, blinded) + analysis
 - [ ] Report: evaluation, results, visualization

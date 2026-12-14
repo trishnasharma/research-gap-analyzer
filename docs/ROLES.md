@@ -64,7 +64,7 @@ KV-cache papers mostly change *where and how the cache is compressed*, not the w
 | Wed 11/26 | B → C | `PaperRecord` JSON for 10 papers (C can start real evals) |
 | Fri 11/28 | C → all | Model comparison result → final model choice |
 | Sat 11/29 | all | **Integration sync**: full run on all papers |
-| Mon 12/1 | B → C | Gap cards (ours + baseline) for the peer study |
+| Mon 12/1 | B → C | Gap cards (ours + baseline) |
 | Tue 12/2 | A → C | Verification labels for the empty cells |
 
 Until a hand-off arrives, **use `fixtures/`** and keep going.
@@ -74,7 +74,7 @@ Until a hand-off arrives, **use `fixtures/`** and keep going.
 ## 1. Person A: Data & Verification
 
 **Mission:** get the right papers into clean, structured text, and prove which empty cells are real gaps.
-**Owns:** `app/ingest/`, `app/parse/`, `app/normalize/`, `app/analyze/verify_cells.py`, `app/analyze/contradictions.py`, `app/db/` (storage helpers)
+**Owns:** `app/ingest/`, `app/parse/`, `app/normalize/`, `app/analyze/verify_cells.py`, `app/db/` (storage helpers)
 **Report sections:** background, related work, data collection, verification method
 **Demo part:** "here's an empty cell; here's how we proved it's real (or not)"
 
@@ -93,7 +93,6 @@ Until a hand-off arrives, **use `fixtures/`** and keep going.
 | A10 | **Sat 11/29** | **Integration sync**: run ingest → parse on all papers live with the team. | Full set parsed |
 | A11 | Sun–Mon 11/30–12/1 | `verify_cells.py`: for each `unverified_empty` cell, build a query from both entities' aliases, search Semantic Scholar + OpenAlex, check whether any title/abstract mentions both. Label: `retrieval_miss` (found, older than cutoff), `closed_later` (found, newer than cutoff), `confirmed_empty` (nothing found). Save queries and hits as evidence. | Every empty cell labeled |
 | A12 | **Tue 12/2** | Hand-check 20 labels with C → precision per label. **Hand off** labels to C. | Numbers for the report |
-| A13 | Tue 12/2 (stretch) | `contradictions.py`: same method × benchmark, opposite conclusions | Optional |
 | A14 | Wed 12/3 | Write report sections. Update README status. | Draft in report doc |
 
 **Pitfalls:** arXiv rate limits (be polite); GROBID mislabels sections, so always fall back to the full text; LongBench vs. LongBench v2 are different benchmarks, so don't merge them.
@@ -146,7 +145,6 @@ Until a hand-off arrives, **use `fixtures/`** and keep going.
 | C7 | **Fri 11/28** | **Announce the final model choice** with the table. | Team agrees |
 | C8 | Fri 11/28 | Architecture view: base model + KV plug-in diagram; diff two papers side by side. Check base-model numbers against Hugging Face `config.json` (num_hidden_layers, num_attention_heads, num_key_value_heads, hidden_size). | Diff view works |
 | C9 | **Sat 11/29** | **Integration sync**: dashboard on real data. | Real heatmap |
-| C10 | Sun 11/30 | Build the **peer rating form**: gap cards from ours and the baseline, blinded and shuffled. Rate 1–5 on plausibility, usefulness, specificity, evidence. Line up 5–8 classmates. | Form ready |
 | C11 | Mon–Tue 12/1–2 | Send the form when B's cards arrive. Run the LLM-judge faithfulness check and compare it with a 30-item human spot check (agreement %). Verification precision with A. | Responses in |
 | C12 | Tue 12/2 | Analysis: ours vs. baseline per criterion (paired comparison, e.g. Wilcoxon signed-rank). Charts. Add a CI threshold on extraction F1. | Results tables + plots |
 | C13 | Fri 12/5 | Write the report sections. Write the **demo script** and run the rehearsal. | Demo ready |
@@ -186,9 +184,8 @@ scored until the labeler sets `status` to `"reviewed"`; `python -m evals.run_eva
 ---
 
 ## 4. What "done" looks like on Sat 12/5
-- [ ] `python -m app.pipeline --topic "KV cache compression"` runs end to end
 - [ ] Autonomous run: `python -m app.orchestrator` runs stages ①–⑨ with no human step (design: [agent-design.md](agent-design.md))
 - [ ] Dashboard: coverage heatmaps, architecture diagrams + diff, gap cards with evidence and verification labels
-- [ ] Results: extraction F1, grounded %, architecture accuracy, verification precision, ours vs. baseline ratings, cost/latency
+- [ ] Results: extraction F1, grounded %, architecture accuracy, verification precision, cost/latency
 - [ ] Report + README with the results table, "what went wrong" section, and a demo GIF
 - [ ] Demo rehearsed: problem → live demo → results → limitations

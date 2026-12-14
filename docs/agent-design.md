@@ -33,7 +33,7 @@ flowchart TD
     P2 -. topic schema .-> P3
 
     subgraph CROSS["Across papers"]
-        P5["⑤ Normalizer<br/>embeddings + LLM for unclear merges<br/>logged aliases"]
+        P5["⑤ Normalizer<br/>synonym table + spelling variants<br/>logged aliases"]
         P6["⑥ Comparator<br/>technique × benchmark / context / base model<br/>shared limitations, empty cells"]
         P7["⑦ Gap checker<br/>re-read papers + Semantic Scholar<br/>real gap / extraction miss / closed later"]
         P8["⑧ Synthesizer<br/>gap cards from quotes only<br/>refuses when evidence is thin"]
@@ -63,15 +63,15 @@ Green = code only · blue = LLM · orange = code + LLM.
 
 | # | Stage | Kind | Input → output | Owner | Status |
 |---|-------|------|----------------|-------|--------|
-| ① | Parse | code | PDF → `ParsedPaper` | A | planned (`app/parse/`) |
+| ① | Parse | code | PDF → `ParsedPaper` | A | **built** (`app/parse/`) |
 | ② | Schema agent | LLM, once per topic | abstracts → topic schema (axes + allowed values) | **C** | **built** (`app/schema_agent.py`) |
-| ③ | Extractor | LLM, per paper | `ParsedPaper` + schema → `PaperRecord` + facets + `ArchitectureGraph` | B | planned (`app/extract/`) |
+| ③ | Extractor | LLM, per paper | `ParsedPaper` + schema → `PaperRecord` + facets + `ArchitectureGraph` | B | **built** (`app/extract/`) |
 | ③b | Facet extraction | LLM, per paper | `ParsedPaper` + schema → `PaperFacets` (checked: allowed values, numbers, quotes) | **C** | **built** (`app/facet_extract.py`) |
 | ④ | Verifier | code + LLM | record → record with weak items dropped or flagged | **C** (code part: B's `quote_check.py`) | **built** (`app/verify_llm.py`): second model on datasets; `cited_only` dropped, `unclear` flagged |
-| ⑤ | Normalizer | embeddings + LLM | all records → canonical names + alias log | A | planned (`app/normalize/`) |
-| ⑥ | Comparator | code | records → `CoverageCell`s, extra matrices | B | exists (`coverage.py`), add facets |
-| ⑦ | Gap checker | LLM with tools | empty cells → status + evidence | A | planned (`verify_cells.py`) |
-| ⑧ | Synthesizer | LLM | verified gaps + quotes → `GapCard`s | B | planned (`gap_cards.py`) |
+| ⑤ | Normalizer | code (synonym table + spelling variants) | all records → canonical names + alias log | A | **built** (`app/normalize/`) |
+| ⑥ | Comparator | code | records → `CoverageCell`s, extra matrices | B | **built** (`coverage.py`), facets included |
+| ⑦ | Gap checker | LLM with tools | empty cells → status + evidence | A | **built** (`verify_cells.py`); off by default, `--search` turns it on |
+| ⑧ | Synthesizer | LLM | verified gaps + quotes → `GapCard`s | B | **built** (`gap_cards.py`) |
 | ⑨ | Judge | LLM (different model) | gap cards → supported / partly / unsupported | **C** | **built** (`app/judge.py`): unsupported dropped, partly halves confidence; `judge_report.json` |
 | — | Baseline | LLM, once | abstracts → single-prompt gap list (same model as the synthesizer) | B (module), C (stage) | **built** (stage `baseline`) |
 | — | Orchestrator | code | runs ①–⑨ + baseline, caching, retries, cost log; redo follows stage dependencies | **C** | **built** (`app/orchestrator.py`) |
@@ -157,7 +157,6 @@ tuning. Reported numbers:
 - extraction F1 per field, **with vs. without the verifier** (shows what ④ buys)
 - architecture accuracy vs. Hugging Face configs
 - judge vs. human agreement on 30 gap-card claims
-- peer ratings: our gap cards vs. the single-prompt baseline
 
 ## 7. Schema impact
 

@@ -12,7 +12,7 @@ Changing a contract = a PR that bumps `SCHEMA_VERSION`, updates `fixtures/`, and
 ## 2. Ownership
 | Person | Owns (folders) | Depends on | Others depend on them for |
 |--------|---------------|-----------|---------------------------|
-| **A: Data & Verification** | `app/ingest/`, `app/parse/`, `app/normalize/`, `app/analyze/verify_cells.py`, `app/analyze/contradictions.py` | nothing | `ParsedPaper` for B (use fixtures until ready) |
+| **A: Data & Verification** | `app/ingest/`, `app/parse/`, `app/normalize/`, `app/analyze/verify_cells.py` | nothing | `ParsedPaper` for B (use fixtures until ready) |
 | **B: Extraction & Gap Engine** | `app/extract/`, `app/providers/`, `app/analyze/coverage.py`, `app/synthesize/` | A's `ParsedPaper` (or hand-made samples) | `PaperRecord`, `ArchitectureGraph`, `GapCard` for C |
 | **C: Evals & Dashboard** | `evals/`, `ui/`, `.github/workflows/` | fixtures now, real outputs later | results tables + demo |
 
