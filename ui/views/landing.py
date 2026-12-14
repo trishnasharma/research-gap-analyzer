@@ -1,7 +1,8 @@
 """Landing view: step 1 of the dashboard, pick a research area (owner: Person C).
 
 One card per topic in app.topics.TOPICS, with the headline numbers of that topic's latest finished
-run. `render` returns the slug the user picked this rerun (or DUMMY for the preview), else None.
+run. `render` returns the slug the user picked this rerun, else None. The made-up preview data has no
+button here; open it with `?topic=dummy`.
 """
 from __future__ import annotations
 
@@ -53,7 +54,4 @@ def render(groups: dict[str, list[Path]]) -> Optional[str]:
             if st.button("Explore gaps", key=f"pick_{topic.slug}", type="primary",
                          width="stretch"):
                 picked = topic.slug
-    st.write("")
-    if st.button("Preview with dummy data", type="tertiary", help="Made-up numbers, to see the interface"):
-        picked = DUMMY
     return picked

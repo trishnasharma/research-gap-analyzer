@@ -45,10 +45,6 @@ if "topic" not in st.session_state:
     st.session_state.topic = _from_query()
 
 groups = runs_by_topic()
-with st.sidebar:
-    if st.button("Reload runs"):
-        st.rerun()
-
 slug = st.session_state.topic
 if slug is None:
     picked = landing.render(groups)
@@ -60,14 +56,13 @@ if slug is None:
     st.stop()
 
 topic = TOPICS.get(slug)
-head, back = st.columns([5, 1], vertical_alignment="center")
-with back:
+with st.sidebar:
     if st.button("← Change topic", width="stretch"):
         go(None)
 
 if slug == DUMMY:
     data = load_demo()
-    head.title("Research Gap Analyzer")
+    st.title("Research Gap Analyzer")
     st.warning("**Dummy data.** Every number, paper id and quote on this screen is made up, to preview "
                "the interface. Use **Change topic** to pick a research area with real runs.")
 else:
@@ -80,10 +75,10 @@ else:
         default = names.index(topic_runs[0].name) if topic_runs else 0
         choice = st.selectbox("Run", names, index=default,
                               help="Defaults to the newest finished run of this topic") if names else None
-    head.title(topic.name)
+    st.title(topic.name)
     if choice is None:
         st.info(f"No run yet for **{topic.name}**. Start one with "
-                f"`python -m app.orchestrator --topic \"{topic.name}\"`, then press **Reload runs**.")
+                f"`python -m app.orchestrator --topic \"{topic.name}\"`, then refresh this page.")
         st.stop()
     data = load_run(next(r for r in runs if r.name == choice))
     note = " (latest)" if topic_runs and choice == topic_runs[0].name else ""

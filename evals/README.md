@@ -1,21 +1,22 @@
 # Evals (owner: Person C)
 
-| Eval | Input | Metric |
-|------|-------|--------|
-| `metrics.py` + `run_eval.py` | `golden/*.json`: 15–20 hand-labeled PaperRecords ([labeling guide](LABELING_GUIDE.md)) | field-level precision / recall / F1 (normalized exact match; fuzzy for free text) |
-| `metrics.arch_accuracy_all` | Hugging Face `config.json` values in `hf_configs.json` | share of base-model numbers that match |
-| `test_quotes.py` | pipeline output | % of items whose quote is grounded |
-| verification | hand-checked sample of empty cells | precision of each label |
-| peer study | gap cards vs. single-prompt baseline | ratings: plausibility, usefulness, specificity, evidence |
+| Eval | Compares | Metric |
+|------|----------|--------|
+| Extraction (`run_eval.py`, `metrics.py`) | Extracted facts vs. 8 hand-labeled KV cache papers in `golden/` ([labeling guide](LABELING_GUIDE.md)) | precision, recall and F1 per field |
+| Paraphrase-aware extraction (`semantic_match.py`) | The same facts, counting different wordings of one statement as a match | F1 per field |
+| Architecture (`run_folder_eval.py`) | Base models and their numbers vs. our labels and the Hugging Face configs in `hf_configs.json` | share that match |
+| Quotes (`app/extract/quote_check.py`) | Each fact's quote vs. the paper's text | % of quotes found |
+| Gap cards (`app/judge.py`) | Each card vs. its quotes, rated by a different model | supported / partly / unsupported |
 
-CI fails if extraction F1 or grounded-quote % drops below the thresholds in `thresholds.json` (add once a baseline exists).
+`golden/spec/` holds unreviewed draft labels for speculative decoding. They are not used in any score.
+
+Every pipeline run is scored when it finishes. The scores are saved in the run's `evals.json` and shown in the
+dashboard's **Results** tab; the saved runs are in `results/`.
 
 ## Run
 
 ```
-python -m evals.run_eval --check-golden          # validate golden files
-python -m evals.run_eval                         # architecture accuracy on fixtures/arch_graphs_kv.json
-python -m evals.run_eval --pred data/extractions/ [--fuzzy on|off] [--skip-needs-review]
+python -m evals.run_eval        # architecture accuracy on sample data: free, offline
 ```
 
-Tests for the metrics live in `tests/test_metrics.py` and use fixtures only.
+Tests for the metrics are in `tests/test_metrics.py`, `tests/test_semantic_match.py` and `tests/test_run_folder_eval.py`.

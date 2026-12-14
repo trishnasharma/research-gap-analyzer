@@ -121,7 +121,7 @@ gap-analyzer/
     extract/       schemas.py (pydantic), text_pass.py, arch_pass.py, quote_check.py
     providers/     base.py, anthropic_provider.py        # provider layer
     normalize/     synonyms.py, merge.py
-    analyze/       coverage.py, verify_cells.py, contradictions.py
+    analyze/       coverage.py, verify_cells.py
     synthesize/    gap_cards.py, baseline_single_prompt.py
     db/            models.py, migrations/
   ui/              streamlit_app.py, views/ (heatmap, architecture, gaps)
